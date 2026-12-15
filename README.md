@@ -5,16 +5,17 @@ Toyama, Niigata, Nagano, Ishikawa, Fukui, Gifu, Yamanashi and Gunma.
 
 ## Deploy to Cloudflare Pages
 
-This is a static site. No build command is required.
+This is a static site with no framework or package installation.
 
 1. In Cloudflare, choose **Workers & Pages → Create application → From Git repository → Continue with GitHub**.
 2. Select `rahulsaini250516-coder/central-japan-snow-guide`.
 3. Framework preset: **None**.
-4. Build command: leave blank.
-5. Build output directory: `/` (repository root).
-6. Save and deploy.
+4. Production branch: `main`.
+5. Build command: `exit 0`.
+6. Build output directory: `.` (the repository root, where `index.html` is located).
+7. Leave the Root directory setting at its default (repository root), then choose **Save and Deploy**.
 
-The site is served from `index.html`; no Node build step is needed.
+The site is served from the top-level `index.html`; no Node build step is needed.
 
 ## Current first-release features
 
