@@ -18,6 +18,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="slideshow-fix.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -69,10 +70,10 @@
         </div>
       </div>
       <div class="winter-slideshow" id="winterSlideshow" data-index="0" aria-roledescription="carousel">
-        <article class="winter-slide active" aria-hidden="false"><img src="assets/home-slideshow/slide-ski.webp" alt="Skier carving through deep powder beneath the Japanese Alps" fetchpriority="high"><div class="winter-slide-shade"></div><div class="winter-slide-copy"><span>01 / SKI THE POWDER</span><h3>Fresh lines. Wide open mountains.</h3><p>Make the first tracks count.</p></div></article>
-        <article class="winter-slide" aria-hidden="true"><img src="assets/home-slideshow/slide-snowboard.webp" alt="Snowboarder carving through soft snow among winter trees" loading="lazy"><div class="winter-slide-shade"></div><div class="winter-slide-copy"><span>02 / RIDE YOUR WAY</span><h3>Find your rhythm on the snow.</h3><p>From groomers to playful tree-lined runs.</p></div></article>
-        <article class="winter-slide" aria-hidden="true"><img src="assets/home-slideshow/slide-chairlift.webp" alt="Chairlift crossing a snowy alpine valley" loading="lazy"><div class="winter-slide-shade"></div><div class="winter-slide-copy"><span>03 / TAKE THE SCENIC ROUTE</span><h3>Every lift brings a new view.</h3><p>Look out across the winter mountains.</p></div></article>
-        <article class="winter-slide" aria-hidden="true"><img src="assets/home-slideshow/slide-resort.webp" alt="A lively winter resort with skiers and a mountain lodge" loading="lazy"><div class="winter-slide-shade"></div><div class="winter-slide-copy"><span>04 / ENJOY THE WHOLE DAY</span><h3>More than a day on the slopes.</h3><p>Explore mountain villages, food and winter escapes.</p></div></article>
+        <article class="winter-slide active" aria-hidden="false"><img src="home-slideshow/slide-ski.webp" alt="Skier carving through deep powder beneath the Japanese Alps" fetchpriority="high"><div class="winter-slide-shade"></div><div class="winter-slide-copy"><span>01 / SKI THE POWDER</span><h3>Fresh lines. Wide open mountains.</h3><p>Make the first tracks count.</p></div></article>
+        <article class="winter-slide" aria-hidden="true"><img src="home-slideshow/slide-snowboard.webp" alt="Snowboarder carving through soft snow among winter trees" loading="lazy"><div class="winter-slide-shade"></div><div class="winter-slide-copy"><span>02 / RIDE YOUR WAY</span><h3>Find your rhythm on the snow.</h3><p>From groomers to playful tree-lined runs.</p></div></article>
+        <article class="winter-slide" aria-hidden="true"><img src="home-slideshow/slide-chairlift.webp" alt="Chairlift crossing a snowy alpine valley" loading="lazy"><div class="winter-slide-shade"></div><div class="winter-slide-copy"><span>03 / TAKE THE SCENIC ROUTE</span><h3>Every lift brings a new view.</h3><p>Look out across the winter mountains.</p></div></article>
+        <article class="winter-slide" aria-hidden="true"><img src="home-slideshow/slide-resort.webp" alt="A lively winter resort with skiers and a mountain lodge" loading="lazy"><div class="winter-slide-shade"></div><div class="winter-slide-copy"><span>04 / ENJOY THE WHOLE DAY</span><h3>More than a day on the slopes.</h3><p>Explore mountain villages, food and winter escapes.</p></div></article>
         <div class="slideshow-snow" aria-hidden="true"></div>
       </div>
       <div class="slideshow-footer"><div class="slideshow-dots" id="slideshowDots" role="group" aria-label="Choose slideshow image"><button type="button" class="active" aria-label="Show image 1" aria-current="true"></button><button type="button" aria-label="Show image 2"></button><button type="button" aria-label="Show image 3"></button><button type="button" aria-label="Show image 4"></button></div><span id="slideshowCounter" aria-live="polite">01 / 04</span></div>
