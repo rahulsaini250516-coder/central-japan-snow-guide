@@ -1,6 +1,6 @@
 {
   "product": "Central Japan Snow Guide",
-  "release": "19.4",
+  "release": "20.0",
   "cumulativePhases": [
     "18.2",
     "18.3",
@@ -8,7 +8,8 @@
     "18.5",
     "19.0",
     "19.3",
-    "19.4"
+    "19.4",
+    "20.0"
   ],
   "base": "18.1",
   "resorts": 37,
@@ -17,14 +18,20 @@
     "Snowfall is model output at mapped resort coordinates, not a resort observation.",
     "Nearby local listings are map-provider searches, not verified business records.",
     "Trip cost estimate includes only published known rates and user-entered estimates.",
-    "Mountain observations are private to the visitor browser, not public reports."
+    "Mountain observations are private to the visitor browser, not public reports.",
+    "Regional weather cards use Open-Meteo model output at mapped resort coordinates; they are not slope observations.",
+    "Lift and trail operating states remain unverified unless confirmed by an official operator feed."
   ],
   "features": [
     "Homepage winter slideshow with four local images and accessible controls",
     "37-resort thumbnail image library cached for offline use",
     "Slideshow stylesheet included in the offline app shell",
     "Versioned service-worker cache with old-cache cleanup",
-    "Reduced-motion styling and responsive slideshow layout retained"
+    "Reduced-motion styling and responsive slideshow layout retained",
+    "Regional live winter conditions dashboard for all 37 resorts",
+    "Current modelled temperature, wind, gusts, recent and next-24-hour snowfall",
+    "Prefecture filter, resort search, sorting and manual refresh",
+    "Clear distinction between weather-model data and operator-confirmed lift status"
   ],
   "imageLibrary": {
     "resortThumbnails": 37,

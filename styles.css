@@ -851,3 +851,35 @@ button,input,select,textarea{accent-color:#315f70}button:disabled{opacity:.55;cu
 .photo-carousel.image-unavailable:after{content:'Resort image temporarily unavailable';font-size:11px;color:#274a5b;padding:20px}
 @media(max-width:700px){.home-slideshow{padding:42px 20px}.slideshow-heading{align-items:flex-start;flex-direction:column}.slideshow-controls{align-self:flex-end}.winter-slideshow{height:360px}.winter-slide-copy{right:20px;left:20px;bottom:25px}.winter-slide-copy h3{font-size:29px}.slideshow-snow{opacity:.28}}
 @media(prefers-reduced-motion:reduce){.winter-slide,.winter-slide img,.slideshow-controls button,.slideshow-dots button{transition:none!important}.slideshow-snow{animation:none!important}.winter-slide.active img{transform:none}}
+
+
+/* PHASE 20 — regional live winter conditions dashboard */
+.phase20-section{background:#f4f7f8;padding-top:76px;padding-bottom:84px}
+.phase20-trust{padding:15px 18px;margin:-8px 0 22px;background:#eaf1f4;border-left:3px solid #e66d3e;color:#536c78;font-size:10px;line-height:1.75}
+.phase20-trust strong{color:#183545}
+.phase20-toolbar{display:grid;grid-template-columns:minmax(180px,1.2fr) minmax(150px,.7fr) minmax(160px,.8fr) auto;gap:10px;align-items:end;margin-bottom:14px}
+.phase20-toolbar label{display:flex;flex-direction:column;gap:7px;color:#6f818b;font-size:9px;font-weight:700;letter-spacing:.6px}
+.phase20-toolbar input,.phase20-toolbar select{height:43px;min-width:0;border:1px solid #d5e0e5;background:#fff;padding:0 11px;color:#203d4d;font:500 11px var(--font)}
+.phase20-toolbar button{height:43px;white-space:nowrap}
+.phase20-status{font-size:10px;color:#607985;padding:10px 0 15px}
+.phase20-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.phase20-summary-item{background:#fff;border:1px solid #dfe7ea;padding:13px 15px}
+.phase20-summary-item span{display:block;color:#80919a;font-size:8px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
+.phase20-summary-item b{display:block;color:#183545;font:700 22px var(--display);margin-top:4px}
+.phase20-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.phase20-card{background:#fff;border:1px solid #dfe7ea;padding:17px;min-width:0}
+.phase20-card-head{display:flex;justify-content:space-between;gap:8px;color:#7c8e97;font-size:8px;letter-spacing:.55px;text-transform:uppercase}
+.phase20-card h3{font:700 16px/1.3 var(--display);color:#183545;margin:10px 0 12px}
+.phase20-weather{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.phase20-metric{background:#f5f8f9;padding:9px 10px;min-width:0}
+.phase20-metric span{display:block;color:#7c8e97;font-size:8px;font-weight:700;letter-spacing:.45px}
+.phase20-metric b{display:block;color:#25485a;font-size:16px;margin-top:4px}
+.phase20-meta{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #edf1f2;margin-top:11px;padding-top:9px;color:#87959b;font-size:8px}
+.phase20-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+.phase20-actions a{font-size:9px;font-weight:700;color:#31576a;text-decoration:underline}
+.phase20-lift-note{font-size:8px;color:#9a6236;background:#fff5e9;padding:5px 7px;font-weight:800}
+.phase20-empty{grid-column:1/-1;padding:28px;border:1px dashed #cbd8de;text-align:center;color:#71828b;font-size:11px}
+.phase20-footnote{font-size:9px;color:#758891;line-height:1.7;margin-top:18px}
+.phase20-footnote a{color:#31576a;text-decoration:underline}
+@media(max-width:1000px){.phase20-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.phase20-toolbar{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.phase20-section{padding:58px 20px}.phase20-grid{grid-template-columns:1fr}.phase20-summary{grid-template-columns:1fr 1fr}.phase20-toolbar{grid-template-columns:1fr 1fr}.phase20-toolbar label:first-child{grid-column:1/-1}.phase20-toolbar button{grid-column:1/-1;width:100%}}

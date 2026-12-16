@@ -32,6 +32,7 @@
     <nav class="main-nav" id="mainNav" aria-label="Main navigation">
       <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch website language">日本語</button>
       <a href="?page=resorts">Resorts</a>
+      <a href="?page=live-conditions">Live conditions</a>
       <a href="?page=snow-intelligence">Snow outlook</a>
       <a href="?page=lift-status">Conditions</a>
       <a href="?page=trip-planner">Trip planner</a>
@@ -214,7 +215,26 @@
 </section>
 
 
-    <section class="activities-section section" id="activities">
+    
+<section class="phase20-section section" id="live-conditions">
+  <div class="section-heading compact">
+    <div><div class="eyebrow dark"><span></span> LIVE WINTER CONDITIONS</div><h2>Mountain conditions <em>across the region.</em></h2></div>
+    <p class="heading-aside">A single view of current modelled weather for all 37 destinations. Refresh for the latest available Open-Meteo update.</p>
+  </div>
+  <div class="phase20-trust"><strong>Read this correctly:</strong> Temperature, wind and snowfall are weather-model data for each resort's mapped coordinates, not on-slope measurements. Lift and trail operations are not automatically verified; use the official resort report before travelling.</div>
+  <div class="phase20-toolbar">
+    <label>Search resort <input id="phase20Search" type="search" placeholder="Resort, area or prefecture"></label>
+    <label>Prefecture <select id="phase20Prefecture"><option value="">All prefectures</option></select></label>
+    <label>Sort by <select id="phase20Sort"><option value="snow">Next 24h snowfall</option><option value="recent">Previous 24h snowfall</option><option value="temperature">Temperature (coldest)</option><option value="wind">Wind speed (highest)</option><option value="name">Resort name</option></select></label>
+    <button class="button button-dark" id="phase20Refresh" type="button">Refresh all resorts ↻</button>
+  </div>
+  <div class="phase20-status" id="phase20Status" role="status" aria-live="polite">Preparing the regional conditions dashboard…</div>
+  <div class="phase20-summary" id="phase20Summary"></div>
+  <div class="phase20-grid" id="phase20Grid" aria-live="polite"><div class="phase20-empty">Loading regional conditions…</div></div>
+  <p class="phase20-footnote">Weather source: <a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener">Open-Meteo Forecast API</a>. Data timestamp is shown in Japan Standard Time (JST). No avalanche, road-safety or lift-operation status is inferred from weather data.</p>
+</section>
+
+<section class="activities-section section" id="activities">
       <div class="section-heading compact">
         <div><div class="eyebrow dark"><span></span> MORE THAN SKIING</div><h2>Find your winter <em>activity.</em></h2></div>
         <p class="heading-aside">Explore activities offered at destinations across Central Japan. Select an activity to find resorts that list it. Availability can vary by season.</p>
@@ -523,6 +543,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="app.js"></script>
   <script src="phase19.js" defer></script>
+  <script src="phase20.js" defer></script>
   <script>
 (() => {
   const pages = {
@@ -531,6 +552,7 @@
     resorts: { ids: ['search-band','resorts'], title: 'Find Ski Resorts' },
     'snow-report': { ids: ['live-conditions','snow-report'], title: 'Snow & Weather Report' },
     'snow-intelligence': { ids: ['snow-intelligence'], title: 'Snowfall Intelligence' },
+    'live-conditions': { ids: ['live-conditions'], title: 'Live Winter Conditions' },
     'nearby-guide': { ids: ['nearby-guide'], title: 'Resort Surroundings Guide' },
     'trip-budget': { ids: ['multi-trip'], title: 'Multi-day Trip Budget' },
     'mountain-notes': { ids: ['mountain-notes'], title: 'Personal Mountain Journal' },
