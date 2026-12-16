@@ -1,6 +1,6 @@
 {
   "product": "Central Japan Snow Guide",
-  "release": "20.0",
+  "release": "21.0",
   "cumulativePhases": [
     "18.2",
     "18.3",
@@ -9,7 +9,8 @@
     "19.0",
     "19.3",
     "19.4",
-    "20.0"
+    "20.0",
+    "21.0"
   ],
   "base": "18.1",
   "resorts": 37,
@@ -23,20 +24,20 @@
     "Lift and trail operating states remain unverified unless confirmed by an official operator feed."
   ],
   "features": [
-    "Homepage winter slideshow with four local images and accessible controls",
-    "37-resort thumbnail image library cached for offline use",
-    "Slideshow stylesheet included in the offline app shell",
-    "Versioned service-worker cache with old-cache cleanup",
-    "Reduced-motion styling and responsive slideshow layout retained",
-    "Regional live winter conditions dashboard for all 37 resorts",
-    "Current modelled temperature, wind, gusts, recent and next-24-hour snowfall",
-    "Prefecture filter, resort search, sorting and manual refresh",
-    "Clear distinction between weather-model data and operator-confirmed lift status"
+    "Premium full-width homepage hero slideshow with four local winter photographs",
+    "Automatic fade transitions, cinematic image drift, snowfall overlay and manual controls",
+    "Accessible slideshow controls with keyboard support and reduced-motion handling",
+    "Nine homepage feature cards with consistent resort photography",
+    "Responsive navigation, cards, image crops, spacing and hover treatments",
+    "Correct homepage image paths and offline image precaching",
+    "Corrected page routing for the homepage resort search and snow report source links",
+    "Unique operator-source and live-conditions section identifiers",
+    "Phase 20 dashboard initialises only when its dedicated page is visible"
   ],
   "imageLibrary": {
     "resortThumbnails": 37,
     "homepageSlides": 4,
     "thumbnailDirectory": "assets/resort-mini",
-    "slideshowDirectory": "home-slideshow"
+    "slideshowDirectory": "assets/home-slideshow"
   }
 }
