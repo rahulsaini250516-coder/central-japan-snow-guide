@@ -1,10 +1,12 @@
 /* Central Japan Snow Guide — Phase 19.4 offline image and slideshow cache */
-const CACHE_NAME = "central-japan-snow-guide-phase20-live-winter-conditions";
+const CACHE_NAME = "central-japan-snow-guide-phase21-professional-visual-redesign";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css",
   "./slideshow-fix.css",
+  "./visual-polish.css",
+  "./phase21.js",
   "./app.js",
   "./data/resorts.json",
   "./data/road-cameras.json",
@@ -12,10 +14,10 @@ const APP_SHELL = [
   "./manifest.webmanifest",
   "./release-manifest.json",
   "./assets/icon.svg",
-  "./home-slideshow/slide-ski.webp",
-  "./home-slideshow/slide-snowboard.webp",
-  "./home-slideshow/slide-chairlift.webp",
-  "./home-slideshow/slide-resort.webp",
+  "./assets/home-slideshow/slide-ski.webp",
+  "./assets/home-slideshow/slide-snowboard.webp",
+  "./assets/home-slideshow/slide-chairlift.webp",
+  "./assets/home-slideshow/slide-resort.webp",
   "./phase19.js",
   "./phase20.js",
   "./assets/resort-mini/dynaland.webp",
