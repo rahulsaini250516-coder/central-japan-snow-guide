@@ -45,6 +45,10 @@ function photoMarkup(r, mode="card") {
   }
   const fallback = RESORT_PHOTO_FALLBACKS[r.id];
   if (fallback) return `<div class="photo-carousel photo-fallback"><img class="${imageClass}" src="${escapeHTML(fallback.thumb)}" alt="${escapeHTML(r.name)} ski area" loading="lazy" onerror="this.closest('.photo-carousel')?.classList.add('image-unavailable')"><span class="photo-credit">Photo: <a href="${escapeHTML(fallback.source)}" target="_blank" rel="noopener">${escapeHTML(fallback.author)}</a> · <a href="${escapeHTML(fallback.licenseUrl)}" target="_blank" rel="noopener">Source</a></span></div>`;
+  // Guaranteed local visual fallback for every resort when no licensed photo is found.
+  // These are stylised resort illustrations, not photographs or live conditions.
+  const localVisual = `assets/resort-mini/${encodeURIComponent(r.id)}.webp`;
+  return `<div class="photo-carousel photo-illustration-fallback"><img class="${imageClass}" src="${localVisual}" alt="Illustrative mountain scene for ${escapeHTML(r.name)}; not a live photograph" loading="lazy" onerror="this.closest('.photo-carousel')?.classList.add('image-unavailable')"><span class="photo-credit">Illustrative resort visual · <a href="${escapeHTML(r.official)}" target="_blank" rel="noopener">Official resort information ↗</a></span></div>`;
   const attempted = photoAttempted.has(r.id);
   return `<div class="photo-not-found" data-photo-placeholder="${escapeHTML(r.id)}"><span>${attempted ? "RESORT PHOTO COMING SOON" : "SEARCHING FOR RESORT PHOTOS"}</span><b>${escapeHTML(r.name)}</b><a href="${escapeHTML(photoSearchLink(r))}" target="_blank" rel="noopener">Browse resort photos ↗</a><a href="${escapeHTML(r.official)}" target="_blank" rel="noopener">Official resort gallery ↗</a></div>`;
 }
