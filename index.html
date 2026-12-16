@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="slideshow-fix.css">
   <link rel="stylesheet" href="visual-polish.css">
   <link rel="stylesheet" href="resort-profiles.css">
+  <link rel="stylesheet" href="phase23.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -229,8 +230,24 @@
   <p class="phase19-footnote">Source: <a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener">Open-Meteo Forecast API</a>. “Snowfall” is model output in centimetres. Rankings do not measure snow quality, avalanche danger, lift availability or road safety.</p>
 </section>
 
+<section class="phase23-section section" id="seasonal-status">
+  <div class="section-heading compact">
+    <div><div class="eyebrow dark"><span></span> 2026–27 SEASON WATCH</div><h2>Opening dates, <em>verified notices.</em></h2></div>
+    <p class="heading-aside">Published schedules and dated operator updates for the 37 listed resorts. A planned date is not proof that skiing is operating today.</p>
+  </div>
+  <div class="phase23-trust-note"><strong>How to read this:</strong> “Scheduled” means a date was published, not that the resort is open. “Postponed”, “partial” and “suspended” cards include a dated source snapshot. Check the operator's latest page on the day you travel. Ticket-counter benchmarks are kept separate from product-specific online, counter and multi-area passes.</div>
+  <div class="phase23-summary" id="seasonSummary" aria-live="polite"></div>
+  <div class="phase23-toolbar">
+    <label>Search resort <input id="seasonSearch" type="search" placeholder="Resort, area or prefecture"></label>
+    <label>Prefecture <select id="seasonPrefecture"><option value="">All prefectures</option></select></label>
+    <label>Show <select id="seasonStatusFilter"><option value="all">All seasonal records</option><option value="attention">Postponed, suspended or partial</option><option value="upcoming">Upcoming planned dates</option><option value="past-unverified">Past date · operation unverified</option><option value="current-price">2026–27 ticket benchmark available</option></select></label>
+    <label>Sort <select id="seasonSort"><option value="date">Opening date</option><option value="name">Resort name</option><option value="price">Adult ticket benchmark</option></select></label>
+  </div>
+  <p class="phase23-data-status" id="seasonDataStatus" role="status" aria-live="polite">Loading 2026–27 seasonal records…</p>
+  <div class="phase23-card-grid" id="seasonStatusGrid" aria-live="polite"></div>
+  <div class="phase23-source-note">Schedule source: <a href="https://japan-ski.com/opening-dates" target="_blank" rel="noopener">Japan-Ski.com 2026–27 opening-date index</a> and <a href="https://letsoto.com/en/guide/opening-dates" target="_blank" rel="noopener">Let's Soto opening-date index</a>. Ticket reference: <a href="https://japan-ski.com/lift-ticket-prices" target="_blank" rel="noopener">Japan-Ski.com price comparison</a>. Resort-by-resort source and check dates are shown on each card.</div>
+</section>
 
-    
 <section class="phase20-section section" id="live-conditions">
   <div class="section-heading compact">
     <div><div class="eyebrow dark"><span></span> LIVE WINTER CONDITIONS</div><h2>Mountain conditions <em>across the region.</em></h2></div>
@@ -563,6 +580,7 @@
   <script src="phase20.js" defer></script>
   <script src="phase21.js" defer></script>
   <script src="phase22.js" defer></script>
+  <script src="phase23.js" defer></script>
   <script>
 (() => {
   const pages = {
@@ -571,7 +589,7 @@
     resorts: { ids: ['search-band','resorts'], title: 'Find Ski Resorts' },
     resort: { ids: ['resort-profile'], title: 'Resort Guide' },
     'snow-report': { ids: ['operator-sources','snow-report'], title: 'Snow & Weather Report' },
-    'snow-intelligence': { ids: ['snow-intelligence'], title: 'Snowfall Intelligence' },
+    'snow-intelligence': { ids: ['snow-intelligence','seasonal-status'], title: 'Snow & Seasonal Intelligence' },
     'live-conditions': { ids: ['live-conditions'], title: 'Live Winter Conditions' },
     'nearby-guide': { ids: ['nearby-guide'], title: 'Resort Surroundings Guide' },
     'trip-budget': { ids: ['multi-trip'], title: 'Multi-day Trip Budget' },
