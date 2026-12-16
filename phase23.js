@@ -153,7 +153,17 @@
       dataset=await seasonResponse.json();
       if(resortResponse.ok)resorts=await resortResponse.json();
       initSeasonPage();
-      if(params.get("page")==="resort"&&params.get("id"))renderProfileSeasonal(params.get("id"));
+      if(params.get("page")==="resort"&&params.get("id")){
+        const id=params.get("id");
+        renderProfileSeasonal(id);
+        const mount=$("#profileMount");
+        if(mount&&!$("#profileSeasonal")){
+          const observer=new MutationObserver(()=>{
+            if($("#profileSeasonal")){renderProfileSeasonal(id);observer.disconnect();}
+          });
+          observer.observe(mount,{childList:true,subtree:true});
+        }
+      }
     }catch(error){
       const status=$("#seasonDataStatus");if(status)status.textContent="Seasonal information could not load: "+error.message;
       const profile=$("#profileSeasonal");if(profile)profile.textContent="Seasonal information is temporarily unavailable. Open the official resort website for current details.";
