@@ -1,5 +1,5 @@
-const CACHE_NAME = "central-japan-snow-guide-phase19.3-winter-visuals";
-const APP_SHELL = ["./","./index.html","./styles.css","./app.js","./data/resorts.json","./data/road-cameras.json","./data/resort-pricing.json","./manifest.webmanifest","./assets/icon.svg","./assets/home-slideshow/slide-ski.webp","./assets/home-slideshow/slide-snowboard.webp","./assets/home-slideshow/slide-chairlift.webp","./assets/home-slideshow/slide-resort.webp","./phase19.js","./data/resort-pricing.json","./data/road-cameras.json"];
+const CACHE_NAME = "central-japan-snow-guide-phase19.3-slideshow-repair";
+const APP_SHELL = ["./","./index.html","./styles.css","./app.js","./data/resorts.json","./data/road-cameras.json","./data/resort-pricing.json","./manifest.webmanifest","./assets/icon.svg","./home-slideshow/slide-ski.webp","./home-slideshow/slide-snowboard.webp","./home-slideshow/slide-chairlift.webp","./home-slideshow/slide-resort.webp","./phase19.js","./data/resort-pricing.json","./data/road-cameras.json"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
