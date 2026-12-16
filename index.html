@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="slideshow-fix.css">
+  <link rel="stylesheet" href="visual-polish.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -44,44 +45,57 @@
   </header>
 
   <main id="main-content" tabindex="-1">
-    <section class="hero">
-      <div class="hero-image"></div><div class="hero-shade"></div>
-      <div class="hero-content">
-        <div class="eyebrow"><span></span> YOUR GUIDE TO JAPAN'S SNOW COUNTRY</div>
-        <h1>Find your<br><em>mountain.</em><br>Chase the powder.</h1>
-        <p class="hero-copy">Discover ski resorts and snowboard destinations across Hokuriku and Central Japan — from local mountain favourites to legendary powder fields.</p>
-        <div class="hero-actions"><a class="button button-light" href="?page=resorts">Explore ski resorts <span>↗</span></a><a class="text-link" href="?page=map">Browse the map <span>↓</span></a></div>
-        <div class="hero-note"><span class="hero-line"></span><span>9 PREFECTURES · ONE SNOW PLAYGROUND</span></div>
+    <section class="hero hero-carousel" id="hero" aria-label="Central Japan Snow Guide winter destinations">
+  <div class="hero-slides" id="heroSlides" aria-roledescription="carousel" aria-label="Winter scenes from Central Japan">
+    <figure class="hero-slide is-active" data-label="01 / POWDER DAYS IN CENTRAL JAPAN" role="group" aria-roledescription="slide" aria-label="1 of 4" aria-hidden="false">
+      <img src="assets/home-slideshow/slide-ski.webp" alt="Skier carving through deep powder snow in an alpine landscape" fetchpriority="high" decoding="async">
+    </figure>
+    <figure class="hero-slide" data-label="02 / FIND YOUR LINE THROUGH THE TREES" role="group" aria-roledescription="slide" aria-label="2 of 4" aria-hidden="true">
+      <img src="assets/home-slideshow/slide-snowboard.webp" alt="Snowboarder riding a powder run through snowy trees" loading="eager" decoding="async">
+    </figure>
+    <figure class="hero-slide" data-label="03 / SCENIC RIDES ABOVE THE VALLEY" role="group" aria-roledescription="slide" aria-label="3 of 4" aria-hidden="true">
+      <img src="assets/home-slideshow/slide-chairlift.webp" alt="Ski lift travelling across a snow-covered mountain valley" loading="eager" decoding="async">
+    </figure>
+    <figure class="hero-slide" data-label="04 / MOUNTAIN VILLAGES & WINTER ESCAPES" role="group" aria-roledescription="slide" aria-label="4 of 4" aria-hidden="true">
+      <img src="assets/home-slideshow/slide-resort.webp" alt="Winter ski resort village surrounded by snowy mountains" loading="eager" decoding="async">
+    </figure>
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-content">
+    <div class="eyebrow"><span></span> YOUR GUIDE TO JAPAN'S SNOW COUNTRY</div>
+    <p class="hero-scene-label" id="heroSceneLabel">01 / POWDER DAYS IN CENTRAL JAPAN</p>
+    <h1>Find your<br><em>mountain.</em><br>Chase the powder.</h1>
+    <p class="hero-copy">Discover 37 ski and snowboard destinations across nine prefectures — with resort guides, snowfall outlooks, cameras and trip-planning tools in one place.</p>
+    <div class="hero-actions">
+      <a class="button button-light" href="?page=resorts">Explore ski resorts <span>↗</span></a>
+      <a class="text-link" href="?page=map">Browse the map <span>↓</span></a>
+    </div>
+    <div class="hero-note"><span class="hero-line"></span><span>9 PREFECTURES · ONE SNOW PLAYGROUND</span></div>
+  </div>
+  <div class="hero-side-label">JAPAN / WINTER COLLECTION</div>
+  <div class="hero-image-disclaimer">Illustrative winter photography · check official resort reports before travelling</div>
+  <div class="hero-bottom">
+    <div class="hero-stats">
+      <div><strong id="heroCount">37</strong><span>DESTINATIONS</span></div>
+      <div><strong>09</strong><span>PREFECTURES</span></div>
+      <div><strong>09</strong><span>TRIP & MOUNTAIN TOOLS</span></div>
+    </div>
+    <div class="hero-carousel-controls" aria-label="Hero slideshow controls">
+      <button class="hero-arrow" type="button" id="heroPrev" aria-label="Previous slide">←</button>
+      <div class="hero-dots" id="heroDots" role="group" aria-label="Choose a hero slide">
+        <button class="hero-dot is-active" type="button" aria-label="Show slide 1" aria-current="true"></button>
+        <button class="hero-dot" type="button" aria-label="Show slide 2"></button>
+        <button class="hero-dot" type="button" aria-label="Show slide 3"></button>
+        <button class="hero-dot" type="button" aria-label="Show slide 4"></button>
       </div>
-      <div class="hero-side-label">JAPAN / WINTER COLLECTION</div>
-      <div class="hero-bottom">
-        <div><strong id="heroCount">37</strong><span>DESTINATIONS TO EXPLORE</span></div>
-        <div><strong>09</strong><span>PREFECTURES</span></div>
-        <div><strong>09</strong><span>TRIP & MOUNTAIN TOOLS</span></div>
-      </div>
-    </section>
+      <button class="hero-arrow" type="button" id="heroNext" aria-label="Next slide">→</button>
+      <button class="hero-pause" type="button" id="heroPause" aria-pressed="false">Pause</button>
+      <span class="hero-counter" id="heroCounter" aria-live="polite">01 / 04</span>
+    </div>
+  </div>
+</section>
 
-    <section class="home-slideshow section" id="winter-slideshow" aria-label="Winter sports and mountain scenes">
-      <div class="slideshow-heading">
-        <div><div class="eyebrow dark"><span></span> WINTER IN MOTION</div><h2>Find your kind of <em>winter.</em></h2><p>From fresh powder to mountain views, discover the moments that make a snow day.</p></div>
-        <div class="slideshow-controls" aria-label="Slideshow controls">
-          <button type="button" class="slideshow-pause" id="slideshowPause" aria-pressed="false">Pause</button>
-          <button type="button" id="slideshowPrev" aria-label="Previous image">←</button>
-          <button type="button" id="slideshowNext" aria-label="Next image">→</button>
-        </div>
-      </div>
-      <div class="winter-slideshow" id="winterSlideshow" data-index="0" aria-roledescription="carousel">
-        <article class="winter-slide active" aria-hidden="false"><img src="home-slideshow/slide-ski.webp" alt="Skier carving through deep powder beneath the Japanese Alps" fetchpriority="high"><div class="winter-slide-shade"></div><div class="winter-slide-copy"><span>01 / SKI THE POWDER</span><h3>Fresh lines. Wide open mountains.</h3><p>Make the first tracks count.</p></div></article>
-        <article class="winter-slide" aria-hidden="true"><img src="home-slideshow/slide-snowboard.webp" alt="Snowboarder carving through soft snow among winter trees" loading="lazy"><div class="winter-slide-shade"></div><div class="winter-slide-copy"><span>02 / RIDE YOUR WAY</span><h3>Find your rhythm on the snow.</h3><p>From groomers to playful tree-lined runs.</p></div></article>
-        <article class="winter-slide" aria-hidden="true"><img src="home-slideshow/slide-chairlift.webp" alt="Chairlift crossing a snowy alpine valley" loading="lazy"><div class="winter-slide-shade"></div><div class="winter-slide-copy"><span>03 / TAKE THE SCENIC ROUTE</span><h3>Every lift brings a new view.</h3><p>Look out across the winter mountains.</p></div></article>
-        <article class="winter-slide" aria-hidden="true"><img src="home-slideshow/slide-resort.webp" alt="A lively winter resort with skiers and a mountain lodge" loading="lazy"><div class="winter-slide-shade"></div><div class="winter-slide-copy"><span>04 / ENJOY THE WHOLE DAY</span><h3>More than a day on the slopes.</h3><p>Explore mountain villages, food and winter escapes.</p></div></article>
-        <div class="slideshow-snow" aria-hidden="true"></div>
-      </div>
-      <div class="slideshow-footer"><div class="slideshow-dots" id="slideshowDots" role="group" aria-label="Choose slideshow image"><button type="button" class="active" aria-label="Show image 1" aria-current="true"></button><button type="button" aria-label="Show image 2"></button><button type="button" aria-label="Show image 3"></button><button type="button" aria-label="Show image 4"></button></div><span id="slideshowCounter" aria-live="polite">01 / 04</span></div>
-      <p class="slideshow-disclaimer">Illustrative winter-sports imagery. These scenes are not live resort-camera photographs or depictions of a specific named resort.</p>
-    </section>
-
-    <section class="search-band" aria-label="Find a ski resort">
+<section class="search-band" id="search-band" aria-label="Find a ski resort">
       <div class="search-intro"><span class="mini-label">PLAN YOUR NEXT DAY OUT</span><h2>Where do you want to ride?</h2></div>
       <div class="search-controls">
         <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search resort, city or prefecture..." autocomplete="off"></label>
@@ -108,15 +122,15 @@
         <a class="home-tool-card" href="?page=webcams"><img class="home-tool-image" src="assets/resort-mini/gala-yuzawa.webp" alt="Snowy mountain at GALA Yuzawa" loading="lazy" decoding="async"><span class="home-tool-icon" aria-hidden="true">◉</span><span class="home-tool-kicker">SEE THE MOUNTAIN</span><strong>Webcams</strong><span>Open resort camera previews and original feeds.</span><b>View cameras ↗</b></a>
         <a class="home-tool-card" href="?page=trail-maps"><img class="home-tool-image" src="assets/resort-mini/nozawa.webp" alt="Snowy mountain at Nozawa Onsen" loading="lazy" decoding="async"><span class="home-tool-icon" aria-hidden="true">⌁</span><span class="home-tool-kicker">PLAN YOUR RUNS</span><strong>Trail maps</strong><span>Browse resort trail maps and mountain layouts.</span><b>Explore maps ↗</b></a>
         <a class="home-tool-card" href="?page=lift-status"><img class="home-tool-image" src="assets/resort-mini/iox-arosa.webp" alt="Snowy mountain at IOX-AROSA" loading="lazy" decoding="async"><span class="home-tool-icon" aria-hidden="true">↗</span><span class="home-tool-kicker">BEFORE YOU DRIVE</span><strong>Mountain conditions</strong><span>Find official lift, slope and snow-report sources.</span><b>Check conditions ↗</b></a>
-        <a class="home-tool-card" href="?page=compare"><span class="home-tool-icon" aria-hidden="true">⇄</span><span class="home-tool-kicker">CHOOSE YOUR RESORT</span><strong>Compare resorts</strong><span>Compare destinations, terrain and facilities.</span><b>Compare mountains ↗</b></a>
+        <a class="home-tool-card" href="?page=compare"><img class="home-tool-image" src="assets/resort-mini/shiga-kogen.webp" alt="Snow-covered slopes at Shiga Kogen" loading="lazy" decoding="async"><span class="home-tool-icon" aria-hidden="true">⇄</span><span class="home-tool-kicker">CHOOSE YOUR RESORT</span><strong>Compare resorts</strong><span>Compare destinations, terrain and facilities.</span><b>Compare mountains ↗</b></a>
         <a class="home-tool-card" href="?page=nearby-guide"><img class="home-tool-image" src="assets/resort-mini/tateyama-sanroku.webp" alt="Snowy mountain at Tateyama Sanroku" loading="lazy" decoding="async"><span class="home-tool-icon" aria-hidden="true">♨</span><span class="home-tool-kicker">AROUND THE RESORT</span><strong>Nearby guide</strong><span>Find onsen, accommodation, food and rentals.</span><b>Explore nearby ↗</b></a>
-        <a class="home-tool-card" href="?page=road-cameras"><span class="home-tool-icon" aria-hidden="true">⌖</span><span class="home-tool-kicker">WINTER ACCESS</span><strong>Road cameras</strong><span>Check regional road-camera and traffic sources.</span><b>Check roads ↗</b></a>
-        <a class="home-tool-card home-tool-budget" href="?page=trip-budget"><span class="home-tool-icon" aria-hidden="true">¥</span><span class="home-tool-kicker">PLAN YOUR SPEND</span><strong>Trip cost planner</strong><span>Estimate tickets, fuel, tolls, rentals and accommodation.</span><b>Build a trip budget ↗</b></a>
-        <a class="home-tool-card" href="?page=mountain-notes"><span class="home-tool-icon" aria-hidden="true">✎</span><span class="home-tool-kicker">YOUR PERSONAL LOG</span><strong>Mountain journal</strong><span>Keep private notes about snow, crowds and queues.</span><b>Open journal ↗</b></a>
+        <a class="home-tool-card" href="?page=road-cameras"><img class="home-tool-image" src="assets/resort-mini/taira-ski.webp" alt="Winter mountain road and ski area scenery" loading="lazy" decoding="async"><span class="home-tool-icon" aria-hidden="true">⌖</span><span class="home-tool-kicker">WINTER ACCESS</span><strong>Road cameras</strong><span>Check regional road-camera and traffic sources.</span><b>Check roads ↗</b></a>
+        <a class="home-tool-card home-tool-budget" href="?page=trip-budget"><img class="home-tool-image" src="assets/resort-mini/myoko-akakura.webp" alt="Myoko Akakura winter mountain scenery" loading="lazy" decoding="async"><span class="home-tool-icon" aria-hidden="true">¥</span><span class="home-tool-kicker">PLAN YOUR SPEND</span><strong>Trip cost planner</strong><span>Estimate tickets, fuel, tolls, rentals and accommodation.</span><b>Build a trip budget ↗</b></a>
+        <a class="home-tool-card" href="?page=mountain-notes"><img class="home-tool-image" src="assets/resort-mini/tsugaike.webp" alt="Snowy mountain slopes at Tsugaike" loading="lazy" decoding="async"><span class="home-tool-icon" aria-hidden="true">✎</span><span class="home-tool-kicker">YOUR PERSONAL LOG</span><strong>Mountain journal</strong><span>Keep private notes about snow, crowds and queues.</span><b>Open journal ↗</b></a>
       </div>
     </section>
 
-    <section class="live-conditions section" id="live-conditions">
+    <section class="live-conditions section" id="operator-sources">
       <div class="section-heading compact">
         <div><div class="eyebrow dark"><span></span> CHECK BEFORE YOU DRIVE</div><h2>Live mountain <em>conditions.</em></h2></div>
         <p class="heading-aside">Use resort-published lift and snow reports. We link to source pages rather than inventing operating status or copying data without permission.</p>
@@ -544,13 +558,14 @@
   <script src="app.js"></script>
   <script src="phase19.js" defer></script>
   <script src="phase20.js" defer></script>
+  <script src="phase21.js" defer></script>
   <script>
 (() => {
   const pages = {
     home: { ids: ['hero','search-band','home-snow-summary','home-tools','regions','about'], title: 'Central Japan Snow Guide' },
     activities: { ids: ['activities'], title: 'Winter Activities' },
     resorts: { ids: ['search-band','resorts'], title: 'Find Ski Resorts' },
-    'snow-report': { ids: ['live-conditions','snow-report'], title: 'Snow & Weather Report' },
+    'snow-report': { ids: ['operator-sources','snow-report'], title: 'Snow & Weather Report' },
     'snow-intelligence': { ids: ['snow-intelligence'], title: 'Snowfall Intelligence' },
     'live-conditions': { ids: ['live-conditions'], title: 'Live Winter Conditions' },
     'nearby-guide': { ids: ['nearby-guide'], title: 'Resort Surroundings Guide' },
@@ -596,7 +611,7 @@
 
   // Route internal section shortcuts to the corresponding dedicated view.
   const sectionRoutes = {
-    activities:'activities', resorts:'resorts', 'snow-report':'snow-report', 'snow-intelligence':'snow-intelligence', 'nearby-guide':'nearby-guide', 'multi-trip':'trip-budget', 'mountain-notes':'mountain-notes',
+    activities:'activities', resorts:'resorts', 'snow-report':'snow-report', 'operator-sources':'snow-report', 'snow-intelligence':'snow-intelligence', 'nearby-guide':'nearby-guide', 'multi-trip':'trip-budget', 'mountain-notes':'mountain-notes',
     'lift-status':'lift-status', 'trail-maps':'trail-maps',
     'map-section':'map', compare:'compare', 'trip-planner':'trip-planner',
     'trip-checklist':'checklist', favourites:'favourites', webcams:'webcams', 'road-cameras':'road-cameras', costs:'costs'
@@ -615,33 +630,6 @@
   });
 
 
-  // Phase 19.3 — accessible homepage winter slideshow.
-  const winterShow = document.getElementById('winterSlideshow');
-  if (winterShow) {
-    const slides = [...winterShow.querySelectorAll('.winter-slide')];
-    const dots = [...document.querySelectorAll('#slideshowDots button')];
-    const counter = document.getElementById('slideshowCounter');
-    const pauseButton = document.getElementById('slideshowPause');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let current = 0, timer = null, paused = reducedMotion;
-    const show = (next) => {
-      current = (next + slides.length) % slides.length;
-      slides.forEach((slide,i) => { slide.classList.toggle('active',i===current); slide.setAttribute('aria-hidden',i===current?'false':'true'); });
-      dots.forEach((dot,i) => { dot.classList.toggle('active',i===current); if(i===current) dot.setAttribute('aria-current','true'); else dot.removeAttribute('aria-current'); });
-      if(counter) counter.textContent = `${String(current+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}`;
-    };
-    const stop = () => { if(timer) window.clearInterval(timer); timer=null; };
-    const start = () => { stop(); if(!paused && !document.hidden) timer=window.setInterval(()=>show(current+1),5600); };
-    document.getElementById('slideshowPrev')?.addEventListener('click',()=>{show(current-1);start();});
-    document.getElementById('slideshowNext')?.addEventListener('click',()=>{show(current+1);start();});
-    dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);start();}));
-    pauseButton?.addEventListener('click',()=>{paused=!paused;pauseButton.textContent=paused?'Play':'Pause';pauseButton.setAttribute('aria-pressed',String(paused));start();});
-    winterShow.addEventListener('mouseenter',stop); winterShow.addEventListener('mouseleave',start);
-    winterShow.addEventListener('focusin',stop); winterShow.addEventListener('focusout',start);
-    document.addEventListener('visibilitychange',start);
-    if(reducedMotion && pauseButton){pauseButton.textContent='Play';pauseButton.setAttribute('aria-pressed','true');}
-    show(0); start();
-  }
 })();
 </script>
 
