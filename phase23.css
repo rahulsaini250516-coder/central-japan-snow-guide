@@ -59,3 +59,18 @@
  .profile-seasonal-panel{grid-template-columns:1fr}
  .profile-seasonal-panel p,.profile-seasonal-links{grid-column:1}
 }
+
+/* Ensemble interpretation is model spread, never a probability score */
+.snow-ensemble-explainer{margin:-2px 0 16px;padding:12px 15px;background:#edf3f5;border-left:3px solid #6f95a6;color:#627985;font-size:9px;line-height:1.7}
+.snow-ensemble-explainer b{color:#244b60}
+.snow-ensemble-explainer a{color:#315d72;text-decoration:underline}
+.snow-ensemble-note{display:grid;gap:4px;margin-top:10px;padding:9px 11px;border-radius:4px;background:#f0f4f6}
+.snow-ensemble-note>span{font-size:7px;color:#89979e;font-weight:900;letter-spacing:.85px}
+.snow-ensemble-note>b{font-size:10px;color:#456879}
+.snow-ensemble-note>small{font-size:8px;color:#829199;line-height:1.5}
+.snow-ensemble-note.spread-narrow{background:#eaf4ef}
+.snow-ensemble-note.spread-narrow>b{color:#397458}
+.snow-ensemble-note.spread-medium{background:#f5f2e9}
+.snow-ensemble-note.spread-medium>b{color:#8a713d}
+.snow-ensemble-note.spread-wide{background:#fff0e9}
+.snow-ensemble-note.spread-wide>b{color:#a55a3b}
