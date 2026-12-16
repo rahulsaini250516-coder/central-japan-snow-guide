@@ -1,0 +1,264 @@
+# Central Japan Snow Guide — Phase 10
+
+A responsive, static website for discovering ski and snowboard destinations across nine prefectures in Central Japan.
+
+## Included
+- Responsive homepage and mobile navigation
+- Search by resort, town, prefecture or tag
+- Filters for prefecture, riding level and region
+- 37 resort entries in `data/resorts.json`
+- Interactive activity map with activity filtering and resort list
+- Resort profiles with trail-map search links and course-count context
+- Mountain statistics, difficulty mix and source/review metadata where available
+- Interactive OpenStreetMap / Leaflet map
+- Resort detail modal with official resort website links
+- Region browsing and load-more behaviour
+
+## Run locally
+Because the site loads JSON using `fetch()`, open it through a local web server rather than double-clicking `index.html`.
+
+With Python installed:
+```bash
+python -m http.server 8000
+```
+Then open: http://localhost:8000
+
+Or use the VS Code Live Server extension.
+
+## Update the existing GitHub / Cloudflare site
+1. Download and extract the Phase 7 ZIP.
+2. Open the extracted `central-japan-snow-guide` folder.
+3. Upload and replace the project files in the existing GitHub repository (do not create a new repository). Keep `data/resorts.json` inside the `data` folder and `assets/icon.svg` inside `assets`.
+4. Commit the changes. Cloudflare will deploy from the existing GitHub connection.
+
+This is a plain static site: no build command is required and the output directory is the project root.
+
+## Important data notes
+- This is an independent resort discovery directory, not an official resort operator or a guaranteed live snow report. Trail-map buttons search for operator-published maps; trail lines are not fabricated. Confirm course names, layouts and seasonal operation with each resort.
+- Resort descriptions and coordinates are approximate editorial directory data. Confirm location, operating status, lift operations, prices, road access and seasonal schedules with each resort before travelling.
+- Some resort websites may change their URLs. Review official links before launch.
+- Images and map tiles are loaded from third-party services and require an internet connection. Unsplash image URLs are used as visual placeholders; replace them with licensed or owned imagery before commercial use.
+- OpenStreetMap map data is provided under the Open Database License; visible attribution is included.
+
+## Main files
+- `index.html` — page structure
+- `styles.css` — visual design and responsive layout
+- `app.js` — search, filters, resort cards, map and modal interactions
+- `data/resorts.json` — editable resort directory
+
+
+## Phase 2 additions
+- Seven-day weather and snowfall forecast per resort using the Open-Meteo Forecast API.
+- Current model conditions, wind, temperature, forecast snowfall and modelled snow-depth estimate where available.
+- Resort comparison for up to three selected resorts.
+- Official resort website directory for webcam and mountain-update access.
+- Forecast provider attribution and explicit distinction between model forecasts and official measured resort snow reports.
+
+### Weather data notes
+The forecast is fetched from `https://api.open-meteo.com/v1/forecast` in the visitor's browser. No API key is needed for ordinary non-commercial use. See https://open-meteo.com/en/docs for variables and service terms. The snow-depth variable is a model grid estimate, not a resort's measured snow stake reading. Resort coordinates in this starter directory are approximate, and a mountain's summit conditions can differ significantly from the mapped coordinate.
+
+### Webcam data notes
+The webcam section links to official resort websites rather than embedding feeds. Camera URLs and embed permissions vary and should be individually verified before presenting a direct live stream.
+
+
+## Version
+Phase 2 package. This contains Phase 1 plus live forecast integration, resort comparison and official webcam/mountain-update links.
+
+
+## Phase 3 additions
+- Live mountain conditions source hub linking to resort/network-published reports and independent Japan snow-report directories.
+- Clear data policy: no resort is labelled open/closed and no measured snow depth is invented. Current status and reported measurements must be read at the linked source, with its timestamp.
+- Browser-local saved resorts (localStorage); favourites remain on the same browser/device.
+- Trip planner with resort selector, typed starting point, optional browser geolocation and Google Maps driving directions.
+- Nearby accommodation discovery through Google Maps search for hotels, ryokan and minshuku around the selected resort.
+- Resort modal shortcuts for directions, nearby stays and saving favourites.
+
+### Phase 3 live-data limitations and source policy
+There is no single universal public API that reliably provides verified lift operations, measured snow depth and webcam streams for all resorts in this directory. Operator data formats and usage permissions vary. This version therefore links to known published sources rather than scraping pages or presenting unverified values as live. Examples include Hakuba Valley's official weather/lift status page, SNOLIO's Japan live-status directory, SnowJapan's daily reports and Japan Ski Map's resort/camera directory. These services are third-party sources and may change.
+- Hakuba Valley official status: https://www.hakubavalley.com/en/weather_en/
+- SNOLIO: https://snolio.ski/en/conditions/
+- SnowJapan daily reports: https://www.snowjapan.com/daily
+- Japan Ski Map: https://japanskimap.com/
+- JMA weather/disaster information: https://www.jma.go.jp/bosai/
+- JARTIC road traffic information: https://www.jartic.or.jp/
+
+### Privacy and route planning
+Browser geolocation is requested only after the visitor presses the location button. Coordinates are used to create a Google Maps directions URL; the site does not save the visitor's coordinates. Favourites are saved locally in the browser using localStorage and are not synced across devices.
+
+
+## Version
+Phase 3 introduced the live-condition source hub, trip planning, accommodation discovery and browser-local favourites. These features remain included in Phase 4.
+
+
+## Phase 4 additions
+- Progressive Web App manifest and install prompt for supported browsers.
+- Service worker caches the static app shell and resort directory for offline access after the first successful visit.
+- Online/offline connection indicator.
+- Winter trip preparation checklist with progress saved in the current browser.
+- Export and import of saved resort shortlists as JSON.
+- App icon and updated project documentation.
+
+### Offline behaviour
+The resort directory, page layout, saved favourites and checklist can remain available after the app shell has been cached. Weather forecasts, external resort reports, Google Maps directions, accommodation searches, remote photography, Leaflet map scripts/tiles and third-party links require an internet connection. The first visit must be online to cache the app shell. PWA installation and service workers require HTTPS (or localhost for development).
+
+### Shortlist portability
+Use **Export shortlist** in the Saved Mountains section to download a JSON file. On another device/browser, open the guide and use **Import shortlist** to restore recognised resort IDs. The file contains resort IDs and export metadata, not personal location information.
+
+### Privacy
+The checklist and favourites are stored in browser localStorage on the current device. No account or website backend is used. Geolocation remains opt-in and is used only to construct the Google Maps route URL.
+
+## Version
+Phase 4 package. Includes all Phase 1–3 features plus PWA/offline shell, install prompt, connection status, trip checklist and portable saved-resort shortlist.
+
+
+## Resort photography upgrade
+- Resort cards, resort detail dialogs and the resort photo gallery discover resort-specific photographs through the Wikimedia Commons API.
+- Images are shown only when the file title/description matches the resort's configured match terms and the licence is CC0, public domain, CC BY or CC BY-SA.
+- Photo discovery prioritises resort relevance and higher-resolution images; available creator and licence metadata remains visible in the photo credit.
+- Photos load progressively with three concurrent requests and are cached in browser localStorage.
+- When no clearly matched photo is found, the guide does not substitute unrelated stock imagery. It links to a resort-specific Commons photo search and the official resort gallery.
+- Gallery images are still photographs, not live webcam streams. The official resort website remains the source for live cameras.
+- First-time photo discovery requires an internet connection. External Commons images are not guaranteed to be available offline.
+
+
+## Phase 5 — Winter activities and mountain statistics
+
+Phase 5 adds an activity discovery section and activity-based resort filtering. Resort guides now include a mountain-statistics panel (summit/base elevation, vertical drop, longest run, course count, lift count and steepest gradient) and a winter-activities panel. Resort comparison includes these fields.
+
+**Data quality:** Statistics are populated only where a cited source was available in this build. Missing figures are displayed as “Not verified” rather than estimated. Extra activities beyond downhill skiing and snowboarding are listed only for resorts present in the Japan National Tourism Organization's Hokuriku-Shinetsu resort directory. Activity schedules can change by season; visitors should confirm current operation with the resort. The JNTO directory is not a guarantee of current-season availability.
+
+Sources used for the initial verified records:
+- Japan National Tourism Organization, Hokuriku-Shinetsu ski resort directory: https://www.japan.travel/en/sports/snow/hokuriku-shinetsu/ski-resorts/
+- SnowJapan, Tateyama Sanroku: https://www.snowjapan.com/ski-areas-in-japan/toyama-prefecture/toyama-city/tateyama-sanroku
+- SnowJapan, JAM Fukui Katsuyama: https://www.snowjapan.com/ski-areas-in-japan/fukui-prefecture/katsuyama-city/jam-fukui-katsuyama-mountain-resort
+- Japan-Ski.com, Toyama resort overview: https://japan-ski.com/regions/toyama
+
+The Phase 5 data is a starting dataset, not a complete survey of all 37 destinations. Continue adding source-verified statistics and activity listings as resort-specific information is checked.
+
+
+## Phase 6 — researched resort profiles
+
+Phase 6 expands the 37-resort dataset with sourced mountain statistics, course-difficulty percentages where found, known highlights, source labels, reference seasons and a database review date. Resort detail panels now show mountain statistics, winter activities, course-difficulty mix, verified highlights, source links and data-completeness notes. Resort comparison includes the expanded statistics and source link.
+
+### Data quality rules
+- A missing number is shown as “Not verified”; it is not inferred.
+- Values from third-party directories are labelled by source, not presented as official resort claims.
+- Course counts and lift counts can differ by source and by whether linked areas are counted together.
+- Seasonal facilities, lifts, prices and operating dates must be reconfirmed with each resort.
+- Facility highlights are only shown when the current dataset has a specific supporting tag; an empty list does not mean the facility is absent.
+- The database review date is 2026-12-16; this is the date of this dataset pass, not a claim that every operator confirmed each field on that date.
+
+### Main references used
+- Toyama Prefecture ski-area guide: https://www.pref.toyama.jp/shared/site_sportslink/documents/ski.pdf
+- Japan-Ski.com regional data: https://japan-ski.com/ja/regions/toyama ; https://japan-ski.com/ja/regions/niigata ; https://japan-ski.com/ja/regions/nagano ; https://japan-ski.com/ja/regions/gifu
+- Japan-Ski.com Ishikawa/Fukui map: https://japan-ski.com/ja/map
+- Lotte Arai official slope map: https://app.lottehotel.com/arai-resort/ja/snow/slopes-map
+- Hakuba Valley resort comparison: https://www.hakubaland.com/ja/guides/hakuba-ski-resorts-guide/
+- Takasu Mountains official comparison: https://www.takasumountains.com/about/?stt_lang=en
+- Ryuoo Ski Park official course guide: https://www.ryuoo.com/winter/gelande/
+- Ishiuchi Maruyama official course guide: https://ishiuchi.or.jp/winter/ski/lift-course/
+- Nippon Ski Development resort profiles: https://www.nippon-ski.jp/manage-winter/
+- Hunter Mountain course map data: https://yukiyama-web.com/skiarea/93/maps
+- Gunma resort directory: https://tabikko.com/snow/gunma.html
+- Niigata resort directory: https://roadplan.net/skis_area/joetsu_ishiuchi_naeba/
+
+
+## Phase 7
+- Added an interactive activity map with activity filtering, map pins and a clickable destination list.
+- Added resort-level trail-map discovery links and course-count context in each resort profile. Trail geometry is intentionally not drawn unless it is verified from an operator-published map.
+- Updated the service-worker cache version for the Phase 7 release.
+
+
+## Phase 8 — Live Snow & Weather Dashboard
+
+Phase 8 expands the existing Open-Meteo forecast panel without removing Phase 1–7 features. It adds: current apparent temperature, wind direction/speed, gusts, humidity and precipitation; modelled snow-depth estimate at the forecast grid point; 24/48/72-hour snowfall totals; a scrollable 24-hour hourly outlook; and seven-day daily snowfall, precipitation probability, wind and gust forecasts.
+
+Weather is retrieved from the Open-Meteo Forecast API at the resort coordinates in `data/resorts.json`, using the Asia/Tokyo timezone. Snowfall and snow depth are model outputs, not official resort measurements or summit observations. The forecast grid elevation is shown to help users understand the location represented. Always confirm operating status and mountain safety with the resort operator.
+
+
+## Phase 9 — Lift & slope operating information
+
+- Adds a resort-by-resort lift and trail operating-information directory for all 37 listed destinations.
+- Search by resort/area and filter by prefecture.
+- Each destination links to its operator's official website; resort detail pages include a direct official-information link.
+- Includes independent Japan-wide status directories as supplementary sources.
+- Does not fabricate open/closed states: where a verified operator feed is not available in the guide, users are directed to check the operator's latest daily report.
+- Updates the service-worker cache version to ensure the new interface is installed.
+
+**Status-data limitation:** Most resorts do not expose a common public lift/course status API. This release provides official operator destinations and transparent verification guidance rather than presenting unverified conditions as live data.
+
+
+## Phase 10 additions — trail maps and detailed mountain profiles
+- Searchable trail-map library covering all 37 resort entries, filterable by prefecture.
+- Mountain profile cards surface sourced course count, lift count, vertical drop and longest run where the existing dataset contains values. Missing values are explicitly omitted rather than estimated.
+- Direct published map links added where identified: Hakuba Goryu/Hakuba47's 2026 combined trail-map PDF, Shiga Kogen's official resort information page and Marunuma Kogen's official course map.
+- Other resorts retain their official operator website and a resort-specific map search rather than a fabricated direct map URL.
+- Resort modal map action now uses a direct published map when available; otherwise it opens a targeted official-map search.
+- All Phase 1–9 functions remain included, including weather forecasts, resort comparisons, activities, maps, saved resorts, trip planner, lift/slope directory and offline app shell.
+
+### Phase 10 map-source notes
+- Hakuba Goryu & Hakuba47 official 2026 trail map: https://www.hakubagoryu.jp/wp/wp-content/uploads/2026/10/2de59d0c48dc7993a922021766874672.pdf
+- Shiga Kogen official mountain information: https://www.shigakogen.gr.jp/english/topics/shigakogen-ski-infomation.html
+- Marunuma Kogen official course map: https://www.marunuma.jp/winter/map/map.php
+- Trail maps and course layouts are seasonal. Always check the operator's latest map and daily closure notices before riding.
+
+## Version
+Phase 10 adds a searchable trail-map library and expands resort profile access while preserving the previous project features.
+
+
+## Phase 11 — Journey planner
+The trip planner now supports driving, public transport, walking and cycling route hand-off to Google Maps. It adds nearby searches for onsen, restaurants, parking and fuel, plus a copyable trip summary. Google Maps supplies route calculations and live navigation; this guide does not claim independently verified journey times, fares, shuttle timetables, parking availability or accommodation availability. Confirm these details with operators before travel.
+
+## Phase 12 — Resort comparison and recommendations
+- Compare up to four resorts side by side, including location, riding levels, tags, mountain statistics, course difficulty, activities, highlights and available source links.
+- New recommendation finder filters by riding level, trip style and region, then ranks matching resorts using only fields recorded in the local resort directory.
+- Recommendation explanations show the recorded features that contributed to each match. Missing data is not treated as a negative, and the match score is not a review rating or snow-condition prediction.
+- Recommended resorts can be added directly to the comparison or opened as full resort profiles.
+- All Phase 1–11 functionality remains in the project, including the weather dashboard, lift/slope directory, trail-map library, trip planner, maps, saved resorts and offline app shell.
+
+### Recommendation limitations
+Recommendations are transparent directory-data matches, not personalized machine-learning predictions. Always confirm current snow, lift operations, ticket prices, access and facilities with the resort before travelling.
+
+## Version
+Phase 12 adds four-resort comparison and preference-based resort matching while preserving the existing website features.
+
+
+## Phase 16 — Hybrid animated trail-map pilot
+- Adds a terrain-style interactive map preview to the Trail Maps page for Hakuba Happo-One, GALA Yuzawa, Naeba, Nozawa Onsen and Tateyama Sanroku.
+- Includes schematic beginner/intermediate/advanced piste-style overlays and animated gondola/chairlift markers, with resort selector and pause/play control.
+- The first release is explicitly a visual/interaction prototype. Its generated route geometry is schematic and must not be used for navigation or represented as actual lift/trail alignments.
+- The map uses OpenTopoMap tiles with OpenStreetMap data attribution. Tile availability requires an internet connection.
+- Existing Phase 15.2 features and ZIP → GitHub → Cloudflare deployment workflow are retained.
+
+
+## Phase 17 — 3D miniature resort cards
+
+Each of the 37 resort cards uses its own locally stored, compressed WebP miniature winter-resort illustration in `assets/resort-mini/`. Card artwork is lazy-loaded; only lightweight CSS snow and gondola overlays animate. The illustrations are decorative, not verified resort maps. The large interactive maps remain unchanged.
+
+
+## Phase 17.2 — Unique resort-card lift directions
+
+Each resort card now derives its own cable angle, height, span, animation direction, cabin spacing, and optional secondary chairlift from its resort ID. This makes card layouts distinct and deterministic. The lift overlays are decorative, not verified real-world routes. The original Phase 17 3D WebP artwork and large interactive maps are preserved.
+
+
+## Phase 17.3 — Premium Alpine 3D
+- Replaced the 37 resort-card miniature illustrations with a consistent premium alpine 3D artwork set.
+- Improved card presentation with deeper image treatment, refined labels, and a taller preview.
+- Replaced emoji gondola/chair symbols with lightweight inline SVG cabin artwork.
+- Preserved Phase 17.2's unique decorative lift angles, directions, travel timing, maps, and existing site features.
+- Resort miniatures are illustrative artwork, not surveyed terrain or actual lift alignments.
+
+
+## Phase 17.4 — Live Weather Motion
+- Added condition-driven weather motion to the current conditions icon and each daily forecast card.
+- Snow, rain, clouds, sun, fog and storm conditions use separate lightweight CSS animations.
+- Animation follows the Open-Meteo weather codes already used by the forecast; it does not invent weather observations.
+- Honors the operating system's reduced-motion accessibility preference.
+- Preserves the Phase 17.3 Premium Alpine 3D artwork and all existing website features.
+
+
+## Phase 17.4.1 — Weather Animation Refinement
+- Refined cloudy conditions with crisp, restrained drifting cloud layers.
+- Reduced rain streak opacity, thickness and visual prominence.
+- Added separate small, medium and larger snow particles with layered fall speeds.
+- Kept the seven-day forecast layout, weather data, resort artwork and existing interactions unchanged.
