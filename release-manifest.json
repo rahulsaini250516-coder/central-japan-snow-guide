@@ -1,6 +1,6 @@
 {
   "product": "Central Japan Snow Guide",
-  "release": "21.0",
+  "release": "22.0",
   "cumulativePhases": [
     "18.2",
     "18.3",
@@ -10,7 +10,8 @@
     "19.3",
     "19.4",
     "20.0",
-    "21.0"
+    "21.0",
+    "22.0"
   ],
   "base": "18.1",
   "resorts": 37,
@@ -21,7 +22,11 @@
     "Trip cost estimate includes only published known rates and user-entered estimates.",
     "Mountain observations are private to the visitor browser, not public reports.",
     "Regional weather cards use Open-Meteo model output at mapped resort coordinates; they are not slope observations.",
-    "Lift and trail operating states remain unverified unless confirmed by an official operator feed."
+    "Lift and trail operating states remain unverified unless confirmed by an official operator feed.",
+    "Individual resort profiles only display recorded mountain statistics; missing values remain marked not verified.",
+    "Individual resort weather is Open-Meteo model output at mapped coordinates, not on-slope observation.",
+    "Webcam links are source links and are not proof that a camera is currently live.",
+    "Trail maps use direct operator links where recorded; fallback search links are not verified maps."
   ],
   "features": [
     "Premium full-width homepage hero slideshow with four local winter photographs",
@@ -32,7 +37,13 @@
     "Correct homepage image paths and offline image precaching",
     "Corrected page routing for the homepage resort search and snow report source links",
     "Unique operator-source and live-conditions section identifiers",
-    "Phase 20 dashboard initialises only when its dedicated page is visible"
+    "Phase 20 dashboard initialises only when its dedicated page is visible",
+    "37 shareable, data-driven individual resort profile pages",
+    "Profile mountain statistics with source and reference-season attribution",
+    "Riding levels, activities, highlights, trail-map links and webcam directory",
+    "On-demand Open-Meteo weather for a resort's mapped coordinates",
+    "Map directions, nearby planning shortcuts, shortlist saving and profile-link copying",
+    "Resort cards and existing modal guides link to dedicated individual profiles"
   ],
   "imageLibrary": {
     "resortThumbnails": 37,
