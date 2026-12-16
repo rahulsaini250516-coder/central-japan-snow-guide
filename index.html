@@ -69,7 +69,14 @@
       </div>
     </section>
 
-    <section class="home-tools section" id="home-tools" aria-labelledby="homeToolsTitle">
+    <section class="home-snow-summary section" id="home-snow-summary" aria-labelledby="homeSnowTitle">
+  <div class="home-snow-head"><div><div class="eyebrow dark"><span></span> REGIONAL SNOW OUTLOOK · MODEL DATA</div><h2 id="homeSnowTitle">Fresh snow, <em>at a glance.</em></h2><p>Compare the strongest modelled snowfall outlook across the listed resorts. Forecasts are not resort snow-stake observations.</p></div><a class="text-button" href="?page=snow-intelligence">Explore all 37 resorts ↗</a></div>
+  <div class="home-snow-status" id="homeSnowStatus" role="status" aria-live="polite">Loading regional snowfall forecast…</div>
+  <div class="home-snow-grid" id="homeSnowGrid"><article class="home-snow-placeholder"><span class="home-snow-placeholder-icon">❄</span><b>Regional forecast loading</b><small>Snowfall estimates will appear when forecast data is available.</small></article></div>
+  <div class="home-snow-footnote">Source: Open-Meteo forecast model · resort-coordinate estimates · updated when this page loads. Check official resort reports before travelling.</div>
+</section>
+
+<section class="home-tools section" id="home-tools" aria-labelledby="homeToolsTitle">
       <div class="section-heading compact">
         <div><div class="eyebrow dark"><span></span> PLAN WITH CONFIDENCE</div><h2 id="homeToolsTitle">Everything for your <em>snow day.</em></h2></div>
         <p class="heading-aside">Explore mountain conditions, cameras, maps and trip tools without hunting through menus.</p>
@@ -498,7 +505,7 @@
   <script>
 (() => {
   const pages = {
-    home: { ids: ['hero','search-band','home-tools','regions','about'], title: 'Central Japan Snow Guide' },
+    home: { ids: ['hero','search-band','home-snow-summary','home-tools','regions','about'], title: 'Central Japan Snow Guide' },
     activities: { ids: ['activities'], title: 'Winter Activities' },
     resorts: { ids: ['search-band','resorts'], title: 'Find Ski Resorts' },
     'snow-report': { ids: ['live-conditions','snow-report'], title: 'Snow & Weather Report' },
@@ -573,4 +580,4 @@
   </div>
 
 </body>
-</html>
+</html><img class="home-tool-image" src="assets/resort-mini/hakuba-happo.webp" alt="Snowy mountain view: Hakuba Happo" loading="lazy" decoding="async"><img class="home-tool-image" src="assets/resort-mini/gala-yuzawa.webp" alt="Snowy mountain view: Gala Yuzawa" loading="lazy" decoding="async"><img class="home-tool-image" src="assets/resort-mini/nozawa.webp" alt="Snowy mountain view: Nozawa" loading="lazy" decoding="async"><img class="home-tool-image" src="assets/resort-mini/iox-arosa.webp" alt="Snowy mountain view: Iox Arosa" loading="lazy" decoding="async"><img class="home-tool-image" src="assets/resort-mini/tateyama-sanroku.webp" alt="Snowy mountain view: Tateyama Sanroku" loading="lazy" decoding="async">

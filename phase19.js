@@ -75,8 +75,20 @@
     })();
     return app.forecastPromise;
   }
+  function renderHomeSnowSummary() {
+    const grid=$("#homeSnowGrid"),status=$("#homeSnowStatus"); if(!grid)return;
+    const ready=app.resorts.map(r=>({r,f:app.forecasts.get(r.id)})).filter(x=>x.f);
+    if(!ready.length){grid.innerHTML='<article class="home-snow-placeholder"><span class="home-snow-placeholder-icon">☁</span><b>Snowfall data temporarily unavailable</b><small>Open the full snow outlook to retry the regional forecast.</small><a href="?page=snow-intelligence">Open snow outlook ↗</a></article>';if(status)status.textContent="No regional model results are available yet.";return;}
+    ready.sort((a,b)=>(Number(b.f.next24)||0)-(Number(a.f.next24)||0));
+    const top=ready.slice(0,3),mean=ready.reduce((sum,x)=>sum+(Number(x.f.next24)||0),0)/ready.length;
+    const stamp=app.forecastLoadedAt?app.forecastLoadedAt.toLocaleTimeString("en-JP",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Tokyo"})+" JST":"just now";
+    if(status)status.textContent=`${ready.length} of ${app.resorts.length} resorts · retrieved ${stamp} · model forecast`;
+    grid.innerHTML=`<article class="home-snow-average"><span class="home-snow-label">REGIONAL AVERAGE</span><strong>${mean.toFixed(1)}<small> cm</small></strong><span>Next 24 hours · ${ready.length} available resorts</span><a href="?page=snow-intelligence">View regional ranking ↗</a></article>`+top.map((x,i)=>`<article class="home-snow-resort"><span class="home-snow-rank">0${i+1} · NEXT 24H</span><b>${esc(x.r.name)}</b><span>${esc(x.r.prefecture)} · ${esc(x.r.area||"")}</span><strong>${(Number(x.f.next24)||0).toFixed(1)} <small>cm</small></strong><span class="home-snow-secondary">48h ${(Number(x.f.next48)||0).toFixed(1)} cm · 7d ${(Number(x.f.next7)||0).toFixed(1)} cm</span><a href="?page=snow-report">View resort forecast ↗</a></article>`).join("");
+  }
+
   function renderSnowIntelligence() {
     const grid=$("#snowIntelGrid"),status=$("#snowIntelStatus"),pref=$("#snowIntelPrefecture"),sort=$("#snowIntelSort");if(!grid)return;
+    renderHomeSnowSummary();
     const selected=pref?.value||"",order=sort?.value||"next24",rows=app.resorts.filter(r=>!selected||r.prefecture===selected).map(r=>({r,f:app.forecasts.get(r.id)}));
     const field={next24:"next24",next48:"next48",next7:"next7",recent24:"past24"}[order]||"next24";
     rows.sort((a,b)=>(Number(b.f?.[field]??-1)-Number(a.f?.[field]??-1))||a.r.name.localeCompare(b.r.name));
@@ -103,7 +115,7 @@
 
   // Phase 18.3 — discovery links around a resort; actual places are returned by map providers.
   const nearbyTypes=[
-    ["onsen","Onsen & hot springs","温泉"],["lodging","Hotels, ryokan & minshuku","宿泊施設"],
+    ["hot_springs","Onsen & hot springs","温泉"],["lodging","Hotels, ryokan & minshuku","宿泊施設"],
     ["restaurants","Restaurants & local food","レストラン・飲食店"],["ski rental","Ski & snowboard rentals","レンタルショップ"],
     ["train station","Nearest train station","最寄り駅"],["parking","Parking","駐車場"],
     ["convenience store","Convenience stores","コンビニ"],["gas station","Fuel stations","ガソリンスタンド"]
@@ -116,7 +128,7 @@
     const sel=$("#nearbyResort"),grid=$("#nearbyCategoryGrid"),detail=$("#nearbyDetailLinks");if(!sel||!grid)return;
     const r=app.resorts.find(x=>x.id===sel.value)||app.resorts[0];if(!r)return;
     $("#nearbyLocationLabel").textContent=`${r.name} · ${r.area}, ${r.prefecture}`;
-    grid.innerHTML=nearbyTypes.map(([term,en,ja])=>`<a class="nearby-category-card" href="${esc(mapSearchUrl(r,term))}" target="_blank" rel="noopener noreferrer"><span class="nearby-symbol">${({onsen:"♨",lodging:"⌂",restaurants:"餐", "ski rental":"⛷","train station":"駅",parking:"P","convenience store":"＋","gas station":"⛽"})[term]||"↗"}</span><b>${esc(en)}</b><small>Search around ${esc(r.name)} ↗</small></a>`).join("");
+    grid.innerHTML=nearbyTypes.map(([term,en,ja])=>`<a class="nearby-category-card" href="${esc(mapSearchUrl(r,term))}" target="_blank" rel="noopener noreferrer"><span class="nearby-symbol">${({hot_springs:"♨",lodging:"⌂",restaurants:"餐", "ski rental":"⛷","train station":"駅",parking:"P","convenience store":"＋","gas station":"⛽"})[term]||"↗"}</span><b>${esc(en)}</b><small>Search around ${esc(r.name)} ↗</small></a>`).join("");
     detail.innerHTML=`<a href="${esc(r.official)}" target="_blank" rel="noopener noreferrer">Official resort website ↗</a><a href="?page=road-cameras">Winter road cameras ↗</a><a href="?page=webcams">Resort webcams ↗</a><a href="?page=trip-budget">Estimate a trip budget ↗</a>`;
   }
   function initNearbyGuide() {
@@ -170,7 +182,7 @@
     ];
     const full=ticketComplete&&(!rent||rentalComplete)&&customKnown;
     const itinerary=Array.from({length:days},(_,i)=>{const d=new Date(`${date}T12:00:00`);d.setDate(d.getDate()+i);const dateTxt=d.toLocaleDateString("en-JP",{timeZone:"Asia/Tokyo",month:"short",day:"numeric",weekday:"short"});return `<article class="itinerary-day"><span>DAY ${i+1}</span><b>${esc(dateTxt)}</b><small>${i===0?"Travel to the resort · check official opening and snow report":i===days-1&&days>1?"Final mountain session · confirm return-road conditions":"Mountain day · check lift operations and weather before first lift"}</small></article>`}).join("");
-    const origin=$("#multiTripOrigin").value.trim(),mode=$("#multiTripMode").value,route=new URL("https://www.google.com/maps/dir/");route.searchParams.set("api","1");route.searchParams.set("origin",origin||"Japan");route.searchParams.set("destination",`${r.name}, ${r.area}, ${r.prefecture}, Japan`);route.searchParams.set("travelmode",mode);
+    const origin=$("#multiTripOrigin").value.trim(),mode=$("#multiTripMode").value,route=new URL("https://www.google.com/maps/dir/");if(origin)route.searchParams.set("api","1");route.searchParams.set("origin",origin||"Japan");route.searchParams.set("destination",`${r.name}, ${r.area}, ${r.prefecture}, Japan`);route.searchParams.set("travelmode",mode);
     output.innerHTML=`<div class="trip-estimate-head"><span>${esc(r.prefecture)} · ${esc(r.name)}</span><b>${full?yen(knownSubtotal):yen(knownSubtotal)+" + unknown costs"}</b><small>${full?"Estimate from published and user-entered values":"Partial known subtotal — not a complete trip quote"}</small></div><div class="trip-estimate-lines">${moneyRows.map(([label,value,note])=>`<div><span>${esc(label)}<small>${esc(note)}</small></span><b>${yen(value)}</b></div>`).join("")}</div><div class="trip-estimate-actions"><a class="button button-dark" href="${esc(route.toString())}" target="_blank" rel="noopener noreferrer">Open route in Google Maps ↗</a><a class="button button-outline" href="${esc(priceSource)}" target="_blank" rel="noopener noreferrer">Check operator prices ↗</a><a class="button button-outline" href="?page=snow-intelligence">Check snow outlook ↗</a></div>${notes.length?`<div class="trip-estimate-warning">${notes.map(esc).join("<br>")}</div>`:""}<div class="itinerary-list"><h3>${days}-day outline</h3>${itinerary}</div><p class="phase19-footnote">Ticket and rental prices are source-linked snapshots where available. This estimate excludes any unknown rates, discounts, deposits, insurance, taxes or other costs not entered above. Your inputs are not transmitted to the website.</p>`;
   }
   function initMultiTrip() {
