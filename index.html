@@ -1,87 +1,386 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071b2b">
-  <meta name="description" content="Central Japan Snow Guide — ski resort conditions, snow, weather, webcams and access across eight prefectures.">
-  <title>Central Japan Snow Guide | 中部日本スノーガイド</title>
+  <meta name="theme-color" content="#071827">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <meta name="description" content="Discover and compare ski resorts across Central Japan. English and Japanese ski resort guide.">
+  <title>Central Japan Snow Guide | Ski & Snowboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="Central Japan Snow Guide home">
-      <span class="brand-mark">❄</span><span><strong>SNOW GUIDE</strong><small>CENTRAL JAPAN</small></span>
+  <div class="announcement"><span class="pulse"></span> WINTER DESTINATIONS ACROSS CENTRAL JAPAN <span class="announcement-right">HOKURIKU · SHINETSU · CHUBU · KANTO</span></div>
+  <div class="app-status" id="connectionStatus" role="status" aria-live="polite"><span class="connection-dot"></span><span id="connectionText">Checking connection…</span><button id="installApp" type="button" hidden>Install guide ↥</button></div>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Central Japan Snow Guide home">
+      <span class="brand-mark">✳</span><span>CENTRAL JAPAN <b>SNOW GUIDE</b></span>
     </a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a href="#resorts" data-i18n="navResorts">スキー場</a>
-      <a href="#map" data-i18n="navMap">マップ</a>
-      <a href="#conditions" data-i18n="navConditions">コンディション</a>
-      <a href="#about" data-i18n="navAbout">このサイトについて</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch website language">日本語</button>
+      <a href="?page=activities">Activities</a><a href="?page=resorts">Find resorts</a><a href="?page=snow-report">Snow report</a><a href="?page=lift-status">Lift &amp; slopes</a><a href="?page=trail-maps">Trail maps</a><a href="?page=map">Map</a><a href="?page=compare">Compare</a><a href="?page=trip-planner">Trip planner</a><a href="?page=favourites">Saved</a>
+      <a class="nav-cta" href="?page=snow-report">Check snow conditions <span>↗</span></a>
     </nav>
-    <button id="langToggle" class="lang-button" type="button" aria-label="Switch language">EN / 日本語</button>
   </header>
 
   <main>
     <section class="hero">
+      <div class="hero-image"></div><div class="hero-shade"></div>
       <div class="hero-content">
-        <p class="eyebrow" data-i18n="heroEyebrow">JAPAN • 2026 / 2027 SNOW SEASON</p>
-        <h1 data-i18n="heroTitle">Find your<br><em>next snow day.</em></h1>
-        <p class="hero-copy" data-i18n="heroCopy">北陸・甲信越・東海・関東北部。8県のスキー場情報を、ひとつの場所に。</p>
-        <a class="primary-button" href="#resorts"><span data-i18n="explore">スキー場を探す</span><span>↗</span></a>
+        <div class="eyebrow"><span></span> YOUR GUIDE TO JAPAN'S SNOW COUNTRY</div>
+        <h1>Find your<br><em>mountain.</em><br>Chase the powder.</h1>
+        <p class="hero-copy">Discover ski resorts and snowboard destinations across Hokuriku and Central Japan — from local mountain favourites to legendary powder fields.</p>
+        <div class="hero-actions"><a class="button button-light" href="?page=resorts">Explore ski resorts <span>↗</span></a><a class="text-link" href="?page=map">Browse the map <span>↓</span></a></div>
+        <div class="hero-note"><span class="hero-line"></span><span>9 PREFECTURES · ONE SNOW PLAYGROUND</span></div>
       </div>
-      <div class="hero-stats">
-        <div><strong>8</strong><span data-i18n="prefectures">対象県</span></div>
-        <div><strong>JP / EN</strong><span data-i18n="languages">対応言語</span></div>
-        <div><strong>LIVE*</strong><span data-i18n="liveFeeds">ライブ情報</span></div>
+      <div class="hero-side-label">JAPAN / WINTER COLLECTION</div>
+      <div class="hero-bottom">
+        <div><strong id="heroCount">37</strong><span>DESTINATIONS TO EXPLORE</span></div>
+        <div><strong>09</strong><span>PREFECTURES</span></div>
+        <div><strong>01</strong><span>WINTER ADVENTURE</span></div>
       </div>
-      <div class="hero-note" data-i18n="heroNote">* ライブデータは公式情報源との接続後に表示します。</div>
     </section>
 
-    <section id="conditions" class="section conditions-section">
+    <section class="search-band" aria-label="Find a ski resort">
+      <div class="search-intro"><span class="mini-label">PLAN YOUR NEXT DAY OUT</span><h2>Where do you want to ride?</h2></div>
+      <div class="search-controls">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search resort, city or prefecture..." autocomplete="off"></label>
+        <label class="select-wrap"><span class="sr-only">Prefecture</span><select id="prefectureFilter"><option value="">All prefectures</option></select></label>
+        <label class="select-wrap"><span class="sr-only">Skill level</span><select id="levelFilter"><option value="">All skill levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+        <button class="button button-dark" id="searchButton">Find resorts <span>↗</span></button>
+      </div>
+    </section>
+
+
+
+    <section class="live-conditions section" id="live-conditions">
+      <div class="section-heading compact">
+        <div><div class="eyebrow dark"><span></span> CHECK BEFORE YOU DRIVE</div><h2>Live mountain <em>conditions.</em></h2></div>
+        <p class="heading-aside">Use resort-published lift and snow reports. We link to source pages rather than inventing operating status or copying data without permission.</p>
+      </div>
+      <div class="conditions-disclaimer"><strong>Live data policy:</strong> A resort is not marked open or closed unless its operator publishes a verified status we can access. These links open the source report; always check its update time.</div>
+      <div class="source-grid">
+        <a class="source-card" href="https://www.hakubavalley.com/en/weather_en/" target="_blank" rel="noopener"><span class="source-kicker">OFFICIAL RESORT NETWORK</span><b>Hakuba Valley</b><span>Weather, snow depth and lift status for Hakuba-area resorts ↗</span></a>
+        <a class="source-card" href="https://snolio.ski/en/conditions/" target="_blank" rel="noopener"><span class="source-kicker">JAPAN-WIDE STATUS DIRECTORY</span><b>SNOLIO</b><span>Open, partly open and closed resort status, where data is available ↗</span></a>
+        <a class="source-card" href="https://www.snowjapan.com/daily" target="_blank" rel="noopener"><span class="source-kicker">INDEPENDENT DAILY REPORTS</span><b>SnowJapan</b><span>Regional daily snow reports, snow-depth charts and webcams ↗</span></a>
+        <a class="source-card" href="https://japanskimap.com/" target="_blank" rel="noopener"><span class="source-kicker">RESORT DATA DIRECTORY</span><b>Japan Ski Map</b><span>Resort information, lift status and live-camera directory ↗</span></a>
+      </div>
+    </section>
+
+    <section class="lift-status-section section" id="lift-status">
+      <div class="section-heading compact">
+        <div><div class="eyebrow dark"><span></span> BEFORE YOU HEAD UP THE MOUNTAIN</div><h2>Lift &amp; slope <em>status.</em></h2></div>
+        <p class="heading-aside">Find the operator's official mountain information for each destination. Lift and course conditions can change during the day, so confirm the latest report before travelling.</p>
+      </div>
+      <div class="lift-status-policy"><strong>Important:</strong> This guide does not claim that a lift or trail is open or closed unless the resort publishes a verified live feed. The directory below links directly to each resort's official website; look for its 当日の営業情報, リフト運行状況 or ゲレンデ情報 page. Where a dedicated status page is not known, the official homepage is provided rather than an invented deep link.</div>
+      <div class="lift-status-controls">
+        <label>Find a resort <input id="statusSearch" type="search" placeholder="Search resort name or area..."></label>
+        <label>Prefecture <select id="statusPrefecture"><option value="">All prefectures</option></select></label>
+        <span class="status-count" id="statusCount">Loading resort reports…</span>
+      </div>
+      <div class="lift-status-grid" id="liftStatusGrid" aria-live="polite"></div>
+      <div class="lift-status-sources"><a href="https://www.hakubavalley.com/en/weather_en/" target="_blank" rel="noopener">Hakuba Valley — weather, snow depth &amp; lift status ↗</a><a href="https://snolio.ski/en/conditions/" target="_blank" rel="noopener">SNOLIO — Japan resort operating reports ↗</a><a href="https://www.snowjapan.com/daily" target="_blank" rel="noopener">SnowJapan — daily regional reports ↗</a></div>
+    </section>
+
+    <section class="trail-library-section section" id="trail-maps">
+      <div class="section-heading compact">
+        <div><div class="eyebrow dark"><span></span> MOUNTAIN NAVIGATION</div><h2>Trail maps &amp; <em>resort profiles.</em></h2></div>
+        <p class="heading-aside">Find published piste maps and compare mountain scale, vertical drop and run length where the directory has sourced figures.</p>
+      </div>
+      <div class="trail-library-note"><strong>Map policy:</strong> Direct map links are provided only where a published resort or resort-network map was identified. Other resorts link to their operator website and a targeted map search. Trail geometry and individual run details are never fabricated.</div>
+      <div class="trail-library-controls">
+        <label>Search mountain <input id="trailSearch" type="search" placeholder="Resort, town or prefecture..."></label>
+        <label>Prefecture <select id="trailPrefecture"><option value="">All prefectures</option></select></label>
+        <span id="trailCount" class="status-count">37 resort profiles</span>
+      </div>
+      <div class="trail-library-grid" id="trailLibraryGrid" aria-live="polite"></div>
+      <div class="animated-trail-panel" id="animatedTrailPanel">
+        <div class="animated-trail-heading"><div><span class="eyebrow dark">PHASE 16 · INTERACTIVE PILOT</span><h3>Animated mountain <em>map preview.</em></h3><p>Explore five pilot resorts with a terrain-style map, coloured piste-style overlays and moving lift markers.</p></div><div class="animated-trail-controls"><label for="animatedResortSelect">Choose pilot resort</label><select id="animatedResortSelect"><option value="hakuba-happo">Hakuba Happo-One</option><option value="gala-yuzawa">GALA Yuzawa</option><option value="naeba">Naeba</option><option value="nozawa">Nozawa Onsen</option><option value="tateyama-sanroku">Tateyama Sanroku</option></select><button class="button button-dark" id="liftAnimationToggle" type="button">Pause lift animation</button></div></div>
+        <div id="animatedTrailMap" class="animated-trail-map" role="region" aria-label="Animated ski resort map"></div>
+        <div class="animated-trail-legend"><span><i class="legend-line beginner"></i> Beginner-style run</span><span><i class="legend-line intermediate"></i> Intermediate-style run</span><span><i class="legend-line advanced"></i> Advanced-style run</span><span><i class="legend-line lift"></i> Lift / gondola route</span><span><i class="legend-cabin">●</i> Moving lift cabin</span></div>
+        <p class="animated-trail-disclaimer"><strong>Important:</strong> This first release is an animation and map-interface pilot. The coloured routes and lift paths are schematic visual examples, not surveyed piste or cable alignments. They are not for on-mountain navigation. We will replace them with verified operator map data before presenting any route as an actual resort trail or lift.</p>
+      </div>
+      <div class="trail-legend"><span><i class="trail-dot beginner"></i> Beginner</span><span><i class="trail-dot intermediate"></i> Intermediate</span><span><i class="trail-dot advanced"></i> Advanced</span><small>Difficulty colours are a general reading aid; each operator's own map legend takes precedence.</small></div>
+    </section>
+
+    <section class="snow-section" id="snow-report">
+      <div class="snow-heading">
+        <div><div class="eyebrow"><span></span> WEATHER & SNOW OUTLOOK</div><h2>Check the <em>mountain forecast.</em></h2>
+          <p>Seven-day snowfall and weather outlook for the selected resort. Forecast values are model estimates, not official resort measurements.</p>
+        </div>
+        <div class="snow-select-wrap"><label for="weatherResort">Choose a resort</label><select id="weatherResort"></select><button class="button button-light" id="refreshWeather">Refresh forecast ↻</button></div>
+      </div>
+      <div class="weather-status" id="weatherStatus" aria-live="polite">Loading forecast…</div>
+      <div class="weather-current" id="weatherCurrent"></div>
+      <div class="snowfall-summary" id="snowfallSummary" aria-label="Recent modelled snowfall"></div>
+      <div class="hourly-weather-panel">
+        <div class="hourly-weather-heading"><div><span class="mini-label">NEXT 24 HOURS</span><h3>Hourly snow outlook</h3></div><span>Snowfall · temperature · wind</span></div>
+        <div class="hourly-weather-grid" id="hourlyWeatherGrid"></div>
+      </div>
+      <div class="forecast-heading"><div><span class="mini-label">SEVEN-DAY OUTLOOK</span><h3>Coming days</h3></div><span>Daily model forecast</span></div>
+      <div class="forecast-grid" id="forecastGrid"></div>
+      <div class="weather-footnote">Forecast provider: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Weather is modelled for the resort's mapped coordinates and may differ from conditions at the summit or on individual slopes. Always check the resort's official operating and safety updates before travelling.</div>
+    </section>
+
+
+    <section class="activities-section section" id="activities">
+      <div class="section-heading compact">
+        <div><div class="eyebrow dark"><span></span> MORE THAN SKIING</div><h2>Find your winter <em>activity.</em></h2></div>
+        <p class="heading-aside">Explore activities offered at destinations across Central Japan. Select an activity to find resorts that list it. Availability can vary by season.</p>
+      </div>
+      <div class="activity-filter-grid" id="activityFilters" aria-label="Filter resorts by winter activity">
+        <button class="activity-filter activity-photo activity-photo-all active" data-activity="all" type="button"><b>All activities</b><span>Show every destination</span></button>
+        <button class="activity-filter activity-photo activity-photo-ski" data-activity="Downhill skiing" type="button"><b>⛷ Downhill skiing</b><span>Lift-served ski slopes</span></button>
+        <button class="activity-filter activity-photo activity-photo-board" data-activity="Snowboarding" type="button"><b>🏂 Snowboarding</b><span>Snowboard-friendly resorts</span></button>
+        <button class="activity-filter activity-photo activity-photo-shoe" data-activity="Snowshoeing" type="button"><b>🥾 Snowshoeing</b><span>Guided or marked snow walks</span></button>
+        <button class="activity-filter activity-photo activity-photo-sled" data-activity="Sledding" type="button"><b>🛷 Sledding</b><span>Family snow play</span></button>
+        <button class="activity-filter activity-photo activity-photo-raft" data-activity="Snow rafting / tubing" type="button"><b>❄ Snow rafting / tubing</b><span>Snow-play rides and tubing</span></button>
+        <button class="activity-filter activity-photo activity-photo-mobile" data-activity="Snowmobiling" type="button"><b>🏔 Snowmobiling</b><span>Motorised snow tours</span></button>
+        <button class="activity-filter activity-photo activity-photo-kids" data-activity="Kids' snow park" type="button"><b>👨‍👩‍👧 Kids' snow park</b><span>Dedicated children's areas</span></button>
+        <button class="activity-filter activity-photo activity-photo-bike" data-activity="Snow biking" type="button"><b>🚴 Snow biking</b><span>Snow bike experiences</span></button>
+        <button class="activity-filter activity-photo activity-photo-zip" data-activity="Zipline" type="button"><b>🪂 Zipline</b><span>Winter zipline activities</span></button>
+      </div>
+      <p class="activity-photo-credit">Activity photography: <a href="https://plus.tabiiro.jp/articles/view/936267" target="_blank" rel="noopener">Tabiiro</a>, <a href="https://tenki.jp/season/ski/column/tenkijp_pr/2026/02/24/32776.html" target="_blank" rel="noopener">tenki.jp</a>, <a href="https://livejapan.com/en/in-tohoku/in-pref-niigata/in-joetsu_uonuma_yuzawa/article-a3000141/" target="_blank" rel="noopener">LIVE JAPAN</a> and <a href="https://www.minakamikogen200.jp/en/winter/snowactivity.html" target="_blank" rel="noopener">Minakami Kogen</a>. Images are illustrative; check each resort for actual activity availability.</p>
+      <p class="activity-data-note">Activity listings are sourced from the Japan National Tourism Organization where available. A missing activity means “not verified in this guide”, not necessarily unavailable. Check the resort for current-season operation.</p>
+      <div class="activity-map-panel">
+        <div class="activity-map-heading"><div><span class="mini-label">EXPLORE BY LOCATION</span><h3>Where can I do it?</h3><p>Choose an activity to highlight matching destinations on the map.</p></div>
+          <label class="activity-map-select"><span>Activity</span><select id="activityMapFilter" aria-label="Filter activity map"><option value="all">All listed activities</option></select></label>
+        </div>
+        <div class="activity-map-layout"><div id="activityMap" role="application" aria-label="Interactive map of resorts offering selected winter activity"></div><div class="activity-map-results"><b id="activityMapCount">All destinations</b><div id="activityMapList" aria-live="polite"></div></div></div>
+        <p class="activity-map-note">Map pins show resort locations, not activity zones or exact trail routes. Activity availability is seasonal and must be confirmed with each operator.</p>
+      </div>
+    </section>
+\n    <section class="section resorts-section" id="resorts">
       <div class="section-heading">
-        <div><p class="eyebrow">SNOW REPORT</p><h2 data-i18n="conditionsTitle">Mountain conditions</h2></div>
-        <span class="updated-pill"><i></i><span data-i18n="notConnected">公式データ未接続</span></span>
+        <div><div class="eyebrow dark"><span></span> THE DESTINATION DIRECTORY</div><h2>Mountains worth<br><em>the journey.</em></h2></div>
+        <div class="heading-aside"><p>Explore the mountains of Hokuriku and neighbouring snow regions. Search by name, prefecture or riding level to find your next destination.</p><a href="?page=map" class="under-link">View all on the map <span>↗</span></a></div>
       </div>
-      <div class="condition-grid">
-        <article class="condition-card"><span class="card-label" data-i18n="snowDepth">積雪</span><strong>— <small>cm</small></strong><p data-i18n="awaitingFeed">データ接続待ち</p></article>
-        <article class="condition-card"><span class="card-label" data-i18n="freshSnow">新雪（24時間）</span><strong>— <small>cm</small></strong><p data-i18n="awaitingFeed">データ接続待ち</p></article>
-        <article class="condition-card"><span class="card-label" data-i18n="weather">天気</span><strong>—</strong><p data-i18n="awaitingFeed">データ接続待ち</p></article>
-        <article class="condition-card"><span class="card-label" data-i18n="lifts">リフト運行</span><strong>—</strong><p data-i18n="awaitingFeed">データ接続待ち</p></article>
+      <div class="filter-row">
+        <div class="chip-group" id="quickFilters"><button class="chip active" data-quick="all">All resorts</button><button class="chip" data-quick="Hokuriku">Hokuriku</button><button class="chip" data-quick="Shinetsu">Niigata & Nagano</button><button class="chip" data-quick="Chubu">Chubu</button><button class="chip" data-quick="Kanto">Kanto</button></div>
+        <div class="result-count" id="resultCount">Loading destinations…</div>
       </div>
-      <p class="data-disclaimer" data-i18n="dataDisclaimer">このページは初期版です。未接続の項目に推測値や架空のライブ情報は表示しません。</p>
+      <p class="photo-policy-note">Resort photographs are searched by destination and displayed in a sliding gallery. Use the arrows to browse available images; photo credits link to their source.</p>
+      <div class="resort-grid" id="resortGrid"></div>
+      <div class="empty-state" id="emptyState" hidden><div class="empty-icon">⌕</div><h3>No mountains found</h3><p>Try another search or clear your filters.</p><button class="button button-dark" id="clearFilters">Clear filters</button></div>
+      <div class="load-more-wrap"><button class="button button-outline" id="showMore">Show more resorts <span>↓</span></button></div>
     </section>
 
-    <section id="resorts" class="section">
-      <div class="section-heading">
-        <div><p class="eyebrow">DISCOVER THE REGION</p><h2 data-i18n="resortsTitle">Explore ski areas</h2></div>
-        <label class="search-wrap"><span>⌕</span><input id="resortSearch" type="search" placeholder="スキー場・県名で検索" data-i18n-placeholder="searchPlaceholder"></label>
+
+    <section class="compare-section section" id="compare">
+      <div class="section-heading compact">
+        <div><div class="eyebrow dark"><span></span> MAKE THE CALL</div><h2>Compare your <em>mountains.</em></h2></div>
+        <p class="heading-aside">Compare up to four resorts, then get transparent recommendations based on your riding style and priorities.</p>
       </div>
-      <div class="filters" id="prefectureFilters" aria-label="Filter by prefecture"></div>
-      <div id="resortGrid" class="resort-grid"></div>
+      <div class="recommendation-panel">
+        <div class="recommendation-heading"><div><span class="mini-label">FIND YOUR MOUNTAIN</span><h3>Resort recommendations</h3><p>Choose what matters most. Recommendations use the directory data available, not user ratings or guaranteed conditions.</p></div></div>
+        <div class="recommendation-controls">
+          <label>RIDING LEVEL<select id="recommendLevel"><option value="any">Any level</option><option value="Beginner">Beginner</option><option value="Intermediate">Intermediate</option><option value="Advanced">Advanced</option></select></label>
+          <label>TRIP STYLE<select id="recommendStyle"><option value="any">Any trip</option><option value="Family">Family</option><option value="Snowboard">Snowboarding</option><option value="Night skiing">Night skiing</option><option value="Freeride">Freeride / powder</option><option value="Sightseeing">Scenic / sightseeing</option></select></label>
+          <label>REGION<select id="recommendRegion"><option value="any">All regions</option><option value="Hokuriku">Hokuriku</option><option value="Koshinetsu">Koshinetsu</option><option value="Tokai">Tokai</option><option value="Kanto">Kanto</option></select></label>
+          <button class="button button-dark" id="getRecommendations" type="button">Find my resorts ↗</button>
+        </div>
+        <div id="recommendationResults" class="recommendation-results" aria-live="polite"><p>Select your preferences and choose “Find my resorts”.</p></div>
+        <p class="recommendation-disclaimer">Scores are a simple match against recorded riding levels, activities, tags and region. Missing information is not treated as a negative. Confirm current snow, lift operation, prices and facilities with each resort.</p>
+      </div>
+      <div class="compare-intro"><span id="compareCount">0 of 4 resorts selected</span><button class="text-button" id="clearCompare">Clear selection</button></div>
+      <div class="compare-table-wrap" id="compareTableWrap"><div class="compare-empty">Choose resorts using the “Add to compare” controls on resort cards.</div></div>
     </section>
 
-    <section id="map" class="section map-section">
-      <div class="section-heading">
-        <div><p class="eyebrow">THE REGION</p><h2 data-i18n="mapTitle">Explore the map</h2></div>
-        <span class="subtle" data-i18n="mapCaption">掲載候補エリア • 位置は概略</span>
+    <section class="map-section" id="map-section">
+      <div class="map-copy">
+        <div class="eyebrow"><span></span> GET YOUR BEARINGS</div>
+        <h2>All roads lead<br>to <em>the snow.</em></h2>
+        <p>Explore the mountain landscape across nine prefectures. Select a pin to see a resort and open its guide.</p>
+        <div class="map-legend"><span><i class="legend-dot"></i> Ski resort</span><span>Map data © OpenStreetMap</span></div>
+        <a href="?page=resorts" class="button button-light">Explore destinations <span>↗</span></a>
       </div>
-      <div id="mapCanvas" role="application" aria-label="Map of ski areas in central Japan"></div>
-      <p class="map-footnote" data-i18n="mapNote">地図上のマーカーは地域の代表地点です。個々のスキー場の正確な座標・営業状況は公式情報で確認してください。</p>
+      <div class="map-wrap"><div id="resortMap" role="application" aria-label="Map showing ski resorts across Central Japan"></div><div class="map-caption">HOKURIKU TO CENTRAL JAPAN <span>36°N — 138°E</span></div></div>
     </section>
 
-    <section id="about" class="section about-section">
-      <div><p class="eyebrow">ABOUT THIS GUIDE</p><h2 data-i18n="aboutTitle">One region.<br>More ways to ride.</h2></div>
-      <div><p data-i18n="aboutCopy">Central Japan Snow Guide は、富山・新潟・長野・石川・福井・岐阜・山梨・群馬のスキー場を探すための独立ガイドです。積雪、天気、ゲレンデ、リフト、ライブカメラ、道路情報を見つけやすく整理することを目指しています。</p><p class="about-small" data-i18n="aboutDisclaimer">営業状況・積雪・料金などは変動します。お出かけ前に各スキー場および道路管理者の公式発表をご確認ください。</p></div>
+
+    <section class="webcam-section section" id="webcams">
+      <div class="section-heading compact">
+        <div><div class="eyebrow dark"><span></span> SEE THE MOUNTAIN BEFORE YOU GO</div><h2>Webcams & <em>mountain updates.</em></h2></div>
+        <p class="heading-aside">Find the official resort pages for camera feeds, lift notices and current mountain announcements.</p>
+      </div>
+      <div class="webcam-note"><strong>Camera access varies.</strong> This directory links to each resort's official website; it does not embed or reproduce third-party camera streams.</div>
+      <div class="webcam-grid" id="webcamGrid"></div>
+    </section>
+
+    <section class="regions-section section" id="regions">
+      <div class="section-heading compact">
+        <div><div class="eyebrow dark"><span></span> CHOOSE YOUR PLAYGROUND</div><h2>Explore by <em>region.</em></h2></div>
+        <p class="heading-aside">From Toyama's local slopes to the high alpine terrain of Nagano and the powder zones of Niigata.</p>
+      </div>
+      <div class="region-grid">
+        <button class="region-card region-hokuriku" data-region="Hokuriku"><span class="region-number">01 / HOKURIKU</span><span class="region-title">The home<br>mountains.</span><span class="region-link">Toyama · Ishikawa · Fukui ↗</span></button>
+        <button class="region-card region-shinetsu" data-region="Shinetsu"><span class="region-number">02 / SHINETSU</span><span class="region-title">Powder<br>country.</span><span class="region-link">Niigata · Nagano ↗</span></button>
+        <button class="region-card region-chubu" data-region="Chubu"><span class="region-number">03 / CHUBU</span><span class="region-title">Highland<br>escapes.</span><span class="region-link">Gifu · Yamanashi ↗</span></button>
+        <button class="region-card region-kanto" data-region="Kanto"><span class="region-number">04 / KANTO</span><span class="region-title">Weekend<br>getaways.</span><span class="region-link">Gunma · Tochigi ↗</span></button>
+      </div>
+    </section>
+
+    <section class="feature-strip">
+      <div class="feature-image"></div>
+      <div class="feature-content"><div class="eyebrow"><span></span> MORE THAN A SKI DAY</div><h2>Make a whole<br><em>winter escape.</em></h2><p>Pair a day on the mountain with a steaming onsen, a cosy local stay and a bowl of something delicious. The best days don't end at the last lift.</p><div class="feature-tags"><span>ONSEN</span><span>LOCAL FOOD</span><span>STAYS</span><span>ROAD TRIPS</span></div></div>
+    </section>
+
+
+    <section class="trip-planner section" id="trip-planner">
+      <div class="section-heading compact">
+        <div><div class="eyebrow dark"><span></span> FROM YOUR DOOR TO THE SLOPES</div><h2>Plan your <em>snow trip.</em></h2></div>
+        <p class="heading-aside">Plan a drive or public-transport journey, then find useful stops and places around your selected resort.</p>
+      </div>
+      <div class="planner-panel">
+        <div class="planner-form">
+          <label for="tripResort">DESTINATION RESORT</label><select id="tripResort"></select>
+          <label for="tripOrigin">STARTING POINT</label><input id="tripOrigin" type="text" placeholder="e.g. Takaoka Station, Toyama" autocomplete="street-address">
+          <label for="tripTravelMode">TRAVEL MODE</label><select id="tripTravelMode"><option value="driving">Driving · car</option><option value="transit">Public transport · train &amp; bus</option><option value="walking">Walking</option><option value="bicycling">Cycling</option></select>
+          <div class="planner-buttons"><button class="button button-dark" id="routeButton">Plan route ↗</button><button class="button button-outline" id="nearbyStayButton">Find hotels &amp; stays ↗</button></div>
+          <button class="location-button" id="useLocation">◎ Use my current location</button>
+          <div class="planner-feedback" id="plannerFeedback" aria-live="polite">Enter a town or station, choose your travel mode, or use your device location. Routes open in Google Maps.</div>
+          <div class="planner-nearby">
+            <span class="mini-label">FIND PLACES NEAR THE RESORT</span>
+            <div class="planner-buttons">
+              <button class="button button-outline" data-nearby="onsen">♨ Onsen</button>
+              <button class="button button-outline" data-nearby="restaurants">Restaurants</button>
+              <button class="button button-outline" data-nearby="parking">Parking</button>
+              <button class="button button-outline" data-nearby="gas stations">Fuel</button>
+            </div>
+            <button class="text-button" id="copyTripPlan" type="button">Copy trip details</button>
+            <span id="tripPlanFeedback" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="planner-side"><div class="planner-side-icon">⌖</div><h3>Make the journey part of the adventure.</h3><p>Route times, fares, service schedules and local facilities can change. Google Maps provides route guidance; confirm winter access, shuttle reservations, parking and opening hours with the relevant operator.</p><div class="planner-shortcuts"><a href="https://www.jartic.or.jp/" target="_blank" rel="noopener">Japan Road Traffic Information ↗</a><a href="https://www.jma.go.jp/bosai/" target="_blank" rel="noopener">Japan Meteorological Agency ↗</a><a href="https://www.japan.travel/en/" target="_blank" rel="noopener">Japan National Tourism Organization ↗</a></div></div>
+      </div>
+    </section>
+
+    <section class="trip-checklist-section section" id="trip-checklist">
+      <div class="trip-checklist">
+        <div class="checklist-heading">
+          <div><span class="mini-label">BEFORE YOU LEAVE</span><h3>Winter trip checklist</h3><p>Tick off your preparations. Your progress is saved in this browser.</p></div>
+          <button class="text-button" id="resetChecklist" type="button">Reset checklist</button>
+        </div>
+        <div class="checklist-grid" id="tripChecklist">
+          <label><input type="checkbox" data-check="tyres"> Confirm winter tyres are fitted and in good condition</label>
+          <label><input type="checkbox" data-check="chains"> Carry compatible snow chains and know how to fit them</label>
+          <label><input type="checkbox" data-check="roads"> Check JARTIC road closures and traffic information</label>
+          <label><input type="checkbox" data-check="weather"> Check JMA weather warnings and heavy-snow forecasts</label>
+          <label><input type="checkbox" data-check="lifts"> Confirm resort opening, lift status and operating hours</label>
+          <label><input type="checkbox" data-check="parking"> Confirm parking, access road and payment arrangements</label>
+          <label><input type="checkbox" data-check="gear"> Pack warm layers, gloves, helmet and essential equipment</label>
+          <label><input type="checkbox" data-check="emergency"> Charge your phone and share your travel plan</label>
+        </div>
+        <div class="checklist-progress"><span id="checklistProgress">0 of 8 completed</span><div class="progress-track"><span id="checklistProgressBar"></span></div></div>
+        <p class="checklist-warning">Mountain weather and road conditions can change quickly. This checklist is a planning aid, not a substitute for official warnings or resort instructions.</p>
+      </div>
+    </section>
+    <section class="favourites-section section" id="favourites">
+      <div class="section-heading compact">
+        <div><div class="eyebrow dark"><span></span> YOUR PERSONAL SHORTLIST</div><h2>Saved <em>mountains.</em></h2></div>
+        <p class="heading-aside">Save resorts you want to visit. Your shortlist is stored in this browser on this device.</p>
+      </div>
+      <div class="shortlist-tools"><button class="button button-outline" id="exportFavourites" type="button">Export shortlist ↓</button><button class="button button-outline" id="importFavourites" type="button">Import shortlist ↑</button><input id="importFavouritesFile" type="file" accept="application/json,.json" hidden><span id="shortlistFeedback" role="status" aria-live="polite"></span></div>
+      <div id="favouritesGrid" class="favourites-grid"></div>
+    </section>
+
+    <section class="about-section section" id="about">
+      <div class="about-kicker">BUILT FOR THE LOVE OF SNOW</div><div class="about-main"><h2>Your next<br>snow day starts <em>here.</em></h2><p>Central Japan Snow Guide is an independent discovery guide for skiers and snowboarders. Find destinations, compare the basics and plan a winter adventure across the region.</p></div>
+      <div class="about-bottom"><span>INDEPENDENT · REGIONAL · RIDER-FOCUSED</span><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top ↑</a></div>
     </section>
   </main>
 
-  <footer><span>❄ CENTRAL JAPAN SNOW GUIDE</span><span>© 2026 • <span data-i18n="footerText">地域の雪山を楽しもう</span></span></footer>
+  <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-mark">✳</span><span>CENTRAL JAPAN <b>SNOW GUIDE</b></span></a><span>Snow outlook · Resort comparison · Official mountain links</span><span>© <span id="year"></span> CENTRAL JAPAN SNOW GUIDE</span></footer>
+
+  <div class="modal-backdrop" id="resortModal" hidden>
+    <article class="resort-modal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div class="modal-topline">RESORT FIELD GUIDE <span id="modalRegion"></span></div>
+      <div class="modal-photo photo-frame" id="modalPhotoFrame" data-photo-mode="modal"><div class="photo-not-found"><span>RESORT PHOTOGRAPH</span><b>Loading resort photo…</b></div></div>
+      <div class="modal-body"><div class="modal-eyebrow" id="modalLocation"></div><h2 id="modalName"></h2><p id="modalDescription"></p><div class="modal-meta"><div><span>PREFECTURE</span><b id="modalPrefecture"></b></div><div><span>RIDING LEVELS</span><b id="modalLevels"></b></div><div><span>HIGHLIGHTS</span><b id="modalTags"></b></div></div><section class="modal-detail-section"><h3>Mountain statistics</h3><div class="mountain-stats-grid" id="modalMountainStats"></div><p class="data-confidence" id="modalStatsSource"></p></section><section class="modal-detail-section"><h3>Winter activities</h3><div class="modal-activity-list" id="modalActivities"></div><p class="data-confidence" id="modalActivitySource"></p></section><section class="modal-detail-section"><h3>Trail map &amp; course details</h3><p class="data-confidence" id="modalTrailSummary"></p><div class="trail-map-actions"><a class="button button-outline" id="modalTrailMap" href="#" target="_blank" rel="noopener">Search for official trail map ↗</a><a class="button button-outline" id="modalOfficialTrail" href="#" target="_blank" rel="noopener">Resort official site ↗</a></div><p class="data-confidence">Trail layouts change by season. This guide links to resort-published map/search results; it does not draw unverified piste routes.</p></section><section class="modal-detail-section"><h3>Lift &amp; slope operating status</h3><p class="data-confidence">Live lift and trail operation has not been independently verified for this resort. Check the operator's latest daily report for open lifts, open courses, closures, operating hours and weather-related changes.</p><div class="trail-map-actions"><a class="button button-outline" id="modalOperatingStatus" href="#" target="_blank" rel="noopener">Check official operating information ↗</a></div></section><section class="modal-detail-section"><h3>Course difficulty mix</h3><div class="difficulty-bars" id="modalDifficulty"></div><p class="data-confidence" id="modalDifficultySource"></p></section><section class="modal-detail-section"><h3>Facilities and resort highlights</h3><div class="modal-activity-list" id="modalHighlights"></div><p class="data-confidence">Only facilities specifically identified in this guide are shown. Other facilities are not yet verified; check the official resort website.</p></section><section class="modal-detail-section"><h3>Data sources and last review</h3><div class="profile-source-list" id="modalSources"></div><p class="data-confidence" id="modalReviewed"></p></section><div class="modal-actions"><a class="button button-dark" id="modalOfficial" href="#" target="_blank" rel="noopener">Official resort website ↗</a><button class="button button-outline" id="modalMap">Show on map</button><button class="button button-outline" id="modalSave">☆ Save resort</button><a class="button button-outline" id="modalDirections" href="#" target="_blank" rel="noopener">Directions ↗</a><a class="button button-outline" id="modalStay" href="#" target="_blank" rel="noopener">Nearby stays ↗</a></div><p class="modal-disclaimer">Resort details are a starting point for trip planning. Confirm lift operations, snow conditions, access, prices and seasonal schedules with the resort before travelling.</p></div>
+    </article>
+  </div>
+
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="app.js"></script>
+  <script>
+(() => {
+  const pages = {
+    home: { ids: ['hero','search-band','regions','about'], title: 'Central Japan Snow Guide' },
+    activities: { ids: ['activities'], title: 'Winter Activities' },
+    resorts: { ids: ['search-band','resorts'], title: 'Find Ski Resorts' },
+    'snow-report': { ids: ['live-conditions','snow-report'], title: 'Snow & Weather Report' },
+    'lift-status': { ids: ['lift-status'], title: 'Lift & Slope Status' },
+    'trail-maps': { ids: ['trail-maps'], title: 'Trail Maps' },
+    map: { ids: ['map-section'], title: 'Resort Map' },
+    compare: { ids: ['compare'], title: 'Resort Comparison' },
+    webcams: { ids: ['webcams'], title: 'Webcams' },
+    'trip-planner': { ids: ['trip-planner'], title: 'Trip Planner' },
+    checklist: { ids: ['trip-checklist'], title: 'Winter Checklist' },
+    favourites: { ids: ['favourites'], title: 'Saved Resorts' }
+  };
+  const params = new URLSearchParams(window.location.search);
+  const requested = pages[params.get('page')] ? params.get('page') : 'home';
+  const page = pages[requested];
+  const main = document.querySelector('main');
+  if (!main) return;
+
+  document.body.classList.add('page-mode');
+  const sections = Array.from(main.children).filter(el => el.tagName.toLowerCase() === 'section');
+  sections.forEach(section => {
+    const isVisible = page.ids.includes(section.id) || (requested === 'home' && section.classList.contains('hero'));
+    // Set the inline display as well as classes so older cached stylesheets
+    // cannot cause every section to remain visible.
+    section.classList.toggle('page-current', isVisible);
+    section.classList.toggle('page-hidden', !isVisible);
+    section.style.setProperty('display', isVisible ? 'block' : 'none', 'important');
+    section.setAttribute('aria-hidden', isVisible ? 'false' : 'true');
+  });
+
+  document.title = page.title + ' | Central Japan Snow Guide';
+  const brand = document.querySelector('.brand');
+  if (brand) brand.href = './';
+
+  document.querySelectorAll('.main-nav a[href*="page="]').forEach(link => {
+    const key = new URL(link.href, window.location.href).searchParams.get('page');
+    link.setAttribute('aria-current', key === requested ? 'page' : 'false');
+  });
+
+  // Route internal section shortcuts to the corresponding dedicated view.
+  const sectionRoutes = {
+    activities:'activities', resorts:'resorts', 'snow-report':'snow-report',
+    'lift-status':'lift-status', 'trail-maps':'trail-maps',
+    'map-section':'map', compare:'compare', 'trip-planner':'trip-planner',
+    'trip-checklist':'checklist', favourites:'favourites', webcams:'webcams'
+  };
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    const route = sectionRoutes[link.getAttribute('href').slice(1)];
+    if (route) link.href = './?page=' + encodeURIComponent(route);
+  });
+
+  // Keep the active page when the language is changed.
+  const languageToggle = document.getElementById('languageToggle');
+  if (languageToggle) languageToggle.addEventListener('click', () => {
+    const current = new URL(window.location.href);
+    current.searchParams.set('page', requested);
+    history.replaceState({}, '', current);
+  });
+})();
+</script>
+
+  <div class="resort-map-modal" id="resortMapModal" hidden role="dialog" aria-modal="true" aria-labelledby="resortMapTitle">
+    <div class="resort-map-dialog"><div class="resort-map-dialog-head"><div><span class="eyebrow dark">INDIVIDUAL RESORT MAP</span><h2 id="resortMapTitle">Resort map</h2><p id="resortMapPlace"></p></div><button type="button" id="resortMapClose" aria-label="Close map">×</button></div>
+      <div class="resort-map-dialog-content"><div id="resortDetailMap" role="region" aria-label="Large interactive resort map"></div><aside class="resort-map-sidebar"><h3>Mountain information</h3><div id="resortMapMetrics" class="selected-trail-metrics"></div><p id="resortMapStatus" class="resort-map-current">Loading current information…</p><p id="resortMapAccuracy" class="resort-map-warning"></p><div class="resort-map-links"><a id="resortMapOfficial" target="_blank" rel="noopener">Official resort updates ↗</a><a id="resortMapTrailLink" target="_blank" rel="noopener">Official trail map ↗</a></div></aside></div>
+    </div>
+  </div>
+
 </body>
 </html>
