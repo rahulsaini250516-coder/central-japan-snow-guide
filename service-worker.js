@@ -1,27 +1,106 @@
-const CACHE_NAME = "central-japan-snow-guide-phase19.3-slideshow-repair";
-const APP_SHELL = ["./","./index.html","./styles.css","./app.js","./data/resorts.json","./data/road-cameras.json","./data/resort-pricing.json","./manifest.webmanifest","./assets/icon.svg","./home-slideshow/slide-ski.webp","./home-slideshow/slide-snowboard.webp","./home-slideshow/slide-chairlift.webp","./home-slideshow/slide-resort.webp","./phase19.js","./data/resort-pricing.json","./data/road-cameras.json"];
+/* Central Japan Snow Guide — Phase 19.4 offline image and slideshow cache */
+const CACHE_NAME = "central-japan-snow-guide-phase19.4-resort-image-library";
+const APP_SHELL = [
+  "./",
+  "./index.html",
+  "./styles.css",
+  "./slideshow-fix.css",
+  "./app.js",
+  "./data/resorts.json",
+  "./data/road-cameras.json",
+  "./data/resort-pricing.json",
+  "./manifest.webmanifest",
+  "./release-manifest.json",
+  "./assets/icon.svg",
+  "./home-slideshow/slide-ski.webp",
+  "./home-slideshow/slide-snowboard.webp",
+  "./home-slideshow/slide-chairlift.webp",
+  "./home-slideshow/slide-resort.webp",
+  "./phase19.js",
+  "./assets/resort-mini/dynaland.webp",
+  "./assets/resort-mini/fujiten.webp",
+  "./assets/resort-mini/fukui-washigatake.webp",
+  "./assets/resort-mini/gala-yuzawa.webp",
+  "./assets/resort-mini/gokayama-io.webp",
+  "./assets/resort-mini/hakuba-47.webp",
+  "./assets/resort-mini/hakuba-goryu.webp",
+  "./assets/resort-mini/hakuba-happo.webp",
+  "./assets/resort-mini/hirugano.webp",
+  "./assets/resort-mini/hunter-mountain.webp",
+  "./assets/resort-mini/ichirino.webp",
+  "./assets/resort-mini/iox-arosa.webp",
+  "./assets/resort-mini/ishuchi-maruyama.webp",
+  "./assets/resort-mini/iwatake.webp",
+  "./assets/resort-mini/kagura.webp",
+  "./assets/resort-mini/kamui-misaka.webp",
+  "./assets/resort-mini/kawaba.webp",
+  "./assets/resort-mini/lotte-arai.webp",
+  "./assets/resort-mini/madarao.webp",
+  "./assets/resort-mini/maiko.webp",
+  "./assets/resort-mini/marunuma.webp",
+  "./assets/resort-mini/mt-jeans.webp",
+  "./assets/resort-mini/myoko-akakura.webp",
+  "./assets/resort-mini/myoko-suginohara.webp",
+  "./assets/resort-mini/naeba.webp",
+  "./assets/resort-mini/nozawa.webp",
+  "./assets/resort-mini/ryuo.webp",
+  "./assets/resort-mini/senjagaoka.webp",
+  "./assets/resort-mini/shiga-kogen.webp",
+  "./assets/resort-mini/ski-jam-katsuyama.webp",
+  "./assets/resort-mini/taira-ski.webp",
+  "./assets/resort-mini/takasu.webp",
+  "./assets/resort-mini/tanigawadake.webp",
+  "./assets/resort-mini/tateyama-sanroku.webp",
+  "./assets/resort-mini/tsugaike.webp",
+  "./assets/resort-mini/ushidake-onsen.webp",
+  "./assets/resort-mini/winghills.webp"
+];
+
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(APP_SHELL))
+      .then(() => self.skipWaiting())
+  );
 });
+
 self.addEventListener("activate", event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))))
+      .then(() => self.clients.claim())
+  );
 });
+
 self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
   if (request.mode === "navigate") {
-    event.respondWith(fetch(request).then(response => {
-      const copy = response.clone(); caches.open(CACHE_NAME).then(cache => cache.put("./index.html",copy)); return response;
-    }).catch(() => caches.match("./index.html")));
+    event.respondWith(
+      fetch(request).then(response => {
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put("./index.html", copy));
+        }
+        return response;
+      }).catch(() => caches.match("./index.html"))
+    );
     return;
   }
-  event.respondWith(caches.match(request).then(cached => {
-    if (cached) return cached;
-    return fetch(request).then(response => {
-      if (response && response.ok) { const copy = response.clone(); caches.open(CACHE_NAME).then(cache => cache.put(request,copy)); }
-      return response;
-    });
-  }));
+
+  event.respondWith(
+    caches.match(request).then(cached => {
+      if (cached) return cached;
+      return fetch(request).then(response => {
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+        }
+        return response;
+      });
+    })
+  );
 });
