@@ -26,7 +26,7 @@
     <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     <nav class="main-nav" id="mainNav">
       <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch website language">日本語</button>
-      <a href="?page=activities">Activities</a><a href="?page=resorts">Find resorts</a><a href="?page=snow-report">Snow report</a><a href="?page=lift-status">Lift &amp; slopes</a><a href="?page=trail-maps">Trail maps</a><a href="?page=map">Map</a><a href="?page=compare">Compare</a><a href="?page=trip-planner">Trip planner</a><a href="?page=favourites">Saved</a>
+      <a href="?page=activities">Activities</a><a href="?page=resorts">Find resorts</a><a href="?page=snow-report">Snow report</a><a href="?page=lift-status">Lift &amp; slopes</a><a href="?page=trail-maps">Trail maps</a><a href="?page=webcams" class="nav-webcams">Webcams</a><a href="?page=map">Map</a><a href="?page=compare">Compare</a><a href="?page=trip-planner">Trip planner</a><a href="?page=favourites">Saved</a>
       <a class="nav-cta" href="?page=snow-report">Check snow conditions <span>↗</span></a>
     </nav>
   </header>
@@ -73,6 +73,16 @@
         <a class="source-card" href="https://www.snowjapan.com/daily" target="_blank" rel="noopener"><span class="source-kicker">INDEPENDENT DAILY REPORTS</span><b>SnowJapan</b><span>Regional daily snow reports, snow-depth charts and webcams ↗</span></a>
         <a class="source-card" href="https://japanskimap.com/" target="_blank" rel="noopener"><span class="source-kicker">RESORT DATA DIRECTORY</span><b>Japan Ski Map</b><span>Resort information, lift status and live-camera directory ↗</span></a>
       </div>
+    </section>
+
+    <section class="data-audit-section section" id="data-confidence">
+      <div class="section-heading compact">
+        <div><div class="eyebrow dark"><span></span> PHASE 17.5 · TRANSPARENCY FIRST</div><h2>Resort data <em>confidence.</em></h2></div>
+        <p class="heading-aside">See which resort profiles have source links, mountain statistics and review dates. “Not verified” means this guide has not confirmed the figure — it does not mean the resort lacks that feature.</p>
+      </div>
+      <div class="data-audit-summary" id="dataAuditSummary" aria-live="polite"></div>
+      <div class="data-audit-grid" id="dataAuditGrid"></div>
+      <p class="data-audit-footnote">Data review dates indicate when this guide's records were last reviewed, not a guarantee that seasonal details remain current. Always confirm prices, facilities, trail counts and schedules with the operator.</p>
     </section>
 
     <section class="lift-status-section section" id="lift-status">
@@ -209,9 +219,10 @@
     <section class="webcam-section section" id="webcams">
       <div class="section-heading compact">
         <div><div class="eyebrow dark"><span></span> SEE THE MOUNTAIN BEFORE YOU GO</div><h2>Webcams & <em>mountain updates.</em></h2></div>
-        <p class="heading-aside">Find the official resort pages for camera feeds, lift notices and current mountain announcements.</p>
+        <p class="heading-aside">Browse direct camera links for ski resorts across Central Japan. Filter by prefecture and open the original camera provider.</p>
       </div>
-      <div class="webcam-note"><strong>Camera access varies.</strong> This directory links to each resort's official website; it does not embed or reproduce third-party camera streams.</div>
+      <div class="webcam-note"><strong>Live camera previews.</strong> YouTube previews use the platform's current live thumbnail; still-image previews load directly from the camera operator and refresh automatically where supported. Videos and images remain the property of their providers. We do not store or redistribute camera footage. When a provider does not expose an embeddable preview, use its official page or the alternative viewer where available. Camera availability and refresh timing may change. Sources: <a href="https://www.snowjapan.com/webcams" target="_blank" rel="noopener">SnowJapan ↗</a> · <a href="https://www.japow-now.com/en/livecams" target="_blank" rel="noopener">Japow Now ↗</a> · <a href="https://snolio.ski/en/livecam/" target="_blank" rel="noopener">SNOLIO ↗</a>.</div>
+      <div class="webcam-controls"><label>Find a resort <input id="webcamSearch" type="search" placeholder="Search resort, area or prefecture..."></label><label>Prefecture <select id="webcamPrefecture"><option value="">All prefectures</option></select></label><span id="webcamCount" class="status-count">Camera links from SnowJapan</span></div>
       <div class="webcam-grid" id="webcamGrid"></div>
     </section>
 
@@ -244,6 +255,8 @@
           <label for="tripResort">DESTINATION RESORT</label><select id="tripResort"></select>
           <label for="tripOrigin">STARTING POINT</label><input id="tripOrigin" type="text" placeholder="e.g. Takaoka Station, Toyama" autocomplete="street-address">
           <label for="tripTravelMode">TRAVEL MODE</label><select id="tripTravelMode"><option value="driving">Driving · car</option><option value="transit">Public transport · train &amp; bus</option><option value="walking">Walking</option><option value="bicycling">Cycling</option></select>
+          <div class="planner-smart-fields"><label for="tripDate">PLANNED DATE<input id="tripDate" type="date"></label><label for="tripSkill">RIDING LEVEL<select id="tripSkill"><option value="any">Any level</option><option value="Beginner">Beginner</option><option value="Intermediate">Intermediate</option><option value="Advanced">Advanced</option></select></label><label for="tripStyle">TRIP STYLE<select id="tripStyle"><option value="any">Any trip</option><option value="Family">Family</option><option value="Snowboard">Snowboarding</option><option value="Night skiing">Night skiing</option><option value="Freeride">Freeride / powder</option></select></label></div>
+          <button class="button button-outline" id="smartTripMatch" type="button">Find matching resorts ↗</button><div class="smart-trip-results" id="smartTripResults" aria-live="polite"></div>
           <div class="planner-buttons"><button class="button button-dark" id="routeButton">Plan route ↗</button><button class="button button-outline" id="nearbyStayButton">Find hotels &amp; stays ↗</button></div>
           <button class="location-button" id="useLocation">◎ Use my current location</button>
           <div class="planner-feedback" id="plannerFeedback" aria-live="polite">Enter a town or station, choose your travel mode, or use your device location. Routes open in Google Maps.</div>

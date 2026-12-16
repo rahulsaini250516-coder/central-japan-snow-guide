@@ -63,7 +63,10 @@
     "knownHighlights": [
       "Night skiing",
       "Family-oriented facilities"
-    ]
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found"
   },
   {
     "id": "tateyama-sanroku",
@@ -127,7 +130,39 @@
     ],
     "knownHighlights": [
       "Family-oriented facilities"
-    ]
+    ],
+    "webcams": [
+      {
+        "label": "Camera 1",
+        "url": "https://www.youtube.com/watch?v=aYSJNqXvwxU",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Camera 2",
+        "url": "https://www.youtube.com/watch?v=2n5P3x7Xims",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Camera 3",
+        "url": "https://www.youtube.com/watch?v=sGjno8-DwlE",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
   },
   {
     "id": "ushidake-onsen",
@@ -191,7 +226,31 @@
     ],
     "knownHighlights": [
       "Family-oriented facilities"
-    ]
+    ],
+    "webcams": [
+      {
+        "label": "Summit camera",
+        "url": "https://www.knei.jp/~ushicam/",
+        "type": "Official live still image",
+        "previewUrl": "https://www.knei.jp/~ushicam/pic/ushi-top.jpg",
+        "previewKind": "still",
+        "previewRefreshSeconds": 30,
+        "previewSourceLabel": "Ushidake Onsen / Kami-Nei Cable TV",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Base camera",
+        "url": "https://www.youtube.com/watch?v=xgunijcLVVs",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
   },
   {
     "id": "taira-ski",
@@ -254,7 +313,10 @@
     ],
     "knownHighlights": [
       "Family-oriented facilities"
-    ]
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found"
   },
   {
     "id": "gokayama-io",
@@ -310,7 +372,10 @@
     ],
     "knownHighlights": [
       "Family-oriented facilities"
-    ]
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found"
   },
   {
     "id": "ichirino",
@@ -372,7 +437,10 @@
     ],
     "knownHighlights": [
       "Family-oriented facilities"
-    ]
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found"
   },
   {
     "id": "senjagaoka",
@@ -433,7 +501,10 @@
     ],
     "knownHighlights": [
       "Family-oriented facilities"
-    ]
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found"
   },
   {
     "id": "ski-jam-katsuyama",
@@ -498,7 +569,39 @@
     ],
     "knownHighlights": [
       "Family-oriented facilities"
-    ]
+    ],
+    "webcams": [
+      {
+        "label": "Camera 1",
+        "url": "https://www.youtube.com/watch?v=xYGewTT0x8c",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Camera 2",
+        "url": "https://www.youtube.com/watch?v=WLXLQ-TdVMc",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Camera 3",
+        "url": "https://www.youtube.com/watch?v=7OIrfZo8kRA",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
   },
   {
     "id": "fukui-washigatake",
@@ -556,7 +659,10 @@
         "url": "https://japan-ski.com/ja/map"
       }
     ],
-    "knownHighlights": []
+    "knownHighlights": [],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found"
   },
   {
     "id": "lotte-arai",
@@ -616,7 +722,21 @@
         "url": "https://app.lottehotel.com/arai-resort/ja/snow/slopes-map"
       }
     ],
-    "knownHighlights": []
+    "knownHighlights": [],
+    "webcams": [
+      {
+        "label": "Arai camera",
+        "url": "https://www.youtube.com/watch?v=kQskivhwAwE",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
   },
   {
     "id": "naeba",
@@ -682,7 +802,57 @@
     ],
     "knownHighlights": [
       "Family-oriented facilities"
-    ]
+    ],
+    "webcams": [
+      {
+        "label": "Hotel front",
+        "url": "https://www.princehotels.co.jp/ski/naeba/livecamera/",
+        "type": "Official camera page",
+        "viewerUrl": "https://snolio.ski/en/resorts/jp-naeba/livecam/",
+        "viewerLabel": "Alternative viewer · SNOLIO",
+        "viewerSource": "SNOLIO",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Dragon Gondola · summit area",
+        "url": "https://www.princehotels.co.jp/ski/naeba/livecamera/",
+        "type": "Official camera page",
+        "viewerUrl": "https://snolio.ski/en/resorts/jp-naeba/livecam/",
+        "viewerLabel": "Alternative viewer · SNOLIO",
+        "viewerSource": "SNOLIO",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Dragon Gondola · base area",
+        "url": "https://www.princehotels.co.jp/ski/naeba/livecamera/",
+        "type": "Official camera page",
+        "viewerUrl": "https://snolio.ski/en/resorts/jp-naeba/livecam/",
+        "viewerLabel": "Alternative viewer · SNOLIO",
+        "viewerSource": "SNOLIO",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Tashiro Ropeway · summit station",
+        "url": "https://www.princehotels.co.jp/ski/naeba/livecamera/",
+        "type": "Official camera page",
+        "viewerUrl": "https://snolio.ski/en/resorts/jp-naeba/livecam/",
+        "viewerLabel": "Alternative viewer · SNOLIO",
+        "viewerSource": "SNOLIO",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "No. 1 High-Speed Lift · Kagura Mitsumata",
+        "url": "https://www.princehotels.co.jp/ski/naeba/livecamera/",
+        "type": "Official camera page",
+        "viewerUrl": "https://snolio.ski/en/resorts/jp-naeba/livecam/",
+        "viewerLabel": "Alternative viewer · SNOLIO",
+        "viewerSource": "SNOLIO",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
   },
   {
     "id": "gala-yuzawa",
@@ -746,7 +916,42 @@
     ],
     "knownHighlights": [
       "Family-oriented facilities"
-    ]
+    ],
+    "webcams": [
+      {
+        "label": "Melody course · Central area",
+        "url": "https://gala.co.jp/livecam/",
+        "type": "Official live still image",
+        "previewUrl": "https://gala.co.jp/camera/cam2.jpg",
+        "previewKind": "still",
+        "previewRefreshSeconds": 60,
+        "previewSourceLabel": "GALA Yuzawa official camera",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Gigi course · Central area",
+        "url": "https://gala.co.jp/livecam/",
+        "type": "Official live still image",
+        "previewUrl": "https://gala.co.jp/camera/cam3.jpg",
+        "previewKind": "still",
+        "previewRefreshSeconds": 60,
+        "previewSourceLabel": "GALA Yuzawa official camera",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "North area",
+        "url": "https://gala.co.jp/livecam/",
+        "type": "Official live still image",
+        "previewUrl": "https://gala.co.jp/camera/cam1.jpg",
+        "previewKind": "still",
+        "previewRefreshSeconds": 60,
+        "previewSourceLabel": "GALA Yuzawa official camera",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
   },
   {
     "id": "kagura",
@@ -802,7 +1007,39 @@
         "url": "https://japan-ski.com/ja/regions/niigata"
       }
     ],
-    "knownHighlights": []
+    "knownHighlights": [],
+    "webcams": [
+      {
+        "label": "Kagura area",
+        "url": "https://www.princehotels.co.jp/ski/kagura/livecamera/",
+        "type": "Official camera page",
+        "viewerUrl": "https://snolio.ski/en/resorts/jp-kagura/livecam/",
+        "viewerLabel": "Alternative viewer · SNOLIO",
+        "viewerSource": "SNOLIO",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Tashiro area",
+        "url": "https://www.princehotels.co.jp/ski/kagura/livecamera/",
+        "type": "Official camera page",
+        "viewerUrl": "https://snolio.ski/en/resorts/jp-kagura/livecam/",
+        "viewerLabel": "Alternative viewer · SNOLIO",
+        "viewerSource": "SNOLIO",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Mitsumata area",
+        "url": "https://www.princehotels.co.jp/ski/kagura/livecamera/",
+        "type": "Official camera page",
+        "viewerUrl": "https://snolio.ski/en/resorts/jp-kagura/livecam/",
+        "viewerLabel": "Alternative viewer · SNOLIO",
+        "viewerSource": "SNOLIO",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
   },
   {
     "id": "ishuchi-maruyama",
@@ -858,7 +1095,72 @@
     "knownHighlights": [
       "Night skiing",
       "Family-oriented facilities"
-    ]
+    ],
+    "webcams": [
+      {
+        "label": "Summit · Uonuma basin",
+        "url": "https://ishiuchi.or.jp/livecamera/",
+        "type": "Official live still image",
+        "previewUrl": "https://livecam.ishiuchi.jp/cgi/maruview1_50.cgi",
+        "previewKind": "still",
+        "previewRefreshSeconds": 60,
+        "previewSourceLabel": "Ishiuchi Maruyama official camera",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Sunrise Express alighting area",
+        "url": "https://ishiuchi.or.jp/livecamera/",
+        "type": "Official live still image",
+        "previewUrl": "https://livecam.ishiuchi.jp/cgi/maruview2_50.cgi",
+        "previewKind": "still",
+        "previewRefreshSeconds": 60,
+        "previewSourceLabel": "Ishiuchi Maruyama official camera",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Kitamaruyama family slope",
+        "url": "https://ishiuchi.or.jp/livecamera/",
+        "type": "Official live still image",
+        "previewUrl": "https://livecam.ishiuchi.jp/cgi/maruview4_50.cgi",
+        "previewKind": "still",
+        "previewRefreshSeconds": 60,
+        "previewSourceLabel": "Ishiuchi Maruyama official camera",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Hatsukaishi family slope",
+        "url": "https://ishiuchi.or.jp/livecamera/",
+        "type": "Official live still image",
+        "previewUrl": "https://livecam.ishiuchi.jp/cgi/maruview3_50.cgi",
+        "previewKind": "still",
+        "previewRefreshSeconds": 60,
+        "previewSourceLabel": "Ishiuchi Maruyama official camera",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Ginza slope · midway",
+        "url": "https://ishiuchi.or.jp/livecamera/",
+        "type": "Official live still image",
+        "previewUrl": "https://livecam.ishiuchi.jp/cgi/maruview5.cgi",
+        "previewKind": "still",
+        "previewRefreshSeconds": 60,
+        "previewSourceLabel": "Ishiuchi Maruyama official camera",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Ginza slope · lower area",
+        "url": "https://ishiuchi.or.jp/livecamera/",
+        "type": "Official live still image",
+        "previewUrl": "https://livecam.ishiuchi.jp/cgi/camview1_50.cgi",
+        "previewKind": "still",
+        "previewRefreshSeconds": 60,
+        "previewSourceLabel": "Ishiuchi Maruyama official camera",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
   },
   {
     "id": "myoko-akakura",
@@ -916,7 +1218,10 @@
         "url": "https://japan-ski.com/ja/regions/niigata"
       }
     ],
-    "knownHighlights": []
+    "knownHighlights": [],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found"
   },
   {
     "id": "myoko-suginohara",
@@ -975,7 +1280,30 @@
     ],
     "knownHighlights": [
       "Family-oriented facilities"
-    ]
+    ],
+    "webcams": [
+      {
+        "label": "Suginohara Gondola · summit area",
+        "url": "https://www.princehotels.co.jp/ski/myoko/livecamera/",
+        "type": "Official camera page",
+        "viewerUrl": "https://snolio.ski/en/resorts/jp-suginohara/livecam/",
+        "viewerLabel": "Alternative viewer · SNOLIO",
+        "viewerSource": "SNOLIO",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Mitahara No. 2 High-Speed Lift · summit area",
+        "url": "https://www.princehotels.co.jp/ski/myoko/livecamera/",
+        "type": "Official camera page",
+        "viewerUrl": "https://snolio.ski/en/resorts/jp-suginohara/livecam/",
+        "viewerLabel": "Alternative viewer · SNOLIO",
+        "viewerSource": "SNOLIO",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
   },
   {
     "id": "maiko",
@@ -1039,7 +1367,10 @@
     ],
     "knownHighlights": [
       "Family-oriented facilities"
-    ]
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found"
   },
   {
     "id": "hakuba-happo",
@@ -1101,7 +1432,48 @@
         "url": "https://www.hakubaland.com/ja/guides/hakuba-ski-resorts-guide/"
       }
     ],
-    "knownHighlights": []
+    "knownHighlights": [],
+    "webcams": [
+      {
+        "label": "General mountain view",
+        "url": "https://www.youtube.com/watch?v=9ej1bDX8Kd8",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Usagidaira",
+        "url": "https://www.youtube.com/watch?v=hMY3VnL4Pyk",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Gondola base",
+        "url": "https://www.youtube.com/watch?v=BHo4tHKIDow",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "No. 3 car park",
+        "url": "https://www.youtube.com/watch?v=21HCv58C99o",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
   },
   {
     "id": "hakuba-goryu",
@@ -1169,7 +1541,45 @@
       "Family-oriented facilities"
     ],
     "trailMapUrl": "https://www.hakubagoryu.jp/wp/wp-content/uploads/2026/10/2de59d0c48dc7993a922021766874672.pdf",
-    "trailMapLabel": "Official Hakuba Goryu & Hakuba47 2026 map"
+    "trailMapLabel": "Official Hakuba Goryu & Hakuba47 2026 map",
+    "webcams": [
+      {
+        "label": "Official camera centre",
+        "url": "https://www.hakubagoryu.jp/live-camera/",
+        "type": "Official camera page",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Base camera 1",
+        "url": "https://www.youtube.com/watch?v=Bvd_ywu_GXo",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Base camera 2",
+        "url": "https://www.youtube.com/watch?v=A9Ppm0hZ9js",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "2nd car park · 820 m",
+        "url": "https://www.youtube.com/watch?v=SOUN3HgDiSU",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
   },
   {
     "id": "hakuba-47",
@@ -1234,7 +1644,21 @@
     ],
     "knownHighlights": [],
     "trailMapUrl": "https://www.hakubagoryu.jp/wp/wp-content/uploads/2026/10/2de59d0c48dc7993a922021766874672.pdf",
-    "trailMapLabel": "Official Hakuba Goryu & Hakuba47 2026 map"
+    "trailMapLabel": "Official Hakuba Goryu & Hakuba47 2026 map",
+    "webcams": [
+      {
+        "label": "Hakuba 47 live camera",
+        "url": "https://www.youtube.com/watch?v=nzJj0EZxMqg",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
   },
   {
     "id": "tsugaike",
@@ -1300,7 +1724,31 @@
     ],
     "knownHighlights": [
       "Family-oriented facilities"
-    ]
+    ],
+    "webcams": [
+      {
+        "label": "Upper mountain image",
+        "url": "https://www.tsugaike.gr.jp/livecamera",
+        "type": "Official live still image",
+        "previewUrl": "https://livecam-web.vill.otari.nagano.jp/pics/recent/tuganomori.jpg",
+        "previewKind": "still",
+        "previewRefreshSeconds": 60,
+        "previewSourceLabel": "Otari Village camera",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Car park camera",
+        "url": "https://www.youtube.com/watch?v=2yuXHxRIBBY",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
   },
   {
     "id": "iwatake",
@@ -1362,7 +1810,21 @@
     ],
     "knownHighlights": [
       "Family-oriented facilities"
-    ]
+    ],
+    "webcams": [
+      {
+        "label": "Hakuba Iwatake live camera",
+        "url": "https://www.youtube.com/watch?v=e3EliJKC6z8",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
   },
   {
     "id": "nozawa",
@@ -1427,7 +1889,31 @@
         "url": "https://japan-ski.com/ja/regions/nagano"
       }
     ],
-    "knownHighlights": []
+    "knownHighlights": [],
+    "webcams": [
+      {
+        "label": "Official live camera map",
+        "url": "https://nozawaski.com/winter/course/livecam_map/",
+        "type": "Official live still image",
+        "previewUrl": "https://nozawaski.sakura.ne.jp/livecam/uenotaira.jpg",
+        "previewKind": "still",
+        "previewRefreshSeconds": 60,
+        "previewSourceLabel": "Nozawa Onsen official camera",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Hikage area",
+        "url": "https://www.youtube.com/watch?v=y0x8DFRrt4I",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
   },
   {
     "id": "shiga-kogen",
@@ -1487,7 +1973,39 @@
       "Family-oriented facilities"
     ],
     "trailMapUrl": "https://www.shigakogen.gr.jp/english/topics/shigakogen-ski-infomation.html",
-    "trailMapLabel": "Official Shiga Kogen mountain information"
+    "trailMapLabel": "Official Shiga Kogen mountain information",
+    "webcams": [
+      {
+        "label": "Yakebitaiyama",
+        "url": "https://www.princehotels.co.jp/ski/shiga/livecamera/",
+        "type": "Official camera page",
+        "viewerUrl": "https://www.shigakogen.gr.jp/english/live/index.html",
+        "viewerLabel": "Shiga Kogen regional camera directory",
+        "viewerSource": "Shiga Kogen Tourism Association",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Ichinose Family",
+        "url": "https://ichinosecamera.aa0.netvolante.jp/viewer/live/index.html",
+        "type": "Live camera viewer",
+        "viewerUrl": "https://www.shigakogen.gr.jp/english/live/index.html",
+        "viewerLabel": "Shiga Kogen regional camera directory",
+        "viewerSource": "Shiga Kogen Tourism Association",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Yokoteyama",
+        "url": "https://www.youtube.com/watch?v=R6GSBRJvoVQ",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
   },
   {
     "id": "madarao",
@@ -1550,7 +2068,22 @@
         "url": "https://japan-ski.com/ja/regions/nagano"
       }
     ],
-    "knownHighlights": []
+    "knownHighlights": [],
+    "webcams": [
+      {
+        "label": "Madarao live camera centre",
+        "url": "https://www.madarao.jp/ski/live-camera",
+        "type": "Official live still image",
+        "previewUrl": "https://madarao.jp/livecam/upload/Live-18.jpg",
+        "previewKind": "still",
+        "previewRefreshSeconds": 60,
+        "previewSourceLabel": "Madarao official camera",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
   },
   {
     "id": "ryuo",
@@ -1617,7 +2150,21 @@
     ],
     "knownHighlights": [
       "Family-oriented facilities"
-    ]
+    ],
+    "webcams": [
+      {
+        "label": "Ryuoo Ski Park camera",
+        "url": "https://www.youtube.com/watch?v=prhO6TI0MIc",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
   },
   {
     "id": "takasu",
@@ -1680,7 +2227,21 @@
     ],
     "knownHighlights": [
       "Family-oriented facilities"
-    ]
+    ],
+    "webcams": [
+      {
+        "label": "Takasu Snow Park camera",
+        "url": "https://www.youtube.com/watch?v=Vf2IRm5JEWg",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
   },
   {
     "id": "dynaland",
@@ -1744,7 +2305,30 @@
     "knownHighlights": [
       "Night skiing",
       "Family-oriented facilities"
-    ]
+    ],
+    "webcams": [
+      {
+        "label": "Camera 1",
+        "url": "https://www.youtube.com/watch?v=QWE3L8TqpqA",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Camera 2",
+        "url": "https://www.youtube.com/watch?v=zu7fZKpTtt4",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
   },
   {
     "id": "winghills",
@@ -1803,7 +2387,10 @@
     ],
     "knownHighlights": [
       "Family-oriented facilities"
-    ]
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found"
   },
   {
     "id": "hirugano",
@@ -1865,7 +2452,21 @@
     ],
     "knownHighlights": [
       "Family-oriented facilities"
-    ]
+    ],
+    "webcams": [
+      {
+        "label": "Hirugano Kogen camera",
+        "url": "https://www.youtube.com/watch?v=Y6AqfcrTgfc",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
   },
   {
     "id": "marunuma",
@@ -1924,7 +2525,48 @@
     ],
     "knownHighlights": [],
     "trailMapUrl": "https://www.marunuma.jp/winter/map/map.php",
-    "trailMapLabel": "Official resort course map"
+    "trailMapLabel": "Official resort course map",
+    "webcams": [
+      {
+        "label": "1500m camera",
+        "url": "https://www.youtube.com/watch?v=cqvEOhOzN2o",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Top camera",
+        "url": "https://www.youtube.com/watch?v=0Q2YZBnp7vk",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Base camera",
+        "url": "https://www.youtube.com/watch?v=3hgMep15-6M",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Car park camera",
+        "url": "https://www.youtube.com/watch?v=yTnd1YASHNw",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
   },
   {
     "id": "kawaba",
@@ -1978,7 +2620,21 @@
         "url": "https://tabikko.com/snow/gunma.html"
       }
     ],
-    "knownHighlights": []
+    "knownHighlights": [],
+    "webcams": [
+      {
+        "label": "Kawaba Ski Resort camera",
+        "url": "https://www.youtube.com/watch?v=Nzu1LLOOo7I",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
   },
   {
     "id": "tanigawadake",
@@ -2027,7 +2683,10 @@
         "url": "https://japan-ski.com/ja/regions/gunma"
       }
     ],
-    "knownHighlights": []
+    "knownHighlights": [],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found"
   },
   {
     "id": "fujiten",
@@ -2080,7 +2739,10 @@
     ],
     "knownHighlights": [
       "Family-oriented facilities"
-    ]
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found"
   },
   {
     "id": "kamui-misaka",
@@ -2132,7 +2794,10 @@
     ],
     "knownHighlights": [
       "Family-oriented facilities"
-    ]
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found"
   },
   {
     "id": "hunter-mountain",
@@ -2196,7 +2861,30 @@
     ],
     "knownHighlights": [
       "Family-oriented facilities"
-    ]
+    ],
+    "webcams": [
+      {
+        "label": "Hunter Mountain camera 1",
+        "url": "https://www.youtube.com/watch?v=P3pUDINyISk",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Hunter Mountain camera 2",
+        "url": "https://www.youtube.com/watch?v=IKh47o_FlwU",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
   },
   {
     "id": "mt-jeans",
@@ -2247,6 +2935,9 @@
     ],
     "knownHighlights": [
       "Family-oriented facilities"
-    ]
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found"
   }
 ]

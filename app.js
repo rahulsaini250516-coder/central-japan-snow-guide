@@ -411,6 +411,27 @@ function drawAnimatedTrailMap(id){
  state.liftAnimationTimer=setInterval(()=>{if(state.liftAnimationPaused)return;state.liftAnimationMarkers.forEach(marker=>{const route=marker._route;marker._progress=(marker._progress+.0035)%1;const scaled=marker._progress*(route.length-1),idx=Math.floor(scaled),f=scaled-idx,a=route[idx],b=route[Math.min(idx+1,route.length-1)];marker.setLatLng([a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]);});},45);
 }
 
+function renderDataAudit(){
+  const summary=$("#dataAuditSummary"),grid=$("#dataAuditGrid");if(!summary||!grid)return;
+  const total=state.resorts.length;
+  const withOfficial=state.resorts.filter(r=>/^https?:\/\//i.test(r.official||"")).length;
+  const withStats=state.resorts.filter(r=>r.mountainStats&&Object.values(r.mountainStats).some(v=>typeof v==="number"&&v>0)).length;
+  const fullyVerified=state.resorts.filter(r=>String(r.statsStatus||"").toLowerCase()==="verified").length;
+  const reviewed=state.resorts.filter(r=>r.dataReviewed).length;
+  const quality=state.resorts.filter(r=>r.dataQuality==="complete").length;
+  summary.innerHTML=[[total,"RESORT PROFILES"],[withOfficial,"OFFICIAL LINKS"],[withStats,"PROFILES WITH STATS"],[fullyVerified,"FULLY VERIFIED STAT SETS"],[reviewed,"WITH REVIEW DATE"]].map(([n,l])=>`<article class="data-audit-metric"><b>${n}</b><span>${l}</span></article>`).join("");
+  const sorted=[...state.resorts].sort((a,b)=>{
+    const score=r=>(r.official?1:0)+(r.mountainStats?1:0)+(r.statsStatus==="verified"?2:0)+(r.dataReviewed?1:0)+(r.profileSources?.length?1:0);
+    return score(a)-score(b)||a.name.localeCompare(b.name);
+  });
+  grid.innerHTML=sorted.map(r=>{
+    const stats=r.mountainStats||{},numeric=Object.entries(stats).filter(([k,v])=>k!=="source"&&k!=="sourceName"&&k!=="sourceSeason"&&typeof v==="number"&&v>0).length;
+    const stateLabel=r.statsStatus==="verified"?"Verified source set":r.statsStatus==="partially verified"?"Partially verified":"Not verified";
+    const sourceCount=(r.profileSources||[]).length;
+    return `<article class="data-audit-card"><div><span>${escapeHTML(r.prefecture)} · ${escapeHTML(r.area)}</span><b>${escapeHTML(r.name)}</b></div><div class="data-audit-tags"><span class="${r.official?"audit-good":"audit-missing"}">${r.official?"Official link present":"Official link missing"}</span><span class="${numeric?"audit-good":"audit-missing"}">${numeric} numeric stats</span><span class="${r.dataReviewed?"audit-good":"audit-missing"}">${r.dataReviewed?`Reviewed ${escapeHTML(r.dataReviewed)}`:"No review date"}</span></div><p>${escapeHTML(stateLabel)} · ${sourceCount} listed sources. ${escapeHTML(r.dataQuality||"quality not classified")} data record.</p><a href="${escapeHTML(r.official||"#")}" target="_blank" rel="noopener">${r.official?"Open official source ↗":"Official source unavailable"}</a></article>`;
+  }).join("");
+}
+
 function renderLiftStatus(){
   const grid=$("#liftStatusGrid"), search=$("#statusSearch"), prefecture=$("#statusPrefecture");
   if(!grid||!search||!prefecture)return;
@@ -514,7 +535,7 @@ async function loadWeather(force=false){
   const params=new URLSearchParams({
     latitude:r.lat,longitude:r.lng,timezone:"Asia/Tokyo",forecast_days:"7",
     current:"temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,snowfall,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m",
-    hourly:"snow_depth,snowfall,temperature_2m,precipitation_probability,wind_speed_10m,wind_gusts_10m,weather_code",
+    hourly:"snow_depth,snowfall,temperature_2m,precipitation_probability,wind_speed_10m,wind_gusts_10m,weather_code,freezing_level_height",
     daily:"weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max"
   });
   try{
@@ -549,8 +570,8 @@ function renderWeather(r,d){
   const hours=times.slice(currentIndex,currentIndex+24);
   const peak=Math.max(1,...snowSeries.slice(currentIndex,currentIndex+24).map(v=>Number(v)||0));
   $("#hourlyWeatherGrid").innerHTML=hours.map((time,j)=>{
-    const i=currentIndex+j,snow=Number(snowSeries[i]||0),temp=hourly.temperature_2m?.[i],wind=hourly.wind_speed_10m?.[i],gust=hourly.wind_gusts_10m?.[i],pop=hourly.precipitation_probability?.[i],wcode=hourly.weather_code?.[i]??-1;
-    return `<div class="hourly-weather-item"><span class="hourly-time">${new Date(time).toLocaleTimeString("en-US",{timeZone:"Asia/Tokyo",hour:"numeric",hour12:false})}:00</span><span class="hourly-icon">${weatherIcon(wcode)}</span><b>${temp??"—"}°</b><div class="hourly-snow-bar"><i style="height:${Math.max(snow>0?5:0,(snow/peak)*100)}%"></i></div><span class="hourly-snow">${snow.toFixed(1)} cm</span><span class="hourly-detail">Wind ${wind??"—"} · gust ${gust??"—"}</span><span class="hourly-detail">Precip. ${pop??"—"}%</span></div>`;
+    const i=currentIndex+j,snow=Number(snowSeries[i]||0),temp=hourly.temperature_2m?.[i],wind=hourly.wind_speed_10m?.[i],gust=hourly.wind_gusts_10m?.[i],pop=hourly.precipitation_probability?.[i],freeze=hourly.freezing_level_height?.[i],wcode=hourly.weather_code?.[i]??-1;
+    return `<div class="hourly-weather-item"><span class="hourly-time">${new Date(time).toLocaleTimeString("en-US",{timeZone:"Asia/Tokyo",hour:"numeric",hour12:false})}:00</span><span class="hourly-icon">${weatherIcon(wcode)}</span><b>${temp??"—"}°</b><div class="hourly-snow-bar"><i style="height:${Math.max(snow>0?5:0,(snow/peak)*100)}%"></i></div><span class="hourly-snow">${snow.toFixed(1)} cm</span><span class="hourly-detail">Wind ${wind??"—"} · gust ${gust??"—"}</span><span class="hourly-detail">Precip. ${pop??"—"}%</span><span class="hourly-detail">Freezing level ${freeze==null?"—":Math.round(freeze).toLocaleString()+" m"}</span></div>`;
   }).join("")||'<p class="hourly-empty">Hourly forecast is not available for this location.</p>';
   const dates=daily.time||[];
   $("#forecastGrid").innerHTML=dates.map((day,i)=>{
@@ -601,10 +622,77 @@ function renderRecommendations(){
   root.querySelectorAll("[data-rec-open]").forEach(b=>b.addEventListener("click",()=>{const r=state.resorts.find(x=>x.id===b.dataset.recOpen);if(r)openModal(r)}));
 }
 
-function renderWebcams(){
-  $("#webcamGrid").innerHTML=state.resorts.map(r=>`<article class="webcam-card"><div class="webcam-art photo-frame" data-photo-mode="webcam">${photoMarkup(r,"webcam")}<span class="photo-type-label">RESORT PHOTO · NOT A LIVE CAMERA</span></div><div class="webcam-card-body"><span>${escapeHTML(r.prefecture.toUpperCase())} · ${escapeHTML(r.area)}</span><h3>${escapeHTML(r.name)}</h3><p>Browse resort photography. Open the operator's website for live webcams, lift notices and mountain updates.</p><a href="${escapeHTML(r.webcamUrl||r.official)}" target="_blank" rel="noopener">Official resort site ↗</a></div></article>`).join("");
+function webcamCacheUrl(url, bucket){
+  if(!url)return '';
+  const join=url.includes('?')?'&':'?';
+  return `${url}${join}cjsnow=${bucket}`;
 }
-
+function webcamVideoId(url){
+  try{const u=new URL(url);if(u.hostname.includes('youtube.com'))return u.searchParams.get('v');if(u.hostname==='youtu.be')return u.pathname.slice(1)}catch(e){}
+  return null;
+}
+function webcamPreviewMarkup(c,idx){
+  const videoId=webcamVideoId(c.url);
+  const refresh=Math.max(30,Number(c.previewRefreshSeconds)||(videoId?120:60));
+  let previewUrl=c.previewUrl|| (videoId?`https://i.ytimg.com/vi/${videoId}/hqdefault_live.jpg`:null);
+  if(!previewUrl){
+    return `<div class="webcam-preview webcam-preview-empty"><div class="webcam-preview-empty-icon">◉</div><div><strong>Preview hosted by camera provider</strong><span>This source does not expose a reusable still image. Use the original or alternative viewer.</span></div><span class="webcam-preview-tag">EXTERNAL VIEWER</span></div>`;
+  }
+  const bucket=Math.floor(Date.now()/(refresh*1000));
+  const kind=videoId?'youtube':'still';
+  const kicker=videoId?'YOUTUBE CAMERA FRAME':'LIVE CAMERA STILL';
+  const play=videoId?`<button type="button" class="webcam-play-btn" data-webcam-play="${idx}" data-video-id="${escapeHTML(videoId)}">▶ Play live feed</button>`:'';
+  return `<div class="webcam-preview webcam-preview-${kind}" data-preview-kind="${kind}"><img class="webcam-preview-image" src="${escapeHTML(webcamCacheUrl(previewUrl,bucket))}" data-preview-src="${escapeHTML(previewUrl)}" data-preview-refresh="${refresh}" loading="lazy" decoding="async" alt="${escapeHTML(c.label)} live camera preview"/><span class="webcam-preview-tag">${kicker}</span><span class="webcam-preview-unavailable" hidden>Preview is unavailable right now</span>${play}</div>`;
+}
+function startWebcamPreviewRefresh(){
+  if(window.__cjsnowWebcamRefresh)return;
+  window.__cjsnowWebcamRefresh=setInterval(()=>{
+    if(document.hidden)return;
+    document.querySelectorAll('#webcamGrid img[data-preview-src]').forEach(img=>{
+      const seconds=Math.max(30,Number(img.dataset.previewRefresh)||60);
+      const bucket=Math.floor(Date.now()/(seconds*1000));
+      img.src=webcamCacheUrl(img.dataset.previewSrc,bucket);
+    });
+  },30000);
+}
+function renderWebcams(){
+  const grid=$("#webcamGrid"),search=$("#webcamSearch"),pref=$("#webcamPrefecture");if(!grid)return;
+  if(pref){const existing=new Set([...pref.options].map(o=>o.value));[...new Set(state.resorts.map(r=>r.prefecture))].sort().forEach(name=>{if(!existing.has(name)){const o=document.createElement("option");o.value=name;o.textContent=name;pref.append(o)}})}
+  const q=(search?.value||"").trim().toLowerCase(),p=pref?.value||"";
+  const resorts=state.resorts.filter(r=>(!p||r.prefecture===p)&&(!q||`${r.name} ${r.area} ${r.prefecture}`.toLowerCase().includes(q))).sort((a,b)=>a.prefecture.localeCompare(b.prefecture)||a.name.localeCompare(b.name));
+  const rows=resorts.flatMap(r=>(r.webcams||[]).map(c=>({r,c}))).filter(x=>x.c&&x.c.url);
+  const resortCount=new Set(rows.map(x=>x.r.id)).size;
+  const previewCount=rows.filter(({c})=>c.previewUrl||webcamVideoId(c.url)).length;
+  const count=$("#webcamCount");if(count)count.textContent=`${rows.length} camera links · ${resortCount} resorts · ${previewCount} preview images`;
+  const cards=rows.map(({r,c},idx)=>{
+    const preview=webcamPreviewMarkup(c,idx);
+    const viewer=c.viewerUrl?`<a class="webcam-alternative-link" href="${escapeHTML(c.viewerUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(c.viewerLabel||'Alternative camera viewer')} ↗</a>`:'';
+    const description=(c.previewUrl||webcamVideoId(c.url))
+      ? `${escapeHTML(c.previewSourceLabel||(webcamVideoId(c.url)?'YouTube live camera thumbnail':'Original camera still'))} · Preview refreshes automatically; feed availability may change.`
+      : `The operator hosts this camera on its own viewer. This guide links to the original source rather than copying a restricted feed.`;
+    return `<article class="webcam-card webcam-live-card">${preview}<div class="webcam-card-body"><span>${escapeHTML(r.prefecture.toUpperCase())} · ${escapeHTML(r.area)}</span><h3>${escapeHTML(r.name)}</h3><p class="webcam-camera-label">${escapeHTML(c.label)}</p><p>${description}</p><div class="webcam-card-actions"><a class="webcam-open-link" href="${escapeHTML(c.url)}" target="_blank" rel="noopener noreferrer">Open original camera ↗</a>${viewer}</div></div></article>`;
+  }).join("");
+  const unmatched=resorts.filter(r=>!(r.webcams||[]).some(c=>c&&c.url)).map(r=>`<article class="webcam-card webcam-unlisted-card"><div class="webcam-preview webcam-preview-empty"><div class="webcam-preview-empty-icon">⌖</div><div><strong>No camera link found</strong><span>No matching camera source has been confirmed for this resort yet.</span></div></div><div class="webcam-card-body"><span>${escapeHTML(r.prefecture.toUpperCase())} · ${escapeHTML(r.area)}</span><h3>${escapeHTML(r.name)}</h3><p>No confirmed camera link is currently listed for this resort.</p><a class="webcam-open-link" href="${escapeHTML(r.official||'#')}" target="_blank" rel="noopener noreferrer">Check official resort site ↗</a></div></article>`).join("");
+  grid.innerHTML=cards+unmatched||'<p class="lift-status-empty">No resorts match this search.</p>';
+  grid.querySelectorAll('.webcam-preview-image').forEach(img=>img.addEventListener('error',()=>{
+    img.hidden=true;
+    const wrap=img.closest('.webcam-preview');
+    if(wrap){wrap.classList.add('webcam-preview-failed');const note=wrap.querySelector('.webcam-preview-unavailable');if(note)note.hidden=false;}
+  },{once:true}));
+  grid.querySelectorAll('[data-webcam-play]').forEach(button=>button.addEventListener('click',()=>{
+    const id=button.dataset.videoId,wrap=button.closest('.webcam-preview');if(!id||!wrap)return;
+    const frame=document.createElement('iframe');
+    frame.className='webcam-video-frame';
+    frame.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&controls=1&rel=0`;
+    frame.title='Live ski resort camera';
+    frame.loading='lazy';
+    frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    frame.allowFullscreen=true;
+    frame.referrerPolicy='strict-origin-when-cross-origin';
+    wrap.replaceChildren(frame);
+  }));
+  startWebcamPreviewRefresh();
+}
 
 function loadFavourites(){
   try{const stored=JSON.parse(localStorage.getItem("cjsnow-favourites")||"[]");state.favourites=new Set(Array.isArray(stored)?stored:[])}
@@ -644,6 +732,20 @@ function initTripPlanner(){
   document.querySelectorAll("[data-nearby]").forEach(b=>b.addEventListener("click",()=>openNearby(b.dataset.nearby)));
   $("#copyTripPlan").addEventListener("click",copyTripPlan);
 }
+function renderSmartTripMatches(){
+  const root=$("#smartTripResults");if(!root)return;
+  const level=$("#tripSkill")?.value||"any",style=$("#tripStyle")?.value||"any",date=$("#tripDate")?.value||"";
+  const ranked=state.resorts.map(r=>{
+    const match=recommendationScore(r,level,style,"any");
+    const statCount=Object.entries(r.mountainStats||{}).filter(([k,v])=>k!=="source"&&k!=="sourceName"&&k!=="sourceSeason"&&typeof v==="number"&&v>0).length;
+    const confidence=(r.official?1:0)+(r.dataReviewed?1:0)+(statCount?1:0)+(r.profileSources?.length?1:0);
+    return {r,score:match.score,confidence,reasons:match.reasons};
+  }).filter(x=>x.score>=0).sort((a,b)=>b.score-a.score||b.confidence-a.confidence||a.r.name.localeCompare(b.r.name)).slice(0,5);
+  const when=date?new Date(date+"T12:00:00").toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric"}):"your selected date";
+  root.innerHTML=`<div class="smart-trip-heading">Directory matches for ${escapeHTML(when)} <small>Ranked by recorded riding preferences and profile information — not a live snow or opening-status guarantee.</small></div>`+ranked.map(({r,score,confidence,reasons})=>`<article class="smart-trip-card"><div><b>${escapeHTML(r.name)}</b><span>${escapeHTML(r.area)} · ${escapeHTML(r.prefecture)}</span><small>${reasons.length?reasons.map(escapeHTML).join(" · "):"General match"}</small></div><div><span>${score} preference points</span><small>${confidence}/4 profile signals</small><button type="button" data-smart-select="${escapeHTML(r.id)}">Use this resort</button></div></article>`).join("");
+  root.querySelectorAll("[data-smart-select]").forEach(b=>b.addEventListener("click",()=>{const sel=$("#tripResort");if(sel){sel.value=b.dataset.smartSelect;state.tripResortId=sel.value;$("#plannerFeedback").textContent="Destination updated. Check the selected resort's official operating report and forecast before travel.";sel.scrollIntoView({behavior:"smooth",block:"center"})}}));
+}
+
 function selectedTripResort(){return state.resorts.find(r=>r.id===state.tripResortId)}
 function openRoute(originOverride=null){
   const r=selectedTripResort();if(!r)return;
@@ -709,6 +811,8 @@ function setupModalTripActions(r){
 
 function wireEvents(){
   $("#statusSearch")?.addEventListener("input",renderLiftStatus);$("#statusPrefecture")?.addEventListener("change",renderLiftStatus);
+  $("#webcamSearch")?.addEventListener("input",renderWebcams);$("#webcamPrefecture")?.addEventListener("change",renderWebcams);
+  $("#smartTripMatch")?.addEventListener("click",renderSmartTripMatches);
   $("#trailSearch")?.addEventListener("input",renderTrailLibrary);$("#trailPrefecture")?.addEventListener("change",renderTrailLibrary);
   $("#searchInput").addEventListener("input",applyFilters);$("#prefectureFilter").addEventListener("change",applyFilters);$("#levelFilter").addEventListener("change",applyFilters);$("#searchButton").addEventListener("click",()=>{applyFilters();$("#resorts").scrollIntoView({behavior:"smooth"})});
   $("#quickFilters").addEventListener("click",e=>{const b=e.target.closest("[data-quick]");if(!b)return;state.quick=b.dataset.quick;document.querySelectorAll("[data-quick]").forEach(x=>x.classList.toggle("active",x===b));applyFilters()});
@@ -826,7 +930,7 @@ async function init(){
   try{const response=await fetch("data/resorts.json");if(!response.ok)throw new Error("Could not load resort data");state.resorts=await response.json()}
   catch(err){$("#resortGrid").innerHTML="<p>Resort data could not be loaded. Please run this site from a local web server or publish it to a static host.</p>";return}
   $("#resortMapClose")?.addEventListener("click",closeResortMapModal);$("#resortMapModal")?.addEventListener("click",e=>{if(e.target.id==="resortMapModal")closeResortMapModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeResortMapModal()});
-  populatePrefectures();loadFavourites();restorePhotoCache();state.filtered=[...state.resorts];renderCards();renderLiftStatus();renderTrailLibrary();initMap();initActivityMap();initAnimatedTrailMap();wireEvents();initWeatherPicker();renderCompare();renderWebcams();initTripPlanner();renderFavourites();setupTripChecklist();setupShortlistTransfer();loadAllResortPhotos();
+  populatePrefectures();loadFavourites();restorePhotoCache();state.filtered=[...state.resorts];renderCards();renderDataAudit();renderLiftStatus();renderTrailLibrary();initMap();initActivityMap();initAnimatedTrailMap();wireEvents();initWeatherPicker();renderCompare();renderWebcams();initTripPlanner();renderFavourites();setupTripChecklist();setupShortlistTransfer();loadAllResortPhotos();
 }
 document.addEventListener("DOMContentLoaded",init);
 

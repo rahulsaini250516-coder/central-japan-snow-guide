@@ -262,3 +262,58 @@ Each resort card now derives its own cable angle, height, span, animation direct
 - Reduced rain streak opacity, thickness and visual prominence.
 - Added separate small, medium and larger snow particles with layered fall speeds.
 - Kept the seven-day forecast layout, weather data, resort artwork and existing interactions unchanged.
+
+
+## Phase 17.5–18.0 — Integrated mountain intelligence release
+
+This release preserves the existing Phase 17.4.1 visual system, resort illustrations, weather motion, 37-resort directory, maps, saved resorts and offline shell. It adds the following roadmap work in one integrated package:
+
+- **17.5 — Data confidence dashboard:** per-resort official-link, statistics, review-date and source-count signals. It exposes the directory's current evidence coverage; it does not certify the underlying figures.
+- **17.6 — Lift and slope status hub:** searchable resort-by-resort operator links and national status-source shortcuts. No open/closed status is fabricated; direct live integrations require operator feeds and permission.
+- **17.7 — Advanced mountain weather:** retains current/hourly/7-day Open-Meteo forecasts and adds hourly freezing-level height where the model provides it. Snow depth and snowfall remain model estimates, not resort measurements.
+- **17.8 — Trail-map library:** searchable 37-resort profiles, official-map links where supplied, and the existing five illustrative pilot maps. Pilot route lines remain explicitly schematic and are not for navigation.
+- **17.9 — Webcam centre:** searchable and prefecture-filterable resort camera directory. Photos are labelled as photos, never as live streams; camera availability is checked at the operator page.
+- **18.0 — Smart snow-trip planner:** date, riding-level and trip-style matching to directory profiles, with profile-confidence signals, destination selection, Google Maps route modes, nearby stays and trip-detail export. Matching is not a live snow-condition guarantee.
+
+### Release limitations and data integrity
+
+This is a static front-end site. It does not have a backend capable of polling and validating every resort's lift system, webcam stream, measured snow stake or road closure feed. Where official feeds are unavailable or cannot be used reliably, the interface links to the operator or established source instead of presenting guessed values. The weather API is modelled for the resort's mapped coordinates and can differ from summit and slope conditions.
+
+## Version
+
+**Phase 18.0 — Integrated roadmap release (built from Phase 17.4.1).**
+
+
+## Phase 18.0.2 — Webcam navigation and directory correction
+
+- Added a visible Webcams item to the main navigation, routing to `?page=webcams`.
+- Replaced resort-photo-as-webcam presentation with explicit external camera-link cards.
+- Added searchable and prefecture-filterable camera listings across the existing nine-prefecture resort directory.
+- Camera destinations are attributed to the SnowJapan webcam directory (directory check date shown there: 12 December 2026).
+- Camera links open the original operator or YouTube page in a new tab. This site does not host streams or guarantee continuous availability.
+- Resorts without a matching SnowJapan camera listing are clearly marked and link to their official resort website instead.
+
+
+## Phase 18.0.2 — Webcam navigation and directory correction
+
+- Added a visible Webcams item to the main navigation, routing to `?page=webcams`.
+- Replaced resort-photo-as-webcam presentation with explicit external camera-link cards.
+- Added searchable and prefecture-filterable camera listings across the existing nine-prefecture resort directory.
+- Camera destinations are attributed to the SnowJapan webcam directory (directory check date shown there: 12 December 2026).
+- Camera links open the original operator or YouTube page in a new tab. This site does not host streams or guarantee continuous availability.
+- Resorts without a matching SnowJapan camera listing are clearly marked and link to their official resort website instead.
+
+
+## Phase 18.0.3 — Live webcam preview integration
+- Replaced generic webcam banners with current YouTube live thumbnails and direct still-image previews published by camera operators.
+- YouTube previews can be opened inline by the visitor after a click using the YouTube privacy-enhanced embed host.
+- Still-image feeds refresh periodically with cache-busting query parameters; refresh interval is defined per camera when known.
+- Added individual GALA Yuzawa, Ishiuchi Maruyama, Naeba, Kagura and Myoko Suginohara camera records from published camera directories and operator pages.
+- Added alternative SNOLIO or Shiga Kogen camera-viewer links for selected page-only feeds; no third-party viewer is copied or embedded.
+- Sources remain external. The site does not download, store or redistribute webcam footage. If a camera provider blocks image preview, the page presents a provider-viewer message and source links rather than substituting an ordinary resort photo.
+- Updated service-worker cache key. The rest of the Phase 18.0.2 site and the 37-resort database are retained.
+
+### Webcam preview notes
+- YouTube preview thumbnails are requested from `i.ytimg.com` using the live-thumbnail endpoint. If a stream does not publish a live thumbnail, the image is hidden and visitors can open the provider link.
+- Still images are hotlinked from operator-published or operator-page-exposed camera image endpoints and are refreshed in the browser. These image URLs may change or block third-party display.
+- Live camera images and video belong to their respective operators and platforms. Attribution is shown in the interface; confirm each provider's current embed terms before any commercial redistribution.
