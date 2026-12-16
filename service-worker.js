@@ -1,5 +1,5 @@
 /* Central Japan Snow Guide — Phase 19.4 offline image and slideshow cache */
-const CACHE_NAME = "central-japan-snow-guide-phase19.4-resort-image-library";
+const CACHE_NAME = "central-japan-snow-guide-phase20-live-winter-conditions";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -17,6 +17,7 @@ const APP_SHELL = [
   "./home-slideshow/slide-chairlift.webp",
   "./home-slideshow/slide-resort.webp",
   "./phase19.js",
+  "./phase20.js",
   "./assets/resort-mini/dynaland.webp",
   "./assets/resort-mini/fujiten.webp",
   "./assets/resort-mini/fukui-washigatake.webp",
