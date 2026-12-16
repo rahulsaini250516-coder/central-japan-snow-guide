@@ -736,7 +736,13 @@
     ],
     "webcamDirectorySource": null,
     "webcamLinkStatus": "no-matched-listing-found",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "trailMapUrl": "https://app.lottehotel.com/arai-resort/en/snow/slopes-map",
+    "trailMapLabel": "Official Lotte Arai slope map · 2026–27",
+    "trailMapSource": "Official resort website",
+    "trailMapReviewDate": "2026-12-16",
+    "conditionPageUrl": "https://app.lottehotel.com/arai-resort/en/snow/slopes-guide",
+    "conditionPageNote": "Operator live mountain guide, lift/course status and camera information"
   },
   {
     "id": "naeba",
@@ -1160,7 +1166,11 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "trailMapUrl": "https://ishiuchi.or.jp/en/winter/ski/lift-course/",
+    "trailMapLabel": "Official Ishiuchi Maruyama trail map and course guide",
+    "trailMapSource": "Official resort website",
+    "trailMapReviewDate": "2026-12-16"
   },
   {
     "id": "myoko-akakura",
@@ -1473,7 +1483,11 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "trailMapUrl": "https://www.happo-one.jp/en/info/pamphlet/",
+    "trailMapLabel": "Official Hakuba Happo-One 2026–27 trail-map brochure",
+    "trailMapSource": "Official resort website",
+    "trailMapReviewDate": "2026-12-16"
   },
   {
     "id": "hakuba-goryu",
@@ -1579,7 +1593,9 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "conditionPageUrl": "https://www.hakubagoryu.jp/en/ski-en/",
+    "conditionPageNote": "Operator mountain information"
   },
   {
     "id": "hakuba-47",
@@ -1658,7 +1674,9 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "conditionPageUrl": "https://hakuba47.co.jp/en/",
+    "conditionPageNote": "Operator mountain information"
   },
   {
     "id": "tsugaike",
@@ -1748,7 +1766,11 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "trailMapUrl": "https://www.tsugaike.gr.jp/snow/gelande",
+    "trailMapLabel": "Official Tsugaike gelande map and course guide",
+    "trailMapSource": "Official resort website",
+    "trailMapReviewDate": "2026-12-16"
   },
   {
     "id": "iwatake",
@@ -2164,7 +2186,11 @@
     ],
     "webcamDirectorySource": null,
     "webcamLinkStatus": "no-matched-listing-found",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "trailMapUrl": "https://www.ryuoo.com/winter/gelande/",
+    "trailMapLabel": "Official Ryuoo gelande and course information",
+    "trailMapSource": "Official resort website",
+    "trailMapReviewDate": "2026-12-16"
   },
   {
     "id": "takasu",
@@ -2328,7 +2354,13 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "trailMapUrl": "https://www.dynaland.co.jp/condition/",
+    "trailMapLabel": "Official Dynaland daily slope information and course status",
+    "trailMapSource": "Official resort website",
+    "trailMapReviewDate": "2026-12-16",
+    "conditionPageUrl": "https://www.dynaland.co.jp/condition/",
+    "conditionPageNote": "Operator page includes lift, course, park and road updates"
   },
   {
     "id": "winghills",
@@ -2390,7 +2422,13 @@
     ],
     "webcams": [],
     "webcamDirectorySource": null,
-    "webcamLinkStatus": "no-matched-listing-found"
+    "webcamLinkStatus": "no-matched-listing-found",
+    "trailMapUrl": "https://winghills.net/snow/coursemap/",
+    "trailMapLabel": "Official Winghills course map",
+    "trailMapSource": "Official resort website",
+    "trailMapReviewDate": "2026-12-16",
+    "conditionPageUrl": "https://winghills.net/snow/coursemap/",
+    "conditionPageNote": "Operator page includes lift operation and snow information"
   },
   {
     "id": "hirugano",
@@ -2634,7 +2672,13 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "trailMapUrl": "https://www.kawaba.co.jp/gelande/course/",
+    "trailMapLabel": "Official Kawaba course guide",
+    "trailMapSource": "Official resort website",
+    "trailMapReviewDate": "2026-12-16",
+    "conditionPageUrl": "https://www.kawaba.co.jp/gelande/",
+    "conditionPageNote": "Operator page includes lift and course operating indicators"
   },
   {
     "id": "tanigawadake",
