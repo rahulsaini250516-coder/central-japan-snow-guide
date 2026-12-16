@@ -787,3 +787,24 @@ button,input,select,textarea{accent-color:#315f70}button:disabled{opacity:.55;cu
 @media(max-width:700px){.main-nav{max-height:calc(100vh - 70px);overflow-y:auto;overscroll-behavior:contain}.main-nav .nav-more{width:100%}.nav-more>summary{padding:8px 0}.nav-more-menu{position:static;max-height:none;box-shadow:none;border:0;border-left:2px solid #dfe8eb;margin:5px 0 0 8px;padding:2px 0 2px 8px;grid-template-columns:1fr 1fr}.nav-more-menu a{white-space:normal;padding:9px 8px;font-size:10px!important}.main-nav .nav-cta{margin-top:6px}}
 @media(max-width:520px){.section-heading.compact h2{font-size:clamp(34px,10vw,43px)}.phase19-trust-note{padding:12px;font-size:10px}.snow-region-card{padding:11px}.snow-region-card b{font-size:19px}.mountain-notes-heading{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Phase 19.1 — homepage feature discovery */
+.home-tools{background:#f6f8f9;padding-top:76px;padding-bottom:82px}
+.home-tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.home-tool-card{min-height:218px;background:#fff;border:1px solid #dce5e9;padding:23px;display:flex;flex-direction:column;align-items:flex-start;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;position:relative;overflow:hidden}
+.home-tool-card:hover{transform:translateY(-3px);border-color:#9eb5c0;box-shadow:0 12px 28px #0b1d2b0d}
+.home-tool-card:focus-visible{outline:3px solid #e66d3e;outline-offset:3px}
+.home-tool-icon{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#eaf2f5;color:#16384b;font-size:19px;margin-bottom:17px}
+.home-tool-kicker{font-size:8px;letter-spacing:1.5px;font-weight:800;color:#758792;margin-bottom:7px}
+.home-tool-card strong{font:750 19px var(--display);letter-spacing:-.5px;color:#0b1d2b;margin-bottom:7px}
+.home-tool-card>span:not(.home-tool-icon):not(.home-tool-kicker){font-size:11px;line-height:1.65;color:#687986;max-width:310px}
+.home-tool-card>b{font-size:10px;color:#16384b;margin-top:auto;padding-top:16px}
+.home-tool-featured,.home-tool-budget{background:#0b1d2b;border-color:#0b1d2b;color:#fff}
+.home-tool-featured .home-tool-icon,.home-tool-budget .home-tool-icon{background:#244557;color:#fff}
+.home-tool-featured .home-tool-kicker,.home-tool-budget .home-tool-kicker{color:#a9c6d3}
+.home-tool-featured strong,.home-tool-budget strong{color:#fff}
+.home-tool-featured>span:not(.home-tool-icon):not(.home-tool-kicker),.home-tool-budget>span:not(.home-tool-icon):not(.home-tool-kicker){color:#c6d5dc}
+.home-tool-featured>b,.home-tool-budget>b{color:#fff}
+@media(max-width:900px){.home-tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.home-tools{padding:54px 20px}.home-tools-grid{grid-template-columns:1fr;gap:10px}.home-tool-card{min-height:180px;padding:19px}.home-tool-icon{margin-bottom:12px}}

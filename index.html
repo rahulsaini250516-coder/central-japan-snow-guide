@@ -55,7 +55,7 @@
       <div class="hero-bottom">
         <div><strong id="heroCount">37</strong><span>DESTINATIONS TO EXPLORE</span></div>
         <div><strong>09</strong><span>PREFECTURES</span></div>
-        <div><strong>01</strong><span>WINTER ADVENTURE</span></div>
+        <div><strong>09</strong><span>TRIP & MOUNTAIN TOOLS</span></div>
       </div>
     </section>
 
@@ -69,7 +69,23 @@
       </div>
     </section>
 
-
+    <section class="home-tools section" id="home-tools" aria-labelledby="homeToolsTitle">
+      <div class="section-heading compact">
+        <div><div class="eyebrow dark"><span></span> PLAN WITH CONFIDENCE</div><h2 id="homeToolsTitle">Everything for your <em>snow day.</em></h2></div>
+        <p class="heading-aside">Explore mountain conditions, cameras, maps and trip tools without hunting through menus.</p>
+      </div>
+      <div class="home-tools-grid">
+        <a class="home-tool-card home-tool-featured" href="?page=snow-intelligence"><span class="home-tool-icon" aria-hidden="true">❄</span><span class="home-tool-kicker">SNOW & FORECASTS</span><strong>Snow outlook</strong><span>Compare recent and forecast snowfall across the region.</span><b>Explore snow intelligence ↗</b></a>
+        <a class="home-tool-card" href="?page=webcams"><span class="home-tool-icon" aria-hidden="true">◉</span><span class="home-tool-kicker">SEE THE MOUNTAIN</span><strong>Webcams</strong><span>Open resort camera previews and original feeds.</span><b>View cameras ↗</b></a>
+        <a class="home-tool-card" href="?page=trail-maps"><span class="home-tool-icon" aria-hidden="true">⌁</span><span class="home-tool-kicker">PLAN YOUR RUNS</span><strong>Trail maps</strong><span>Browse resort trail maps and mountain layouts.</span><b>Explore maps ↗</b></a>
+        <a class="home-tool-card" href="?page=lift-status"><span class="home-tool-icon" aria-hidden="true">↗</span><span class="home-tool-kicker">BEFORE YOU DRIVE</span><strong>Mountain conditions</strong><span>Find official lift, slope and snow-report sources.</span><b>Check conditions ↗</b></a>
+        <a class="home-tool-card" href="?page=compare"><span class="home-tool-icon" aria-hidden="true">⇄</span><span class="home-tool-kicker">CHOOSE YOUR RESORT</span><strong>Compare resorts</strong><span>Compare destinations, terrain and facilities.</span><b>Compare mountains ↗</b></a>
+        <a class="home-tool-card" href="?page=nearby-guide"><span class="home-tool-icon" aria-hidden="true">♨</span><span class="home-tool-kicker">AROUND THE RESORT</span><strong>Nearby guide</strong><span>Find onsen, accommodation, food and rentals.</span><b>Explore nearby ↗</b></a>
+        <a class="home-tool-card" href="?page=road-cameras"><span class="home-tool-icon" aria-hidden="true">⌖</span><span class="home-tool-kicker">WINTER ACCESS</span><strong>Road cameras</strong><span>Check regional road-camera and traffic sources.</span><b>Check roads ↗</b></a>
+        <a class="home-tool-card home-tool-budget" href="?page=trip-budget"><span class="home-tool-icon" aria-hidden="true">¥</span><span class="home-tool-kicker">PLAN YOUR SPEND</span><strong>Trip cost planner</strong><span>Estimate tickets, fuel, tolls, rentals and accommodation.</span><b>Build a trip budget ↗</b></a>
+        <a class="home-tool-card" href="?page=mountain-notes"><span class="home-tool-icon" aria-hidden="true">✎</span><span class="home-tool-kicker">YOUR PERSONAL LOG</span><strong>Mountain journal</strong><span>Keep private notes about snow, crowds and queues.</span><b>Open journal ↗</b></a>
+      </div>
+    </section>
 
     <section class="live-conditions section" id="live-conditions">
       <div class="section-heading compact">
@@ -482,7 +498,7 @@
   <script>
 (() => {
   const pages = {
-    home: { ids: ['hero','search-band','regions','about'], title: 'Central Japan Snow Guide' },
+    home: { ids: ['hero','search-band','home-tools','regions','about'], title: 'Central Japan Snow Guide' },
     activities: { ids: ['activities'], title: 'Winter Activities' },
     resorts: { ids: ['search-band','resorts'], title: 'Find Ski Resorts' },
     'snow-report': { ids: ['live-conditions','snow-report'], title: 'Snow & Weather Report' },

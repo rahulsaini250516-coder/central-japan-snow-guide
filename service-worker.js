@@ -1,5 +1,5 @@
-const CACHE_NAME = "central-japan-snow-guide-phase19.0-professional-platform";
-const APP_SHELL = ["./","./index.html","./styles.css","./app.js","./data/resorts.json","./data/road-cameras.json","./data/resort-pricing.json","./manifest.webmanifest","./assets/icon.svg","./phase19.js"];
+const CACHE_NAME = "central-japan-snow-guide-phase19.1-homepage-tools";
+const APP_SHELL = ["./","./index.html","./styles.css","./app.js","./data/resorts.json","./data/road-cameras.json","./data/resort-pricing.json","./manifest.webmanifest","./assets/icon.svg","./phase19.js","./data/resort-pricing.json","./data/road-cameras.json"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
