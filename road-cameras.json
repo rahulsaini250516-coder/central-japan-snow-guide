@@ -1,0 +1,182 @@
+[
+  {
+    "prefecture": "Toyama",
+    "area": "Hokuriku",
+    "sources": [
+      {
+        "name": "Toyama Winter Road Information Map",
+        "operator": "Toyama Prefecture",
+        "url": "https://toyama-douro.toyama.toyama.jp/index_ontimenew.html",
+        "kind": "Camera map · road surface temperature · snowfall",
+        "note": "Winter-period map with road camera, snow-depth and road-temperature layers."
+      },
+      {
+        "name": "Hokuriku Yukinavi · Toyama",
+        "operator": "MLIT Hokuriku Regional Development Bureau",
+        "url": "https://www.hrr.mlit.go.jp/hokugi/yukinavi/toyama/index.html",
+        "kind": "Road cameras and winter road updates",
+        "note": "Regional winter-road portal; access and camera availability vary by route."
+      }
+    ]
+  },
+  {
+    "prefecture": "Niigata",
+    "area": "Hokuriku / Shinetsu",
+    "sources": [
+      {
+        "name": "Niigata LIVE Camera",
+        "operator": "Niigata Prefecture IT & ITS Promotion Council",
+        "url": "https://www.live-cam.pref.niigata.jp/",
+        "kind": "Road and regional live cameras",
+        "note": "Official prefectural camera directory; select the relevant road or district."
+      },
+      {
+        "name": "Hokuriku Yukinavi · Niigata",
+        "operator": "MLIT Hokuriku Regional Development Bureau",
+        "url": "https://www.hrr.mlit.go.jp/hokugi/yukinavi/niigata/index.html",
+        "kind": "Road cameras and winter road updates",
+        "note": "Includes national-road winter information; verify the camera point before using it for route decisions."
+      }
+    ]
+  },
+  {
+    "prefecture": "Ishikawa",
+    "area": "Hokuriku",
+    "sources": [
+      {
+        "name": "Ishikawa Road Information Network",
+        "operator": "Ishikawa Prefecture",
+        "url": "https://douro.pref.ishikawa.jp/",
+        "kind": "Road camera and road status portal",
+        "note": "Official road information portal; camera coverage depends on location."
+      },
+      {
+        "name": "Hokuriku Yukinavi · Ishikawa",
+        "operator": "MLIT Hokuriku Regional Development Bureau",
+        "url": "https://www.hrr.mlit.go.jp/hokugi/yukinavi/ishikawa/index.html",
+        "kind": "Road cameras and winter road updates",
+        "note": "Regional winter-road camera and update directory."
+      }
+    ]
+  },
+  {
+    "prefecture": "Fukui",
+    "area": "Hokuriku",
+    "sources": [
+      {
+        "name": "Snow Road Information Network Fukui",
+        "operator": "Fukui Prefecture",
+        "url": "https://info.pref.fukui.jp/hozen/yuki/",
+        "kind": "Winter road cameras and snow information",
+        "note": "Prefectural snow-road portal; winter information and camera feeds may be seasonal."
+      },
+      {
+        "name": "MLIT Winter Road Information",
+        "operator": "Ministry of Land, Infrastructure, Transport and Tourism",
+        "url": "https://www.mlit.go.jp/road/fuyumichi/fuyumichi.html",
+        "kind": "Official regional road and snow links",
+        "note": "National directory linking to Fukui snow-road information and other regional road resources."
+      }
+    ]
+  },
+  {
+    "prefecture": "Nagano",
+    "area": "Shinetsu",
+    "sources": [
+      {
+        "name": "Road Information Plaza Nagano",
+        "operator": "Nagano Prefecture",
+        "url": "https://www.pref.nagano.lg.jp/michikanri/infra/doro/joho/hiroba/index.html",
+        "kind": "Road restrictions and live camera images",
+        "note": "Official road portal with live camera images and winter road restrictions; update delays are possible."
+      },
+      {
+        "name": "Nagano National Highway Road Information",
+        "operator": "MLIT Kanto Regional Development Bureau",
+        "url": "https://www.ktr.mlit.go.jp/road/shihon/road_info/",
+        "kind": "National-road information",
+        "note": "Use as a supplementary national-road information source."
+      }
+    ]
+  },
+  {
+    "prefecture": "Gifu",
+    "area": "Chubu",
+    "sources": [
+      {
+        "name": "Gifu Live Camera",
+        "operator": "Gifu Prefecture",
+        "url": "https://douro.pref.gifu.lg.jp/",
+        "kind": "Prefectural road live cameras",
+        "note": "Prefectural road-camera portal. Some pages may load camera frames separately."
+      },
+      {
+        "name": "Winter Drive Navi Chubu",
+        "operator": "MLIT Chubu Regional Development Bureau",
+        "url": "https://www.cbr.mlit.go.jp/road/fuyumichi/",
+        "kind": "Winter road and weather links",
+        "note": "Regional winter-driving information for Chubu; exact road coverage varies."
+      }
+    ]
+  },
+  {
+    "prefecture": "Gunma",
+    "area": "Kanto",
+    "sources": [
+      {
+        "name": "Gunma Road Live Camera Images",
+        "operator": "Gunma Prefecture",
+        "url": "https://www.kendobousai-gunma.jp/photo/",
+        "kind": "Regional road camera images",
+        "note": "Official road-camera image list with region selection."
+      },
+      {
+        "name": "Gunma Road Live Camera Directory",
+        "operator": "Gunma Prefecture",
+        "url": "https://www.pref.gunma.jp/page/610085.html",
+        "kind": "Road live-camera video directory",
+        "note": "Official directory of YouTube road-camera feeds."
+      }
+    ]
+  },
+  {
+    "prefecture": "Yamanashi",
+    "area": "Kanto / Koshin",
+    "sources": [
+      {
+        "name": "Kofu Road Camera & Road Map",
+        "operator": "MLIT Kanto Regional Development Bureau",
+        "url": "https://www.ktr.mlit.go.jp/koufu/michi_camera/index.htm",
+        "kind": "National-road cameras and observation map",
+        "note": "Official route map with camera points and observation stations."
+      },
+      {
+        "name": "MLIT Winter Road Information",
+        "operator": "Ministry of Land, Infrastructure, Transport and Tourism",
+        "url": "https://www.mlit.go.jp/road/fuyumichi/fuyumichi.html",
+        "kind": "Regional road and snow information links",
+        "note": "National winter-road directory including Yamanashi route information."
+      }
+    ]
+  },
+  {
+    "prefecture": "Tochigi",
+    "area": "Kanto",
+    "sources": [
+      {
+        "name": "Tochigi Road Management Information",
+        "operator": "Tochigi Prefecture",
+        "url": "https://www.kendo.pref.tochigi.lg.jp/roadinfo/",
+        "kind": "Prefectural road information and camera portal",
+        "note": "Official road-management portal; camera layers open through embedded regional views."
+      },
+      {
+        "name": "MLIT National Road Live Camera Directory",
+        "operator": "Ministry of Land, Infrastructure, Transport and Tourism",
+        "url": "https://www.mlit.go.jp/road/bosai/LIVEcamera.html",
+        "kind": "National road camera directory",
+        "note": "Includes the Utsunomiya National Highway Office and Tochigi road-management links."
+      }
+    ]
+  }
+]

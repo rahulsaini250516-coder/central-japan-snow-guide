@@ -1,0 +1,4 @@
+Central Japan Snow Guide
+Release: Phase 19.0-professional-platform
+Final cumulative release: all six user-requested priorities with snowfall intelligence, resort surroundings search, multi-day trip cost planner, private mountain journal, and responsive/accessibility polish.
+Base: Phase 18.1 Mountain Intelligence Suite

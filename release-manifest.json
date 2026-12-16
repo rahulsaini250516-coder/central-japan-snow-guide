@@ -1,0 +1,20 @@
+{
+  "product": "Central Japan Snow Guide",
+  "release": "19.0",
+  "cumulativePhases": [
+    "18.2",
+    "18.3",
+    "18.4",
+    "18.5",
+    "19.0"
+  ],
+  "base": "18.1",
+  "resorts": 37,
+  "prefectures": 9,
+  "dataBoundaries": [
+    "Snowfall is model output at mapped resort coordinates, not a resort observation.",
+    "Nearby local listings are map-provider searches, not verified business records.",
+    "Trip cost estimate includes only published known rates and user-entered estimates.",
+    "Mountain observations are private to the visitor browser, not public reports."
+  ]
+}

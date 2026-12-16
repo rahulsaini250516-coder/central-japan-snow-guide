@@ -317,3 +317,87 @@ This is a static front-end site. It does not have a backend capable of polling a
 - YouTube preview thumbnails are requested from `i.ytimg.com` using the live-thumbnail endpoint. If a stream does not publish a live thumbnail, the image is hidden and visitors can open the provider link.
 - Still images are hotlinked from operator-published or operator-page-exposed camera image endpoints and are refreshed in the browser. These image URLs may change or block third-party display.
 - Live camera images and video belong to their respective operators and platforms. Attribution is shown in the interface; confirm each provider's current embed terms before any commercial redistribution.
+
+
+## Phase 18.1 — Mountain Intelligence Suite
+
+This release expands the current Phase 18.0.3 webcam-preview base with six coordinated workstreams:
+
+1. **Trustworthy mountain conditions:** status cards distinguish operator pages that show daily information from resorts for which this guide only has a general official link. The site does not claim to monitor operator status pages or fabricate open/closed states.
+2. **Professional trail-map centre:** adds official resort map/course-guide pages where identified, marks direct official map links separately from schematic map-interface previews, and keeps route geometry disclaimers.
+3. **Date-aware snow trip planner:** matches riding level and trip style, applies a ticket-budget filter where a published price exists, and fetches a daily Open-Meteo forecast for the selected date when that date falls within the seven-day forecast window. Forecast values are model estimates, not snow-stake observations or operating-status reports.
+4. **Road cameras:** adds official portal links for all nine covered prefectures. The links open the road authority's camera/map interface; no camera image is copied or re-hosted.
+5. **Ticket and rental costs:** adds 2026–27 operator-published rates for selected resorts and clearly marks other prices as not yet captured. The calculator estimates a party total from selected one-day rates; it does not infer unknown prices or include unlisted fees.
+6. **Design, mobile and performance:** adds responsive road/cost layouts, a more compact responsive navigation, accessible control sizing on mobile, lazy map initialisation and viewport-triggered resort photo discovery.
+
+### Pricing data sources reviewed 16 December 2026
+- GALA Yuzawa lift prices: https://gala.co.jp/winter/hours-pricing/
+- GALA Yuzawa rental rates: https://gala.co.jp/winter/rental/
+- Hakuba Goryu / Hakuba47 lift prices: https://www.hakubagoryu.jp/en/ski-en/pricing/lift-tickets/ and https://hakuba47.co.jp/en/lift-tickets/
+- Hakuba Goryu rental rates: https://www.hakubagoryu.jp/en/ski-en/rental/goryu-rentals/price-list/
+- Ishiuchi Maruyama prices: https://ishiuchi.or.jp/en/price/
+- Nozawa Onsen prices: https://en.nozawaski.com/the-mountain/lift-ticket/ticket-prices/
+- Marunuma Kogen prices: https://www.marunuma.jp/winter/ticket/
+- Myoko Suginohara prices: https://www.princehotels.co.jp/ski/myoko/winter/lift/
+- Ryuoo Ski Park prices: https://ryuoo.com/winter/price_w/
+
+### Road-camera source notes
+Road camera links are official or government-maintained source portals. The national MLIT portal and winter-road directory provide regional discovery links; individual camera images, update intervals, availability and usage rules remain controlled by each authority.
+- MLIT national road cameras: https://www.mlit.go.jp/road/bosai/LIVEcamera.html
+- MLIT winter-road information: https://www.mlit.go.jp/road/fuyumichi/fuyumichi.html
+- MLIT Hokuriku road links: https://www.mlit.go.jp/road/user/oyakudachi/hkr.html
+- Nagano Road Information Plaza: https://www.pref.nagano.lg.jp/michikanri/infra/doro/joho/hiroba/index.html
+- Gunma road camera directory: https://www.kendobousai-gunma.jp/photo/
+- Yamanashi Kofu road camera map: https://www.ktr.mlit.go.jp/koufu/michi_camera/index.htm
+- Tochigi road management: https://www.kendo.pref.tochigi.lg.jp/roadinfo/
+
+### Accuracy and scope limitations
+- No live lift API is introduced in this package. “Operator update page” means the official page is linked, not that this guide polls or verifies its status.
+- Trail-map links point to operator-published map/course pages where identified. Decorative 3D miniatures and five schematic pilot maps are still not for navigation.
+- Daily Open-Meteo forecast matching is performed only for dates visible in the returned seven-day daily forecast. Beyond that window, ranking falls back to preferences and recorded profile coverage.
+- Only resort prices included in `data/resort-pricing.json` can be compared numerically. Other resort prices are explicitly marked as not verified. Rental, deposit, transport, meals, parking and accommodation costs are not included unless a specific current source field is shown.
+- Road-camera portals link externally. The guide does not mirror or redistribute camera frames.
+
+
+## Phase 18.2-snow-intelligence
+
+Snow intelligence: regional multi-resort model snowfall comparison, prefecture summaries, resort-level ranking, forecast cache, and explicit model-vs-observation labels.
+
+
+## Phase 18.3-resort-surroundings
+
+Resort surroundings guide: map searches for accommodation, onsen, restaurants, rental shops, stations, parking, convenience stores and fuel near each resort. It links to provider search results rather than inventing a local business directory.
+
+
+## Phase 18.4-multi-day-trip-planner
+
+Multi-day trip planner: selected resort and date, party composition, published ticket/rental price lookup, editable fuel/toll/parking/lodging/meal assumptions, transparent incomplete-total warnings, itinerary outline and Google Maps route hand-off. No route distances, booking rates or unavailable prices are fabricated.
+
+
+## Phase 18.5-personal-mountain-log
+
+Personal mountain observations: save the visitor's own crowd/snow/queue notes in browser-local storage and export them as JSON. This is intentionally private to the device, not a public community report feed; shared reports require a secure server, abuse controls and moderation.
+
+
+## Phase 19.0 — Central Japan Snow Guide professional platform
+
+This cumulative release includes Phases 18.2 through 19.0 on top of the Phase 18.1 Mountain Intelligence Suite.
+
+- **18.2 Snow Intelligence:** regional multi-resort snowfall outlook, sorted by 24-hour, 48-hour or seven-day model snowfall, with prefecture summaries and explicit model-data labels. Uses the Open-Meteo multi-coordinate forecast endpoint; see https://open-meteo.com/en/docs.
+- **18.3 Resort surroundings:** resort-specific Google Maps search links for onsen, lodging, restaurants, rentals, stations, parking, convenience stores and fuel. Results are supplied by the map provider, not represented as a curated verified directory.
+- **18.4 Multi-day trip planner:** party-size, trip-duration, operator-published ticket/rental rate lookup, editable fuel/toll/parking/lodging/meal estimates, itinerary outline and Google Maps route hand-off. A missing price is never guessed.
+- **18.5 Personal mountain log:** private browser-local crowd/snow/queue observations with JSON export. These are not public community reports. Public sharing requires a backend, user safeguards and moderation.
+- **19.0 Professional finish:** compact responsive navigation, skip-to-content link, visible keyboard focus, reduced-motion support, improved metadata and updated PWA cache.
+
+### Important data limitations
+- Snowfall rankings use weather-model output at mapped resort coordinates; they do not represent measured resort snow depth, snow quality, avalanche conditions, lift status or road safety.
+- Past-period snowfall values are modelled historical weather, not a verified mountain observation.
+- Nearby place searches open Google Maps and may return incomplete, stale or closed businesses. Check opening hours and access.
+- Trip cost estimates include only captured operator rates and visitor-entered cost assumptions. They are not booking quotes and do not guarantee route distance or cost.
+- Personal mountain notes remain in localStorage on the current device and are not transmitted.
+- All pre-existing webcam, resort, trail-map, forecast, comparison, favourite and offline features are retained.
+
+
+## Phase 19.0-professional-platform
+
+Final cumulative release: all six user-requested priorities with snowfall intelligence, resort surroundings search, multi-day trip cost planner, private mountain journal, and responsive/accessibility polish.

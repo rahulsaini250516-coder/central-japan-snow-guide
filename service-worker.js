@@ -1,5 +1,5 @@
-const CACHE_NAME = "central-japan-snow-guide-phase18.0.3-live-webcam-previews";
-const APP_SHELL = ["./","./index.html","./styles.css","./app.js","./data/resorts.json","./manifest.webmanifest","./assets/icon.svg"];
+const CACHE_NAME = "central-japan-snow-guide-phase19.0-professional-platform";
+const APP_SHELL = ["./","./index.html","./styles.css","./app.js","./data/resorts.json","./data/road-cameras.json","./data/resort-pricing.json","./manifest.webmanifest","./assets/icon.svg","./phase19.js"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });

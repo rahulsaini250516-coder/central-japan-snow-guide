@@ -8,7 +8,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <meta name="description" content="Discover and compare ski resorts across Central Japan. English and Japanese ski resort guide.">
+  <meta name="description" content="Compare 37 ski resorts across nine prefectures in Central Japan. Explore snowfall forecasts, official trail maps, webcams, winter road cameras and transparent trip-cost estimates.">
+  <meta property="og:title" content="Central Japan Snow Guide | Ski & Snowboard">
+  <meta property="og:description" content="Discover and compare ski resorts across Hokuriku and Central Japan.">
+  <meta name="color-scheme" content="light">
   <title>Central Japan Snow Guide | Ski & Snowboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,6 +20,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="announcement"><span class="pulse"></span> WINTER DESTINATIONS ACROSS CENTRAL JAPAN <span class="announcement-right">HOKURIKU · SHINETSU · CHUBU · KANTO</span></div>
   <div class="app-status" id="connectionStatus" role="status" aria-live="polite"><span class="connection-dot"></span><span id="connectionText">Checking connection…</span><button id="installApp" type="button" hidden>Install guide ↥</button></div>
   <header class="site-header">
@@ -24,14 +28,20 @@
       <span class="brand-mark">✳</span><span>CENTRAL JAPAN <b>SNOW GUIDE</b></span>
     </a>
     <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-    <nav class="main-nav" id="mainNav">
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
       <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch website language">日本語</button>
-      <a href="?page=activities">Activities</a><a href="?page=resorts">Find resorts</a><a href="?page=snow-report">Snow report</a><a href="?page=lift-status">Lift &amp; slopes</a><a href="?page=trail-maps">Trail maps</a><a href="?page=webcams" class="nav-webcams">Webcams</a><a href="?page=map">Map</a><a href="?page=compare">Compare</a><a href="?page=trip-planner">Trip planner</a><a href="?page=favourites">Saved</a>
-      <a class="nav-cta" href="?page=snow-report">Check snow conditions <span>↗</span></a>
+      <a href="?page=resorts">Resorts</a>
+      <a href="?page=snow-intelligence">Snow outlook</a>
+      <a href="?page=lift-status">Conditions</a>
+      <a href="?page=trip-planner">Trip planner</a>
+      <details class="nav-more"><summary>Explore more</summary><div class="nav-more-menu">
+        <a href="?page=activities">Activities</a><a href="?page=trail-maps">Trail maps</a><a href="?page=map">Resort map</a><a href="?page=compare">Compare</a><a href="?page=webcams">Webcams</a><a href="?page=road-cameras">Road cams</a><a href="?page=nearby-guide">Nearby guide</a><a href="?page=costs">Ticket costs</a><a href="?page=trip-budget">Trip budget</a><a href="?page=mountain-notes">Mountain notes</a><a href="?page=checklist">Winter checklist</a><a href="?page=favourites">Saved resorts</a>
+      </div></details>
+      <a class="nav-cta" href="?page=trip-budget">Estimate trip cost <span>↗</span></a>
     </nav>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="hero">
       <div class="hero-image"></div><div class="hero-shade"></div>
       <div class="hero-content">
@@ -66,7 +76,7 @@
         <div><div class="eyebrow dark"><span></span> CHECK BEFORE YOU DRIVE</div><h2>Live mountain <em>conditions.</em></h2></div>
         <p class="heading-aside">Use resort-published lift and snow reports. We link to source pages rather than inventing operating status or copying data without permission.</p>
       </div>
-      <div class="conditions-disclaimer"><strong>Live data policy:</strong> A resort is not marked open or closed unless its operator publishes a verified status we can access. These links open the source report; always check its update time.</div>
+      <div class="conditions-disclaimer"><strong>Trust policy:</strong> This guide distinguishes operator-published reports from forecast-model data. Unless a source is explicitly labelled as an integrated feed, current lift, slope and measured-snow values are not imported or independently monitored here. Open the operator report and check its own update timestamp before departure.</div>
       <div class="source-grid">
         <a class="source-card" href="https://www.hakubavalley.com/en/weather_en/" target="_blank" rel="noopener"><span class="source-kicker">OFFICIAL RESORT NETWORK</span><b>Hakuba Valley</b><span>Weather, snow depth and lift status for Hakuba-area resorts ↗</span></a>
         <a class="source-card" href="https://snolio.ski/en/conditions/" target="_blank" rel="noopener"><span class="source-kicker">JAPAN-WIDE STATUS DIRECTORY</span><b>SNOLIO</b><span>Open, partly open and closed resort status, where data is available ↗</span></a>
@@ -88,7 +98,7 @@
     <section class="lift-status-section section" id="lift-status">
       <div class="section-heading compact">
         <div><div class="eyebrow dark"><span></span> BEFORE YOU HEAD UP THE MOUNTAIN</div><h2>Lift &amp; slope <em>status.</em></h2></div>
-        <p class="heading-aside">Find the operator's official mountain information for each destination. Lift and course conditions can change during the day, so confirm the latest report before travelling.</p>
+        <p class="heading-aside">Find official daily operating reports for each destination. We only show live values when a verified operator feed is available; otherwise the card tells you to open the source and check its timestamp.</p>
       </div>
       <div class="lift-status-policy"><strong>Important:</strong> This guide does not claim that a lift or trail is open or closed unless the resort publishes a verified live feed. The directory below links directly to each resort's official website; look for its 当日の営業情報, リフト運行状況 or ゲレンデ情報 page. Where a dedicated status page is not known, the official homepage is provided rather than an invented deep link.</div>
       <div class="lift-status-controls">
@@ -139,6 +149,25 @@
       <div class="forecast-grid" id="forecastGrid"></div>
       <div class="weather-footnote">Forecast provider: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Weather is modelled for the resort's mapped coordinates and may differ from conditions at the summit or on individual slopes. Always check the resort's official operating and safety updates before travelling.</div>
     </section>
+
+
+
+<section class="phase19-section section snow-intelligence-section" id="snow-intelligence">
+  <div class="section-heading compact">
+    <div><div class="eyebrow dark"><span></span> REGIONAL SNOW MODEL</div><h2>Find the fresh <em>snow.</em></h2></div>
+    <p class="heading-aside">Compare modelled recent snowfall and the next seven-day outlook across all listed resorts. This is a forecast-model comparison, not measured resort snow reports.</p>
+  </div>
+  <div class="phase19-trust-note"><strong>Data distinction:</strong> Forecast values come from Open-Meteo at each resort's mapped coordinates. Past-period values are modelled weather history, not resort snow-stake observations. Summit and slope conditions can differ.</div>
+  <div class="snow-intel-toolbar">
+    <label>Prefecture <select id="snowIntelPrefecture"><option value="">All prefectures</option></select></label>
+    <label>Rank by <select id="snowIntelSort"><option value="next24">Next 24 hours</option><option value="next48">Next 48 hours</option><option value="next7">Next 7 days</option><option value="recent24">Previous 24 hours (model)</option></select></label>
+    <button class="button button-dark" id="snowIntelRefresh" type="button">Refresh regional forecast ↻</button>
+  </div>
+  <div class="snow-intel-status" id="snowIntelStatus" role="status" aria-live="polite">Snowfall comparison has not been loaded yet.</div>
+  <div class="snow-intel-regions" id="snowIntelRegions" aria-live="polite"></div>
+  <div class="snow-intel-grid" id="snowIntelGrid" aria-live="polite"><div class="phase19-empty">Select “Refresh regional forecast” to compare the resorts.</div></div>
+  <p class="phase19-footnote">Source: <a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener">Open-Meteo Forecast API</a>. “Snowfall” is model output in centimetres. Rankings do not measure snow quality, avalanche danger, lift availability or road safety.</p>
+</section>
 
 
     <section class="activities-section section" id="activities">
@@ -226,6 +255,65 @@
       <div class="webcam-grid" id="webcamGrid"></div>
     </section>
 
+
+    <section class="road-camera-section section" id="road-cameras">
+      <div class="section-heading compact">
+        <div><div class="eyebrow dark"><span></span> CHECK THE DRIVE BEFORE THE MOUNTAIN</div><h2>Winter road <em>cameras & conditions.</em></h2></div>
+        <p class="heading-aside">Open official prefectural and national road-camera portals for snow-covered roads, traffic restrictions and winter access conditions.</p>
+      </div>
+      <div class="road-camera-policy"><strong>Road safety:</strong> These are official external portals, not embedded camera streams. A camera image is only one point in time and one location. Check road closures, weather warnings, tyre/chain requirements and the complete route before departure.</div>
+      <div class="road-camera-controls">
+        <label>Search road / prefecture <input id="roadCameraSearch" type="search" placeholder="Search prefecture or camera source..."></label>
+        <label>Prefecture <select id="roadCameraPrefecture"><option value="">All prefectures</option></select></label>
+        <span class="status-count" id="roadCameraCount">Loading road-camera portals…</span>
+      </div>
+      <div class="road-camera-grid" id="roadCameraGrid" aria-live="polite"></div>
+      <div class="road-camera-footer"><a href="https://www.mlit.go.jp/road/bosai/LIVEcamera.html" target="_blank" rel="noopener">MLIT national road live-camera directory ↗</a><a href="https://www.mlit.go.jp/road/fuyumichi/fuyumichi.html" target="_blank" rel="noopener">MLIT winter road information ↗</a><a href="https://www.jartic.or.jp/" target="_blank" rel="noopener">JARTIC traffic information ↗</a></div>
+    </section>
+
+    <section class="cost-section section" id="costs">
+      <div class="section-heading compact">
+        <div><div class="eyebrow dark"><span></span> PLAN THE DAY, NOT JUST THE RUNS</div><h2>Lift tickets, rentals <em>& trip costs.</em></h2></div>
+        <p class="heading-aside">Compare published 2026–27 prices where current operator data was available. Unknown prices stay clearly marked instead of being estimated.</p>
+      </div>
+      <div class="cost-policy"><strong>Price accuracy:</strong> Prices depend on date, age, online purchase, day type and operating period. The figures below are source-linked snapshots reviewed on 16 December 2026, not guaranteed quotes. Multi-day estimates multiply the selected 1-day rate and may not reflect multi-day discounts, deposits or add-ons.</div>
+      <div class="cost-calculator">
+        <div class="cost-calculator-heading"><div><span class="mini-label">QUICK COST ESTIMATE</span><h3>Estimate a one-day or multi-day visit</h3></div><span class="cost-calculator-note">JPY · per selected resort</span></div>
+        <div class="cost-controls">
+          <label>Days<select id="costDays"><option value="1">1 day</option><option value="2">2 days</option><option value="3">3 days</option></select></label>
+          <label>Day type<select id="costDayType"><option value="weekday">Weekday</option><option value="weekend">Weekend / holiday</option></select></label>
+          <label>Adults<input id="costAdults" type="number" min="1" max="8" value="1"></label>
+          <label>Children<input id="costChildren" type="number" min="0" max="8" value="0"></label>
+          <label>Seniors<input id="costSeniors" type="number" min="0" max="8" value="0"></label>
+          <label class="cost-check"><input id="costIncludeRental" type="checkbox" checked> Include equipment rental where a rate is published</label>
+        </div>
+        <p class="cost-calculator-hint" id="costCalculatorHint" aria-live="polite">Choose a resort card below to inspect its estimate. A missing ticket or rental price is shown as “not verified”.</p>
+      </div>
+      <div class="cost-controls-secondary">
+        <label>Search resort <input id="costSearch" type="search" placeholder="Search resort or prefecture..."></label>
+        <label>Prefecture <select id="costPrefecture"><option value="">All prefectures</option></select></label>
+        <span class="status-count" id="costCount">Loading price records…</span>
+      </div>
+      <div class="cost-grid" id="costGrid" aria-live="polite"></div>
+      <p class="cost-footer-note">“Not yet verified” means this guide has not captured a comparable current price from a source. It does not mean the resort has no ticket or rental service. Follow the operator price link for its current rate and eligibility.</p>
+    </section>
+
+
+<section class="phase19-section section nearby-guide-section" id="nearby-guide">
+  <div class="section-heading compact">
+    <div><div class="eyebrow dark"><span></span> BEYOND THE SLOPES</div><h2>Explore the <em>surroundings.</em></h2></div>
+    <p class="heading-aside">Find onsen, accommodation, restaurants, rental shops, stations and parking around your chosen ski resort.</p>
+  </div>
+  <div class="phase19-trust-note"><strong>Place discovery:</strong> These buttons open location-specific searches in Google Maps. They are search links, not a verified directory or guarantee that a business is open. Check current hours, reservations and winter access.</div>
+  <div class="nearby-selector">
+    <label for="nearbyResort">Choose a resort</label><select id="nearbyResort"></select>
+    <span id="nearbyLocationLabel" class="phase19-muted">Select a resort to find nearby places.</span>
+  </div>
+  <div class="nearby-category-grid" id="nearbyCategoryGrid"></div>
+  <div class="nearby-detail-links" id="nearbyDetailLinks"></div>
+</section>
+
+
     <section class="regions-section section" id="regions">
       <div class="section-heading compact">
         <div><div class="eyebrow dark"><span></span> CHOOSE YOUR PLAYGROUND</div><h2>Explore by <em>region.</em></h2></div>
@@ -248,14 +336,14 @@
     <section class="trip-planner section" id="trip-planner">
       <div class="section-heading compact">
         <div><div class="eyebrow dark"><span></span> FROM YOUR DOOR TO THE SLOPES</div><h2>Plan your <em>snow trip.</em></h2></div>
-        <p class="heading-aside">Plan a drive or public-transport journey, then find useful stops and places around your selected resort.</p>
+        <p class="heading-aside">Match resorts to your date, riding level, trip style, forecast snowfall and known ticket costs. Then plan the journey and check the roads.</p>
       </div>
       <div class="planner-panel">
         <div class="planner-form">
           <label for="tripResort">DESTINATION RESORT</label><select id="tripResort"></select>
           <label for="tripOrigin">STARTING POINT</label><input id="tripOrigin" type="text" placeholder="e.g. Takaoka Station, Toyama" autocomplete="street-address">
           <label for="tripTravelMode">TRAVEL MODE</label><select id="tripTravelMode"><option value="driving">Driving · car</option><option value="transit">Public transport · train &amp; bus</option><option value="walking">Walking</option><option value="bicycling">Cycling</option></select>
-          <div class="planner-smart-fields"><label for="tripDate">PLANNED DATE<input id="tripDate" type="date"></label><label for="tripSkill">RIDING LEVEL<select id="tripSkill"><option value="any">Any level</option><option value="Beginner">Beginner</option><option value="Intermediate">Intermediate</option><option value="Advanced">Advanced</option></select></label><label for="tripStyle">TRIP STYLE<select id="tripStyle"><option value="any">Any trip</option><option value="Family">Family</option><option value="Snowboard">Snowboarding</option><option value="Night skiing">Night skiing</option><option value="Freeride">Freeride / powder</option></select></label></div>
+          <div class="planner-smart-fields"><label for="tripDate">PLANNED DATE<input id="tripDate" type="date"></label><label for="tripSkill">RIDING LEVEL<select id="tripSkill"><option value="any">Any level</option><option value="Beginner">Beginner</option><option value="Intermediate">Intermediate</option><option value="Advanced">Advanced</option></select></label><label for="tripStyle">TRIP STYLE<select id="tripStyle"><option value="any">Any trip</option><option value="Family">Family</option><option value="Snowboard">Snowboarding</option><option value="Night skiing">Night skiing</option><option value="Freeride">Freeride / powder</option></select></label><label for="tripBudget">LIFT-TICKET BUDGET / PERSON<select id="tripBudget"><option value="any">No budget limit</option><option value="7000">Up to ¥7,000</option><option value="9000">Up to ¥9,000</option><option value="11000">Up to ¥11,000</option></select></label><label for="tripRental">EQUIPMENT<select id="tripRental"><option value="no">I have my own gear</option><option value="yes">I need rental gear</option></select></label></div>
           <button class="button button-outline" id="smartTripMatch" type="button">Find matching resorts ↗</button><div class="smart-trip-results" id="smartTripResults" aria-live="polite"></div>
           <div class="planner-buttons"><button class="button button-dark" id="routeButton">Plan route ↗</button><button class="button button-outline" id="nearbyStayButton">Find hotels &amp; stays ↗</button></div>
           <button class="location-button" id="useLocation">◎ Use my current location</button>
@@ -272,9 +360,53 @@
             <span id="tripPlanFeedback" role="status" aria-live="polite"></span>
           </div>
         </div>
-        <div class="planner-side"><div class="planner-side-icon">⌖</div><h3>Make the journey part of the adventure.</h3><p>Route times, fares, service schedules and local facilities can change. Google Maps provides route guidance; confirm winter access, shuttle reservations, parking and opening hours with the relevant operator.</p><div class="planner-shortcuts"><a href="https://www.jartic.or.jp/" target="_blank" rel="noopener">Japan Road Traffic Information ↗</a><a href="https://www.jma.go.jp/bosai/" target="_blank" rel="noopener">Japan Meteorological Agency ↗</a><a href="https://www.japan.travel/en/" target="_blank" rel="noopener">Japan National Tourism Organization ↗</a></div></div>
+        <div class="planner-side"><div class="planner-side-icon">⌖</div><h3>Make the journey part of the adventure.</h3><p>Route times, fares, service schedules and local facilities can change. Google Maps provides route guidance; confirm winter access, shuttle reservations, parking and opening hours with the relevant operator.</p><div class="planner-shortcuts"><a href="?page=road-cameras">Regional road cameras ↗</a><a href="https://www.jartic.or.jp/" target="_blank" rel="noopener">Japan Road Traffic Information ↗</a><a href="https://www.jma.go.jp/bosai/" target="_blank" rel="noopener">Japan Meteorological Agency ↗</a><a href="https://www.japan.travel/en/" target="_blank" rel="noopener">Japan National Tourism Organization ↗</a></div></div>
       </div>
     </section>
+
+
+<section class="phase19-section section multi-trip-section" id="multi-trip">
+  <div class="section-heading compact">
+    <div><div class="eyebrow dark"><span></span> PLAN THE WHOLE JOURNEY</div><h2>Build your <em>snow trip.</em></h2></div>
+    <p class="heading-aside">Create a multi-day outline and estimate a group budget using published ticket prices plus costs you enter yourself.</p>
+  </div>
+  <div class="phase19-trust-note"><strong>Estimate policy:</strong> Published ticket and rental rates are used only where captured. Fuel, tolls, parking, accommodation and meals are your own editable estimates. Unknown prices remain excluded and are flagged; this is not a booking quote.</div>
+  <div class="multi-trip-layout">
+    <form class="multi-trip-form" id="multiTripForm">
+      <label>Destination resort<select id="multiTripResort" required></select></label>
+      <div class="multi-trip-two">
+        <label>Start date<input id="multiTripDate" type="date" required></label>
+        <label>Days<select id="multiTripDays"><option value="1">1 day</option><option value="2">2 days</option><option value="3" selected>3 days</option><option value="4">4 days</option><option value="5">5 days</option></select></label>
+      </div>
+      <div class="multi-trip-three">
+        <label>Adults<input id="multiTripAdults" type="number" min="1" max="12" value="2"></label>
+        <label>Children<input id="multiTripChildren" type="number" min="0" max="12" value="0"></label>
+        <label>Seniors<input id="multiTripSeniors" type="number" min="0" max="12" value="0"></label>
+      </div>
+      <div class="multi-trip-two">
+        <label>Start point<input id="multiTripOrigin" type="text" placeholder="e.g. Takaoka Station"></label>
+        <label>Travel mode<select id="multiTripMode"><option value="driving">Driving</option><option value="transit">Public transport</option></select></label>
+      </div>
+      <label class="multi-trip-check"><input id="multiTripRental" type="checkbox"> Include published equipment rental rates</label>
+      <h3>Your travel-cost assumptions</h3>
+      <div class="multi-trip-two">
+        <label>Round-trip driving distance (km)<input id="multiTripKm" type="number" min="0" max="3000" step="1" placeholder="Enter km if driving"></label>
+        <label>Public transport fare / person, return (¥)<input id="multiTripTransitFare" type="number" min="0" step="100" placeholder="Enter fare if using train / bus"></label>
+        <label>Vehicle efficiency (km/L)<input id="multiTripEfficiency" type="number" min="1" max="60" step="0.1" value="12"></label>
+        <label>Fuel price (¥/L)<input id="multiTripFuelPrice" type="number" min="0" max="1000" step="1" value="170"></label>
+        <label>Round-trip tolls (¥)<input id="multiTripTolls" type="number" min="0" step="100" value="0"></label>
+        <label>Parking total (¥)<input id="multiTripParking" type="number" min="0" step="100" value="0"></label>
+        <label>Accommodation / room / night (¥)<input id="multiTripStay" type="number" min="0" step="500" value="0"></label>
+        <label>Rooms required<input id="multiTripRooms" type="number" min="1" max="8" value="1"></label>
+        <label>Meals / person / day (¥)<input id="multiTripMeals" type="number" min="0" step="100" value="0"></label>
+      </div>
+      <button class="button button-dark" id="multiTripCalculate" type="submit">Calculate trip estimate ↗</button>
+      <p class="phase19-muted">Fuel price, fuel economy, distance and other travel costs are editable assumptions, not live price feeds. Multi-day lift-pass estimates multiply the published one-day rate when a multi-day rate is not recorded.</p>
+    </form>
+    <div class="multi-trip-result" id="multiTripResult" aria-live="polite"><div class="phase19-empty">Choose a resort and enter the costs you know. Your estimate will appear here.</div></div>
+  </div>
+</section>
+
 
     <section class="trip-checklist-section section" id="trip-checklist">
       <div class="trip-checklist">
@@ -296,6 +428,28 @@
         <p class="checklist-warning">Mountain weather and road conditions can change quickly. This checklist is a planning aid, not a substitute for official warnings or resort instructions.</p>
       </div>
     </section>
+
+<section class="phase19-section section mountain-notes-section" id="mountain-notes">
+  <div class="section-heading compact">
+    <div><div class="eyebrow dark"><span></span> YOUR MOUNTAIN JOURNAL</div><h2>Record the <em>conditions.</em></h2></div>
+    <p class="heading-aside">Save your own observations about crowd levels, snow feel and lift queues while visiting a resort.</p>
+  </div>
+  <div class="phase19-trust-note"><strong>Private/local storage:</strong> Notes are saved only in this browser on this device. They are not public community reports and are not shared with other visitors. A shared crowd-report system requires a secure server and moderation.</div>
+  <form class="mountain-note-form" id="mountainNoteForm">
+    <label>Resort<select id="mountainNoteResort" required></select></label>
+    <div class="multi-trip-three">
+      <label>Crowd level<select id="mountainNoteCrowd"><option value="Quiet">Quiet</option><option value="Moderate" selected>Moderate</option><option value="Busy">Busy</option></select></label>
+      <label>Snow feel<select id="mountainNoteSnow"><option>Fresh powder</option><option>Packed</option><option>Mixed</option><option>Icy</option><option>Unknown</option></select></label>
+      <label>Lift queue (min)<input id="mountainNoteQueue" type="number" min="0" max="240" placeholder="Optional"></label>
+    </div>
+    <label>Observation note<textarea id="mountainNoteText" rows="3" maxlength="500" placeholder="e.g. Good visibility in the morning; queue increased after 10:30."></textarea></label>
+    <div class="mountain-note-actions"><button class="button button-dark" type="submit">Save private observation</button><button class="button button-outline" type="button" id="mountainNoteExport">Export my notes</button></div>
+  </form>
+  <div class="mountain-notes-heading"><h3>My saved observations</h3><button class="text-button" id="mountainNoteClear" type="button">Clear all notes</button></div>
+  <div class="mountain-notes-list" id="mountainNotesList" aria-live="polite"><div class="phase19-empty">No personal observations saved yet.</div></div>
+</section>
+
+
     <section class="favourites-section section" id="favourites">
       <div class="section-heading compact">
         <div><div class="eyebrow dark"><span></span> YOUR PERSONAL SHORTLIST</div><h2>Saved <em>mountains.</em></h2></div>
@@ -324,6 +478,7 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="app.js"></script>
+  <script src="phase19.js" defer></script>
   <script>
 (() => {
   const pages = {
@@ -331,11 +486,17 @@
     activities: { ids: ['activities'], title: 'Winter Activities' },
     resorts: { ids: ['search-band','resorts'], title: 'Find Ski Resorts' },
     'snow-report': { ids: ['live-conditions','snow-report'], title: 'Snow & Weather Report' },
+    'snow-intelligence': { ids: ['snow-intelligence'], title: 'Snowfall Intelligence' },
+    'nearby-guide': { ids: ['nearby-guide'], title: 'Resort Surroundings Guide' },
+    'trip-budget': { ids: ['multi-trip'], title: 'Multi-day Trip Budget' },
+    'mountain-notes': { ids: ['mountain-notes'], title: 'Personal Mountain Journal' },
     'lift-status': { ids: ['lift-status'], title: 'Lift & Slope Status' },
     'trail-maps': { ids: ['trail-maps'], title: 'Trail Maps' },
     map: { ids: ['map-section'], title: 'Resort Map' },
     compare: { ids: ['compare'], title: 'Resort Comparison' },
     webcams: { ids: ['webcams'], title: 'Webcams' },
+    'road-cameras': { ids: ['road-cameras'], title: 'Winter Road Cameras' },
+    costs: { ids: ['costs'], title: 'Lift Tickets & Trip Costs' },
     'trip-planner': { ids: ['trip-planner'], title: 'Trip Planner' },
     checklist: { ids: ['trip-checklist'], title: 'Winter Checklist' },
     favourites: { ids: ['favourites'], title: 'Saved Resorts' }
@@ -369,10 +530,10 @@
 
   // Route internal section shortcuts to the corresponding dedicated view.
   const sectionRoutes = {
-    activities:'activities', resorts:'resorts', 'snow-report':'snow-report',
+    activities:'activities', resorts:'resorts', 'snow-report':'snow-report', 'snow-intelligence':'snow-intelligence', 'nearby-guide':'nearby-guide', 'multi-trip':'trip-budget', 'mountain-notes':'mountain-notes',
     'lift-status':'lift-status', 'trail-maps':'trail-maps',
     'map-section':'map', compare:'compare', 'trip-planner':'trip-planner',
-    'trip-checklist':'checklist', favourites:'favourites', webcams:'webcams'
+    'trip-checklist':'checklist', favourites:'favourites', webcams:'webcams', 'road-cameras':'road-cameras', costs:'costs'
   };
   document.querySelectorAll('a[href^="#"]').forEach(link => {
     const route = sectionRoutes[link.getAttribute('href').slice(1)];

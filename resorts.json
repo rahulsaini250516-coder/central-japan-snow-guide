@@ -1,0 +1,2987 @@
+[
+  {
+    "id": "iox-arosa",
+    "name": "IOX-AROSA",
+    "prefecture": "Toyama",
+    "area": "Nanto",
+    "region": "Hokuriku",
+    "lat": 36.533,
+    "lng": 136.827,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Night skiing",
+      "Snowboard"
+    ],
+    "description": "A convenient mountain destination in western Toyama, with views across the surrounding countryside.",
+    "official": "https://iox-arosa.jp/",
+    "webcamUrl": "https://iox-arosa.jp/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "IOX-AROSA ski resort",
+    "photoMatch": "ioxarosa",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "イオックスアローザ スキー場",
+      "IOX-AROSA ゲレンデ",
+      "南砺市 スキー場 IOX"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "activityDataSource": null,
+    "mountainStats": {
+      "summitElevationM": 850,
+      "verticalDropM": 500,
+      "courses": 7,
+      "lifts": 7,
+      "longestRunM": 3000,
+      "maxGradientDeg": 28,
+      "source": "https://japan-ski.com/ja/regions/toyama",
+      "sourceName": "Japan-Ski.com · Toyama directory",
+      "sourceSeason": "2025–26"
+    },
+    "statsStatus": "partially verified",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://iox-arosa.jp/"
+      },
+      {
+        "label": "Japan-Ski.com · Toyama directory",
+        "url": "https://japan-ski.com/ja/regions/toyama"
+      }
+    ],
+    "knownHighlights": [
+      "Night skiing",
+      "Family-oriented facilities"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found"
+  },
+  {
+    "id": "tateyama-sanroku",
+    "name": "Tateyama Sanroku Ski Area",
+    "prefecture": "Toyama",
+    "area": "Toyama City",
+    "region": "Hokuriku",
+    "lat": 36.578,
+    "lng": 137.424,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Snowboard"
+    ],
+    "description": "A group of ski areas at the foot of the Tateyama mountain range.",
+    "official": "https://www.tateyama36.co.jp/",
+    "webcamUrl": "https://www.tateyama36.co.jp/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Tateyama Sanroku ski resort",
+    "photoMatch": "tateyama|sanroku",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "立山山麓スキー場",
+      "らいちょうバレースキー場",
+      "極楽坂スキー場 富山"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "activityDataSource": null,
+    "mountainStats": {
+      "summitElevationM": 1188,
+      "verticalDropM": 708,
+      "courses": 9,
+      "lifts": 7,
+      "longestRunM": 3000,
+      "maxGradientDeg": 32,
+      "source": "https://japan-ski.com/ja/regions/toyama",
+      "sourceName": "Japan-Ski.com · Toyama directory",
+      "sourceSeason": "2026-01"
+    },
+    "statsStatus": "partially verified",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://www.tateyama36.co.jp/"
+      },
+      {
+        "label": "Toyama Prefecture ski-area guide",
+        "url": "https://www.pref.toyama.jp/shared/site_sportslink/documents/ski.pdf"
+      }
+    ],
+    "knownHighlights": [
+      "Family-oriented facilities"
+    ],
+    "webcams": [
+      {
+        "label": "Camera 1",
+        "url": "https://www.youtube.com/watch?v=aYSJNqXvwxU",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Camera 2",
+        "url": "https://www.youtube.com/watch?v=2n5P3x7Xims",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Camera 3",
+        "url": "https://www.youtube.com/watch?v=sGjno8-DwlE",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+  },
+  {
+    "id": "ushidake-onsen",
+    "name": "Ushidake Onsen Ski Resort",
+    "prefecture": "Toyama",
+    "area": "Toyama City",
+    "region": "Hokuriku",
+    "lat": 36.575,
+    "lng": 137.055,
+    "levels": [
+      "Beginner",
+      "Intermediate"
+    ],
+    "tags": [
+      "Family",
+      "Onsen",
+      "Snowboard"
+    ],
+    "description": "A local Toyama resort known for its approachable slopes and nearby hot-spring facilities.",
+    "official": "https://ushidake.com/",
+    "webcamUrl": "https://ushidake.com/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Ushidake ski resort Toyama",
+    "photoMatch": "ushidake",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "牛岳温泉スキー場",
+      "牛岳スキー場 富山",
+      "牛岳 ゲレンデ"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "activityDataSource": null,
+    "mountainStats": {
+      "summitElevationM": 650,
+      "verticalDropM": 320,
+      "courses": 3,
+      "lifts": 3,
+      "longestRunM": 2000,
+      "maxGradientDeg": 20,
+      "source": "https://japan-ski.com/ja/regions/toyama",
+      "sourceName": "Japan-Ski.com · Toyama directory",
+      "sourceSeason": "2026-01"
+    },
+    "statsStatus": "partially verified",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://ushidake.com/"
+      },
+      {
+        "label": "Toyama Prefecture ski-area guide",
+        "url": "https://www.pref.toyama.jp/shared/site_sportslink/documents/ski.pdf"
+      }
+    ],
+    "knownHighlights": [
+      "Family-oriented facilities"
+    ],
+    "webcams": [
+      {
+        "label": "Summit camera",
+        "url": "https://www.knei.jp/~ushicam/",
+        "type": "Official live still image",
+        "previewUrl": "https://www.knei.jp/~ushicam/pic/ushi-top.jpg",
+        "previewKind": "still",
+        "previewRefreshSeconds": 30,
+        "previewSourceLabel": "Ushidake Onsen / Kami-Nei Cable TV",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Base camera",
+        "url": "https://www.youtube.com/watch?v=xgunijcLVVs",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+  },
+  {
+    "id": "taira-ski",
+    "name": "Taira Ski Area",
+    "prefecture": "Toyama",
+    "area": "Nanto",
+    "region": "Hokuriku",
+    "lat": 36.432,
+    "lng": 136.957,
+    "levels": [
+      "Beginner",
+      "Intermediate"
+    ],
+    "tags": [
+      "Family",
+      "Snowboard"
+    ],
+    "description": "A compact local ski area in the Gokayama mountain region.",
+    "official": "https://www.city.nanto.toyama.jp/",
+    "webcamUrl": "https://www.city.nanto.toyama.jp/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Taira ski area Nanto Toyama",
+    "photoMatch": "taira",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "たいらスキー場 富山",
+      "たいらスキー場 南砺",
+      "南砺市 たいらスキー場"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "activityDataSource": null,
+    "mountainStats": {
+      "summitElevationM": 933,
+      "verticalDropM": 303,
+      "courses": 5,
+      "lifts": 4,
+      "longestRunM": 1200,
+      "maxGradientDeg": 35,
+      "source": "https://japan-ski.com/ja/regions/toyama",
+      "sourceName": "Japan-Ski.com · Toyama directory",
+      "sourceSeason": "2025–26"
+    },
+    "statsStatus": "partially verified",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://www.city.nanto.toyama.jp/"
+      },
+      {
+        "label": "Japan-Ski.com · Toyama directory",
+        "url": "https://japan-ski.com/ja/regions/toyama"
+      }
+    ],
+    "knownHighlights": [
+      "Family-oriented facilities"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found"
+  },
+  {
+    "id": "gokayama-io",
+    "name": "Gokayama Ski Area",
+    "prefecture": "Toyama",
+    "area": "Nanto",
+    "region": "Hokuriku",
+    "lat": 36.42,
+    "lng": 136.9,
+    "levels": [
+      "Beginner",
+      "Intermediate"
+    ],
+    "tags": [
+      "Family"
+    ],
+    "description": "A small-scale snow destination in the Gokayama area; check local operating announcements before travelling.",
+    "official": "https://www.city.nanto.toyama.jp/",
+    "webcamUrl": "https://www.city.nanto.toyama.jp/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Gokayama ski area Toyama",
+    "photoMatch": "gokayama",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "五箇山スキー場",
+      "五箇山 スキー場 富山",
+      "五箇山IOX スキー"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "activityDataSource": null,
+    "mountainStats": {
+      "source": "https://www.japan.travel/en/sports/snow/hokuriku-shinetsu/ski-resorts/",
+      "sourceName": "JNTO resort directory",
+      "sourceSeason": "undated"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "basic",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://www.city.nanto.toyama.jp/"
+      },
+      {
+        "label": "JNTO resort directory",
+        "url": "https://www.japan.travel/en/sports/snow/hokuriku-shinetsu/ski-resorts/"
+      }
+    ],
+    "knownHighlights": [
+      "Family-oriented facilities"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found"
+  },
+  {
+    "id": "ichirino",
+    "name": "Hakusan Ichirino Onsen Ski Resort",
+    "prefecture": "Ishikawa",
+    "area": "Hakusan",
+    "region": "Hokuriku",
+    "lat": 36.237,
+    "lng": 136.626,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Onsen",
+      "Snowboard"
+    ],
+    "description": "A well-known Ishikawa ski destination with varied terrain and nearby hot springs.",
+    "official": "https://www.sam-hakusan.com/",
+    "webcamUrl": "https://www.sam-hakusan.com/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Hakusan Ichirino Onsen ski resort",
+    "photoMatch": "ichirino",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "白山一里野温泉スキー場",
+      "一里野スキー場 ゲレンデ",
+      "白山 一里野 スキー"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "activityDataSource": null,
+    "mountainStats": {
+      "courses": 13,
+      "lifts": 6,
+      "verticalDropM": 485,
+      "source": "https://japan-ski.com/ja/map",
+      "sourceName": "Japan-Ski.com · Japan resort map",
+      "sourceSeason": "2025–26"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://www.sam-hakusan.com/"
+      },
+      {
+        "label": "Japan-Ski.com · Japan resort map",
+        "url": "https://japan-ski.com/ja/map"
+      }
+    ],
+    "knownHighlights": [
+      "Family-oriented facilities"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found"
+  },
+  {
+    "id": "senjagaoka",
+    "name": "Hakusan Seymour Ski Resort",
+    "prefecture": "Ishikawa",
+    "area": "Hakusan",
+    "region": "Hokuriku",
+    "lat": 36.285,
+    "lng": 136.704,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Snowboard"
+    ],
+    "description": "A Hakusan-area resort with a mix of slope options for different abilities.",
+    "official": "https://www.sam-hakusan.com/",
+    "webcamUrl": "https://www.sam-hakusan.com/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Hakusan Seymour ski resort",
+    "photoMatch": "seymour",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "白山セイモアスキー場",
+      "セイモアスキー場 ゲレンデ",
+      "金沢セイモアスキー場"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "activityDataSource": null,
+    "mountainStats": {
+      "courses": 9,
+      "lifts": 4,
+      "verticalDropM": 730,
+      "source": "https://japan-ski.com/ja/map",
+      "sourceName": "Japan-Ski.com · Japan resort map",
+      "sourceSeason": "2025–26"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://www.sam-hakusan.com/"
+      },
+      {
+        "label": "Japan-Ski.com · Japan resort map",
+        "url": "https://japan-ski.com/ja/map"
+      }
+    ],
+    "knownHighlights": [
+      "Family-oriented facilities"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found"
+  },
+  {
+    "id": "ski-jam-katsuyama",
+    "name": "Ski Jam Katsuyama",
+    "prefecture": "Fukui",
+    "area": "Katsuyama",
+    "region": "Hokuriku",
+    "lat": 36.083,
+    "lng": 136.515,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Snowboard",
+      "Terrain park"
+    ],
+    "description": "One of the major snow resorts in Fukui, with a broad range of runs and facilities.",
+    "official": "https://www.skijam.jp/",
+    "webcamUrl": "https://www.skijam.jp/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Ski Jam Katsuyama ski resort",
+    "photoMatch": "skijam|katsuyama",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "スキージャム勝山",
+      "スキージャム勝山 ゲレンデ",
+      "勝山 スキー場 ジャム"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "activityDataSource": null,
+    "mountainStats": {
+      "summitElevationM": 1320,
+      "verticalDropM": 710,
+      "courses": 12,
+      "lifts": 6,
+      "longestRunM": 5800,
+      "maxGradientDeg": 37,
+      "source": "https://www.snowjapan.com/ski-areas-in-japan/fukui-prefecture/katsuyama-city/jam-fukui-katsuyama-mountain-resort",
+      "sourceName": "SnowJapan resort profile",
+      "sourceSeason": "2025–26"
+    },
+    "statsStatus": "partially verified",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://www.skijam.jp/"
+      },
+      {
+        "label": "Japan-Ski.com · Japan resort map",
+        "url": "https://japan-ski.com/ja/map"
+      }
+    ],
+    "knownHighlights": [
+      "Family-oriented facilities"
+    ],
+    "webcams": [
+      {
+        "label": "Camera 1",
+        "url": "https://www.youtube.com/watch?v=xYGewTT0x8c",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Camera 2",
+        "url": "https://www.youtube.com/watch?v=WLXLQ-TdVMc",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Camera 3",
+        "url": "https://www.youtube.com/watch?v=7OIrfZo8kRA",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+  },
+  {
+    "id": "fukui-washigatake",
+    "name": "福井和泉スキー場 (Fukui Izumi)",
+    "prefecture": "Fukui",
+    "area": "Ono",
+    "region": "Hokuriku",
+    "lat": 35.9,
+    "lng": 136.69,
+    "levels": [
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Snowboard",
+      "Powder"
+    ],
+    "description": "A mountain ski area in the Oku-Echizen region. Confirm seasonal operations before setting out.",
+    "official": "https://www.fukuiizumi.com/",
+    "webcamUrl": "https://www.fukuiizumi.com/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Fukui Izumi ski resort",
+    "photoMatch": "fukuiizumi|fukui",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "福井和泉スキー場",
+      "福井和泉 スキー場 ゲレンデ",
+      "大野市 福井和泉スキー場"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "activityDataSource": null,
+    "mountainStats": {
+      "verticalDropM": 301,
+      "courses": 6,
+      "lifts": 2,
+      "source": "https://japan-ski.com/ja/map",
+      "sourceName": "Japan-Ski.com · Japan resort map",
+      "sourceSeason": "2025–26"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://www.fukuiizumi.com/"
+      },
+      {
+        "label": "Japan-Ski.com · Japan resort map",
+        "url": "https://japan-ski.com/ja/map"
+      }
+    ],
+    "knownHighlights": [],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found"
+  },
+  {
+    "id": "lotte-arai",
+    "name": "Lotte Arai Resort",
+    "prefecture": "Niigata",
+    "area": "Myoko",
+    "region": "Shinetsu",
+    "lat": 37.032,
+    "lng": 138.18,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Powder",
+      "Snowboard",
+      "Luxury"
+    ],
+    "description": "A Myoko-area mountain destination popular with powder seekers and international visitors.",
+    "official": "https://www.lottehotel.com/arai-resort/",
+    "webcamUrl": "https://www.lottehotel.com/arai-resort/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Lotte Arai Resort ski",
+    "photoMatch": "lottearai|arai",
+    "photoProvider": "Wikimedia Commons",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Sledding",
+      "Snow rafting / tubing",
+      "Zipline"
+    ],
+    "activityDataSource": "https://www.japan.travel/en/sports/snow/hokuriku-shinetsu/ski-resorts/",
+    "mountainStats": {
+      "summitElevationM": 1280,
+      "baseElevationM": 329,
+      "verticalDropM": 951,
+      "courses": 14,
+      "lifts": 5,
+      "longestRunM": 7000,
+      "source": "https://app.lottehotel.com/arai-resort/ja/snow/slopes-map",
+      "sourceName": "Lotte Arai Resort official slope map",
+      "sourceSeason": "2026–27"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://www.lottehotel.com/arai-resort/"
+      },
+      {
+        "label": "Lotte Arai Resort official slope map",
+        "url": "https://app.lottehotel.com/arai-resort/ja/snow/slopes-map"
+      }
+    ],
+    "knownHighlights": [],
+    "webcams": [
+      {
+        "label": "Arai camera",
+        "url": "https://www.youtube.com/watch?v=kQskivhwAwE",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "trailMapUrl": "https://app.lottehotel.com/arai-resort/en/snow/slopes-map",
+    "trailMapLabel": "Official Lotte Arai slope map · 2026–27",
+    "trailMapSource": "Official resort website",
+    "trailMapReviewDate": "2026-12-16",
+    "conditionPageUrl": "https://app.lottehotel.com/arai-resort/en/snow/slopes-guide",
+    "conditionPageNote": "Operator live mountain guide, lift/course status and camera information"
+  },
+  {
+    "id": "naeba",
+    "name": "Naeba Ski Resort",
+    "prefecture": "Niigata",
+    "area": "Yuzawa",
+    "region": "Shinetsu",
+    "lat": 36.789,
+    "lng": 138.781,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Snowboard",
+      "Terrain park"
+    ],
+    "description": "A large, well-known resort in the Yuzawa area, with extensive facilities.",
+    "official": "https://www.princehotels.co.jp/ski/naeba/",
+    "webcamUrl": "https://www.princehotels.co.jp/ski/naeba/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Naeba Ski Resort Japan",
+    "photoMatch": "naeba",
+    "photoProvider": "Wikimedia Commons",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Kids' snow park",
+      "Sledding",
+      "Snowmobiling"
+    ],
+    "activityDataSource": "https://www.japan.travel/en/sports/snow/hokuriku-shinetsu/ski-resorts/",
+    "mountainStats": {
+      "summitElevationM": 1789,
+      "verticalDropM": 889,
+      "courses": 24,
+      "lifts": 12,
+      "longestRunM": 4000,
+      "maxGradientDeg": 39,
+      "source": "https://japan-ski.com/ja/regions/niigata",
+      "sourceName": "Japan-Ski.com · Niigata directory",
+      "sourceSeason": "2025–26"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": {
+      "beginner": 42,
+      "intermediate": 25,
+      "advanced": 33
+    },
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://www.princehotels.co.jp/ski/naeba/"
+      },
+      {
+        "label": "Japan-Ski.com · Niigata directory",
+        "url": "https://japan-ski.com/ja/regions/niigata"
+      }
+    ],
+    "knownHighlights": [
+      "Family-oriented facilities"
+    ],
+    "webcams": [
+      {
+        "label": "Hotel front",
+        "url": "https://www.princehotels.co.jp/ski/naeba/livecamera/",
+        "type": "Official camera page",
+        "viewerUrl": "https://snolio.ski/en/resorts/jp-naeba/livecam/",
+        "viewerLabel": "Alternative viewer · SNOLIO",
+        "viewerSource": "SNOLIO",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Dragon Gondola · summit area",
+        "url": "https://www.princehotels.co.jp/ski/naeba/livecamera/",
+        "type": "Official camera page",
+        "viewerUrl": "https://snolio.ski/en/resorts/jp-naeba/livecam/",
+        "viewerLabel": "Alternative viewer · SNOLIO",
+        "viewerSource": "SNOLIO",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Dragon Gondola · base area",
+        "url": "https://www.princehotels.co.jp/ski/naeba/livecamera/",
+        "type": "Official camera page",
+        "viewerUrl": "https://snolio.ski/en/resorts/jp-naeba/livecam/",
+        "viewerLabel": "Alternative viewer · SNOLIO",
+        "viewerSource": "SNOLIO",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Tashiro Ropeway · summit station",
+        "url": "https://www.princehotels.co.jp/ski/naeba/livecamera/",
+        "type": "Official camera page",
+        "viewerUrl": "https://snolio.ski/en/resorts/jp-naeba/livecam/",
+        "viewerLabel": "Alternative viewer · SNOLIO",
+        "viewerSource": "SNOLIO",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "No. 1 High-Speed Lift · Kagura Mitsumata",
+        "url": "https://www.princehotels.co.jp/ski/naeba/livecamera/",
+        "type": "Official camera page",
+        "viewerUrl": "https://snolio.ski/en/resorts/jp-naeba/livecam/",
+        "viewerLabel": "Alternative viewer · SNOLIO",
+        "viewerSource": "SNOLIO",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+  },
+  {
+    "id": "gala-yuzawa",
+    "name": "GALA Yuzawa Snow Resort",
+    "prefecture": "Niigata",
+    "area": "Yuzawa",
+    "region": "Shinetsu",
+    "lat": 36.949,
+    "lng": 138.8,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Snowboard",
+      "Train access"
+    ],
+    "description": "A convenient resort with direct Shinkansen access to the ski centre.",
+    "official": "https://gala.co.jp/winter/",
+    "webcamUrl": "https://gala.co.jp/winter/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "GALA Yuzawa Snow Resort",
+    "photoMatch": "galayuzawa|gala",
+    "photoProvider": "Wikimedia Commons",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Snowshoeing",
+      "Sledding",
+      "Snow rafting / tubing",
+      "Snowmobiling"
+    ],
+    "activityDataSource": "https://www.japan.travel/en/sports/snow/hokuriku-shinetsu/ski-resorts/",
+    "mountainStats": {
+      "summitElevationM": 1181,
+      "baseElevationM": 358,
+      "verticalDropM": 823,
+      "courses": 19,
+      "lifts": 9,
+      "gondolas": 2,
+      "longestRunM": 2500,
+      "source": "https://roadplan.net/skis_area/joetsu_ishiuchi_naeba/",
+      "sourceName": "Travel Road · Niigata resort directory",
+      "sourceSeason": "2026–27"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://gala.co.jp/winter/"
+      },
+      {
+        "label": "Travel Road · Niigata resort directory",
+        "url": "https://roadplan.net/skis_area/joetsu_ishiuchi_naeba/"
+      }
+    ],
+    "knownHighlights": [
+      "Family-oriented facilities"
+    ],
+    "webcams": [
+      {
+        "label": "Melody course · Central area",
+        "url": "https://gala.co.jp/livecam/",
+        "type": "Official live still image",
+        "previewUrl": "https://gala.co.jp/camera/cam2.jpg",
+        "previewKind": "still",
+        "previewRefreshSeconds": 60,
+        "previewSourceLabel": "GALA Yuzawa official camera",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Gigi course · Central area",
+        "url": "https://gala.co.jp/livecam/",
+        "type": "Official live still image",
+        "previewUrl": "https://gala.co.jp/camera/cam3.jpg",
+        "previewKind": "still",
+        "previewRefreshSeconds": 60,
+        "previewSourceLabel": "GALA Yuzawa official camera",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "North area",
+        "url": "https://gala.co.jp/livecam/",
+        "type": "Official live still image",
+        "previewUrl": "https://gala.co.jp/camera/cam1.jpg",
+        "previewKind": "still",
+        "previewRefreshSeconds": 60,
+        "previewSourceLabel": "GALA Yuzawa official camera",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+  },
+  {
+    "id": "kagura",
+    "name": "Kagura Ski Resort",
+    "prefecture": "Niigata",
+    "area": "Yuzawa / Minamiuonuma",
+    "region": "Shinetsu",
+    "lat": 36.877,
+    "lng": 138.856,
+    "levels": [
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Powder",
+      "Snowboard",
+      "Long season"
+    ],
+    "description": "A high-elevation resort area known for its mountain terrain and long season.",
+    "official": "https://www.princehotels.co.jp/ski/kagura/",
+    "webcamUrl": "https://www.princehotels.co.jp/ski/kagura/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Kagura Ski Resort Niigata",
+    "photoMatch": "kagura",
+    "photoProvider": "Wikimedia Commons",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "activityDataSource": null,
+    "mountainStats": {
+      "summitElevationM": 1845,
+      "verticalDropM": 1225,
+      "courses": 30,
+      "lifts": 16,
+      "longestRunM": 6000,
+      "maxGradientDeg": 32,
+      "source": "https://japan-ski.com/ja/regions/niigata",
+      "sourceName": "Japan-Ski.com · Niigata directory",
+      "sourceSeason": "2025–26"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://www.princehotels.co.jp/ski/kagura/"
+      },
+      {
+        "label": "Japan-Ski.com · Niigata directory",
+        "url": "https://japan-ski.com/ja/regions/niigata"
+      }
+    ],
+    "knownHighlights": [],
+    "webcams": [
+      {
+        "label": "Kagura area",
+        "url": "https://www.princehotels.co.jp/ski/kagura/livecamera/",
+        "type": "Official camera page",
+        "viewerUrl": "https://snolio.ski/en/resorts/jp-kagura/livecam/",
+        "viewerLabel": "Alternative viewer · SNOLIO",
+        "viewerSource": "SNOLIO",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Tashiro area",
+        "url": "https://www.princehotels.co.jp/ski/kagura/livecamera/",
+        "type": "Official camera page",
+        "viewerUrl": "https://snolio.ski/en/resorts/jp-kagura/livecam/",
+        "viewerLabel": "Alternative viewer · SNOLIO",
+        "viewerSource": "SNOLIO",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Mitsumata area",
+        "url": "https://www.princehotels.co.jp/ski/kagura/livecamera/",
+        "type": "Official camera page",
+        "viewerUrl": "https://snolio.ski/en/resorts/jp-kagura/livecam/",
+        "viewerLabel": "Alternative viewer · SNOLIO",
+        "viewerSource": "SNOLIO",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+  },
+  {
+    "id": "ishuchi-maruyama",
+    "name": "Ishiuchi Maruyama Ski Resort",
+    "prefecture": "Niigata",
+    "area": "Minamiuonuma",
+    "region": "Shinetsu",
+    "lat": 36.973,
+    "lng": 138.803,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Snowboard",
+      "Night skiing"
+    ],
+    "description": "A major Yuzawa-area resort with a variety of runs and resort facilities.",
+    "official": "https://ishiuchi.or.jp/",
+    "webcamUrl": "https://ishiuchi.or.jp/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Ishiuchi Maruyama Ski Resort",
+    "photoMatch": "ishiuchimaruyama|ishiuchi",
+    "photoProvider": "Wikimedia Commons",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Kids' snow park",
+      "Sledding"
+    ],
+    "activityDataSource": "https://www.japan.travel/en/sports/snow/hokuriku-shinetsu/ski-resorts/",
+    "mountainStats": {
+      "source": "https://ishiuchi.or.jp/winter/ski/lift-course/",
+      "sourceName": "Ishiuchi Maruyama official course guide",
+      "sourceSeason": "current site"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "basic",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://ishiuchi.or.jp/"
+      },
+      {
+        "label": "Ishiuchi Maruyama official course guide",
+        "url": "https://ishiuchi.or.jp/winter/ski/lift-course/"
+      }
+    ],
+    "knownHighlights": [
+      "Night skiing",
+      "Family-oriented facilities"
+    ],
+    "webcams": [
+      {
+        "label": "Summit · Uonuma basin",
+        "url": "https://ishiuchi.or.jp/livecamera/",
+        "type": "Official live still image",
+        "previewUrl": "https://livecam.ishiuchi.jp/cgi/maruview1_50.cgi",
+        "previewKind": "still",
+        "previewRefreshSeconds": 60,
+        "previewSourceLabel": "Ishiuchi Maruyama official camera",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Sunrise Express alighting area",
+        "url": "https://ishiuchi.or.jp/livecamera/",
+        "type": "Official live still image",
+        "previewUrl": "https://livecam.ishiuchi.jp/cgi/maruview2_50.cgi",
+        "previewKind": "still",
+        "previewRefreshSeconds": 60,
+        "previewSourceLabel": "Ishiuchi Maruyama official camera",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Kitamaruyama family slope",
+        "url": "https://ishiuchi.or.jp/livecamera/",
+        "type": "Official live still image",
+        "previewUrl": "https://livecam.ishiuchi.jp/cgi/maruview4_50.cgi",
+        "previewKind": "still",
+        "previewRefreshSeconds": 60,
+        "previewSourceLabel": "Ishiuchi Maruyama official camera",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Hatsukaishi family slope",
+        "url": "https://ishiuchi.or.jp/livecamera/",
+        "type": "Official live still image",
+        "previewUrl": "https://livecam.ishiuchi.jp/cgi/maruview3_50.cgi",
+        "previewKind": "still",
+        "previewRefreshSeconds": 60,
+        "previewSourceLabel": "Ishiuchi Maruyama official camera",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Ginza slope · midway",
+        "url": "https://ishiuchi.or.jp/livecamera/",
+        "type": "Official live still image",
+        "previewUrl": "https://livecam.ishiuchi.jp/cgi/maruview5.cgi",
+        "previewKind": "still",
+        "previewRefreshSeconds": 60,
+        "previewSourceLabel": "Ishiuchi Maruyama official camera",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Ginza slope · lower area",
+        "url": "https://ishiuchi.or.jp/livecamera/",
+        "type": "Official live still image",
+        "previewUrl": "https://livecam.ishiuchi.jp/cgi/camview1_50.cgi",
+        "previewKind": "still",
+        "previewRefreshSeconds": 60,
+        "previewSourceLabel": "Ishiuchi Maruyama official camera",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "trailMapUrl": "https://ishiuchi.or.jp/en/winter/ski/lift-course/",
+    "trailMapLabel": "Official Ishiuchi Maruyama trail map and course guide",
+    "trailMapSource": "Official resort website",
+    "trailMapReviewDate": "2026-12-16"
+  },
+  {
+    "id": "myoko-akakura",
+    "name": "Akakura Onsen Ski Resort",
+    "prefecture": "Niigata",
+    "area": "Myoko",
+    "region": "Shinetsu",
+    "lat": 36.891,
+    "lng": 138.181,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Onsen",
+      "Powder",
+      "Snowboard"
+    ],
+    "description": "A classic Myoko ski destination beside the Akakura hot-spring village.",
+    "official": "https://akakura-ski.com/",
+    "webcamUrl": "https://akakura-ski.com/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Akakura Onsen Ski Resort Myoko",
+    "photoMatch": "akakura",
+    "photoProvider": "Wikimedia Commons",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Kids' snow park",
+      "Sledding"
+    ],
+    "activityDataSource": "https://www.japan.travel/en/sports/snow/hokuriku-shinetsu/ski-resorts/",
+    "mountainStats": {
+      "summitElevationM": 1250,
+      "verticalDropM": 500,
+      "courses": 17,
+      "lifts": 15,
+      "longestRunM": 3000,
+      "source": "https://japan-ski.com/ja/regions/niigata",
+      "sourceName": "Japan-Ski.com · Niigata directory",
+      "sourceSeason": "2025–26"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://akakura-ski.com/"
+      },
+      {
+        "label": "Japan-Ski.com · Niigata directory",
+        "url": "https://japan-ski.com/ja/regions/niigata"
+      }
+    ],
+    "knownHighlights": [],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found"
+  },
+  {
+    "id": "myoko-suginohara",
+    "name": "Myoko Suginohara Ski Resort",
+    "prefecture": "Niigata",
+    "area": "Myoko",
+    "region": "Shinetsu",
+    "lat": 36.866,
+    "lng": 138.156,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Long runs",
+      "Snowboard",
+      "Family"
+    ],
+    "description": "Known for long groomed runs and views over the Myoko area.",
+    "official": "https://www.princehotels.co.jp/ski/myoko/",
+    "webcamUrl": "https://www.princehotels.co.jp/ski/myoko/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Myoko Suginohara Ski Resort",
+    "photoMatch": "myokosuginohara|suginohara",
+    "photoProvider": "Wikimedia Commons",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "activityDataSource": null,
+    "mountainStats": {
+      "summitElevationM": 1855,
+      "verticalDropM": 1124,
+      "courses": 16,
+      "lifts": 5,
+      "longestRunM": 8500,
+      "maxGradientDeg": 38,
+      "source": "https://japan-ski.com/ja/regions/niigata",
+      "sourceName": "Japan-Ski.com · Niigata directory",
+      "sourceSeason": "2025–26"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://www.princehotels.co.jp/ski/myoko/"
+      },
+      {
+        "label": "Japan-Ski.com · Niigata directory",
+        "url": "https://japan-ski.com/ja/regions/niigata"
+      }
+    ],
+    "knownHighlights": [
+      "Family-oriented facilities"
+    ],
+    "webcams": [
+      {
+        "label": "Suginohara Gondola · summit area",
+        "url": "https://www.princehotels.co.jp/ski/myoko/livecamera/",
+        "type": "Official camera page",
+        "viewerUrl": "https://snolio.ski/en/resorts/jp-suginohara/livecam/",
+        "viewerLabel": "Alternative viewer · SNOLIO",
+        "viewerSource": "SNOLIO",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Mitahara No. 2 High-Speed Lift · summit area",
+        "url": "https://www.princehotels.co.jp/ski/myoko/livecamera/",
+        "type": "Official camera page",
+        "viewerUrl": "https://snolio.ski/en/resorts/jp-suginohara/livecam/",
+        "viewerLabel": "Alternative viewer · SNOLIO",
+        "viewerSource": "SNOLIO",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+  },
+  {
+    "id": "maiko",
+    "name": "Maiko Snow Resort",
+    "prefecture": "Niigata",
+    "area": "Minamiuonuma",
+    "region": "Shinetsu",
+    "lat": 36.987,
+    "lng": 138.831,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Snowboard",
+      "Powder"
+    ],
+    "description": "A broad resort area with a mix of slopes and accommodation options.",
+    "official": "https://www.maiko-resort.com/",
+    "webcamUrl": "https://www.maiko-resort.com/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Maiko Snow Resort Niigata",
+    "photoMatch": "maiko",
+    "photoProvider": "Wikimedia Commons",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Kids' snow park",
+      "Sledding",
+      "Snow rafting / tubing",
+      "Snowmobiling",
+      "Snow biking"
+    ],
+    "activityDataSource": "https://www.japan.travel/en/sports/snow/hokuriku-shinetsu/ski-resorts/",
+    "mountainStats": {
+      "summitElevationM": 920,
+      "verticalDropM": 660,
+      "courses": 26,
+      "lifts": 10,
+      "longestRunM": 6000,
+      "maxGradientDeg": 32,
+      "source": "https://japan-ski.com/ja/regions/niigata",
+      "sourceName": "Japan-Ski.com · Niigata directory",
+      "sourceSeason": "2025–26"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://www.maiko-resort.com/"
+      },
+      {
+        "label": "Japan-Ski.com · Niigata directory",
+        "url": "https://japan-ski.com/ja/regions/niigata"
+      }
+    ],
+    "knownHighlights": [
+      "Family-oriented facilities"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found"
+  },
+  {
+    "id": "hakuba-happo",
+    "name": "Hakuba Happo-One",
+    "prefecture": "Nagano",
+    "area": "Hakuba",
+    "region": "Shinetsu",
+    "lat": 36.699,
+    "lng": 137.831,
+    "levels": [
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Powder",
+      "Snowboard",
+      "Alpine"
+    ],
+    "description": "A major Hakuba resort with steep terrain and dramatic Northern Alps scenery.",
+    "official": "https://www.happo-one.jp/",
+    "webcamUrl": "https://www.happo-one.jp/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Hakuba Happo One ski resort",
+    "photoMatch": "happoone|happo",
+    "photoProvider": "Wikimedia Commons",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Kids' snow park",
+      "Sledding"
+    ],
+    "activityDataSource": "https://www.japan.travel/en/sports/snow/hokuriku-shinetsu/ski-resorts/",
+    "mountainStats": {
+      "summitElevationM": 1831,
+      "verticalDropM": 1071,
+      "courses": 16,
+      "lifts": 21,
+      "longestRunM": 8000,
+      "maxGradientDeg": 37,
+      "source": "https://www.hakubaland.com/ja/guides/hakuba-ski-resorts-guide/",
+      "sourceName": "Hakuba Valley resort comparison",
+      "sourceSeason": "2025–26"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": {
+      "beginner": 30,
+      "intermediate": 50,
+      "advanced": 20
+    },
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://www.happo-one.jp/"
+      },
+      {
+        "label": "Hakuba Valley resort comparison",
+        "url": "https://www.hakubaland.com/ja/guides/hakuba-ski-resorts-guide/"
+      }
+    ],
+    "knownHighlights": [],
+    "webcams": [
+      {
+        "label": "General mountain view",
+        "url": "https://www.youtube.com/watch?v=9ej1bDX8Kd8",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Usagidaira",
+        "url": "https://www.youtube.com/watch?v=hMY3VnL4Pyk",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Gondola base",
+        "url": "https://www.youtube.com/watch?v=BHo4tHKIDow",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "No. 3 car park",
+        "url": "https://www.youtube.com/watch?v=21HCv58C99o",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "trailMapUrl": "https://www.happo-one.jp/en/info/pamphlet/",
+    "trailMapLabel": "Official Hakuba Happo-One 2026–27 trail-map brochure",
+    "trailMapSource": "Official resort website",
+    "trailMapReviewDate": "2026-12-16"
+  },
+  {
+    "id": "hakuba-goryu",
+    "name": "Hakuba Goryu",
+    "prefecture": "Nagano",
+    "area": "Hakuba",
+    "region": "Shinetsu",
+    "lat": 36.666,
+    "lng": 137.833,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Snowboard",
+      "Night skiing"
+    ],
+    "description": "A versatile Hakuba resort with beginner-friendly areas and higher mountain terrain.",
+    "official": "https://www.hakubaescal.com/winter/",
+    "webcamUrl": "https://www.hakubaescal.com/winter/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Hakuba Goryu ski resort",
+    "photoMatch": "hakubagoryu|goryu",
+    "photoProvider": "Wikimedia Commons",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Kids' snow park",
+      "Sledding"
+    ],
+    "activityDataSource": "https://www.japan.travel/en/sports/snow/hokuriku-shinetsu/ski-resorts/",
+    "mountainStats": {
+      "summitElevationM": 1676,
+      "verticalDropM": 926,
+      "courses": 15,
+      "lifts": 12,
+      "longestRunM": 5000,
+      "maxGradientDeg": 35,
+      "source": "https://www.hakubaland.com/ja/guides/hakuba-ski-resorts-guide/",
+      "sourceName": "Hakuba Valley resort comparison",
+      "sourceSeason": "2025–26"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": {
+      "beginner": 35,
+      "intermediate": 40,
+      "advanced": 25
+    },
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://www.hakubaescal.com/winter/"
+      },
+      {
+        "label": "Hakuba Valley resort comparison",
+        "url": "https://www.hakubaland.com/ja/guides/hakuba-ski-resorts-guide/"
+      }
+    ],
+    "knownHighlights": [
+      "Night skiing",
+      "Family-oriented facilities"
+    ],
+    "trailMapUrl": "https://www.hakubagoryu.jp/wp/wp-content/uploads/2026/10/2de59d0c48dc7993a922021766874672.pdf",
+    "trailMapLabel": "Official Hakuba Goryu & Hakuba47 2026 map",
+    "webcams": [
+      {
+        "label": "Official camera centre",
+        "url": "https://www.hakubagoryu.jp/live-camera/",
+        "type": "Official camera page",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Base camera 1",
+        "url": "https://www.youtube.com/watch?v=Bvd_ywu_GXo",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Base camera 2",
+        "url": "https://www.youtube.com/watch?v=A9Ppm0hZ9js",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "2nd car park · 820 m",
+        "url": "https://www.youtube.com/watch?v=SOUN3HgDiSU",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "conditionPageUrl": "https://www.hakubagoryu.jp/en/ski-en/",
+    "conditionPageNote": "Operator mountain information"
+  },
+  {
+    "id": "hakuba-47",
+    "name": "Hakuba 47 Winter Sports Park",
+    "prefecture": "Nagano",
+    "area": "Hakuba",
+    "region": "Shinetsu",
+    "lat": 36.668,
+    "lng": 137.824,
+    "levels": [
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Snowboard",
+      "Terrain park",
+      "Powder"
+    ],
+    "description": "A popular Hakuba destination, particularly for snowboarders and terrain-park riders.",
+    "official": "https://www.hakuba47.co.jp/winter/",
+    "webcamUrl": "https://www.hakuba47.co.jp/winter/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Hakuba 47 Winter Sports Park",
+    "photoMatch": "hakuba47",
+    "photoProvider": "Wikimedia Commons",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Snowshoeing",
+      "Kids' snow park",
+      "Snow rafting / tubing",
+      "Snowmobiling"
+    ],
+    "activityDataSource": "https://www.japan.travel/en/sports/snow/hokuriku-shinetsu/ski-resorts/",
+    "mountainStats": {
+      "summitElevationM": 1614,
+      "verticalDropM": 794,
+      "courses": 8,
+      "lifts": 6,
+      "longestRunM": 6400,
+      "source": "https://www.hakubaland.com/ja/guides/hakuba-ski-resorts-guide/",
+      "sourceName": "Hakuba Valley resort comparison",
+      "sourceSeason": "2025–26"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": {
+      "beginner": 30,
+      "intermediate": 40,
+      "advanced": 30
+    },
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://www.hakuba47.co.jp/winter/"
+      },
+      {
+        "label": "Hakuba Valley resort comparison",
+        "url": "https://www.hakubaland.com/ja/guides/hakuba-ski-resorts-guide/"
+      }
+    ],
+    "knownHighlights": [],
+    "trailMapUrl": "https://www.hakubagoryu.jp/wp/wp-content/uploads/2026/10/2de59d0c48dc7993a922021766874672.pdf",
+    "trailMapLabel": "Official Hakuba Goryu & Hakuba47 2026 map",
+    "webcams": [
+      {
+        "label": "Hakuba 47 live camera",
+        "url": "https://www.youtube.com/watch?v=nzJj0EZxMqg",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "conditionPageUrl": "https://hakuba47.co.jp/en/",
+    "conditionPageNote": "Operator mountain information"
+  },
+  {
+    "id": "tsugaike",
+    "name": "Tsugaike Mountain Resort",
+    "prefecture": "Nagano",
+    "area": "Otari",
+    "region": "Shinetsu",
+    "lat": 36.749,
+    "lng": 137.878,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Powder",
+      "Snowboard"
+    ],
+    "description": "A spacious resort in the northern Hakuba Valley with broad beginner terrain.",
+    "official": "https://www.tsugaike.gr.jp/",
+    "webcamUrl": "https://www.tsugaike.gr.jp/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Tsugaike Mountain Resort ski",
+    "photoMatch": "tsugaike",
+    "photoProvider": "Wikimedia Commons",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Snowshoeing",
+      "Kids' snow park",
+      "Sledding",
+      "Snow biking"
+    ],
+    "activityDataSource": "https://www.japan.travel/en/sports/snow/hokuriku-shinetsu/ski-resorts/",
+    "mountainStats": {
+      "summitElevationM": 1704,
+      "verticalDropM": 904,
+      "courses": 11,
+      "lifts": 16,
+      "longestRunM": 5000,
+      "source": "https://www.hakubaland.com/ja/guides/hakuba-ski-resorts-guide/",
+      "sourceName": "Hakuba Valley resort comparison",
+      "sourceSeason": "2025–26"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": {
+      "beginner": 50,
+      "intermediate": 30,
+      "advanced": 20
+    },
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://www.tsugaike.gr.jp/"
+      },
+      {
+        "label": "Hakuba Valley resort comparison",
+        "url": "https://www.hakubaland.com/ja/guides/hakuba-ski-resorts-guide/"
+      }
+    ],
+    "knownHighlights": [
+      "Family-oriented facilities"
+    ],
+    "webcams": [
+      {
+        "label": "Upper mountain image",
+        "url": "https://www.tsugaike.gr.jp/livecamera",
+        "type": "Official live still image",
+        "previewUrl": "https://livecam-web.vill.otari.nagano.jp/pics/recent/tuganomori.jpg",
+        "previewKind": "still",
+        "previewRefreshSeconds": 60,
+        "previewSourceLabel": "Otari Village camera",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Car park camera",
+        "url": "https://www.youtube.com/watch?v=2yuXHxRIBBY",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "trailMapUrl": "https://www.tsugaike.gr.jp/snow/gelande",
+    "trailMapLabel": "Official Tsugaike gelande map and course guide",
+    "trailMapSource": "Official resort website",
+    "trailMapReviewDate": "2026-12-16"
+  },
+  {
+    "id": "iwatake",
+    "name": "Hakuba Iwatake Mountain Resort",
+    "prefecture": "Nagano",
+    "area": "Hakuba",
+    "region": "Shinetsu",
+    "lat": 36.72,
+    "lng": 137.861,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Snowboard",
+      "Scenic"
+    ],
+    "description": "A scenic Hakuba mountain destination with varied terrain and panoramic views.",
+    "official": "https://iwatake-mountain-resort.com/",
+    "webcamUrl": "https://iwatake-mountain-resort.com/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Hakuba Iwatake Mountain Resort",
+    "photoMatch": "iwatake",
+    "photoProvider": "Wikimedia Commons",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "activityDataSource": null,
+    "mountainStats": {
+      "summitElevationM": 1289,
+      "verticalDropM": 539,
+      "courses": 13,
+      "lifts": 9,
+      "longestRunM": 3300,
+      "source": "https://www.hakubaland.com/ja/guides/hakuba-ski-resorts-guide/",
+      "sourceName": "Hakuba Valley resort comparison",
+      "sourceSeason": "2025–26"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": {
+      "beginner": 30,
+      "intermediate": 50,
+      "advanced": 20
+    },
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://iwatake-mountain-resort.com/"
+      },
+      {
+        "label": "Hakuba Valley resort comparison",
+        "url": "https://www.hakubaland.com/ja/guides/hakuba-ski-resorts-guide/"
+      }
+    ],
+    "knownHighlights": [
+      "Family-oriented facilities"
+    ],
+    "webcams": [
+      {
+        "label": "Hakuba Iwatake live camera",
+        "url": "https://www.youtube.com/watch?v=e3EliJKC6z8",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+  },
+  {
+    "id": "nozawa",
+    "name": "Nozawa Onsen Snow Resort",
+    "prefecture": "Nagano",
+    "area": "Nozawaonsen",
+    "region": "Shinetsu",
+    "lat": 36.922,
+    "lng": 138.445,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Onsen",
+      "Powder",
+      "Snowboard"
+    ],
+    "description": "A famous ski village combining extensive slopes with traditional hot-spring culture.",
+    "official": "https://www.nozawaski.com/",
+    "webcamUrl": "https://www.nozawaski.com/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Nozawa Onsen Snow Resort",
+    "photoMatch": "nozawaonsen|nozawa",
+    "photoProvider": "Wikimedia Commons",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Snowshoeing",
+      "Sledding",
+      "Snow rafting / tubing",
+      "Zipline"
+    ],
+    "activityDataSource": "https://www.japan.travel/en/sports/snow/hokuriku-shinetsu/ski-resorts/",
+    "mountainStats": {
+      "summitElevationM": 1650,
+      "verticalDropM": 1085,
+      "courses": 43,
+      "lifts": 17,
+      "longestRunM": 10000,
+      "maxGradientDeg": 39,
+      "source": "https://japan-ski.com/ja/regions/nagano",
+      "sourceName": "Japan-Ski.com · Nagano directory",
+      "sourceSeason": "2025–26"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": {
+      "beginner": 40,
+      "intermediate": 30,
+      "advanced": 30
+    },
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://www.nozawaski.com/"
+      },
+      {
+        "label": "Japan-Ski.com · Nagano directory",
+        "url": "https://japan-ski.com/ja/regions/nagano"
+      }
+    ],
+    "knownHighlights": [],
+    "webcams": [
+      {
+        "label": "Official live camera map",
+        "url": "https://nozawaski.com/winter/course/livecam_map/",
+        "type": "Official live still image",
+        "previewUrl": "https://nozawaski.sakura.ne.jp/livecam/uenotaira.jpg",
+        "previewKind": "still",
+        "previewRefreshSeconds": 60,
+        "previewSourceLabel": "Nozawa Onsen official camera",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Hikage area",
+        "url": "https://www.youtube.com/watch?v=y0x8DFRrt4I",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+  },
+  {
+    "id": "shiga-kogen",
+    "name": "Shiga Kogen Mountain Resort",
+    "prefecture": "Nagano",
+    "area": "Yamanouchi",
+    "region": "Shinetsu",
+    "lat": 36.731,
+    "lng": 138.493,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Large area",
+      "Family",
+      "Snowboard"
+    ],
+    "description": "A large interconnected mountain area with many ski zones and varied pistes.",
+    "official": "https://www.shigakogen-ski.com/",
+    "webcamUrl": "https://www.shigakogen-ski.com/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Shiga Kogen ski resort",
+    "photoMatch": "shigakogen|shiga",
+    "photoProvider": "Wikimedia Commons",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "activityDataSource": null,
+    "mountainStats": {
+      "summitElevationM": 2307,
+      "verticalDropM": 982,
+      "lifts": 48,
+      "longestRunM": 6000,
+      "maxGradientDeg": 39,
+      "source": "https://japan-ski.com/ja/regions/nagano",
+      "sourceName": "Japan-Ski.com · Nagano directory",
+      "sourceSeason": "2025–26"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://www.shigakogen-ski.com/"
+      },
+      {
+        "label": "Japan-Ski.com · Nagano directory",
+        "url": "https://japan-ski.com/ja/regions/nagano"
+      }
+    ],
+    "knownHighlights": [
+      "Family-oriented facilities"
+    ],
+    "trailMapUrl": "https://www.shigakogen.gr.jp/english/topics/shigakogen-ski-infomation.html",
+    "trailMapLabel": "Official Shiga Kogen mountain information",
+    "webcams": [
+      {
+        "label": "Yakebitaiyama",
+        "url": "https://www.princehotels.co.jp/ski/shiga/livecamera/",
+        "type": "Official camera page",
+        "viewerUrl": "https://www.shigakogen.gr.jp/english/live/index.html",
+        "viewerLabel": "Shiga Kogen regional camera directory",
+        "viewerSource": "Shiga Kogen Tourism Association",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Ichinose Family",
+        "url": "https://ichinosecamera.aa0.netvolante.jp/viewer/live/index.html",
+        "type": "Live camera viewer",
+        "viewerUrl": "https://www.shigakogen.gr.jp/english/live/index.html",
+        "viewerLabel": "Shiga Kogen regional camera directory",
+        "viewerSource": "Shiga Kogen Tourism Association",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Yokoteyama",
+        "url": "https://www.youtube.com/watch?v=R6GSBRJvoVQ",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+  },
+  {
+    "id": "madarao",
+    "name": "Madarao Mountain Resort",
+    "prefecture": "Nagano",
+    "area": "Iiyama",
+    "region": "Shinetsu",
+    "lat": 36.85,
+    "lng": 138.29,
+    "levels": [
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Powder",
+      "Tree runs",
+      "Snowboard"
+    ],
+    "description": "Known for tree runs and powder-oriented terrain in the northern Nagano region.",
+    "official": "https://www.madarao.jp/",
+    "webcamUrl": "https://www.madarao.jp/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Madarao Mountain Resort ski",
+    "photoMatch": "madarao",
+    "photoProvider": "Wikimedia Commons",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Snowshoeing",
+      "Kids' snow park",
+      "Snow rafting / tubing"
+    ],
+    "activityDataSource": "https://www.japan.travel/en/sports/snow/hokuriku-shinetsu/ski-resorts/",
+    "mountainStats": {
+      "summitElevationM": 1350,
+      "verticalDropM": 440,
+      "courses": 32,
+      "lifts": 10,
+      "longestRunM": 2100,
+      "maxGradientDeg": 37,
+      "source": "https://japan-ski.com/ja/regions/nagano",
+      "sourceName": "Japan-Ski.com · Nagano directory",
+      "sourceSeason": "2025–26"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": {
+      "beginner": 30,
+      "intermediate": 40,
+      "advanced": 30
+    },
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://www.madarao.jp/"
+      },
+      {
+        "label": "Japan-Ski.com · Nagano directory",
+        "url": "https://japan-ski.com/ja/regions/nagano"
+      }
+    ],
+    "knownHighlights": [],
+    "webcams": [
+      {
+        "label": "Madarao live camera centre",
+        "url": "https://www.madarao.jp/ski/live-camera",
+        "type": "Official live still image",
+        "previewUrl": "https://madarao.jp/livecam/upload/Live-18.jpg",
+        "previewKind": "still",
+        "previewRefreshSeconds": 60,
+        "previewSourceLabel": "Madarao official camera",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+  },
+  {
+    "id": "ryuo",
+    "name": "Ryuoo Ski Park",
+    "prefecture": "Nagano",
+    "area": "Yamanouchi",
+    "region": "Shinetsu",
+    "lat": 36.785,
+    "lng": 138.449,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Snowboard",
+      "Scenic"
+    ],
+    "description": "A resort with a range of slopes and a well-known mountain-top terrace area.",
+    "official": "https://www.ryuoo.com/",
+    "webcamUrl": "https://www.ryuoo.com/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Ryuoo Ski Park Japan",
+    "photoMatch": "ryuoo|ryuo",
+    "photoProvider": "Wikimedia Commons",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Kids' snow park",
+      "Sledding",
+      "Snow rafting / tubing"
+    ],
+    "activityDataSource": "https://www.japan.travel/en/sports/snow/hokuriku-shinetsu/ski-resorts/",
+    "mountainStats": {
+      "summitElevationM": 1930,
+      "baseElevationM": 850,
+      "verticalDropM": 1080,
+      "courses": 13,
+      "lifts": 8,
+      "longestRunM": 6000,
+      "maxGradientDeg": 36,
+      "source": "https://japan-ski.com/ja/resorts/ryuoo",
+      "sourceName": "Japan-Ski.com · Ryuoo resort profile",
+      "sourceSeason": "2026–27"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": {
+      "beginner": 35,
+      "intermediate": 40,
+      "advanced": 25
+    },
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://www.ryuoo.com/"
+      },
+      {
+        "label": "Ryuoo Ski Park official course guide",
+        "url": "https://www.ryuoo.com/winter/gelande/"
+      }
+    ],
+    "knownHighlights": [
+      "Family-oriented facilities"
+    ],
+    "webcams": [
+      {
+        "label": "Ryuoo Ski Park camera",
+        "url": "https://www.youtube.com/watch?v=prhO6TI0MIc",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "trailMapUrl": "https://www.ryuoo.com/winter/gelande/",
+    "trailMapLabel": "Official Ryuoo gelande and course information",
+    "trailMapSource": "Official resort website",
+    "trailMapReviewDate": "2026-12-16"
+  },
+  {
+    "id": "takasu",
+    "name": "Takasu Snow Park",
+    "prefecture": "Gifu",
+    "area": "郡上市 (Gujo)",
+    "region": "Chubu",
+    "lat": 35.93,
+    "lng": 136.889,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Snowboard",
+      "Terrain park",
+      "Family"
+    ],
+    "description": "A major snow resort in the Gujo area, popular with riders from central Japan.",
+    "official": "https://www.takasu.gr.jp/",
+    "webcamUrl": "https://www.takasu.gr.jp/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Takasu Snow Park ski resort",
+    "photoMatch": "takasu",
+    "photoProvider": "Wikimedia Commons",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "activityDataSource": null,
+    "mountainStats": {
+      "summitElevationM": 1550,
+      "verticalDropM": 600,
+      "courses": 13,
+      "lifts": 4,
+      "longestRunM": 4900,
+      "maxGradientDeg": 40,
+      "source": "https://www.takasumountains.com/about/?stt_lang=en",
+      "sourceName": "Takasu Mountains official resort comparison",
+      "sourceSeason": "2025–26"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": {
+      "beginner": 42,
+      "intermediate": 30,
+      "advanced": 28
+    },
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://www.takasu.gr.jp/"
+      },
+      {
+        "label": "Takasu Mountains official resort comparison",
+        "url": "https://www.takasumountains.com/about/?stt_lang=en"
+      }
+    ],
+    "knownHighlights": [
+      "Family-oriented facilities"
+    ],
+    "webcams": [
+      {
+        "label": "Takasu Snow Park camera",
+        "url": "https://www.youtube.com/watch?v=Vf2IRm5JEWg",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+  },
+  {
+    "id": "dynaland",
+    "name": "Dynaland",
+    "prefecture": "Gifu",
+    "area": "Gujo",
+    "region": "Chubu",
+    "lat": 35.93,
+    "lng": 136.878,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Night skiing",
+      "Snowboard",
+      "Family"
+    ],
+    "description": "A large ski area in the Takasu highlands with varied runs and facilities.",
+    "official": "https://www.dynaland.co.jp/",
+    "webcamUrl": "https://www.dynaland.co.jp/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Dynaland ski resort Gifu",
+    "photoMatch": "dynaland",
+    "photoProvider": "Wikimedia Commons",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "activityDataSource": null,
+    "mountainStats": {
+      "summitElevationM": 1430,
+      "verticalDropM": 447,
+      "courses": 18,
+      "lifts": 5,
+      "longestRunM": 3200,
+      "maxGradientDeg": 38,
+      "source": "https://www.takasumountains.com/about/?stt_lang=en",
+      "sourceName": "Takasu Mountains official resort comparison",
+      "sourceSeason": "2025–26"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": {
+      "beginner": 40,
+      "intermediate": 32,
+      "advanced": 28
+    },
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://www.dynaland.co.jp/"
+      },
+      {
+        "label": "Takasu Mountains official resort comparison",
+        "url": "https://www.takasumountains.com/about/?stt_lang=en"
+      }
+    ],
+    "knownHighlights": [
+      "Night skiing",
+      "Family-oriented facilities"
+    ],
+    "webcams": [
+      {
+        "label": "Camera 1",
+        "url": "https://www.youtube.com/watch?v=QWE3L8TqpqA",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Camera 2",
+        "url": "https://www.youtube.com/watch?v=zu7fZKpTtt4",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "trailMapUrl": "https://www.dynaland.co.jp/condition/",
+    "trailMapLabel": "Official Dynaland daily slope information and course status",
+    "trailMapSource": "Official resort website",
+    "trailMapReviewDate": "2026-12-16",
+    "conditionPageUrl": "https://www.dynaland.co.jp/condition/",
+    "conditionPageNote": "Operator page includes lift, course, park and road updates"
+  },
+  {
+    "id": "winghills",
+    "name": "Winghills Shirotori Resort",
+    "prefecture": "Gifu",
+    "area": "Gujo",
+    "region": "Chubu",
+    "lat": 35.94,
+    "lng": 136.82,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Snowboard",
+      "Gondola"
+    ],
+    "description": "A resort in the Shirotori area with gondola access and a range of slope options.",
+    "official": "https://winghills.net/",
+    "webcamUrl": "https://winghills.net/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Winghills Shirotori ski resort",
+    "photoMatch": "winghills",
+    "photoProvider": "Wikimedia Commons",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "activityDataSource": null,
+    "mountainStats": {
+      "summitElevationM": 1350,
+      "verticalDropM": 480,
+      "courses": 9,
+      "lifts": 4,
+      "longestRunM": 3500,
+      "maxGradientDeg": 35,
+      "source": "https://www.takasumountains.com/about/?stt_lang=en",
+      "sourceName": "Takasu Mountains official resort comparison",
+      "sourceSeason": "2025–26"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://winghills.net/"
+      },
+      {
+        "label": "Takasu Mountains official resort comparison",
+        "url": "https://www.takasumountains.com/about/?stt_lang=en"
+      }
+    ],
+    "knownHighlights": [
+      "Family-oriented facilities"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "trailMapUrl": "https://winghills.net/snow/coursemap/",
+    "trailMapLabel": "Official Winghills course map",
+    "trailMapSource": "Official resort website",
+    "trailMapReviewDate": "2026-12-16",
+    "conditionPageUrl": "https://winghills.net/snow/coursemap/",
+    "conditionPageNote": "Operator page includes lift operation and snow information"
+  },
+  {
+    "id": "hirugano",
+    "name": "Hirugano Kogen Ski Resort",
+    "prefecture": "Gifu",
+    "area": "Gujo",
+    "region": "Chubu",
+    "lat": 36.0,
+    "lng": 136.9,
+    "levels": [
+      "Beginner",
+      "Intermediate"
+    ],
+    "tags": [
+      "Family",
+      "Beginner",
+      "Snowboard"
+    ],
+    "description": "A family-oriented highland resort with approachable slopes.",
+    "official": "https://www.hiruganokogen.com/",
+    "webcamUrl": "https://www.hiruganokogen.com/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Hirugano Kogen ski resort",
+    "photoMatch": "hirugano",
+    "photoProvider": "Wikimedia Commons",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "activityDataSource": null,
+    "mountainStats": {
+      "summitElevationM": 1041,
+      "verticalDropM": 150,
+      "courses": 8,
+      "lifts": 3,
+      "longestRunM": 1500,
+      "maxGradientDeg": 20,
+      "source": "https://www.takasumountains.com/about/?stt_lang=en",
+      "sourceName": "Takasu Mountains official resort comparison",
+      "sourceSeason": "2025–26"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": {
+      "beginner": 45,
+      "intermediate": 55,
+      "advanced": 0
+    },
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://www.hiruganokogen.com/"
+      },
+      {
+        "label": "Takasu Mountains official resort comparison",
+        "url": "https://www.takasumountains.com/about/?stt_lang=en"
+      }
+    ],
+    "knownHighlights": [
+      "Family-oriented facilities"
+    ],
+    "webcams": [
+      {
+        "label": "Hirugano Kogen camera",
+        "url": "https://www.youtube.com/watch?v=Y6AqfcrTgfc",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+  },
+  {
+    "id": "marunuma",
+    "name": "Marunuma Kogen Ski Resort",
+    "prefecture": "Gunma",
+    "area": "Katashina",
+    "region": "Kanto",
+    "lat": 36.816,
+    "lng": 139.331,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Powder",
+      "Snowboard",
+      "Long season"
+    ],
+    "description": "A high-altitude resort in northern Gunma with a range of terrain.",
+    "official": "https://www.marunuma.jp/",
+    "webcamUrl": "https://www.marunuma.jp/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Marunuma Kogen ski resort",
+    "photoMatch": "marunuma",
+    "photoProvider": "Wikimedia Commons",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "activityDataSource": null,
+    "mountainStats": {
+      "summitElevationM": 2000,
+      "baseElevationM": 1400,
+      "verticalDropM": 600,
+      "courses": 13,
+      "lifts": 9,
+      "longestRunM": 4000,
+      "source": "https://www.nippon-ski.jp/manage-winter/",
+      "sourceName": "Nippon Ski Development resort profile",
+      "sourceSeason": "current profile"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://www.marunuma.jp/"
+      },
+      {
+        "label": "Nippon Ski Development resort profile",
+        "url": "https://www.nippon-ski.jp/manage-winter/"
+      }
+    ],
+    "knownHighlights": [],
+    "trailMapUrl": "https://www.marunuma.jp/winter/map/map.php",
+    "trailMapLabel": "Official resort course map",
+    "webcams": [
+      {
+        "label": "1500m camera",
+        "url": "https://www.youtube.com/watch?v=cqvEOhOzN2o",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Top camera",
+        "url": "https://www.youtube.com/watch?v=0Q2YZBnp7vk",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Base camera",
+        "url": "https://www.youtube.com/watch?v=3hgMep15-6M",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Car park camera",
+        "url": "https://www.youtube.com/watch?v=yTnd1YASHNw",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+  },
+  {
+    "id": "kawaba",
+    "name": "Kawaba Ski Resort",
+    "prefecture": "Gunma",
+    "area": "Kawaba",
+    "region": "Kanto",
+    "lat": 36.784,
+    "lng": 139.107,
+    "levels": [
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Snowboard",
+      "Terrain park",
+      "Powder"
+    ],
+    "description": "A popular Gunma resort with a strong snowboard and terrain-park scene.",
+    "official": "https://www.kawaba.co.jp/",
+    "webcamUrl": "https://www.kawaba.co.jp/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Kawaba ski resort Gunma",
+    "photoMatch": "kawaba",
+    "photoProvider": "Wikimedia Commons",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "activityDataSource": null,
+    "mountainStats": {
+      "verticalDropM": 580,
+      "courses": 12,
+      "lifts": 5,
+      "longestRunM": 3300,
+      "source": "https://tabikko.com/snow/gunma.html",
+      "sourceName": "Tabikko · Gunma resort directory",
+      "sourceSeason": "2026–27"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://www.kawaba.co.jp/"
+      },
+      {
+        "label": "Tabikko · Gunma resort directory",
+        "url": "https://tabikko.com/snow/gunma.html"
+      }
+    ],
+    "knownHighlights": [],
+    "webcams": [
+      {
+        "label": "Kawaba Ski Resort camera",
+        "url": "https://www.youtube.com/watch?v=Nzu1LLOOo7I",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": "https://www.snowjapan.com/webcams",
+    "webcamLinkStatus": "listed-in-directory",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "trailMapUrl": "https://www.kawaba.co.jp/gelande/course/",
+    "trailMapLabel": "Official Kawaba course guide",
+    "trailMapSource": "Official resort website",
+    "trailMapReviewDate": "2026-12-16",
+    "conditionPageUrl": "https://www.kawaba.co.jp/gelande/",
+    "conditionPageNote": "Operator page includes lift and course operating indicators"
+  },
+  {
+    "id": "tanigawadake",
+    "name": "Tanigawadake Tenjindaira",
+    "prefecture": "Gunma",
+    "area": "Minakami",
+    "region": "Kanto",
+    "lat": 36.834,
+    "lng": 138.964,
+    "levels": [
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Powder",
+      "Backcountry access"
+    ],
+    "description": "A mountain snow destination known for deep snow and alpine conditions; check access and safety information carefully.",
+    "official": "https://www.tanigawadake-joch.com/",
+    "webcamUrl": "https://www.tanigawadake-joch.com/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Tanigawadake Tenjindaira ski resort",
+    "photoMatch": "tanigawadake|tenjindaira",
+    "photoProvider": "Wikimedia Commons",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "activityDataSource": null,
+    "mountainStats": {
+      "source": "https://japan-ski.com/ja/regions/gunma",
+      "sourceName": "Japan-Ski.com · Gunma directory",
+      "sourceSeason": "undated"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "basic",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://www.tanigawadake-joch.com/"
+      },
+      {
+        "label": "Japan-Ski.com · Gunma directory",
+        "url": "https://japan-ski.com/ja/regions/gunma"
+      }
+    ],
+    "knownHighlights": [],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found"
+  },
+  {
+    "id": "fujiten",
+    "name": "Fujiten Snow Resort",
+    "prefecture": "Yamanashi",
+    "area": "鳴沢村 (Narusawa)",
+    "region": "Chubu",
+    "lat": 35.421,
+    "lng": 138.7,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Snowboard",
+      "Views of Fuji"
+    ],
+    "description": "A convenient snow resort on the northern slopes of Mount Fuji, with views of the iconic mountain.",
+    "official": "https://www.fujiten.net/",
+    "webcamUrl": "https://www.fujiten.net/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Fujiten Snow Resort Mount Fuji",
+    "photoMatch": "fujiten",
+    "photoProvider": "Wikimedia Commons",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "activityDataSource": null,
+    "mountainStats": {
+      "source": "https://www.fujiten.net/pc/",
+      "sourceName": "Fujiten official website",
+      "sourceSeason": "not yet checked"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "basic",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://www.fujiten.net/"
+      },
+      {
+        "label": "Fujiten official website",
+        "url": "https://www.fujiten.net/pc/"
+      }
+    ],
+    "knownHighlights": [
+      "Family-oriented facilities"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found"
+  },
+  {
+    "id": "kamui-misaka",
+    "name": "Kamui Misaka Snow Resort",
+    "prefecture": "Yamanashi",
+    "area": "Fuefuki",
+    "region": "Chubu",
+    "lat": 35.612,
+    "lng": 138.773,
+    "levels": [
+      "Beginner",
+      "Intermediate"
+    ],
+    "tags": [
+      "Family",
+      "Beginner",
+      "Snowboard"
+    ],
+    "description": "A compact resort in Yamanashi suitable for a shorter snow outing.",
+    "official": "https://misaka.sakura.ne.jp/",
+    "webcamUrl": "https://misaka.sakura.ne.jp/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Kamui Misaka Snow Resort",
+    "photoMatch": "misaka|kamui",
+    "photoProvider": "Wikimedia Commons",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "activityDataSource": null,
+    "mountainStats": {
+      "source": "https://www.kamuisp.com/",
+      "sourceName": "Kamui Misaka official website",
+      "sourceSeason": "not yet checked"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "basic",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://misaka.sakura.ne.jp/"
+      },
+      {
+        "label": "Kamui Misaka official website",
+        "url": "https://www.kamuisp.com/"
+      }
+    ],
+    "knownHighlights": [
+      "Family-oriented facilities"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found"
+  },
+  {
+    "id": "hunter-mountain",
+    "name": "Hunter Mountain Shiobara",
+    "prefecture": "Tochigi",
+    "area": "Nasushiobara",
+    "region": "Kanto",
+    "lat": 36.951,
+    "lng": 139.777,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Snowboard",
+      "Terrain park"
+    ],
+    "description": "A major Tochigi resort with a variety of runs and family facilities.",
+    "official": "https://www.hunter.co.jp/",
+    "webcamUrl": "https://www.hunter.co.jp/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Hunter Mountain Shiobara ski resort",
+    "photoMatch": "huntermountainshiobara|huntermountain",
+    "photoProvider": "Wikimedia Commons",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "activityDataSource": null,
+    "mountainStats": {
+      "summitElevationM": 1638,
+      "baseElevationM": 1138,
+      "verticalDropM": 500,
+      "courses": 12,
+      "lifts": 6,
+      "longestRunM": 3000,
+      "maxGradientDeg": 25,
+      "source": "https://yukiyama-web.com/skiarea/93/maps",
+      "sourceName": "Yukiyama · Hunter Mountain course map",
+      "sourceSeason": "2026-12-15"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": {
+      "beginner": 30,
+      "intermediate": 40,
+      "advanced": 30
+    },
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://www.hunter.co.jp/"
+      },
+      {
+        "label": "Yukiyama · Hunter Mountain course map",
+        "url": "https://yukiyama-web.com/skiarea/93/maps"
+      }
+    ],
+    "knownHighlights": [
+      "Family-oriented facilities"
+    ],
+    "webcams": [
+      {
+        "label": "Hunter Mountain camera 1",
+        "url": "https://www.youtube.com/watch?v=P3pUDINyISk",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      },
+      {
+        "label": "Hunter Mountain camera 2",
+        "url": "https://www.youtube.com/watch?v=IKh47o_FlwU",
+        "type": "YouTube camera",
+        "previewKind": "youtube-live-thumbnail",
+        "previewRefreshSeconds": 120,
+        "previewSourceLabel": "YouTube live thumbnail",
+        "checkedReferenceDate": "2026-12-16"
+      }
+    ],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+  },
+  {
+    "id": "mt-jeans",
+    "name": "Mountain Resort Mount Jeans Nasu",
+    "prefecture": "Tochigi",
+    "area": "Nasu",
+    "region": "Kanto",
+    "lat": 37.125,
+    "lng": 139.961,
+    "levels": [
+      "Beginner",
+      "Intermediate"
+    ],
+    "tags": [
+      "Family",
+      "Snowboard"
+    ],
+    "description": "A Nasu-area snow destination. Verify current season status and operating announcements before visiting.",
+    "official": "https://www.mtjeans.com/",
+    "webcamUrl": "https://www.mtjeans.com/",
+    "webcamNote": "Check the official resort website for available live cameras and mountain updates. Camera availability and feed access vary by resort.",
+    "photoQuery": "Mount Jeans Nasu ski resort",
+    "photoMatch": "mountjeans|mtjeans",
+    "photoProvider": "Wikimedia Commons",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "activityDataSource": null,
+    "mountainStats": {
+      "source": "https://www.mtjeans.com/",
+      "sourceName": "Official site reference; closure status needs confirmation",
+      "sourceSeason": "not yet checked"
+    },
+    "statsStatus": "not yet verified",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-16",
+    "dataQuality": "basic",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://www.mtjeans.com/"
+      },
+      {
+        "label": "Official site reference; closure status needs confirmation",
+        "url": "https://www.mtjeans.com/"
+      }
+    ],
+    "knownHighlights": [
+      "Family-oriented facilities"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found"
+  }
+]

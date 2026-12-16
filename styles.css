@@ -647,3 +647,143 @@ body.page-mode .page-context-heading p { margin:0; color:#627383; }
 @media(max-width:700px){.webcam-controls{grid-template-columns:1fr}.webcam-controls label:first-child{grid-column:auto}.webcam-controls .status-count{grid-column:auto}}
 
 @media(min-width:701px) and (max-width:1120px){.main-nav{gap:10px;font-size:9px}.site-header{padding-left:3vw;padding-right:3vw}.nav-cta{padding:10px 11px}}
+
+
+/* PHASE 18.1 — Mountain Intelligence Suite: road cameras, costs, trust and mobile refinement */
+.status-source-operator{display:inline-flex;align-items:center;padding:5px 7px;background:#e7f2ec;color:#356a50;font-size:7px;font-weight:900;letter-spacing:.65px}
+.condition-card-meta{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;color:#74858d;font-size:8px}
+.condition-card-meta span{padding:5px 7px;background:#f1f4f5;border:1px solid #e5ebed}
+.trail-map-badge.verified{background:#e7f2ec;color:#356a50}
+.trail-map-badge.search{background:#f4f0e8;color:#8d7044}
+.road-camera-section{background:#f4f7f8;padding-top:76px;padding-bottom:80px}
+.road-camera-policy,.cost-policy{padding:14px 16px;background:#fff8ed;border:1px solid #efdfc5;border-left:3px solid #d69a4a;color:#6d604e;font-size:10px;line-height:1.7;margin:20px 0}
+.road-camera-controls,.cost-controls-secondary{display:grid;grid-template-columns:minmax(220px,1fr) minmax(180px,.55fr) auto;gap:10px;align-items:end;margin:18px 0}
+.road-camera-controls label,.cost-controls-secondary label{display:flex;flex-direction:column;gap:7px;font-size:9px;color:#6b7f89;font-weight:800;letter-spacing:.65px}
+.road-camera-controls input,.road-camera-controls select,.cost-controls-secondary input,.cost-controls-secondary select{height:44px;padding:0 12px;background:#fff;border:1px solid #d4dfe3;color:#203d4d;font:500 11px var(--font);min-width:0;border-radius:2px}
+.road-camera-controls .status-count,.cost-controls-secondary .status-count{padding-bottom:13px}
+.road-camera-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.road-camera-card{min-width:0;background:#fff;border:1px solid #dfe7ea;box-shadow:0 4px 14px #102c3810}
+.road-camera-card-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#102b3b;color:#fff}
+.road-camera-card-head span{font-size:8px;letter-spacing:1px;color:#b9cbd1;text-transform:uppercase}
+.road-camera-card-head b{font:800 17px var(--display)}
+.road-camera-source-list{padding:12px;display:grid;gap:10px}
+.road-camera-source{padding:12px;border:1px solid #e6ecee;background:#fbfcfc;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.road-source-kind{font-size:7px;letter-spacing:.7px;text-transform:uppercase;font-weight:900;color:#7b929c}
+.road-camera-source h3{font:700 14px var(--display);color:#183747;margin:7px 0 4px}
+.road-camera-source p{font-size:9px;color:#526b76;margin:0 0 7px}
+.road-camera-source small{font-size:8px;line-height:1.6;color:#7b8b92;flex:1}
+.road-camera-source a{display:inline-flex;margin-top:10px;min-height:38px;padding:0 12px;align-items:center;background:#173747;color:#fff;font-size:9px;font-weight:800}
+.road-camera-source a:hover{background:#d96f43}
+.road-camera-footer{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
+.road-camera-footer a{font-size:9px;color:#315e70;text-decoration:underline;font-weight:800}
+.cost-section{background:#fff;padding-top:76px;padding-bottom:84px}
+.cost-calculator{padding:20px;background:#102b3b;color:#fff;margin:22px 0}
+.cost-calculator-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:15px}
+.cost-calculator-heading h3{font:700 22px var(--display);margin:6px 0 0}
+.cost-calculator-note{font-size:8px;color:#c4d1d6}
+.cost-controls{display:grid;grid-template-columns:repeat(5,minmax(80px,1fr)) minmax(190px,1.4fr);gap:10px;margin-top:18px}
+.cost-controls label{display:flex;flex-direction:column;gap:6px;font-size:8px;letter-spacing:.75px;font-weight:800;color:#b9cbd2}
+.cost-controls input,.cost-controls select{height:40px;border:1px solid #48616d;background:#fff;color:#173747;padding:0 10px;min-width:0;border-radius:2px;font:600 11px var(--font)}
+.cost-controls .cost-check{flex-direction:row;align-items:center;gap:9px;letter-spacing:0;font-size:9px;color:#e1e9ec}
+.cost-controls .cost-check input{width:18px;height:18px;accent-color:#e66d3e}
+.cost-calculator-hint{font-size:9px;line-height:1.6;color:#d4e0e4;margin:13px 0 0}
+.cost-controls-secondary{margin-top:25px}
+.cost-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cost-card{background:#fff;border:1px solid #dfe7ea;min-width:0;padding:16px;box-shadow:0 4px 14px #102c3809;display:flex;flex-direction:column}
+.cost-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#758890;font-size:8px;letter-spacing:.55px}
+.cost-source-good,.cost-source-pending{padding:5px 6px;font-size:7px;font-weight:900;letter-spacing:.5px;white-space:nowrap}
+.cost-source-good{background:#e8f2eb;color:#376a4f}.cost-source-pending{background:#f5f0e8;color:#927346}
+.cost-card h3{font:800 19px var(--display);color:#173747;margin:12px 0 15px}
+.cost-card-rate{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #edf1f2;font-size:9px;color:#6f8088}
+.cost-card-rate b{font-size:11px;color:#203f4f;text-align:right}
+.cost-estimate{background:#eef3f4;padding:12px;margin-top:12px;display:grid;gap:4px}
+.cost-estimate span{font-size:8px;color:#6e818a;font-weight:800;letter-spacing:.5px}
+.cost-estimate b{font:800 22px var(--display);color:#183747}
+.cost-estimate small{font-size:8px;line-height:1.5;color:#77878d}
+.cost-card>p{font-size:8px;line-height:1.65;color:#77868d;flex:1;margin:12px 0}
+.cost-card-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.cost-card-actions a{font-size:8px;font-weight:900;color:#315e70;text-decoration:underline}
+.cost-review{margin-top:10px;color:#8a989d;font-size:7px}
+.cost-footer-note{font-size:9px;line-height:1.65;color:#78868c;margin-top:18px}
+.smart-cost-line{font-weight:800;color:#355e70!important}
+.smart-trip-loading{padding:10px;background:#f4f7f8;border:1px solid #e0e8eb;font-size:9px;color:#667e89}
+.planner-smart-fields label{min-width:0}
+/* Navigation collapses before desktop links become cramped. */
+@media(max-width:1160px){
+  .site-header{padding-left:24px;padding-right:24px}
+  .menu-toggle{display:block;cursor:pointer;color:#183747;font-size:24px}
+  .main-nav{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;padding:18px 24px;box-shadow:0 14px 22px #0718271c;flex-direction:column;align-items:stretch;gap:0;max-height:78vh;overflow:auto;z-index:510}
+  .main-nav.open{display:flex}
+  .main-nav a{padding:12px 5px;border-bottom:1px solid #edf1f2;font-size:12px}
+  .main-nav .language-toggle{align-self:flex-start;margin:0 0 8px}
+  .main-nav .nav-cta{margin-top:10px;text-align:center}
+}
+@media(max-width:1000px){.road-camera-grid,.cost-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cost-controls{grid-template-columns:repeat(3,minmax(0,1fr))}.cost-controls .cost-check{grid-column:1/-1}}
+@media(max-width:700px){
+  .road-camera-section,.cost-section{padding:55px 20px}
+  .road-camera-grid,.cost-grid{grid-template-columns:1fr}
+  .road-camera-controls,.cost-controls-secondary{grid-template-columns:1fr}
+  .road-camera-controls .status-count,.cost-controls-secondary .status-count{padding:0}
+  .road-camera-policy,.cost-policy{font-size:9px;padding:12px}
+  .cost-calculator{padding:16px;margin:18px 0}
+  .cost-calculator-heading{align-items:flex-start;flex-direction:column}
+  .cost-calculator-heading h3{font-size:19px}
+  .cost-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cost-controls .cost-check{grid-column:1/-1;line-height:1.5}
+  .road-camera-source a,.cost-card-actions a{min-height:42px;align-items:center;display:inline-flex}
+  .road-camera-footer{flex-direction:column;gap:12px}
+  .planner-smart-fields{grid-template-columns:1fr 1fr}
+  .planner-smart-fields label:first-child{grid-column:1/-1}
+  .smart-trip-card{display:grid;grid-template-columns:1fr auto}
+  .smart-trip-card>div:last-child{max-width:125px}
+  .main-nav{top:65px}
+  input,select,textarea{font-size:16px}
+}
+@media(max-width:420px){.planner-smart-fields{grid-template-columns:1fr}.planner-smart-fields label:first-child{grid-column:auto}.cost-controls{grid-template-columns:1fr 1fr}.cost-card{padding:14px}}
+@media(prefers-reduced-motion:reduce){.road-camera-card,.cost-card{scroll-behavior:auto;transition:none!important}}
+
+
+/* Phase 18.2 — Snow intelligence */
+.phase19-section{background:#f7fafb}
+.phase19-trust-note{margin:0 0 22px;padding:14px 16px;border-left:3px solid #d49a43;background:#fff8ed;color:#715b3d;font-size:11px;line-height:1.75}
+.snow-intel-toolbar{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:20px 0}
+.snow-intel-toolbar label,.nearby-selector label{display:grid;gap:7px;color:#536772;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.snow-intel-toolbar select,.nearby-selector select{min-height:42px;min-width:190px;padding:0 12px;border:1px solid #cfdbdf;background:#fff;color:#183545;border-radius:4px}
+.snow-intel-status{font-size:11px;color:#617580;margin:12px 0 18px;min-height:20px}
+.snow-intel-regions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:12px 0 20px}
+.snow-region-card{background:#fff;border:1px solid #e1e9ec;padding:14px;display:grid;gap:5px;min-width:0}
+.snow-region-card span{font-size:10px;color:#627781;font-weight:800}.snow-region-card b{font:800 22px var(--display);color:#173747}.snow-region-card small{font-size:9px;line-height:1.45;color:#80919a}
+.snow-intel-grid{display:grid;gap:9px}
+.snow-intel-card{display:grid;grid-template-columns:38px minmax(150px,1.1fr) minmax(280px,2fr) 145px;gap:14px;align-items:center;background:#fff;border:1px solid #e1e9ec;padding:13px 15px;min-width:0}
+.snow-rank{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#eaf1f3;color:#244858;font-weight:900;font-size:12px}
+.snow-resort-meta{display:grid;gap:4px;min-width:0}.snow-resort-meta b{font:800 14px var(--display);color:#173747}.snow-resort-meta span,.snow-resort-meta small{font-size:10px;color:#74858d}.snow-metrics{display:flex;flex-wrap:wrap;gap:8px 14px}.snow-metrics span{font-size:9px;color:#71828b;display:grid;gap:4px}.snow-metrics b{font-size:13px;color:#173747}.snow-ranking-bar{height:5px;background:#e9f0f2;border-radius:99px;overflow:hidden}.snow-ranking-bar i{display:block;height:100%;background:linear-gradient(90deg,#78a9b8,#3e8c91);border-radius:99px}.snow-card-note{grid-column:2/-1;color:#8b999f;font-size:9px}.snow-intel-card .text-button{font-size:10px;white-space:nowrap}.phase19-footnote{font-size:10px;line-height:1.7;color:#7a8b93;margin-top:18px}.phase19-footnote a{color:#315e70;text-decoration:underline}.phase19-empty,.phase19-loading{padding:24px;background:#fff;border:1px dashed #ccd9de;color:#72838c;font-size:12px;line-height:1.7}
+@media(max-width:900px){.snow-intel-regions{grid-template-columns:repeat(3,1fr)}.snow-intel-card{grid-template-columns:34px 1fr 1.5fr}.snow-intel-card>.text-button{grid-column:2/-1}}
+@media(max-width:600px){.snow-intel-regions{grid-template-columns:repeat(2,1fr)}.snow-intel-toolbar{align-items:stretch}.snow-intel-toolbar label,.snow-intel-toolbar select,.snow-intel-toolbar .button{width:100%}.snow-intel-card{grid-template-columns:30px 1fr;gap:8px;padding:12px}.snow-metrics,.snow-card-note,.snow-ranking-bar,.snow-intel-card>.text-button{grid-column:2/-1}.snow-metrics{display:grid;grid-template-columns:repeat(2,1fr)}}
+
+
+/* Phase 18.3 — local resort surroundings */
+.nearby-selector{display:flex;align-items:end;gap:14px;flex-wrap:wrap;padding:18px;background:#fff;border:1px solid #e0e8eb;margin-bottom:18px}.nearby-selector select{min-width:min(360px,100%)}.phase19-muted{font-size:10px;color:#798b94}.nearby-category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.nearby-category-card{display:flex;flex-direction:column;gap:9px;min-height:138px;padding:18px;background:#fff;border:1px solid #e0e8eb;transition:transform .2s,border-color .2s}.nearby-category-card:hover{transform:translateY(-2px);border-color:#9bb5c0}.nearby-symbol{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#eaf1f3;color:#1b4354;font-size:17px;font-weight:800}.nearby-category-card b{font:800 14px var(--display);color:#173747}.nearby-category-card small{font-size:9px;color:#7d8d95;margin-top:auto}.nearby-detail-links{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px}.nearby-detail-links a{font-size:10px;font-weight:800;color:#315d70;text-decoration:underline}
+@media(max-width:850px){.nearby-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.nearby-category-grid{gap:8px}.nearby-category-card{min-height:125px;padding:13px}.nearby-selector{align-items:stretch;flex-direction:column}.nearby-selector select{width:100%}}
+
+
+/* Phase 18.4 — multi-day trip budget */
+.multi-trip-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);gap:18px;align-items:start}.multi-trip-form,.multi-trip-result{background:#fff;border:1px solid #e0e8eb;padding:20px;min-width:0}.multi-trip-form{display:grid;gap:12px}.multi-trip-form label{display:grid;gap:6px;color:#60737c;font-size:10px;font-weight:800}.multi-trip-form input,.multi-trip-form select,.multi-trip-form textarea,.mountain-note-form input,.mountain-note-form select,.mountain-note-form textarea{width:100%;min-height:42px;border:1px solid #cfdbdf;border-radius:3px;padding:9px 11px;background:#fff;color:#173747;font:500 12px var(--font)}.multi-trip-form h3{font:800 14px var(--display);color:#173747;margin:10px 0 0}.multi-trip-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.multi-trip-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.multi-trip-check{display:flex!important;align-items:center;gap:9px}.multi-trip-check input{width:17px;min-height:17px}.multi-trip-form>.button{width:100%;margin-top:5px}.trip-estimate-head{display:grid;gap:8px;padding:18px;background:#173747;color:#fff}.trip-estimate-head span{font-size:10px;letter-spacing:.7px;text-transform:uppercase;opacity:.8}.trip-estimate-head b{font:800 32px var(--display)}.trip-estimate-head small{font-size:10px;opacity:.8}.trip-estimate-lines{display:grid;gap:0}.trip-estimate-lines>div{display:flex;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid #e7edef;align-items:center}.trip-estimate-lines>div>span{font-size:11px;color:#435e6a}.trip-estimate-lines small{display:block;font-size:9px;color:#89979d;margin-top:4px}.trip-estimate-lines b{font-size:12px;color:#173747;white-space:nowrap}.trip-estimate-actions{display:grid;gap:8px;margin-top:17px}.trip-estimate-actions .button{text-align:center}.trip-estimate-warning{margin-top:14px;padding:12px;background:#fff4e8;border-left:3px solid #d49a43;font-size:10px;line-height:1.6;color:#775d3b}.itinerary-list{margin-top:22px}.itinerary-list h3{font:800 15px var(--display);color:#173747}.itinerary-day{display:grid;grid-template-columns:55px 1fr;gap:5px 10px;padding:12px 0;border-bottom:1px solid #e7edef}.itinerary-day>span{grid-row:span 2;color:#9c7040;font-size:9px;font-weight:900}.itinerary-day b{font-size:11px;color:#173747}.itinerary-day small{font-size:10px;color:#788991;line-height:1.5}
+@media(max-width:800px){.multi-trip-layout{grid-template-columns:1fr}}@media(max-width:520px){.multi-trip-form,.multi-trip-result{padding:14px}.multi-trip-two{grid-template-columns:1fr 1fr}.multi-trip-three{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.multi-trip-form label{font-size:9px}}
+
+
+/* Phase 18.5 — personal condition log */
+.mountain-note-form{display:grid;gap:13px;padding:20px;background:#fff;border:1px solid #e0e8eb}.mountain-note-form>label{display:grid;gap:7px;font-size:10px;font-weight:800;color:#60737c}.mountain-note-form textarea{resize:vertical;min-height:90px}.mountain-note-actions{display:flex;gap:9px;flex-wrap:wrap}.mountain-notes-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:28px 0 12px}.mountain-notes-heading h3{font:800 18px var(--display);color:#173747;margin:0}.mountain-notes-list{display:grid;gap:9px}.mountain-note-card{padding:16px;background:#fff;border:1px solid #e0e8eb}.mountain-note-card>div:first-child{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.mountain-note-card>div:first-child span{font-weight:800;color:#173747;font-size:12px}.mountain-note-card>div:first-child small{font-size:9px;color:#89979d}.mountain-note-tags{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0}.mountain-note-tags b{background:#edf3f4;color:#42606c;padding:6px 8px;font-size:9px;border-radius:3px}.mountain-note-card p{font-size:11px;line-height:1.6;color:#62747d;margin:8px 0}.mountain-note-card .text-button{font-size:10px;color:#a04d3f;text-decoration:underline}
+
+
+/* Phase 19.0 — accessible responsive navigation and final consistency pass */
+.skip-link{position:fixed;z-index:20000;left:12px;top:8px;transform:translateY(-160%);padding:10px 14px;background:#173747;color:#fff;font-size:12px;font-weight:800;border-radius:4px}.skip-link:focus{transform:translateY(0)}
+:focus-visible{outline:3px solid #d18c37!important;outline-offset:3px!important}
+.main-nav{gap:clamp(9px,1.15vw,18px)}.main-nav>a,.main-nav>details>summary{font-size:clamp(9px,.78vw,12px)}
+.nav-more{position:relative}.nav-more>summary{list-style:none;cursor:pointer;color:#294857;font-weight:700;padding:9px 2px;white-space:nowrap}.nav-more>summary::-webkit-details-marker{display:none}.nav-more>summary:after{content:"⌄";margin-left:6px;color:#b06b3b}.nav-more-menu{position:absolute;right:0;top:100%;z-index:900;min-width:205px;max-height:min(70vh,540px);overflow:auto;background:#fff;padding:8px;box-shadow:0 12px 32px #07182726;border:1px solid #e0e8eb;display:grid;gap:2px}.nav-more-menu a{padding:10px 11px;font-size:11px!important;color:#315365;white-space:nowrap}.nav-more-menu a:hover,.nav-more-menu a[aria-current="page"]{background:#edf3f5;color:#173747}
+.main-nav a[aria-current="page"]{color:#bd7040}.main-nav .nav-cta{white-space:nowrap}
+button,input,select,textarea{accent-color:#315f70}button:disabled{opacity:.55;cursor:not-allowed}
+.phase19-section{scroll-margin-top:84px}.phase19-section .section-heading h2{max-width:720px}.snow-intel-card,.nearby-category-card,.mountain-note-card,.multi-trip-result{overflow-wrap:anywhere}
+@media(min-width:1001px) and (max-width:1260px){.site-header{padding-left:3vw;padding-right:3vw}.main-nav{gap:9px}.main-nav>a,.main-nav>details>summary{font-size:9px}}
+@media(max-width:700px){.main-nav{max-height:calc(100vh - 70px);overflow-y:auto;overscroll-behavior:contain}.main-nav .nav-more{width:100%}.nav-more>summary{padding:8px 0}.nav-more-menu{position:static;max-height:none;box-shadow:none;border:0;border-left:2px solid #dfe8eb;margin:5px 0 0 8px;padding:2px 0 2px 8px;grid-template-columns:1fr 1fr}.nav-more-menu a{white-space:normal;padding:9px 8px;font-size:10px!important}.main-nav .nav-cta{margin-top:6px}}
+@media(max-width:520px){.section-heading.compact h2{font-size:clamp(34px,10vw,43px)}.phase19-trust-note{padding:12px;font-size:10px}.snow-region-card{padding:11px}.snow-region-card b{font-size:19px}.mountain-notes-heading{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

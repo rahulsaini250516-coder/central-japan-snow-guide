@@ -328,7 +328,8 @@ function renderTrailLibrary(){
     const pilot=!!PILOT_TRAIL_MAPS[r.id];
     const mapUrl=r.trailMapUrl||`https://www.google.com/search?q=${encodeURIComponent(`${r.name} ${r.prefecture} official ski trail map piste map`)}`;
     const mapLabel=direct?(r.trailMapLabel||"Published map / resort guide"):"Search official trail map";
-    return `<article class="trail-library-card"><div class="trail-library-top"><span>${escapeHTML(r.prefecture)} · ${escapeHTML(r.area)}</span><span class="trail-map-badge ${pilot?"verified":"search"}">${pilot?"PILOT MAP":"VECTOR MAP"}</span></div><button type="button" class="resort-mini-map terrain-preview ${pilot?"pilot":"locator"}" data-resort-map="${escapeHTML(r.id)}" aria-label="Open large interactive map for ${escapeHTML(r.name)}">${miniTerrainTiles(r)}<span class="mini-map-label">${"ALPINE 3D · ILLUSTRATIVE"}</span><span class="mini-map-open">↗ Open map</span></button><h3>${escapeHTML(r.name)}</h3><p>${escapeHTML(r.description||"")}</p><div class="trail-metrics">${metrics.length?metrics.map(x=>`<span>${escapeHTML(x)}</span>`).join(""):'<span>Mountain figures not verified</span>'}</div><div class="trail-difficulty-tags">${(r.levels||[]).map(x=>`<span>${escapeHTML(x)}</span>`).join("")}</div><div class="trail-library-actions"><button type="button" class="trail-open-map" data-open-trail-map="${escapeHTML(r.id)}">Open large map →</button><a href="${escapeHTML(mapUrl)}" target="_blank" rel="noopener">${escapeHTML(mapLabel)} ↗</a></div></article>`;
+    const mapBadge=direct?"OFFICIAL MAP LINK":(pilot?"SCHEMATIC PILOT":"MAP NOT VERIFIED");
+    return `<article class="trail-library-card"><div class="trail-library-top"><span>${escapeHTML(r.prefecture)} · ${escapeHTML(r.area)}</span><span class="trail-map-badge ${direct?"verified":"search"}">${mapBadge}</span></div><button type="button" class="resort-mini-map terrain-preview ${pilot?"pilot":"locator"}" data-resort-map="${escapeHTML(r.id)}" aria-label="Open large interactive map for ${escapeHTML(r.name)}">${miniTerrainTiles(r)}<span class="mini-map-label">${"ALPINE 3D · ILLUSTRATIVE"}</span><span class="mini-map-open">↗ Open map</span></button><h3>${escapeHTML(r.name)}</h3><p>${escapeHTML(r.description||"")}</p><div class="trail-metrics">${metrics.length?metrics.map(x=>`<span>${escapeHTML(x)}</span>`).join(""):'<span>Mountain figures not verified</span>'}</div><div class="trail-difficulty-tags">${(r.levels||[]).map(x=>`<span>${escapeHTML(x)}</span>`).join("")}</div><div class="trail-library-actions"><button type="button" class="trail-open-map" data-open-trail-map="${escapeHTML(r.id)}">Open large map →</button><a href="${escapeHTML(mapUrl)}" target="_blank" rel="noopener">${escapeHTML(mapLabel)} ↗</a></div></article>`;
   }).join("")||'<p class="lift-status-empty">No resorts match this search.</p>';
   grid.querySelectorAll("[data-trail-profile]").forEach(b=>b.addEventListener("click",()=>{const r=state.resorts.find(x=>x.id===b.dataset.trailProfile);if(r)openModal(r)}));
   grid.querySelectorAll("[data-resort-map]").forEach(b=>b.addEventListener("click",()=>{const r=state.resorts.find(x=>x.id===b.dataset.resortMap);if(r)openResortMapModal(r)}));
@@ -415,35 +416,40 @@ function renderDataAudit(){
   const summary=$("#dataAuditSummary"),grid=$("#dataAuditGrid");if(!summary||!grid)return;
   const total=state.resorts.length;
   const withOfficial=state.resorts.filter(r=>/^https?:\/\//i.test(r.official||"")).length;
-  const withStats=state.resorts.filter(r=>r.mountainStats&&Object.values(r.mountainStats).some(v=>typeof v==="number"&&v>0)).length;
-  const fullyVerified=state.resorts.filter(r=>String(r.statsStatus||"").toLowerCase()==="verified").length;
+  const fields=["summitElevationM","baseElevationM","verticalDropM","longestRunM","courses","lifts","maxGradientDeg"];
+  const withStats=state.resorts.filter(r=>fields.some(k=>Number(r.mountainStats?.[k])>0)).length;
+  const verified=state.resorts.filter(r=>String(r.statsStatus||"").toLowerCase()==="verified").length;
   const reviewed=state.resorts.filter(r=>r.dataReviewed).length;
-  const quality=state.resorts.filter(r=>r.dataQuality==="complete").length;
-  summary.innerHTML=[[total,"RESORT PROFILES"],[withOfficial,"OFFICIAL LINKS"],[withStats,"PROFILES WITH STATS"],[fullyVerified,"FULLY VERIFIED STAT SETS"],[reviewed,"WITH REVIEW DATE"]].map(([n,l])=>`<article class="data-audit-metric"><b>${n}</b><span>${l}</span></article>`).join("");
+  const directMaps=state.resorts.filter(r=>r.trailMapUrl).length;
+  summary.innerHTML=[[total,"RESORT PROFILES"],[withOfficial,"OFFICIAL LINKS"],[withStats,"PROFILES WITH NUMERIC STATS"],[verified,"FULLY VERIFIED STAT SETS"],[directMaps,"DIRECT OFFICIAL MAP LINKS"]].map(([n,l])=>`<article class="data-audit-metric"><b>${n}</b><span>${l}</span></article>`).join("");
   const sorted=[...state.resorts].sort((a,b)=>{
-    const score=r=>(r.official?1:0)+(r.mountainStats?1:0)+(r.statsStatus==="verified"?2:0)+(r.dataReviewed?1:0)+(r.profileSources?.length?1:0);
+    const score=r=>fields.filter(k=>Number(r.mountainStats?.[k])>0).length+(r.official?1:0)+(r.profileSources?.length?1:0)+(r.trailMapUrl?1:0);
     return score(a)-score(b)||a.name.localeCompare(b.name);
   });
   grid.innerHTML=sorted.map(r=>{
-    const stats=r.mountainStats||{},numeric=Object.entries(stats).filter(([k,v])=>k!=="source"&&k!=="sourceName"&&k!=="sourceSeason"&&typeof v==="number"&&v>0).length;
+    const stats=r.mountainStats||{},numeric=fields.filter(k=>Number(stats[k])>0).length;
     const stateLabel=r.statsStatus==="verified"?"Verified source set":r.statsStatus==="partially verified"?"Partially verified":"Not verified";
     const sourceCount=(r.profileSources||[]).length;
-    return `<article class="data-audit-card"><div><span>${escapeHTML(r.prefecture)} · ${escapeHTML(r.area)}</span><b>${escapeHTML(r.name)}</b></div><div class="data-audit-tags"><span class="${r.official?"audit-good":"audit-missing"}">${r.official?"Official link present":"Official link missing"}</span><span class="${numeric?"audit-good":"audit-missing"}">${numeric} numeric stats</span><span class="${r.dataReviewed?"audit-good":"audit-missing"}">${r.dataReviewed?`Reviewed ${escapeHTML(r.dataReviewed)}`:"No review date"}</span></div><p>${escapeHTML(stateLabel)} · ${sourceCount} listed sources. ${escapeHTML(r.dataQuality||"quality not classified")} data record.</p><a href="${escapeHTML(r.official||"#")}" target="_blank" rel="noopener">${r.official?"Open official source ↗":"Official source unavailable"}</a></article>`;
+    return `<article class="data-audit-card"><div><span>${escapeHTML(r.prefecture)} · ${escapeHTML(r.area)}</span><b>${escapeHTML(r.name)}</b></div><div class="data-audit-tags"><span class="${r.official?'audit-good':'audit-missing'}">${r.official?'Official link present':'Official link missing'}</span><span class="${numeric?'audit-good':'audit-missing'}">${numeric}/7 numeric fields</span><span class="${r.dataReviewed?'audit-good':'audit-missing'}">${r.dataReviewed?`Guide review ${escapeHTML(r.dataReviewed)}`:'No review date'}</span><span class="${r.trailMapUrl?'audit-good':'audit-missing'}">${r.trailMapUrl?'Direct map link':'Map search only'}</span></div><p>${escapeHTML(stateLabel)} · ${sourceCount} listed sources. ${escapeHTML(r.dataQuality||'quality not classified')} data record. This guide review date is not an operator confirmation date.</p><a href="${escapeHTML(r.official||'#')}" target="_blank" rel="noopener">${r.official?'Open official source ↗':'Official source unavailable'}</a></article>`;
   }).join("");
 }
-
 function renderLiftStatus(){
   const grid=$("#liftStatusGrid"), search=$("#statusSearch"), prefecture=$("#statusPrefecture");
   if(!grid||!search||!prefecture)return;
-  const current= new Set([...prefecture.options].map(o=>o.value));
+  const current=new Set([...prefecture.options].map(o=>o.value));
   [...new Set(state.resorts.map(r=>r.prefecture))].sort().forEach(name=>{if(!current.has(name)){const option=document.createElement("option");option.value=name;option.textContent=name;prefecture.append(option)}});
-  const q=search.value.trim().toLowerCase(), pref=prefecture.value;
+  const q=search.value.trim().toLowerCase(),pref=prefecture.value;
   const matches=state.resorts.filter(r=>(!pref||r.prefecture===pref)&&(!q||`${r.name} ${r.area} ${r.prefecture}`.toLowerCase().includes(q))).sort((a,b)=>a.prefecture.localeCompare(b.prefecture)||a.name.localeCompare(b.name));
   $("#statusCount").textContent=`${matches.length} of ${state.resorts.length} resorts`;
-  grid.innerHTML=matches.map(r=>`<article class="lift-status-card"><div class="lift-status-card-top"><span>${escapeHTML(r.prefecture)} · ${escapeHTML(r.area)}</span><span class="status-unverified">CHECK OPERATOR</span></div><h3>${escapeHTML(r.name)}</h3><div class="lift-status-lines"><div><span>Lift operation</span><b>See official report</b></div><div><span>Trail / course status</span><b>See official report</b></div><div><span>Operating hours</span><b>Seasonal · confirm daily</b></div></div><div class="lift-status-actions"><a href="${escapeHTML(r.official||'#')}" target="_blank" rel="noopener">Official resort information ↗</a><button type="button" data-status-guide="${escapeHTML(r.id)}">Resort details</button></div></article>`).join("")||'<p class="lift-status-empty">No resorts match this search. Try another name or prefecture.</p>';
+  grid.innerHTML=matches.map(r=>{
+    const direct=!!r.conditionPageUrl;
+    const href=r.conditionPageUrl||r.official||"#";
+    const stat=r.statsStatus||"not verified";
+    const known=Object.entries(r.mountainStats||{}).filter(([k,v])=>["summitElevationM","baseElevationM","verticalDropM","longestRunM","courses","lifts","maxGradientDeg"].includes(k)&&typeof v==="number"&&v>0).length;
+    return `<article class="lift-status-card"><div class="lift-status-card-top"><span>${escapeHTML(r.prefecture)} · ${escapeHTML(r.area)}</span><span class="${direct?'status-source-operator':'status-unverified'}">${direct?'OPERATOR UPDATE PAGE':'SOURCE LINK ONLY'}</span></div><h3>${escapeHTML(r.name)}</h3><div class="lift-status-lines"><div><span>Lift operation</span><b>Check operator's current report</b></div><div><span>Trail / course status</span><b>Check operator's current report</b></div><div><span>This guide's feed state</span><b>${direct?'Operator page linked · not polled':'No direct status feed integrated'}</b></div></div><div class="condition-card-meta"><span>${known}/7 key mountain fields recorded</span><span>Statistics: ${escapeHTML(stat)}</span></div><div class="lift-status-actions"><a href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">${direct?'Open operator status page ↗':'Open official resort site ↗'}</a><button type="button" data-status-guide="${escapeHTML(r.id)}">Resort details</button></div></article>`;
+  }).join("")||'<p class="lift-status-empty">No resorts match this search. Try another name or prefecture.</p>';
   grid.querySelectorAll("[data-status-guide]").forEach(button=>button.addEventListener("click",()=>{const resort=state.resorts.find(r=>r.id===button.dataset.statusGuide);if(resort)openModal(resort)}));
 }
-
 function openModal(r){
   $("#modalName").textContent=r.name;$("#modalLocation").textContent=`${r.area} · ${r.prefecture}`;$("#modalRegion").textContent=r.region.toUpperCase();
   $("#modalDescription").textContent=r.description;$("#modalPrefecture").textContent=r.prefecture;
@@ -694,6 +700,78 @@ function renderWebcams(){
   startWebcamPreviewRefresh();
 }
 
+function yen(value){return value===null||value===undefined?"Not published":`¥${Number(value).toLocaleString("ja-JP")}`}
+function renderRoadCameras(){
+  const grid=$("#roadCameraGrid"),search=$("#roadCameraSearch"),pref=$("#roadCameraPrefecture");if(!grid||!Array.isArray(state.roadCameras))return;
+  const known=new Set([...pref.options].map(o=>o.value));
+  state.roadCameras.map(x=>x.prefecture).sort().forEach(p=>{if(!known.has(p)){const op=document.createElement("option");op.value=p;op.textContent=p;pref.append(op)}});
+  const q=search.value.trim().toLowerCase(),p=pref.value;
+  const rows=state.roadCameras.filter(x=>(!p||x.prefecture===p)&&(!q||`${x.prefecture} ${x.area} ${(x.sources||[]).map(s=>s.name+' '+s.operator+' '+s.kind).join(' ')}`.toLowerCase().includes(q)));
+  $("#roadCameraCount").textContent=`${rows.length} of ${state.roadCameras.length} prefecture portals`;
+  grid.innerHTML=rows.map(x=>`<article class="road-camera-card"><div class="road-camera-card-head"><span>${escapeHTML(x.area||"Japan")}</span><b>${escapeHTML(x.prefecture)}</b></div><div class="road-camera-source-list">${(x.sources||[]).map(s=>`<div class="road-camera-source"><span class="road-source-kind">${escapeHTML(s.kind||"Official road information")}</span><h3>${escapeHTML(s.name)}</h3><p>${escapeHTML(s.operator||"Official road authority")}</p><small>${escapeHTML(s.note||"Open the source and check its current camera and update information.")}</small><a href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer">Open official road source ↗</a></div>`).join("")}</div></article>`).join("")||'<p class="lift-status-empty">No road-camera portals match this search.</p>';
+}
+function getCostRates(pricing,dayType){
+  if(!pricing)return null;
+  const adult=dayType==="weekend"?(pricing.weekendAdultDay??pricing.adultDay??pricing.onlineAdultDay??pricing.counterAdultDay):(pricing.weekdayAdultDay??pricing.adultDay??pricing.onlineAdultDay??pricing.counterAdultDay);
+  const child=dayType==="weekend"?(pricing.weekendChildDay??pricing.childDay??pricing.onlineChildDay??pricing.counterChildDay):(pricing.weekdayChildDay??pricing.childDay??pricing.onlineChildDay??pricing.counterChildDay);
+  const senior=dayType==="weekend"?(pricing.weekendSeniorDay??pricing.seniorDay):(pricing.weekdaySeniorDay??pricing.seniorDay);
+  return {adult,child,senior,rentalAdult:pricing.rentalAdultDay,rentalChild:pricing.rentalChildDay,wearAdult:pricing.wearAdultDay,wearChild:pricing.wearChildDay};
+}
+function calculateResortCost(r,pricing){
+  if(!pricing)return null;
+  const days=Math.max(1,Math.min(3,Number($("#costDays")?.value||1)));
+  const dayType=$("#costDayType")?.value||"weekday";
+  const adults=Math.max(1,Math.min(8,Number($("#costAdults")?.value||1)));
+  const children=Math.max(0,Math.min(8,Number($("#costChildren")?.value||0)));
+  const seniors=Math.max(0,Math.min(8,Number($("#costSeniors")?.value||0)));
+  const includeRental=$("#costIncludeRental")?.checked;
+  const rates=getCostRates(pricing,dayType);
+  if(!rates)return null;
+  const ticketKnown=Number.isFinite(rates.adult);
+  const childKnown=children===0||Number.isFinite(rates.child);
+  const seniorKnown=seniors===0||Number.isFinite(rates.senior);
+  let subtotal=ticketKnown?rates.adult*adults*days:null;
+  if(children&&Number.isFinite(rates.child))subtotal=(subtotal||0)+rates.child*children*days;
+  if(seniors&&Number.isFinite(rates.senior))subtotal=(subtotal||0)+rates.senior*seniors*days;
+  let rentalKnown=!includeRental||(Number.isFinite(rates.rentalAdult)&&(children===0||Number.isFinite(rates.rentalChild)));
+  let rentalTotal=0;
+  if(includeRental&&Number.isFinite(rates.rentalAdult)){
+    rentalTotal+=rates.rentalAdult*(adults+seniors)*days;
+    if(children&&Number.isFinite(rates.rentalChild))rentalTotal+=rates.rentalChild*children*days;
+  }
+  const totalKnown=ticketKnown&&childKnown&&seniorKnown&&rentalKnown;
+  const total=totalKnown?(subtotal||0)+rentalTotal:null;
+  return {days,adults,children,seniors,includeRental,rates,ticketKnown,childKnown,seniorKnown,rentalKnown,rentalTotal,totalKnown,total,subtotal,dayType};
+}
+function renderCostComparison(){
+  const grid=$("#costGrid"),search=$("#costSearch"),pref=$("#costPrefecture");if(!grid||!pref)return;
+  const known=new Set([...pref.options].map(o=>o.value));
+  [...new Set(state.resorts.map(r=>r.prefecture))].sort().forEach(name=>{if(!known.has(name)){const o=document.createElement("option");o.value=name;o.textContent=name;pref.append(o)}});
+  const q=(search?.value||"").trim().toLowerCase(),p=pref.value;
+  const rows=state.resorts.filter(r=>(!p||r.prefecture===p)&&(!q||`${r.name} ${r.area} ${r.prefecture}`.toLowerCase().includes(q))).map(r=>({r,price:state.pricing?.[r.id]||null})).sort((a,b)=>{
+    const pa=getCostRates(a.price,$("#costDayType")?.value||"weekday")?.adult;
+    const pb=getCostRates(b.price,$("#costDayType")?.value||"weekday")?.adult;
+    if(Number.isFinite(pa)&&Number.isFinite(pb))return pa-pb;
+    if(Number.isFinite(pa))return -1;if(Number.isFinite(pb))return 1;
+    return a.r.name.localeCompare(b.r.name);
+  });
+  const knownCount=rows.filter(x=>x.price&&Number.isFinite(getCostRates(x.price,"weekday")?.adult)).length;
+  $("#costCount").textContent=`${knownCount} price records · ${rows.length} resorts listed`;
+  grid.innerHTML=rows.map(({r,price})=>{
+    const rate=price?getCostRates(price,$("#costDayType")?.value||"weekday"):null;
+    const est=price?calculateResortCost(r,price):null;
+    const lift=rate&&Number.isFinite(rate.adult)?yen(rate.adult):"Not yet verified";
+    const child=rate&&Number.isFinite(rate.child)?(rate.child===0?"Free under stated rules":yen(rate.child)):("Not published");
+    const senior=rate&&Number.isFinite(rate.senior)?yen(rate.senior):"Not published";
+    const rental=rate&&Number.isFinite(rate.rentalAdult)?yen(rate.rentalAdult):"Not published";
+    const total=est?.totalKnown?yen(est.total):"Incomplete estimate";
+    const priceUrl=price?.ticketUrl||r.official||"#";
+    const rentalUrl=price?.rentalUrl;
+    return `<article class="cost-card"><div class="cost-card-top"><span>${escapeHTML(r.prefecture)} · ${escapeHTML(r.area)}</span><span class="${price?.priceStatus==='operator-published'?'cost-source-good':'cost-source-pending'}">${price?.priceStatus==='operator-published'?'OPERATOR PRICE FOUND':'PRICE NOT VERIFIED'}</span></div><h3>${escapeHTML(r.name)}</h3><div class="cost-card-rate"><span>Adult 1-day ticket</span><b>${lift}</b></div><div class="cost-card-rate"><span>Child ticket</span><b>${child}</b></div><div class="cost-card-rate"><span>Senior ticket</span><b>${senior}</b></div><div class="cost-card-rate"><span>Adult ski / snowboard set</span><b>${rental}</b></div>${rate&&Number.isFinite(rate.wearAdult)?`<div class="cost-card-rate"><span>Adult jacket + pants</span><b>${yen(rate.wearAdult)}</b></div>`:''}<div class="cost-estimate"><span>Party estimate · ${est?est.days+' day(s)':'—'}</span><b>${total}</b><small>${est?.totalKnown?'Based on available 1-day rates; multi-day packages may differ.':'Some required prices are not available, so a complete total cannot be calculated.'}</small></div><p>${escapeHTML(price?.priceNotes||'No current comparable price has been captured yet. Check the resort operator price page.')}</p><div class="cost-card-actions"><a href="${escapeHTML(priceUrl)}" target="_blank" rel="noopener noreferrer">Official ticket prices ↗</a>${rentalUrl?`<a href="${escapeHTML(rentalUrl)}" target="_blank" rel="noopener noreferrer">Rental prices ↗</a>`:''}</div><small class="cost-review">Season ${escapeHTML(price?.season||'2026–27')} · guide source review ${escapeHTML(price?.reviewedDate||'not checked')}</small></article>`;
+  }).join("")||'<p class="lift-status-empty">No resorts match this search.</p>';
+  const hint=$("#costCalculatorHint");if(hint){const d=Number($("#costDays")?.value||1),a=Number($("#costAdults")?.value||1),c=Number($("#costChildren")?.value||0),s=Number($("#costSeniors")?.value||0),rent=$("#costIncludeRental")?.checked;hint.textContent=`Estimate settings: ${d} day(s), ${a} adult(s), ${c} child(ren), ${s} senior(s), ${rent?'rental included where published':'own equipment'}. Missing price fields are never assumed to be zero.`;}
+}
+
 function loadFavourites(){
   try{const stored=JSON.parse(localStorage.getItem("cjsnow-favourites")||"[]");state.favourites=new Set(Array.isArray(stored)?stored:[])}
   catch(e){state.favourites=new Set()}
@@ -726,26 +804,61 @@ function initTripPlanner(){
   const first=state.resorts.find(r=>r.prefecture==="Toyama")||state.resorts[0];state.tripResortId=first?.id;sel.value=state.tripResortId||"";
   sel.addEventListener("change",()=>state.tripResortId=sel.value);
   $("#tripOrigin").addEventListener("input",e=>state.tripOrigin=e.target.value);
+  const tripDate=$("#tripDate");if(tripDate){const today=new Date(),local=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);tripDate.min=local;if(!tripDate.value){const d=new Date(today.getTime()+2*86400000-today.getTimezoneOffset()*60000);tripDate.value=d.toISOString().slice(0,10);}}
   $("#routeButton").addEventListener("click",()=>openRoute());
   $("#nearbyStayButton").addEventListener("click",()=>openStays());
   $("#useLocation").addEventListener("click",()=>getCurrentLocation());
   document.querySelectorAll("[data-nearby]").forEach(b=>b.addEventListener("click",()=>openNearby(b.dataset.nearby)));
   $("#copyTripPlan").addEventListener("click",copyTripPlan);
 }
-function renderSmartTripMatches(){
+async function renderSmartTripMatches(){
   const root=$("#smartTripResults");if(!root)return;
-  const level=$("#tripSkill")?.value||"any",style=$("#tripStyle")?.value||"any",date=$("#tripDate")?.value||"";
-  const ranked=state.resorts.map(r=>{
+  const level=$("#tripSkill")?.value||"any",style=$("#tripStyle")?.value||"any",date=$("#tripDate")?.value||"",budget=$("#tripBudget")?.value||"any",needRental=$("#tripRental")?.value==="yes";
+  const base=state.resorts.map(r=>{
     const match=recommendationScore(r,level,style,"any");
-    const statCount=Object.entries(r.mountainStats||{}).filter(([k,v])=>k!=="source"&&k!=="sourceName"&&k!=="sourceSeason"&&typeof v==="number"&&v>0).length;
-    const confidence=(r.official?1:0)+(r.dataReviewed?1:0)+(statCount?1:0)+(r.profileSources?.length?1:0);
-    return {r,score:match.score,confidence,reasons:match.reasons};
-  }).filter(x=>x.score>=0).sort((a,b)=>b.score-a.score||b.confidence-a.confidence||a.r.name.localeCompare(b.r.name)).slice(0,5);
-  const when=date?new Date(date+"T12:00:00").toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric"}):"your selected date";
-  root.innerHTML=`<div class="smart-trip-heading">Directory matches for ${escapeHTML(when)} <small>Ranked by recorded riding preferences and profile information — not a live snow or opening-status guarantee.</small></div>`+ranked.map(({r,score,confidence,reasons})=>`<article class="smart-trip-card"><div><b>${escapeHTML(r.name)}</b><span>${escapeHTML(r.area)} · ${escapeHTML(r.prefecture)}</span><small>${reasons.length?reasons.map(escapeHTML).join(" · "):"General match"}</small></div><div><span>${score} preference points</span><small>${confidence}/4 profile signals</small><button type="button" data-smart-select="${escapeHTML(r.id)}">Use this resort</button></div></article>`).join("");
-  root.querySelectorAll("[data-smart-select]").forEach(b=>b.addEventListener("click",()=>{const sel=$("#tripResort");if(sel){sel.value=b.dataset.smartSelect;state.tripResortId=sel.value;$("#plannerFeedback").textContent="Destination updated. Check the selected resort's official operating report and forecast before travel.";sel.scrollIntoView({behavior:"smooth",block:"center"})}}));
+    const fields=["summitElevationM","baseElevationM","verticalDropM","longestRunM","courses","lifts","maxGradientDeg"];
+    const known=fields.filter(k=>Number(r.mountainStats?.[k])>0).length;
+    const profileCoverage=Math.round((known+((r.profileSources||[]).length?1:0)+(r.official?1:0))/9*100);
+    const pricing=state.pricing?.[r.id],rate=pricing?getCostRates(pricing,"weekday"):null;
+    const hasPrice=rate&&Number.isFinite(rate.adult);
+    const withinBudget=budget==="any"||!hasPrice||rate.adult<=Number(budget);
+    const costPenalty=needRental&&(!rate||!Number.isFinite(rate.rentalAdult))?-0.25:0;
+    return {r,score:match.score+costPenalty,profileCoverage,reasons:match.reasons,pricing,hasPrice,withinBudget};
+  }).filter(x=>x.withinBudget).sort((a,b)=>b.score-a.score||b.profileCoverage-a.profileCoverage||a.r.name.localeCompare(b.r.name)).slice(0,6);
+  if(!base.length){root.innerHTML='<p>No resorts match these preferences and budget. Try increasing the budget or relaxing the filters.</p>';return;}
+  const selectedDate=date?new Date(date+"T12:00:00"):new Date();
+  const when=selectedDate.toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric"});
+  const daysAhead=Math.floor((new Date(date+"T12:00:00").getTime()-new Date(new Date().toISOString().slice(0,10)+"T00:00:00").getTime())/86400000);
+  const canForecast=!!date&&daysAhead>=0&&daysAhead<=6;
+  root.innerHTML=`<div class="smart-trip-heading">Checking resorts for ${escapeHTML(when)} <small>Preference and budget filter first. ${canForecast?'Fetching daily model forecasts for shortlisted resorts…':'Selected date is outside the next 7 days; results will not be ranked by forecast.'}</small></div><div class="smart-trip-loading" aria-live="polite">${canForecast?'Loading forecast comparisons…':'Building preference matches…'}</div>`;
+  const weatherJobs=canForecast?await Promise.all(base.map(async item=>{
+    const r=item.r;
+    try{
+      const params=new URLSearchParams({latitude:String(r.lat),longitude:String(r.lng),timezone:'Asia/Tokyo',forecast_days:'7',daily:'snowfall_sum,precipitation_probability_max,wind_gusts_10m_max,temperature_2m_max,weather_code'});
+      const response=await fetch(`https://api.open-meteo.com/v1/forecast?${params.toString()}`);
+      if(!response.ok)throw new Error('Forecast service unavailable');
+      const d=await response.json(),index=(d.daily?.time||[]).indexOf(date);
+      if(index<0)throw new Error('Date not present in forecast');
+      const snow=Number(d.daily.snowfall_sum?.[index]||0),precip=Number(d.daily.precipitation_probability_max?.[index]||0),gust=Number(d.daily.wind_gusts_10m_max?.[index]||0),max=Number(d.daily.temperature_2m_max?.[index]||0);
+      let adjustment=0,reasons=[];
+      if(snow>=10){adjustment+=4;reasons.push(`model forecast ${snow.toFixed(1)} cm snow`)}else if(snow>=3){adjustment+=3;reasons.push(`model forecast ${snow.toFixed(1)} cm snow`)}else if(snow>=1){adjustment+=1;reasons.push(`model forecast ${snow.toFixed(1)} cm snow`)}else reasons.push('little forecast snowfall');
+      if(gust>=65){adjustment-=4;reasons.push(`strong gust forecast ${Math.round(gust)} km/h`)}else if(gust>=45){adjustment-=2;reasons.push(`wind gusts ${Math.round(gust)} km/h`)}
+      if(precip>=80){adjustment-=1;reasons.push(`high precipitation probability ${precip}%`)}
+      if(max>=5){adjustment-=1;reasons.push(`mild daytime model temperature ${max}°C`)}
+      return {...item,score:item.score+adjustment,weather:{snow,precip,gust,max},weatherReasons:reasons};
+    }catch(e){return {...item,weather:null,weatherReasons:['forecast unavailable for this resort']};}
+  })):base.map(x=>({...x,weather:null,weatherReasons:[]}));
+  weatherJobs.sort((a,b)=>b.score-a.score||b.profileCoverage-a.profileCoverage||a.r.name.localeCompare(b.r.name));
+  root.innerHTML=`<div class="smart-trip-heading">Best matches for ${escapeHTML(when)} <small>${canForecast?'Includes Open-Meteo daily model forecast for the selected date; it is not a resort observation.':'Ranked by riding preferences and profile coverage only. Snow and operating conditions have not been forecast for this date.'}</small></div>`+weatherJobs.map(({r,score,profileCoverage,reasons,pricing,hasPrice,weather,weatherReasons})=>{
+    const price=pricing?getCostRates(pricing,'weekday'):null;
+    const priceText=hasPrice?`Adult ticket ${yen(price.adult)}`:'Ticket price not verified';
+    const rentalText=needRental?(price&&Number.isFinite(price.rentalAdult)?` · rental ${yen(price.rentalAdult)}`:' · rental price not captured'):'';
+    const weatherText=weather?`${weatherReasons.join(' · ')}`:canForecast?'Forecast unavailable':'Forecast not included';
+    const allReasons=[...reasons,...weatherReasons];
+    return `<article class="smart-trip-card"><div><b>${escapeHTML(r.name)}</b><span>${escapeHTML(r.area)} · ${escapeHTML(r.prefecture)}</span><small>${escapeHTML(allReasons.join(' · ')||'General match')}</small><small class="smart-cost-line">${escapeHTML(priceText+rentalText)}</small></div><div><span>${score.toFixed(1)} match points</span><small>Profile coverage ${profileCoverage}%</small><button type="button" data-smart-select="${escapeHTML(r.id)}">Use this resort</button></div></article>`;
+  }).join("");
+  root.querySelectorAll("[data-smart-select]").forEach(b=>b.addEventListener("click",()=>{const sel=$("#tripResort");if(sel){sel.value=b.dataset.smartSelect;state.tripResortId=sel.value;$("#plannerFeedback").textContent="Destination updated. Check the resort's official operating report, source price and winter road cameras before departure.";sel.scrollIntoView({behavior:"smooth",block:"center"});}}));
 }
-
 function selectedTripResort(){return state.resorts.find(r=>r.id===state.tripResortId)}
 function openRoute(originOverride=null){
   const r=selectedTripResort();if(!r)return;
@@ -811,6 +924,9 @@ function setupModalTripActions(r){
 
 function wireEvents(){
   $("#statusSearch")?.addEventListener("input",renderLiftStatus);$("#statusPrefecture")?.addEventListener("change",renderLiftStatus);
+  $("#roadCameraSearch")?.addEventListener("input",renderRoadCameras);$("#roadCameraPrefecture")?.addEventListener("change",renderRoadCameras);
+  $("#costSearch")?.addEventListener("input",renderCostComparison);$("#costPrefecture")?.addEventListener("change",renderCostComparison);
+  ["costDays","costDayType","costAdults","costChildren","costSeniors","costIncludeRental"].forEach(id=>$("#"+id)?.addEventListener("change",renderCostComparison));
   $("#webcamSearch")?.addEventListener("input",renderWebcams);$("#webcamPrefecture")?.addEventListener("change",renderWebcams);
   $("#smartTripMatch")?.addEventListener("click",renderSmartTripMatches);
   $("#trailSearch")?.addEventListener("input",renderTrailLibrary);$("#trailPrefecture")?.addEventListener("change",renderTrailLibrary);
@@ -924,13 +1040,48 @@ function setupShortlistTransfer() {
   });
 }
 
+function setupLazyMapInitialisation(){
+  const tasks=[['#resortMap',initMap],['#activityMap',initActivityMap],['#animatedTrailMap',initAnimatedTrailMap]];
+  const run=fn=>{try{fn()}catch(e){console.warn('Map initialisation failed',e)}};
+  if(!('IntersectionObserver' in window)){tasks.forEach(([,fn])=>run(fn));return;}
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+    if(!entry.isIntersecting)return;
+    const task=tasks.find(([selector])=>document.querySelector(selector)===entry.target);
+    if(task){run(task[1]);observer.unobserve(entry.target);}
+  }),{rootMargin:'180px'});
+  tasks.forEach(([selector])=>{const node=document.querySelector(selector);if(node)observer.observe(node)});
+}
+function setupLazyPhotoLoading(){
+  const queued=new Set();
+  const loadNode=node=>{
+    const id=node?.dataset?.photoPlaceholder;if(!id||queued.has(id))return;
+    const resort=state.resorts.find(r=>r.id===id);if(!resort)return;
+    queued.add(id);loadResortPhoto(resort);
+  };
+  if(!('IntersectionObserver' in window)){
+    state.resorts.slice(0,9).forEach(r=>loadResortPhoto(r));return;
+  }
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+    if(entry.isIntersecting){loadNode(entry.target);observer.unobserve(entry.target)}
+  }),{rootMargin:'280px'});
+  const scan=root=>root.querySelectorAll?.('[data-photo-placeholder]').forEach(node=>observer.observe(node));
+  scan(document);
+  const mutation=new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{
+    if(node.nodeType!==1)return;if(node.matches?.('[data-photo-placeholder]'))observer.observe(node);scan(node);
+  })));
+  mutation.observe(document.body,{childList:true,subtree:true});
+}
+
 async function init(){
   $("#year").textContent=new Date().getFullYear();
   updateConnectionStatus();window.addEventListener("online",updateConnectionStatus);window.addEventListener("offline",updateConnectionStatus);setupInstallPrompt();registerOfflineSupport();
   try{const response=await fetch("data/resorts.json");if(!response.ok)throw new Error("Could not load resort data");state.resorts=await response.json()}
   catch(err){$("#resortGrid").innerHTML="<p>Resort data could not be loaded. Please run this site from a local web server or publish it to a static host.</p>";return}
+  const optionalLoads=await Promise.allSettled([fetch("data/road-cameras.json").then(r=>r.ok?r.json():[]),fetch("data/resort-pricing.json").then(r=>r.ok?r.json():{})]);
+  state.roadCameras=optionalLoads[0].status==="fulfilled"?optionalLoads[0].value:[];
+  state.pricing=optionalLoads[1].status==="fulfilled"?optionalLoads[1].value:{};
   $("#resortMapClose")?.addEventListener("click",closeResortMapModal);$("#resortMapModal")?.addEventListener("click",e=>{if(e.target.id==="resortMapModal")closeResortMapModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeResortMapModal()});
-  populatePrefectures();loadFavourites();restorePhotoCache();state.filtered=[...state.resorts];renderCards();renderDataAudit();renderLiftStatus();renderTrailLibrary();initMap();initActivityMap();initAnimatedTrailMap();wireEvents();initWeatherPicker();renderCompare();renderWebcams();initTripPlanner();renderFavourites();setupTripChecklist();setupShortlistTransfer();loadAllResortPhotos();
+  populatePrefectures();loadFavourites();restorePhotoCache();state.filtered=[...state.resorts];renderCards();renderDataAudit();renderLiftStatus();renderTrailLibrary();setupLazyMapInitialisation();wireEvents();initWeatherPicker();renderCompare();renderWebcams();renderRoadCameras();renderCostComparison();initTripPlanner();renderFavourites();setupTripChecklist();setupShortlistTransfer();setupLazyPhotoLoading();
 }
 document.addEventListener("DOMContentLoaded",init);
 
@@ -978,6 +1129,18 @@ document.addEventListener("DOMContentLoaded",init);
     "BUILT FOR THE LOVE OF SNOW":"雪を愛する人のために","Your next":"次の","snow day starts":"雪山の一日は","here.":"ここから。","Central Japan Snow Guide is an independent discovery guide for skiers and snowboarders. Find destinations, compare the basics and plan a winter adventure across the region.":"Central Japan Snow Guideは、スキーヤーとスノーボーダーのための独立した情報ガイドです。目的地を探し、基本情報を比較して、この地域の冬の旅を計画しましょう。","INDEPENDENT · REGIONAL · RIDER-FOCUSED":"独立運営 · 地域密着 · 滑る人のために","Back to top ↑":"ページ上部へ ↑","Snow outlook · Resort comparison · Official mountain links":"積雪予報 · スキー場比較 · 公式山岳情報リンク",
     "RESORT FIELD GUIDE":"スキー場ガイド","RESORT PHOTOGRAPH":"スキー場の写真","Loading resort photo…":"スキー場の写真を読み込んでいます…","PREFECTURE":"都道府県","RIDING LEVELS":"滑走レベル","HIGHLIGHTS":"おすすめポイント","Mountain statistics":"山岳データ","Winter activities":"冬のアクティビティ","Trail map & course details":"ゲレンデマップ・コース詳細","Search for official trail map ↗":"公式ゲレンデマップを検索 ↗","Resort official site ↗":"スキー場公式サイト ↗","Trail layouts change by season. This guide links to resort-published map/search results; it does not draw unverified piste routes.":"コースレイアウトはシーズンごとに変わります。このガイドはスキー場が公開するマップや検索結果へリンクしており、未確認のコース経路を描画することはありません。","Lift & slope operating status":"リフト・コースの運行状況","Live lift and trail operation has not been independently verified for this resort. Check the operator's latest daily report for open lifts, open courses, closures, operating hours and weather-related changes.":"このスキー場のリフト・コースのリアルタイム運行状況は独自に確認していません。営業中のリフト・コース、休止情報、営業時間、天候による変更は運営者の最新日報をご確認ください。","Check official operating information ↗":"公式の運行情報を確認 ↗","Course difficulty mix":"コース難易度の割合","Facilities and resort highlights":"施設・スキー場の特徴","Only facilities specifically identified in this guide are shown. Other facilities are not yet verified; check the official resort website.":"このガイドで確認できた施設のみを表示しています。その他の施設は未確認のため、公式サイトをご確認ください。","Data sources and last review":"情報源・最終確認日","Official resort website ↗":"スキー場公式サイト ↗","Show on map":"地図で表示","☆ Save resort":"☆ お気に入りに保存","Directions ↗":"ルート案内 ↗","Nearby stays ↗":"周辺の宿泊施設 ↗","Resort details are a starting point for trip planning. Confirm lift operations, snow conditions, access, prices and seasonal schedules with the resort before travelling.":"スキー場情報は旅行計画の参考情報です。出発前にリフト運行・積雪・アクセス・料金・シーズン日程を各スキー場にご確認ください。"
   });
+  Object.assign(DICT,{
+    "Resorts":"スキー場","Conditions":"山の状況","Road cams":"道路カメラ","Costs":"料金比較","Webcams":"ライブカメラ","Plan a snow trip":"スキー旅行を計画",
+    "CHECK THE DRIVE BEFORE THE MOUNTAIN":"山へ向かう前に道路を確認","Winter road":"冬の道路","cameras & conditions.":"カメラ・道路状況。","Lift tickets, rentals":"リフト券・レンタル","& trip costs.":"・旅行費用。",
+    "Trust policy:":"情報の信頼性について:","Road safety:":"道路安全について:","Price accuracy:":"料金情報について:","Open official road source ↗":"公式道路情報を開く ↗",
+    "MLIT national road live-camera directory ↗":"国土交通省・全国道路ライブカメラ一覧 ↗","MLIT winter road information ↗":"国土交通省・冬の道路情報 ↗","JARTIC traffic information ↗":"JARTIC交通情報 ↗",
+    "QUICK COST ESTIMATE":"費用の簡易見積もり","Estimate a one-day or multi-day visit":"1日または複数日の費用を試算","Lift-ticket budget / person":"1人あたりのリフト券予算",
+    "EQUIPMENT":"装備","Adults":"大人","Children":"子ども","Seniors":"シニア","Weekday":"平日","Weekend / holiday":"週末・祝日","Adult 1-day ticket":"大人1日券","Child ticket":"子ども券","Senior ticket":"シニア券",
+    "Adult ski / snowboard set":"大人用スキー・スノーボードセット","PRICE NOT VERIFIED":"料金未確認","OPERATOR PRICE FOUND":"公式料金を確認済み","Not yet verified":"未確認","Not published":"掲載なし","Incomplete estimate":"見積もり未完成",
+    "SCHEMATIC PILOT":"模式図・試験版","MAP NOT VERIFIED":"マップ未確認","OFFICIAL MAP LINK":"公式マップリンク","Search road / prefecture":"道路・都道府県を検索","Search resort":"スキー場を検索",
+    "Open official road source ↗":"公式道路情報を開く ↗","No camera link found":"カメラリンク未確認","No confirmed camera link is currently listed for this resort.":"このスキー場の確認済みカメラリンクはまだありません。"
+  });
+  Object.assign(DICT, {"Snow outlook": "降雪予報", "Nearby guide": "周辺ガイド", "Trip budget": "旅行予算", "Mountain notes": "山の記録", "Explore more": "もっと見る", "Estimate trip cost": "旅行費用を試算", "REGIONAL SNOW MODEL": "地域別の降雪モデル", "Find the fresh ": "新雪の", "snow.": "状況を探す。", "Prefecture": "都道府県", "Rank by": "並び替え", "Next 24 hours": "今後24時間", "Next 48 hours": "今後48時間", "Next 7 days": "今後7日間", "Previous 24 hours (model)": "過去24時間（モデル）", "Refresh regional forecast ↻": "地域予報を更新 ↻", "Forecast unavailable": "予報なし", "Next 24h": "今後24時間", "Next 48h": "今後48時間", "Next 7d": "今後7日間", "Previous 24h model": "過去24時間のモデル", "Model output": "モデル出力", "BEYOND THE SLOPES": "ゲレンデの周辺も楽しむ", "Explore the ": "周辺を", "surroundings.": "探索する。", "Choose a resort": "スキー場を選択", "Onsen & hot springs": "温泉", "Hotels, ryokan & minshuku": "ホテル・旅館・民宿", "Restaurants & local food": "レストラン・地元グルメ", "Ski & snowboard rentals": "スキー・スノーボードレンタル", "Nearest train station": "最寄り駅", "Parking": "駐車場", "Convenience stores": "コンビニ", "Fuel stations": "ガソリンスタンド", "PLAN THE WHOLE JOURNEY": "旅全体を計画", "Build your ": "旅行を", "snow trip.": "計画する。", "Destination resort": "目的地のスキー場", "Start date": "開始日", "Days": "日数", "Adults": "大人", "Children": "子ども", "Seniors": "シニア", "Start point": "出発地", "Travel mode": "移動手段", "Driving": "車", "Public transport": "公共交通機関", "Include published equipment rental rates": "公開レンタル料金を含める", "Your travel-cost assumptions": "交通費の前提条件", "Round-trip driving distance (km)": "往復走行距離（km）", "Public transport fare / person, return (¥)": "公共交通機関の往復運賃／人（¥）", "Vehicle efficiency (km/L)": "燃費（km/L）", "Fuel price (¥/L)": "燃料価格（¥/L）", "Round-trip tolls (¥)": "往復高速料金（¥）", "Parking total (¥)": "駐車料金合計（¥）", "Accommodation / room / night (¥)": "宿泊料金／部屋／泊（¥）", "Rooms required": "部屋数", "Meals / person / day (¥)": "食費／人／日（¥）", "Calculate trip estimate ↗": "旅行費用を試算 ↗", "Crowd level": "混雑状況", "Snow feel": "雪質", "Lift queue (min)": "リフト待ち（分）", "Observation note": "観察メモ", "Save private observation": "個人メモを保存", "Export my notes": "メモをエクスポート", "My saved observations": "保存した観察メモ", "Clear all notes": "すべてのメモを削除", "Quiet": "空いている", "Moderate": "普通", "Busy": "混雑", "Fresh powder": "新雪・パウダー", "Packed": "圧雪", "Mixed": "混在", "Icy": "アイスバーン", "Unknown": "不明", "Personal Mountain Journal": "自分の山行記録", "Record the ": "山の状況を", "conditions.": "記録する。", "Private/local storage:": "ローカル保存について:", "Open route in Google Maps ↗": "Googleマップでルートを開く ↗", "Check operator prices ↗": "運営者の料金を確認 ↗", "Check snow outlook ↗": "降雪予報を確認 ↗", "No personal observations saved yet.": "個人の観察メモはまだありません。"});
   const PREF={Toyama:"富山県",Ishikawa:"石川県",Fukui:"福井県",Niigata:"新潟県",Nagano:"長野県",Gifu:"岐阜県",Gunma:"群馬県",Yamanashi:"山梨県",Tochigi:"栃木県"};
   const RESORT={"IOX-AROSA":"イオックス・アローザ","Tateyama Sanroku":"立山山麓","Ushidake Onsen":"牛岳温泉","Taira Ski":"たいらスキー場","Gokayama IO":"五箇山IOX","Ichirino":"一里野温泉","Ski Jam Katsuyama":"スキージャム勝山","Lotte Arai":"ロッテアライリゾート","Naeba":"苗場","GALA Yuzawa":"GALA湯沢","Kagura":"かぐら","Ishiuchi Maruyama":"石打丸山","Myoko Akakura":"妙高赤倉","Myoko Suginohara":"妙高杉ノ原","Maiko":"舞子","Hakuba Happo":"白馬八方尾根","Hakuba Goryu":"エイブル白馬五竜","Hakuba 47":"白馬47","Tsugaike":"つがいけマウンテンリゾート","Nozawa Onsen":"野沢温泉","Shiga Kogen":"志賀高原","Madarao":"斑尾高原","Marunuma":"丸沼高原","Kawaba":"川場","Fujiten":"ふじてんスノーリゾート","Hunter Mountain":"ハンターマウンテン"};
   let lang="en", busy=false, observer=null;
