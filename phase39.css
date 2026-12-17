@@ -1,0 +1,147 @@
+/* Phase 39 — cinematic winter experience and interaction polish */
+#hero.hero-carousel{
+  isolation:isolate;
+  background:#071827;
+}
+#hero .hero-slide img{
+  transform:scale(1.065);
+  filter:saturate(.94) contrast(1.04);
+  will-change:transform,opacity;
+}
+#hero .hero-slide.is-active img{
+  transform:scale(1);
+}
+#hero .hero-shade{
+  background:
+    linear-gradient(90deg,rgba(3,15,24,.9) 0%,rgba(4,18,29,.69) 35%,rgba(4,18,29,.18) 74%,rgba(4,18,29,.08) 100%),
+    linear-gradient(0deg,rgba(3,15,24,.82) 0%,rgba(3,15,24,.08) 44%,rgba(3,15,24,.12) 100%);
+}
+#hero .hero-content{
+  animation:phase39HeroIntro .85s cubic-bezier(.2,.7,.2,1) both;
+}
+#hero .hero-scene-label{
+  display:inline-flex;
+  align-items:center;
+  min-height:24px;
+  padding:5px 9px;
+  border:1px solid rgba(222,239,246,.24);
+  border-radius:3px;
+  background:rgba(7,27,43,.28);
+  -webkit-backdrop-filter:blur(7px);
+  backdrop-filter:blur(7px);
+  text-shadow:0 1px 8px rgba(0,0,0,.35);
+}
+#hero .hero-actions .button{
+  box-shadow:0 9px 22px rgba(1,13,22,.18);
+}
+#hero .hero-actions .button-light{
+  border-color:rgba(255,255,255,.72);
+}
+#hero .hero-actions .button-light:hover{
+  box-shadow:0 12px 28px rgba(1,13,22,.24);
+}
+#hero .hero-arrow,
+#hero .hero-pause{
+  border-radius:4px;
+}
+#hero .hero-dot{
+  min-width:19px;
+  height:5px;
+  border-radius:999px;
+}
+#hero .hero-dot[aria-current="true"]{
+  width:38px;
+  background:#fff;
+  box-shadow:0 0 12px rgba(255,255,255,.42);
+}
+#hero .hero-carousel-controls button:focus-visible{
+  outline:2px solid #d6eff8!important;
+  outline-offset:4px!important;
+}
+#hero .hero-image-disclaimer{
+  padding:7px 10px;
+  border:1px solid rgba(230,242,247,.18);
+  border-radius:4px;
+  background:rgba(4,20,31,.38);
+  -webkit-backdrop-filter:blur(7px);
+  backdrop-filter:blur(7px);
+}
+#home-tools .home-tool-card{
+  transform-style:preserve-3d;
+  backface-visibility:hidden;
+}
+#home-tools .home-tool-card::after{
+  content:"";
+  position:absolute;
+  z-index:2;
+  inset:0;
+  pointer-events:none;
+  opacity:0;
+  background:radial-gradient(420px circle at var(--phase39-pointer-x,50%) var(--phase39-pointer-y,0%),rgba(255,255,255,.18),transparent 48%);
+  transition:opacity .3s ease;
+}
+#home-tools .home-tool-card:hover::after{
+  opacity:1;
+}
+#home-tools .home-tool-photo-credit{
+  transition:background .25s ease;
+}
+#home-tools .home-tool-card:hover .home-tool-photo-credit{
+  background:rgba(5,20,31,.82);
+}
+.regions-section .region-card{
+  isolation:isolate;
+}
+.regions-section .region-card::before{
+  z-index:0;
+  transition:opacity .45s ease,background .45s ease;
+}
+.regions-section .region-card::after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0;
+  pointer-events:none;
+  opacity:0;
+  background:linear-gradient(135deg,rgba(180,220,235,.2),transparent 45%);
+  transition:opacity .4s ease;
+}
+.regions-section .region-card:hover::after{
+  opacity:1;
+}
+.feature-strip .feature-image{
+  overflow:hidden;
+  background-size:cover;
+  transition:filter .5s ease;
+}
+.feature-strip:hover .feature-image{
+  filter:saturate(1.06) contrast(1.02);
+}
+@keyframes phase39HeroIntro{
+  from{opacity:0;transform:translate3d(0,18px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@media(max-width:700px){
+  #hero .hero-scene-label{
+    max-width:100%;
+    font-size:7px;
+    letter-spacing:1px;
+  }
+  #hero .hero-image-disclaimer{
+    max-width:calc(100% - 36px);
+  }
+  #home-tools .home-tool-card::after{
+    display:none;
+  }
+}
+@media(hover:none){
+  #home-tools .home-tool-card::after{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  #hero .hero-content{animation:none!important}
+  #hero .hero-slide img{transform:none!important;will-change:auto}
+  #home-tools .home-tool-card::after{display:none}
+  #home-tools .home-tool-photo-credit,
+  .regions-section .region-card::before,
+  .regions-section .region-card::after{transition:none!important}
+}
