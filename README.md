@@ -682,3 +682,5 @@ Implementation and verification boundaries are documented in `PHASE42-STAGE6-WEB
 - Mini maps are lazy-loaded near the viewport, with at most three live preview map instances and two simultaneous initialisations. Off-screen and filtered-out maps are released to conserve GPU memory.
 - Browsers without usable WebGL2 receive a clearly labelled 2D OpenTopoMap preview. Each card links to the matching resort in the full-size terrain explorer.
 - DEM, hillshade and piste data are loaded independently so a missing DEM does not suppress available mapped pistes.
+
+- A map tile or Overpass failure is isolated from the terrain preview: when DEM rendering is working, a temporary piste-data failure does not discard the 3D map.
