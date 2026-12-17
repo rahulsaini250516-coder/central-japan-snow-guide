@@ -1,6 +1,6 @@
 {
   "product": "Toyama Central Snow Guide",
-  "release": "38.1",
+  "release": "39.0",
   "cumulativePhases": [
     "18.2",
     "18.3",
@@ -298,5 +298,52 @@
       "caveat": "The capture does not show the service-worker cache name, full-page request waterfall, every feature route or a controlled performance measurement."
     },
     "serviceWorkerCacheVersion": "toyama-central-snow-guide-phase38-1-shared-data-dedupe"
+  },
+  "phase39Creative": {
+    "checkedAt": "2026-12-17",
+    "scope": "homepage creative direction, original image inventory, motion and accessibility",
+    "status": "source-implemented-browser-verification-pending",
+    "visualAudit": {
+      "existingHeroPhotographs": 4,
+      "existingHomepageFeatureCardPhotographs": 9,
+      "existingResortLocalFallbackAssets": 37,
+      "existingRegionalPhotographicCards": 4,
+      "policy": "Retain existing real destination photographs and their attribution. Do not substitute generic AI images where destination-specific licensed photography is already present. Existing resort image discovery and labelled fallback behaviour remains active.",
+      "archivedUnazukiFeature": "The currently used Unazuki Snow Park photograph is retained with its explicit 2008 archival context; it is not represented as a current resort photograph."
+    },
+    "heroCarousel": {
+      "previously": "Static slide markup and controls without a working controller in the inspected project scripts.",
+      "now": "Functional carousel controller in phase39.js.",
+      "features": [
+        "Automatic 8.2-second progression",
+        "Pause and play",
+        "Previous and next controls",
+        "Selectable accessible slide indicators",
+        "Live slide label and counter updates",
+        "Keyboard arrow navigation while focus is within hero",
+        "Touch swipe navigation",
+        "Pause while hovered, focused, hidden or outside viewport",
+        "Reduced-motion disables autoplay"
+      ]
+    },
+    "newFiles": [
+      "phase39.css",
+      "phase39.js"
+    ],
+    "preserved": [
+      "Existing HTML/CSS/JavaScript architecture",
+      "Existing 30 route keys",
+      "Existing APIs and data providers",
+      "Existing nine homepage feature-card photographs and credits",
+      "37 resort directory and photo fallback coverage",
+      "Existing mobile navigation, maps, service-worker and local-storage features"
+    ],
+    "serviceWorkerCache": "toyama-central-snow-guide-phase39-winter-experience",
+    "validation": {
+      "javascriptSyntax": "pending",
+      "routeInventory": "preserved by targeted source edits; full 30-route live QA remains pending",
+      "desktopMobileRendering": "not-tested",
+      "liveBrowserInteraction": "not-tested"
+    }
   }
 }
