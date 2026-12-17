@@ -7,6 +7,34 @@ A responsive, static winter travel and snow intelligence platform for discoverin
 - `.assetsignore` excludes repository documentation, Git metadata and the nested historical archive from the uploaded static asset bundle.
 - The existing Workers Builds deployment command is intentionally unchanged. No production routing, DNS, secrets or bindings were modified.
 
+## Phase 45.1 — iPhone screenshot corrections
+- Fixed mobile hero vertical composition by removing the crowded statistics row on narrow screens, resizing the action stack and compacting the carousel controls.
+- Replaced unrelated/low-quality toolkit and regional images with destination-appropriate photographs and documented their Commons licenses.
+- Added original topographic SVG artwork for the trail-map card, clearly labelled as illustrative.
+- Changed the road-camera photograph to a snow-packed Ainokura road reference image; it is explicitly not labelled live.
+- Changed trip-planning imagery to a Japanese winter rail journey, and improved the webcam/snow outlook images.
+- Updated the active hero carousel photo author and license metadata.
+- This patch is awaiting the latest Cloudflare preview build and iPhone review; production remains untouched.
+
+## Phase 45.3 — iPhone screenshot refinements
+- Raised the phone breakpoint to 760px to match the actual 706px iPhone screenshot viewport, preventing the hero statistic row from colliding with the CTA area.
+- Rebuilt resort search controls as a clean single-column mobile form with consistent heights and no nested grey input background.
+- Corrected the Toyama region image source and replaced the Nagano region tile with a distinct Hakuba Iwatake Snow Field photograph.
+- Replaced four winter-experience images with distinct destination imagery for Ainokura, Naeba, Hakuba Iwatake and Tenjindaira.
+- Replaced the mountain journal photograph with original YUKITERRA field-notes SVG artwork.
+- Replaced concentric-ring terrain teaser artwork with an original abstract alpine atlas illustration and corrected its label to make clear it is not surveyed terrain or verified piste geometry.
+- Added both original SVG artworks to the service-worker app shell and bumped its cache revision.
+- Added corresponding Commons photo/license entries to `PHOTO-CREDITS.md`.
+- Awaiting final Cloudflare preview build and iPhone review; production remains untouched.
+
+## Phase 45 — Complete immersive visual rebirth
+- Added an image-first editorial homepage and mobile-first layout refinements in `phase45.css`.
+- Added the Phase 45 one-time reveal/fallback motion layer in `phase45.js`; reduced-motion users receive no reveal motion.
+- Replaced the homepage hero with distinct Toyama, Myoko, Hakuba and Fujiten destination photographs hosted on Wikimedia Commons, with author and license details recorded in `PHOTO-CREDITS.md`.
+- Rebuilt the mountain toolkit as separate image and information panels, refined the regional destination layout, snowfall summary, 3D terrain introduction, winter-experience cards and final homepage close.
+- Preserved existing app logic, the 37 resort records, route links, map and trail-map engines, forecasts and Cloudflare Workers deployment configuration.
+- Full resort-by-resort visual review and live browser regression testing remain open for preview review; see `PHASE45-IMPLEMENTATION-AND-AUDIT.md`.
+
 ## Phase 44 — YUKITERRA JAPAN brand migration
 - Official brand: **YUKITERRA JAPAN**; tagline: **Explore Japan's Snow Country**.
 - Updated active-site header/footer, homepage brand copy, route titles, SEO metadata, PWA identity and service-worker cache revision.

@@ -46,3 +46,54 @@ The homepage hero and feature cards now use refreshed Commons images: a second I
 The Stage 4 audit retains the Phase 41 attribution records above. The resort photo carousel has destination-keyed Wikimedia Commons searches and several older curated fallback references. Three fallbacks point to source pages (Trip.com, Tabi Tabi Nanto and Gokayama Official Travel Guide) without a machine-readable reuse licence in the repository. A source-page link alone does not establish permission to reproduce the image; these references are flagged for rights verification and were not copied into local assets.
 
 The 37 files in `assets/resort-mini/` and four files in `assets/home-slideshow/` are tracked repository assets. Their existence and naming were audited; the binary contents were not all visually authenticated in this source-only pass. Do not treat illustrative resort fallback artwork as a documentary photograph or live mountain condition.
+
+
+## Phase 45 — homepage and editorial image additions
+
+The following photographs are hosted by Wikimedia Commons. Their source pages state the license; retain the visible hero-photo credit behaviour and this attribution record.
+
+| Website placement | Photographer / author | Commons source | License |
+|---|---|---|---|
+| Hero 01 — Toyama / Tateyama range | タチヤマカムイ | https://commons.wikimedia.org/wiki/File:Toyamaken-top.JPG | CC BY-SA 4.0 |
+| Hero 02 — Myoko / Niigata | uka0310 | https://commons.wikimedia.org/wiki/File:Myoko_Suginohara_Ski_Resort_-_Jan_13,_2014_(1).jpg | CC BY 2.0 |
+| Hero 03 — Hakuba Happo-One / Nagano | Raita Futo | https://commons.wikimedia.org/wiki/File:Hakuba_Happo-One_Snow_Resort_(51846678465).jpg | CC BY 2.0 |
+| Hero 04 — Mount Fuji from Fujiten / Yamanashi | ProfMoyen | https://commons.wikimedia.org/wiki/File:View_of_Mount_Fuji_from_Fujiten_Snow_Resort_-_Mar_30,_2009.jpg | CC BY 2.0 |
+| Mountain toolkit — Snow outlook / Myoko panorama | Алексей Чикишев | https://commons.wikimedia.org/wiki/File:Myoko,_Niigata_Prefecture,_Japan_-_panoramio.jpg | CC BY 3.0 |
+| Mountain toolkit — Webcams reference image | Raita Futo | https://commons.wikimedia.org/wiki/File:Hakuba_Happo-One_Snow_Resort_(51846678465).jpg | CC BY 2.0 |
+| Niigata regional tile — Myoko Suginohara | uka0310 | https://commons.wikimedia.org/wiki/File:Myoko_Suginohara_Ski_Resort_-_Jan_13,_2014_(1).jpg | CC BY 2.0 |
+| Mountain conditions — Kawaba Ski Area | alala_p | https://commons.wikimedia.org/wiki/File:Kawaba_ski_area_-_panoramio.jpg | CC BY-SA 3.0 |
+
+Images are used as destination photographs, not as live webcam frames or real-time condition evidence. The website's separate live-condition and forecast data labels remain authoritative.
+
+
+## Phase 45.1 — photo corrections after iPhone visual review
+
+The following Commons images are now used in the homepage regional and toolkit cards. The road and webcam photos are explicitly labelled as reference images, never as live camera feeds.
+
+| Placement | Photographer / author | Commons source | License |
+|---|---|---|---|
+| Hero + Toyama skyline | タチヤマカムイ | https://commons.wikimedia.org/wiki/File:Toyamaken-top.JPG | CC BY-SA 4.0 |
+| Hero + Niigata / Myoko resort | uka0310 | https://commons.wikimedia.org/wiki/File:Myoko_Suginohara_Ski_Resort_-_Jan_13,_2014_(1).jpg | CC BY 2.0 |
+| Hero + Hakuba | Raita Futo | https://commons.wikimedia.org/wiki/File:Hakuba_Happo-One_Snow_Resort_(51846678465).jpg | CC BY 2.0 |
+| Hero + Yamanashi / Mount Fuji | ProfMoyen | https://commons.wikimedia.org/wiki/File:View_of_Mount_Fuji_from_Fujiten_Snow_Resort_-_Mar_30,_2009.jpg | CC BY 2.0 |
+| Snow outlook | Алексей Чикишев | https://commons.wikimedia.org/wiki/File:Myoko,_Niigata_Prefecture,_Japan_-_panoramio.jpg | CC BY 3.0 |
+| Regional / Gunma and conditions | alala_p | https://commons.wikimedia.org/wiki/File:Kawaba_ski_area_-_panoramio.jpg | CC BY-SA 3.0 |
+| Regional / Toyama and nearby guide | そらみみ | https://commons.wikimedia.org/wiki/File:Ainokura,_Gokayama,_Nanto,_Toyama_in_a_snowy_day_9.JPG | CC BY-SA 4.0 |
+| Road-cameras reference image | そらみみ | https://commons.wikimedia.org/wiki/File:Road_with_thick_snow_in_Ainokura,_Gokayama,_Nanto,_Toyama_20150121.JPG | CC BY-SA 4.0 |
+| Winter journey / trip planner | MaedaAkihiko | https://commons.wikimedia.org/wiki/File:Tadami-Line-First-Bridge-Winter.jpg | CC BY-SA 4.0 |
+| Mountain journal / winter onsen | Syuzo Tsushima | https://commons.wikimedia.org/wiki/File:Winter_open-air_bath_(10722386613).jpg | CC BY 2.0 |
+
+The new trail-map card art is original YUKITERRA vector artwork. It is explicitly labelled as illustrative topographic artwork and does not claim to show real piste geometry. The interactive trail map remains the source for actual mapped terrain.
+
+## Phase 45.3 — experience and regional image refresh
+
+| Placement | Photographer / author | Commons source | License |
+|---|---|---|---|
+| Toyama regional feature — Ainokura snowy day 3 | そらみみ | https://commons.wikimedia.org/wiki/File:Ainokura,_Gokayama,_Nanto,_Toyama_in_a_snowy_day_3.JPG | CC BY-SA 4.0 |
+| Toyama winter experience — Ainokura snowy day 2 | そらみみ | https://commons.wikimedia.org/wiki/File:Ainokura,_Gokayama,_Nanto,_Toyama_in_a_snowy_day_2.JPG | CC BY-SA 4.0 |
+| Niigata winter experience — Naeba Ski Resort | suri | https://commons.wikimedia.org/wiki/File:Naeba_Ski_Resort_(6788805622).jpg | CC BY-SA 2.0 |
+| Nagano regional feature — Hakuba Iwatake Snow Field | Ski Mania | https://commons.wikimedia.org/wiki/File:Hakuba_Iwatake_Snow_Field.JPG | Public domain (author dedication) |
+| Nagano winter experience — Hakuba Iwatake Snow Field 2 | Ski Mania | https://commons.wikimedia.org/wiki/File:Hakuba_Iwatake_Snow_Field_2.JPG | Public domain (author dedication) |
+| Gunma winter experience — Tenjindaira Tajirizawa course | Haruyuki Mase (間瀬晴之) | https://commons.wikimedia.org/wiki/File:Tenjin03.jpg | CC BY-SA 3.0 (also offered under GFDL and other CC BY-SA versions) |
+
+The Phase 45.3 terrain-atlas image and field-journal card are original YUKITERRA SVG illustrations. Neither depicts live or surveyed geography; the interactive 3D terrain explorer remains the source of mapped trail and elevation information.

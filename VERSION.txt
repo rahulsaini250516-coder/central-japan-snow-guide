@@ -1,4 +1,25 @@
 YUKITERRA JAPAN
+Release: Phase 45.3 — iPhone Experience, Atlas & Photography Refinements
+
+Phase 45.3 cumulative changes:
+- Corrected iPhone hero layout so statistics no longer overlap the primary and secondary actions.
+- Replaced unsuitable feature photos with geographically and functionally relevant Commons imagery for forecasts, webcams, road references, journey planning and winter experiences.
+- Added an original SVG topographic illustration for the trail-map feature; it is explicitly decorative and is not presented as verified piste geometry.
+- Replaced regional Toyama, Nagano and Gunma images and refreshed the Yamanashi Mount Fuji image.
+- Corrected active hero photo author/license metadata and photo-credit records.
+- Updated service-worker cache revision and app shell for the new card illustration.
+- Awaiting Cloudflare preview and final iPhone visual QA.
+
+Release: Phase 45 — Complete Immersive Visual Rebirth
+
+Phase 45 implementation:
+- Added a new editorial visual layer in phase45.css and lightweight motion/fallback layer in phase45.js.
+- Reworked homepage hero, destination discovery, snow summary, mountain toolkit, terrain-atlas teaser, winter-experience cards and closing composition.
+- Introduced four destination-specific Commons hero photographs and credited all additional Commons imagery.
+- Updated service-worker cache revision and precached Phase 45 static files.
+- Preserved Phase 44 brand migration, 37 resort records, existing routes, interactive maps, 3D trail-map engine, data integrations and Cloudflare Workers configuration.
+- Full per-resort image review and live mobile/desktop regression testing remain pending preview QA.
+
 Release: Phase 44.0 — Brand Replacement & Identity Migration
 
 Phase 44 implementation:
@@ -139,3 +160,11 @@ Date: 2026-12-17
 - Reliability refinement: separate raster tile / WebGL errors from OSM piste-query failures; preserve a working 3D terrain thumbnail when the piste endpoint is unavailable.
 
 - Added fallback handling for browsers without IntersectionObserver and explicit preview-ready lifecycle state.
+
+- Raised mobile layout breakpoint to 760px to match the supplied 706px iPhone capture width; hero stats now remain out of the CTA/control stack.
+- Rebuilt mobile search controls to avoid the grey nested input seen in Safari.
+- Corrected Toyama and Nagano region images and replaced all four winter-experience images with destination-specific Commons imagery.
+- Added original field-journal and abstract alpine-atlas SVG artwork.
+- Atlas artwork is explicitly described as illustrative, not surveyed terrain or mapped pistes.
+- New artwork is included in the service-worker shell; cache revision is r5.
+- Photo attribution and license information updated in PHOTO-CREDITS.md.

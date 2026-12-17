@@ -1,5 +1,5 @@
 /* YUKITERRA JAPAN — Phase 44 brand migration app shell */
-const CACHE_NAME = "yukiterra-japan-phase44-brand-migration-r1";
+const CACHE_NAME = "yukiterra-japan-phase45-immersive-visual-rebirth-r5";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -48,6 +48,9 @@ const APP_SHELL = [
   "./phase41-terrain-map.js",
 "./phase43.css",
   "./phase44.css",
+  "./phase45.css",
+  "./phase45.js",
+  "./PHASE45-IMPLEMENTATION-AND-AUDIT.md",
 "./phase43.js",
 "./PHASE43-CINEMATIC-HOMEPAGE-REDESIGN.md",
   "./PHASE41-3D-TOPOGRAPHIC-SKI-TRAIL-MAP-ENGINE.md",
@@ -71,6 +74,9 @@ const APP_SHELL = [
   "./release-manifest.json",
   "./assets/icon.svg",
   "./assets/yukiterra-logo.svg",
+  "./assets/phase45-trail-map-card.svg",
+  "./assets/phase45-atlas-feature.svg",
+  "./assets/phase45-journal-card.svg",
   "./assets/home-slideshow/slide-ski.webp",
   "./assets/home-slideshow/slide-snowboard.webp",
   "./assets/home-slideshow/slide-chairlift.webp",
