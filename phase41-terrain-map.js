@@ -221,6 +221,8 @@
     try{
       if(state.map){try{state.map.remove();}catch(_){}state.map=null;}
       container.innerHTML="";
+      container.classList.remove("maplibregl-map");
+      container.style.position="";
       const resort=state.current||state.resorts.find(row=>row.id===DEFAULT_ID)||state.resorts[0];
       const center=resort?[Number(resort.lat),Number(resort.lng)]:[36.533,136.827];
       state.leafletMap=window.L.map(container,{scrollWheelZoom:true,zoomControl:true}).setView(center,13);
