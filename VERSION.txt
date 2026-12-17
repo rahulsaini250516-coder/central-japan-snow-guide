@@ -1,5 +1,5 @@
 Toyama Central Snow Guide
-Release: Phase 38.1 — Live QA Corrections and Shared Data Deduplication
-Corrected the homepage hero-image selector TypeError, restricted Smart Trip Planner and Live Resort Conditions forecast requests to their active routes to prevent background multi-resort requests, added the modern mobile-web-app-capable metadata declaration, and replaced Phase 34 duplicate static JSON fetches with the document-scoped shared data loader, and advanced the service-worker cache again to deliver the final Phase 38.1 asset set.
-Production browser re-test remains required after the Cloudflare deployment publishes these commits. The supplied browser screenshots confirmed the prior TypeError and two HTTP 429 forecast responses; their corrected behaviour has not yet been observed after deployment.
-The existing 37-resort directory, route keys, HTML/CSS/JavaScript architecture, Open-Meteo provider, Leaflet maps, data sets and Cloudflare deployment configuration are retained.
+Release: Phase 39.0 — Creative Winter Experience and Advanced Motion Design
+Introduced a functioning accessible homepage hero carousel with automatic progression, pause/play, previous/next controls, selectable slide indicators, keyboard and touch navigation, visibility-aware timing and reduced-motion support. Added the Phase 39 cinematic motion styling layer while retaining the four existing attributed destination photographs, nine unique homepage feature-card photographs, all routes and existing static application architecture.
+The Phase 39 CSS and JavaScript are included in the service-worker app shell. The Phase 39 cache name is toyama-central-snow-guide-phase39-winter-experience.
+Existing live APIs, resort and road datasets, resort photo discovery, Leaflet maps, local-storage features and Cloudflare deployment configuration are retained. Production visual and interaction checks are still required after deployment.
