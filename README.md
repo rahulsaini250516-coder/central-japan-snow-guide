@@ -3,11 +3,14 @@
 A responsive, static website for discovering ski and snowboard destinations across nine prefectures in Central Japan.
 
 ## Phase 42 — Alpine Editorial experience reimagination
-- Started the major creative transformation using the supplied Alpine Editorial + modern ski culture + Japanese winter brief.
-- Audited the existing static HTML/CSS/JavaScript architecture, 30 route keys, 37 resort records, multilingual controls, Leaflet maps, Open-Meteo data integrations and current Cloudflare publishing setup.
-- Added a responsive design-system layer in `phase42.css`: midnight alpine navy, glacier blue, snow white, restrained copper, editorial typography, stronger photographic framing, reduced-radius surfaces, clearer spacing hierarchy and reduced-motion rules.
-- The stylesheet is linked from the existing `index.html` and included in the existing service-worker app shell.
-- This is a controlled first stage. The complete homepage re-composition, page-by-page layouts, photography coverage, resort discovery, multilingual visual QA and browser verification remain in the Phase 42 roadmap.
+- Stage 1 audited the existing static application, 30 route keys, 37 resort records, English/Japanese language toggle, Leaflet maps, Open-Meteo integrations and current Cloudflare publishing setup.
+- Stage 2 added the Alpine Editorial design system in `phase42.css`.
+- Stage 3 re-composed the homepage as an editorial winter journey: updated cinematic hero, five destination cards across Hokuriku, Niigata, Nagano, Gunma and Yamanashi, preserved regional snow outlook, reframed mountain toolkit and a new trip-planning feature panel.
+- The new homepage sections are registered only on the home route; all existing route keys and page-specific content remain.
+- New homepage copy has Japanese dictionary entries in the existing language layer.
+- Destination imagery reuses existing checked-in resort photographs; no new third-party image URLs were introduced in Stage 3.
+- Service-worker cache: `toyama-central-snow-guide-phase42-stage3-homepage`.
+- The wider Phase 42 project remains in progress: full photo audit, further page-template redesigns, broader multilingual work, accessibility/performance and production browser QA are still outstanding.
 
 ## Phase 41 — Homepage destination photography refresh
 - Replaced the hero IOX-AROSA image with a different winter panorama from the same named resort.
