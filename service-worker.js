@@ -1,5 +1,5 @@
-/* Toyama Central Snow Guide — Phase 40 resort discovery and profile experience app shell */
-const CACHE_NAME = "toyama-central-snow-guide-phase40-resort-discovery";
+/* Toyama Central Snow Guide — Phase 41 refreshed destination photography app shell */
+const CACHE_NAME = "toyama-central-snow-guide-phase41-photo-refresh";
 const APP_SHELL = [
   "./",
   "./index.html",
