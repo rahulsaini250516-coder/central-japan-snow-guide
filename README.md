@@ -514,3 +514,11 @@ Final cumulative release: all six user-requested priorities with snowfall intell
 - Added `?page=crowd-reports` for saving crowd-level and lift-queue observations for any directory resort.
 - Records are stored locally in the visitor's browser. JSON export/import supports manual sharing between visitors without adding a server or account system.
 - Imported reports are labelled as imported and remain unverified. No live or representative crowd data is claimed.
+
+
+## Phase 32.0 — Multi-day Ski Itinerary Builder
+
+- Added `?page=itinerary-builder` to generate a 1–14-day ski plan across the 37 directory resorts.
+- Each day supports a resort, overnight location and notes; driving directions open Google Maps without inventing duration or distance.
+- Known 2026–27 ticket-counter benchmarks are subtotalled for adults, children and seniors. Missing price components remain unknown.
+- Plans can be stored locally, loaded, exported as JSON or printed.
