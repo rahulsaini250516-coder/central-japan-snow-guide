@@ -1138,10 +1138,11 @@
       "Full-size 3D terrain explorer and trail-map library"
     ],
     "qa": {
-      "javascriptSyntax": "pending",
+      "javascriptSyntax": "passed",
       "jsonParse": "passed",
-      "indexWiring": "pending",
-      "serviceWorkerAssets": "pending",
+      "indexWiring": "passed",
+      "serviceWorkerAssets": "passed",
+      "dashboardDataFallbacks": "source-validated",
       "cloudflarePreview": "pending",
       "mobileDesktopVisual": "pending"
     }
