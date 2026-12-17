@@ -1,0 +1,55 @@
+/* Phase 24 — Smart Ski Trip Planner */
+.phase24-section{padding:72px clamp(20px,4vw,64px) 82px;background:#f3f7f8}
+.phase24-trust{margin:-8px 0 20px;padding:14px 17px;background:#e8f0f3;border-left:3px solid #df8054;color:#5b727d;font-size:10px;line-height:1.75}
+.phase24-trust strong{color:#173e50}
+.phase24-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;padding:18px;background:#fff;border:1px solid #dfe8eb;border-radius:8px}
+.phase24-controls label{display:grid;gap:6px;min-width:0;color:#758891;font-size:8px;font-weight:900;letter-spacing:.65px}
+.phase24-controls input,.phase24-controls select{width:100%;height:43px;min-width:0;padding:0 11px;border:1px solid #d6e1e5;border-radius:4px;background:#fff;color:#234454;font:500 11px var(--font)}
+.phase24-controls .p24-origin{grid-column:span 2}
+.phase24-controls>button{align-self:end;min-height:43px}
+.phase24-status{padding:13px 0;color:#657d88;font-size:10px;line-height:1.6}
+.phase24-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:16px}
+.phase24-summary>div{padding:14px 15px;border:1px solid #e0e8eb;background:#fff;border-radius:6px;min-width:0}
+.phase24-summary span{display:block;color:#84949b;font-size:7px;font-weight:900;letter-spacing:.65px}
+.phase24-summary b{display:block;margin-top:5px;color:#1b4356;font:800 21px var(--display);overflow-wrap:anywhere}
+.phase24-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.phase24-card{display:flex;flex-direction:column;min-width:0;padding:16px;background:#fff;border:1px solid #e0e8eb;border-radius:8px}
+.p24-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#82929a;font-size:8px;font-weight:800;text-transform:uppercase}
+.p24-score{color:#2d6178;white-space:nowrap}
+.phase24-card h3{margin:11px 0 9px;color:#183c4f;font:800 18px/1.2 var(--display)}
+.p24-state{display:inline-flex;align-self:flex-start;padding:5px 8px;border-radius:3px;background:#edf2f4;color:#516e7b;font-size:8px;font-weight:900}
+.p24-state.p24-attention{background:#fff0e9;color:#9b5638}
+.p24-state.p24-reported{background:#eaf4ef;color:#3a745b}
+.p24-state.p24-upcoming{background:#eef3f6;color:#476c80}
+.p24-card-detail{min-height:44px;margin:8px 0 10px;color:#6c808a;font-size:9px;line-height:1.65}
+.p24-weather-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:2px 0 11px}
+.p24-weather-grid>div{padding:8px 9px;background:#f4f8f9;border-radius:4px;min-width:0}
+.p24-weather-grid span{display:block;color:#87969d;font-size:7px;font-weight:900;letter-spacing:.5px}
+.p24-weather-grid b{display:block;margin-top:4px;color:#31576a;font-size:14px}
+.p24-weather-grid .p24-no-forecast{grid-column:1/-1;color:#7b8d95;font-size:9px;line-height:1.6}
+.p24-ticket{display:grid;grid-template-columns:1fr auto;gap:4px 8px;padding:10px 0;border-top:1px solid #edf1f2}
+.p24-ticket>span{color:#82929a;font-size:7px;font-weight:900;letter-spacing:.6px}
+.p24-ticket>b{color:#234d61;font:800 16px var(--display)}
+.p24-ticket>small{grid-column:1/-1;color:#89979d;font-size:8px;line-height:1.5}
+.p24-reasons{min-height:34px;margin:7px 0;color:#748791;font-size:8px;line-height:1.6}
+.p24-links{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+.p24-links .button{min-height:36px;padding:8px 10px;font-size:8px}
+.p24-links a{color:#315d72;font-size:8px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.p24-source-date{display:block;margin-top:10px;color:#9aa6ab;font-size:7px;line-height:1.5}
+.phase24-empty{grid-column:1/-1;padding:25px;text-align:center;background:#fff;border:1px dashed #d0dce1;color:#7b8d95;font-size:10px;line-height:1.7}
+.phase24-compare-block{margin-top:24px;padding:20px;background:#fff;border:1px solid #dfe8eb;border-radius:8px}
+.phase24-compare-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:15px}
+.phase24-compare-head h3{margin:5px 0;color:#1b4052;font:800 21px var(--display)}
+.phase24-compare-head p{margin:0;color:#819099;font-size:9px}
+.phase24-compare-head .button{flex:none}
+.p24-table-wrap{overflow-x:auto}
+.p24-table-wrap table{width:100%;min-width:620px;border-collapse:collapse;font-size:9px}
+.p24-table-wrap th,.p24-table-wrap td{padding:11px 12px;border-bottom:1px solid #e9eff1;text-align:left;vertical-align:top}
+.p24-table-wrap thead th{background:#f4f8f9;color:#23495b;font-weight:900}
+.p24-table-wrap tbody th{width:160px;color:#72858e;font-weight:800}
+.p24-table-wrap td{color:#456271}
+.p24-table-wrap a{color:#315d72;text-decoration:underline}
+.phase24-footnote{margin-top:16px;color:#84939a;font-size:8px;line-height:1.7}
+@media(max-width:1050px){.phase24-results{grid-template-columns:repeat(2,minmax(0,1fr))}.phase24-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.phase24-section{padding:56px 18px 64px}.phase24-controls{grid-template-columns:1fr;padding:13px}.phase24-controls .p24-origin{grid-column:auto}.phase24-summary{grid-template-columns:1fr 1fr}.phase24-summary>div{padding:11px}.phase24-summary b{font-size:18px}.phase24-results{grid-template-columns:1fr}.phase24-card{padding:15px}.phase24-compare-block{padding:14px}.phase24-compare-head{align-items:flex-start;flex-direction:column}.phase24-compare-head .button{width:100%}.p24-links .button{width:100%}}
+@media(prefers-reduced-motion:reduce){.phase24-section *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}

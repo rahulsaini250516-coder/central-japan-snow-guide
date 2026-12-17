@@ -1,6 +1,4 @@
 Central Japan Snow Guide
-Release: Phase 23.0 — Seasonal Accuracy & Snow Intelligence
-Cumulative release includes all existing resort discovery, trip planning, resort profiles, maps, cameras, weather and offline features.
-Seasonal dataset: 37 resorts · season 2026–27
-Snow Intelligence: rolling snowfall windows, modelled snow-depth and weather indicators, plus ensemble spread where available.
-Data policy: planned schedules, dated operating snapshots, current/prior ticket benchmarks and model outputs are individually labelled. Missing or uncertain data is never presented as a confirmed measurement.
+Release: Phase 24.0 — Smart Ski Trip Planner
+Includes Phases 18.2–23.0 plus date-specific resort matching, preference scoring, side-by-side comparisons, current-season ticket references, forecast indicators and route links.
+The planner supports up to five selected resorts. Weather values are Open-Meteo model forecasts at resort coordinates, not on-slope observations. Resort operation is unverified unless a dated operator status is available. Driving times and distances are provided by the linked mapping service, not estimated by this guide.

@@ -437,3 +437,14 @@ Final cumulative release: all six user-requested priorities with snowfall intell
 - Dated status snapshots can become stale. Check the operator again on the planned travel date.
 - A prior-season price is not a 2026–27 quote. A missing price means “not captured in this comparison”, not free or unavailable.
 - The ensemble spread describes model-output variation. It is not a calibrated probability of snowfall, a guarantee, or a mountain-safety indicator.
+
+
+## Phase 24 — Smart Ski Trip Planner
+
+- Adds a dedicated `?page=smart-trip-planner` view for choosing a planned ski date and matching a resort to riding level, trip style, prefecture, adult ticket budget and trip priority.
+- Uses the Phase 23 2026–27 seasonal and ticket-counter records. A missing current-season rate is shown as not listed, never as free or as a guessed estimate.
+- Requests a date-specific Open-Meteo daily forecast for all 37 mapped resort coordinates when the selected date is inside the next seven days. Forecast snowfall, maximum gust, precipitation probability and maximum temperature appear separately from operator reports.
+- Supports side-by-side comparison of up to five resorts and provides Google Maps driving links from an optional starting point.
+- Match scores are explainable preference matches, not ratings or safety scores. Postponement and suspension notices reduce a match; planned opening dates are not represented as proof of operation.
+- Does not invent driving times or distances; Google Maps supplies route guidance when opened.
+- Adds Phase 24 CSS/JavaScript to the service-worker app shell and advances the release manifest and version marker to 24.0.
