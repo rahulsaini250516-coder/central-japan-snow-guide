@@ -1,0 +1,87 @@
+/* YUKITERRA JAPAN — Phase 52.1 premium photography treatment */
+.p52-resort-dashboard .profile-hero-media,
+.p521-photo-frame{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#173c50 0%,#315f72 48%,#a9c5ce 100%);
+}
+.p52-resort-dashboard .profile-hero-media:before,
+.p521-photo-frame:before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(4,19,31,.58),rgba(4,19,31,.18) 48%,rgba(4,19,31,.02)),
+    linear-gradient(0deg,rgba(4,19,31,.48),transparent 48%);
+}
+.p52-resort-dashboard .profile-hero-media img{
+  display:block;width:100%;height:100%;min-height:inherit;
+  object-fit:cover;object-position:center 48%;
+  filter:saturate(1.12) contrast(1.04);
+  transition:opacity .3s ease,transform .8s cubic-bezier(.2,.7,.2,1);
+}
+.p52-resort-dashboard .profile-hero:hover .profile-hero-media img{transform:scale(1.018)}
+.p52-resort-dashboard .profile-hero-content{z-index:2}
+.p52-resort-dashboard .profile-photo-credit{z-index:3}
+.p52-resort-dashboard .profile-photo-thumbs{z-index:4}
+.p521-image-loading{opacity:.55}
+.p521-image-ready{opacity:1}
+.p521-image-failed{opacity:0!important}
+.p52-resort-dashboard .profile-related-media{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#dbe8ed,#8caeba 55%,#31596b);
+}
+.p52-resort-dashboard .profile-related-media:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(0deg,rgba(5,25,38,.38),transparent 55%);
+}
+.p52-resort-dashboard .profile-related-media img.p521-related-image{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:center;
+  filter:saturate(1.12) contrast(1.03);
+}
+.p52-resort-dashboard .profile-related-media.p521-photo-unavailable:before{
+  content:"WINTER MOUNTAIN";position:absolute;inset:auto 14px 14px;z-index:2;
+  color:#fff;font-size:9px;font-weight:800;letter-spacing:1.5px;
+}
+.p52-resort-dashboard .profile-camera-grid{align-items:stretch}
+.p52-resort-dashboard .profile-webcam-card{
+  overflow:hidden;border-radius:9px;background:#fff;
+  box-shadow:0 8px 25px rgba(9,35,49,.08);
+}
+.p52-resort-dashboard .profile-webcam-preview{
+  position:relative;min-height:190px;aspect-ratio:16/9;
+  overflow:hidden;background:linear-gradient(135deg,#173c50,#6e9aa9);
+}
+.p52-resort-dashboard .profile-webcam-preview img{
+  display:block;width:100%;height:100%;min-height:190px;
+  object-fit:cover;object-position:center;
+}
+.p52-resort-dashboard .profile-webcam-preview .webcam-preview-tag{
+  position:absolute;left:12px;bottom:12px;top:auto;
+  padding:7px 9px;border-radius:3px;
+  background:rgba(5,25,38,.82);color:#fff;
+  font-size:8px;font-weight:800;letter-spacing:1px;
+}
+.p52-resort-dashboard .profile-webcam-preview .webcam-play-btn{
+  position:absolute;right:12px;bottom:12px;
+  border:1px solid rgba(255,255,255,.6);border-radius:4px;
+  background:rgba(5,25,38,.8);color:#fff;padding:9px 12px;
+  font-size:10px;font-weight:700;
+}
+.p52-resort-dashboard .profile-webcam-preview.p521-camera-photo-fallback:after{
+  content:"LIVE FEED NOT AVAILABLE";position:absolute;right:12px;top:12px;
+  padding:6px 8px;background:rgba(5,25,38,.78);color:#fff;
+  font-size:8px;font-weight:800;letter-spacing:.8px;
+}
+.p52-resort-dashboard .profile-webcam-preview .webcam-video-frame{
+  position:absolute;inset:0;width:100%;height:100%;border:0;
+}
+.p52-resort-dashboard .profile-webcam-preview.p521-camera-unavailable{
+  display:grid;place-items:center;padding:24px;
+  background:linear-gradient(135deg,#173c50,#6e9aa9);
+}
+.p52-resort-dashboard .profile-webcam-preview.p521-camera-unavailable:before{
+  content:"CAMERA PREVIEW UNAVAILABLE";color:#fff;
+  font-size:10px;font-weight:800;letter-spacing:1.2px;text-align:center;
+}
+.p52-resort-dashboard .profile-photo-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:700px){
+  .p52-resort-dashboard .profile-webcam-preview{min-height:170px}
+  .p52-resort-dashboard .profile-webcam-preview img{min-height:170px}
+}
