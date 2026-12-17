@@ -120,7 +120,7 @@
       const toggle="p41"+kind.charAt(0).toUpperCase()+kind.slice(1)+"Toggle",on=trails&&check(toggle);
       showLayer("p41-piste-"+kind,on);showLayer("p41-casing-"+kind,on);
     });
-    showLayer("p41-selected",trails);showLayer("p41-lifts",check("p41LiftsToggle"));showLayer("p41-stations",check("p41StationsToggle"));
+    showLayer("p41-selected",trails);showLayer("p41-trail-start",trails);showLayer("p41-trail-finish",trails);showLayer("p41-lifts",check("p41LiftsToggle"));showLayer("p41-stations",check("p41StationsToggle"));
     showLayer("p41-peaks",check("p41PeaksToggle"));showLayer("p41-peak-labels",check("p41PeaksToggle"));
     showLayer("p41-facilities",check("p41FacilitiesToggle"));showLayer("p41-boundary-fill",check("p41BoundariesToggle"));showLayer("p41-boundary-line",check("p41BoundariesToggle"));
   }
