@@ -87,3 +87,12 @@ Date: 2026-12-17
 - Added difficulty layers, selected-feature details and approximate DEM-sampled elevation profiles where terrain samples are available.
 - Removed fabricated schematic piste/lift lines. Missing data remains missing. Existing Leaflet maps outside Trail Maps are retained.
 - Live terrain tiles, Overpass responses, WebGL rendering, mobile gestures and Cloudflare runtime still require browser verification.
+
+
+Phase 41 — Map initialisation recovery
+Date: 2026-12-17
+- Changed MapLibre startup to initialise a lightweight raster basemap before adding optional terrain, hillshade and contour sources.
+- Added a Leaflet/OpenTopoMap 2D recovery view when MapLibre cannot create its WebGL2 context or otherwise fails to initialise.
+- The 2D recovery view supports resort switching, OpenStreetMap piste/lift overlays, feature details and trail visibility filters.
+- Map status now identifies 3D DEM, 2D topographic fallback, and cases where DEM relief could not be loaded.
+- Browser/device-specific WebGL2 status and live production rendering must still be verified on the user's deployed site.
