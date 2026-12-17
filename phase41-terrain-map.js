@@ -278,6 +278,9 @@
     panel.hidden=false;facts.innerHTML="";
     if(state.ready&&state.map.getLayer("p41-selected"))state.map.setFilter("p41-selected",["==",["get","osmId"],""]);
     if(state.ready&&state.map.getSource("p41-trail-endpoints"))state.map.getSource("p41-trail-endpoints").setData(empty());
+    const profilePanel=$("p41ElevationProfile");if(profilePanel)profilePanel.hidden=true;
+    if(state.ready&&state.map.getLayer("p41-selected"))state.map.setFilter("p41-selected",["==",["get","osmId"],""]);
+    if(state.ready&&state.map.getSource("p41-trail-endpoints"))state.map.getSource("p41-trail-endpoints").setData(empty());
     setText("p41FeatureName",props.name||props.ref||featureKind(props.kind));
     setText("p41FeatureType",featureKind(props.kind));
     if(props.kind==="trail"){
