@@ -1088,13 +1088,13 @@ function setupLazyPhotoLoading(){
 async function init(){
   $("#year").textContent=new Date().getFullYear();
   updateConnectionStatus();window.addEventListener("online",updateConnectionStatus);window.addEventListener("offline",updateConnectionStatus);setupInstallPrompt();registerOfflineSupport();
-  try{const response=await fetch("data/resorts.json");if(!response.ok)throw new Error("Could not load resort data");state.resorts=await response.json()}
+  try{state.resorts=await CJSnowData.resorts()}
   catch(err){$("#resortGrid").innerHTML="<p>Resort data could not be loaded. Please run this site from a local web server or publish it to a static host.</p>";return}
-  const optionalLoads=await Promise.allSettled([fetch("data/road-cameras.json").then(r=>r.ok?r.json():[]),fetch("data/resort-pricing.json").then(r=>r.ok?r.json():{})]);
+  const optionalLoads=await Promise.allSettled([CJSnowData.roadCameras(),CJSnowData.pricing()]);
   state.roadCameras=optionalLoads[0].status==="fulfilled"?optionalLoads[0].value:[];
   state.pricing=optionalLoads[1].status==="fulfilled"?optionalLoads[1].value:{};
   $("#resortMapClose")?.addEventListener("click",closeResortMapModal);$("#resortMapModal")?.addEventListener("click",e=>{if(e.target.id==="resortMapModal")closeResortMapModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeResortMapModal()});
-  populatePrefectures();loadFavourites();restorePhotoCache();state.filtered=[...state.resorts];renderCards();renderDataAudit();renderLiftStatus();renderTrailLibrary();setupLazyMapInitialisation();wireEvents();initWeatherPicker();renderCompare();renderWebcams();renderRoadCameras();renderCostComparison();initTripPlanner();renderFavourites();setupTripChecklist();setupShortlistTransfer();setupLazyPhotoLoading();
+  populatePrefectures();loadFavourites();restorePhotoCache();state.filtered=[...state.resorts];renderCards();renderDataAudit();renderLiftStatus();renderTrailLibrary();setupLazyMapInitialisation();wireEvents();if($("#snow-report")?.style.display!=="none")initWeatherPicker();renderCompare();if($("#webcams")?.style.display!=="none")renderWebcams();renderRoadCameras();renderCostComparison();initTripPlanner();renderFavourites();setupTripChecklist();setupShortlistTransfer();setupLazyPhotoLoading();
 }
 document.addEventListener("DOMContentLoaded",init);
 
