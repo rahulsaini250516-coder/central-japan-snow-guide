@@ -459,3 +459,14 @@ Final cumulative release: all six user-requested priorities with snowfall intell
 - Links to the operator status source, official website, recorded webcam source and individual resort profile when available.
 - Does not scrape resort sites or imply that a general homepage is a verified live lift feed. Dated source snapshots can be stale; confirm on the travel date.
 - Updates Phase 25 service-worker assets, README, release manifest and version marker.
+
+
+## Phase 26 — Winter Road & Travel Planner
+
+- Adds a dedicated `?page=winter-road-planner` view for an origin, origin prefecture, destination resort and travel mode.
+- Builds a Google Maps route link for driving or public transport; route time and distance are left to the mapping service.
+- Shows official prefectural road and winter-camera portals associated with the selected origin and destination prefectures using `data/road-cameras.json`.
+- Adds an optional return-trip cost estimate for fuel, tolls and parking. The visitor must enter the route distance and cost assumptions; the guide does not invent them.
+- Adds a browser-local winter driving preparation checklist.
+- Includes JARTIC, MLIT and JMA official information links. Camera links are not a road-closure feed and cannot confirm the whole route is safe.
+- Updates Phase 26 service-worker assets, release manifest, README and version marker.

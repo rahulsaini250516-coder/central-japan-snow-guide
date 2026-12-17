@@ -1,6 +1,6 @@
 {
   "product": "Central Japan Snow Guide",
-  "release": "25.0",
+  "release": "26.0",
   "cumulativePhases": [
     "18.2",
     "18.3",
@@ -14,7 +14,8 @@
     "22.0",
     "23.0",
     "24.0",
-    "25.0"
+    "25.0",
+    "26.0"
   ],
   "base": "18.1",
   "resorts": 37,
@@ -41,7 +42,10 @@
     "Ticket budget filtering uses only captured 2026–27 adult benchmark rates; resorts with unknown rates remain visible and are labelled unknown.",
     "The conditions monitor refreshes model weather but does not continuously poll lift operators or scrape operator websites.",
     "An official homepage URL without a dated status is a source link only and is not proof of current operation.",
-    "Snapshot age is calculated from the recorded as-of date; a stale snapshot is not a claim that a resort is closed."
+    "Snapshot age is calculated from the recorded as-of date; a stale snapshot is not a claim that a resort is closed.",
+    "Road-camera portals are external source links and do not represent a continuous route-wide road condition feed.",
+    "Winter travel cost estimates use only user-entered distance, efficiency, fuel price, tolls and parking; no route distance or time is inferred by this guide.",
+    "A road-camera image shows one camera point at one time and cannot establish route-wide safety or road clearance."
   ],
   "features": [
     "Premium full-width homepage hero slideshow with four local winter photographs",
@@ -76,7 +80,12 @@
     "On-demand refresh of current Open-Meteo model weather, including temperature, wind, recent modelled snowfall and modelled snow depth",
     "Operator status records display the recorded state, source type, source label, as-of date and snapshot age",
     "Filters for resort, prefecture, attention notices and dated versus undated operator records",
-    "Direct links to official resort status, resort profile and confirmed camera sources where recorded"
+    "Direct links to official resort status, resort profile and confirmed camera sources where recorded",
+    "Route-aware winter road planner with origin prefecture and destination resort selection",
+    "Official prefectural road-camera and winter-road portals filtered for route origin and destination prefectures",
+    "Google Maps directions link with driving or public-transport mode",
+    "Optional return-trip fuel, toll and parking estimate based only on visitor-entered distance and assumptions",
+    "Browser-saved winter driving checklist and official JARTIC, MLIT and JMA links"
   ],
   "imageLibrary": {
     "resortThumbnails": 37,
