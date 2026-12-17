@@ -3,7 +3,6 @@
   "use strict";
   const $ = selector => document.querySelector(selector);
   const params = new URLSearchParams(window.location.search);
-  const seasonPath = "data/resort-season.json";
   let dataset = null;
   let resorts = [];
   const esc = value => String(value ?? "").replace(/[&<>"']/g,c=>({
@@ -150,13 +149,9 @@
   }
   async function init() {
     try{
-      const [seasonResponse,resortResponse]=await Promise.all([
-        fetch(seasonPath,{cache:"no-cache"}),
-        fetch("data/resorts.json",{cache:"no-cache"})
-      ]);
-      if(!seasonResponse.ok)throw new Error("Seasonal data request failed: HTTP "+seasonResponse.status);
-      dataset=await seasonResponse.json();
-      if(resortResponse.ok)resorts=await resortResponse.json();
+      const [seasonData,resortData]=await Promise.all([CJSnowData.season(),CJSnowData.resorts()]);
+      dataset=seasonData;
+      resorts=resortData;
       initSeasonPage();
       if(params.get("page")==="resort"&&params.get("id")){
         const id=params.get("id");
