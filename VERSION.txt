@@ -1,5 +1,12 @@
 Toyama Central Snow Guide
-Release: Phase 41.0 — Homepage Destination Photography Refresh
-Replaced actual homepage hero and feature-card image sources with new destination-matched winter photographs from Wikimedia Commons. Refreshed IOX-AROSA, Fujiten / Mount Fuji and Tateyama Snow Wall hero slides; GALA Yuzawa, Naeba and Ainokura feature-card images; and all four regional photographic backgrounds. Updated visible photo credits and PHOTO-CREDITS.md. No resort operating conditions are represented by the images.
-Service-worker cache: toyama-central-snow-guide-phase41-photo-refresh.
-Existing HTML/CSS/JavaScript architecture, routes, resort data, API providers, filters, maps, photo discovery, favourites, journals, trip planning and Cloudflare deployment configuration are retained. Browser visual confirmation remains pending.
+Release: Phase 42.0 — Alpine Editorial Experience Reimagination
+
+Phase 42 begins the major visual transformation requested in the supplied creative brief. The repository is already at Phase 41, so the brief's Phase 40 label is treated as a creative brief rather than a release-number rollback.
+
+Stage 1 audit: existing static HTML/CSS/JavaScript architecture confirmed; 30 route keys; 37 resort records; multilingual controls and translation infrastructure retained; Leaflet and Open-Meteo integrations retained; current Cloudflare static deployment retained. The homepage and all page sections remain within the existing index.html router architecture.
+
+Stage 2 design system: added phase42.css with Alpine Editorial direction — midnight alpine navy, glacier blue, snow white, restrained copper accent, editorial typography, large photographic compositions, reduced-radius surfaces, stronger spacing hierarchy and responsive mobile rules. Existing functionality and page selectors remain in place.
+
+Phase 42 CSS is linked in index.html and included in the service-worker app shell. Cache name: toyama-central-snow-guide-phase42-alpine-editorial.
+
+This is the first controlled implementation stage, not a declaration that the complete 10-stage creative transformation is finished. Homepage composition, destination photography coverage, resort discovery, other page templates, motion, multilingual layout QA and production verification remain in the Phase 42 roadmap.
