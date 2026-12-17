@@ -1,0 +1,29 @@
+/* Phase 30 — historical snowfall and snow-depth charts */
+.phase30-section{padding:72px clamp(20px,4vw,64px) 82px;background:#f2f6f7}
+.p30-trust{margin:-8px 0 18px;padding:14px 17px;background:#eaf1f4;border-left:3px solid #df8054;color:#58717e;font-size:10px;line-height:1.75}
+.p30-trust strong{color:#183f52}
+.p30-controls{display:grid;grid-template-columns:1.5fr 1fr auto auto;gap:10px;align-items:end;padding:15px;background:#fff;border:1px solid #dfe8eb;border-radius:7px}
+.p30-controls label{display:grid;gap:6px;color:#59717c;font-size:9px;font-weight:800}
+.p30-controls select{width:100%;min-height:42px;padding:9px;border:1px solid #d7e2e6;border-radius:4px;background:#fff;color:#23495b}
+.p30-controls button{min-height:42px}
+.p30-status{margin:12px 0;color:#718690;font-size:9px}
+.p30-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}
+.p30-summary>div{padding:14px;background:#fff;border:1px solid #dfe8eb;border-radius:6px}
+.p30-summary span{display:block;color:#82939b;font-size:7px;font-weight:900;letter-spacing:.6px}
+.p30-summary b{display:block;margin-top:5px;color:#1d4558;font:800 21px var(--display)}
+.p30-chart-card{padding:18px;background:#fff;border:1px solid #dfe8eb;border-radius:7px}
+.p30-chart-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.p30-chart-head h3{margin:5px 0 0;color:#21485a;font:800 18px var(--display)}
+.p30-legend{display:flex;flex-wrap:wrap;gap:12px;color:#71848d;font-size:8px}
+.p30-legend span{display:flex;align-items:center;gap:6px}.p30-legend i{display:inline-block;width:13px;height:7px;border-radius:2px;background:#7ba9bd}.p30-legend .p30-key-depth{background:#df8054;height:3px}
+.p30-chart-wrap{margin-top:12px;min-width:0;overflow-x:auto}
+.p30-chart-wrap svg{display:block;width:100%;min-width:520px;height:auto}
+.p30-axis-note{display:flex;justify-content:space-between;color:#81929a;font-size:8px}
+.p30-empty{padding:30px;text-align:center;color:#83939b;font-size:9px}
+.p30-table-wrap{max-height:350px;overflow:auto;margin-top:14px;background:#fff;border:1px solid #dfe8eb;border-radius:6px}
+.p30-table{width:100%;border-collapse:collapse;text-align:left;font-size:9px}
+.p30-table th{position:sticky;top:0;padding:10px;background:#eaf1f4;color:#355a6a}
+.p30-table td{padding:9px 10px;border-top:1px solid #edf1f2;color:#617781}
+.p30-footnote{margin-top:14px;color:#84939a;font-size:8px;line-height:1.7}
+@media(max-width:850px){.p30-controls{grid-template-columns:1fr 1fr}.p30-controls button{width:100%}}
+@media(max-width:700px){.phase30-section{padding:56px 18px 64px}.p30-controls{grid-template-columns:1fr}.p30-summary{grid-template-columns:1fr 1fr}.p30-chart-card{padding:12px}.p30-chart-head{display:grid}.p30-legend{gap:9px}}
