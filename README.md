@@ -684,3 +684,5 @@ Implementation and verification boundaries are documented in `PHASE42-STAGE6-WEB
 - DEM, hillshade and piste data are loaded independently so a missing DEM does not suppress available mapped pistes.
 
 - A map tile or Overpass failure is isolated from the terrain preview: when DEM rendering is working, a temporary piste-data failure does not discard the 3D map.
+
+- The card preview loader also has a bounded fallback path for browsers without IntersectionObserver, and records completed preview mounts to avoid duplicate initialisation.
