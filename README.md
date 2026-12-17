@@ -522,3 +522,12 @@ Final cumulative release: all six user-requested priorities with snowfall intell
 - Each day supports a resort, overnight location and notes; driving directions open Google Maps without inventing duration or distance.
 - Known 2026–27 ticket-counter benchmarks are subtotalled for adults, children and seniors. Missing price components remain unknown.
 - Plans can be stored locally, loaded, exported as JSON or printed.
+
+
+## Phase 33.0 — Transparent Resort Fit Rankings
+
+- Added `?page=resort-rankings` to rank resorts by riding level, terrain, current-season adult ticket budget and selected trip-style tags.
+- Priority profiles alter the disclosed weights (balanced, budget, terrain, beginner suitability or experience match).
+- Missing scoring dimensions are excluded and reduce the displayed coverage percentage; missing prices are not scored as free.
+- Scores are preference-fit suggestions, not overall resort-quality or safety rankings.
+- Updated the Phase 28 route audit to recognise the Phase 29–33 pages.
