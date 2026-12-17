@@ -39,3 +39,10 @@ The resort photo discovery code remains enabled for other directory destinations
 ## Phase 41 — refreshed homepage imagery
 
 The homepage hero and feature cards now use refreshed Commons images: a second IOX-AROSA winter panorama, a new Fujiten / Mount Fuji photograph, a different GALA Yuzawa gondola view, a different Naeba ski-area panorama, an Ainokura snowy village road, and a 2015 Tateyama Snow Wall image. Regional background images were changed from generic Unsplash mountain scenes to destination-matched Central Japan resort photography. Image source pages and licences are linked above and in the page's regional photo-credit panel.
+
+
+## Phase 42 — Stage 4 photography audit (17 December 2026)
+
+The Stage 4 audit retains the Phase 41 attribution records above. The resort photo carousel has destination-keyed Wikimedia Commons searches and several older curated fallback references. Three fallbacks point to source pages (Trip.com, Tabi Tabi Nanto and Gokayama Official Travel Guide) without a machine-readable reuse licence in the repository. A source-page link alone does not establish permission to reproduce the image; these references are flagged for rights verification and were not copied into local assets.
+
+The 37 files in `assets/resort-mini/` and four files in `assets/home-slideshow/` are tracked repository assets. Their existence and naming were audited; the binary contents were not all visually authenticated in this source-only pass. Do not treat illustrative resort fallback artwork as a documentary photograph or live mountain condition.
