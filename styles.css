@@ -884,3 +884,46 @@ button,input,select,textarea{accent-color:#315f70}button:disabled{opacity:.55;cu
 .phase20-footnote a{color:#31576a;text-decoration:underline}
 @media(max-width:1000px){.phase20-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.phase20-toolbar{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.phase20-section{padding:58px 20px}.phase20-grid{grid-template-columns:1fr}.phase20-summary{grid-template-columns:1fr 1fr}.phase20-toolbar{grid-template-columns:1fr 1fr}.phase20-toolbar label:first-child{grid-column:1/-1}.phase20-toolbar button{grid-column:1/-1;width:100%}}
+
+
+/* Phase 41 — live, resort-specific miniature 3D terrain previews */
+.trail-library-card .p41-card-map{
+  position:relative;display:block;width:100%;height:156px;margin:12px 0 3px;padding:0;
+  overflow:hidden;isolation:isolate;border:1px solid #cbd9dc;border-radius:7px;
+  background:linear-gradient(145deg,#dbe7e8,#b6c8c6 54%,#e9eee7);box-shadow:inset 0 0 0 1px #ffffff66;
+  cursor:default;contain:layout paint;
+}
+.p41-card-map-canvas{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:#dce7e9}
+.p41-card-map-canvas canvas{display:block;outline:0}
+.p41-card-map-canvas .leaflet-container{width:100%;height:100%;background:#dce7e9;cursor:default}
+.p41-card-map-canvas .leaflet-control-attribution,.p41-card-map-canvas .leaflet-control-zoom{display:none}
+.p41-card-map-mode{
+  position:absolute;z-index:5;top:8px;left:8px;max-width:calc(100% - 16px);
+  padding:5px 7px;border:1px solid #ffffffa8;border-radius:4px;
+  color:#fff;background:#143746d9;font-size:7px;font-weight:850;letter-spacing:.75px;
+  line-height:1.2;backdrop-filter:blur(6px);pointer-events:none;
+}
+.p41-card-map-mode[data-mode="2d"]{background:#72542bdc}
+.p41-card-map-mode[data-mode="error"]{background:#8c3f3bdc}
+.p41-card-map-credit{
+  position:absolute;z-index:5;left:8px;bottom:7px;max-width:calc(100% - 115px);
+  padding:3px 5px;border-radius:3px;color:#fff;background:#122f3bc4;
+  font-size:6px;line-height:1.25;letter-spacing:.05px;pointer-events:none;
+}
+.p41-card-map-open{
+  position:absolute;z-index:6;right:8px;bottom:7px;padding:7px 9px;
+  border:1px solid #ffffffa8;border-radius:4px;background:#173b4beF;color:#fff;
+  font:800 8px/1.2 var(--font);cursor:pointer;box-shadow:0 2px 8px #102d3b44;
+}
+.p41-card-map-open:hover,.p41-card-map-open:focus-visible{background:#d96f43;color:#fff}
+.p41-card-map-open:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.p41-card-map-error{position:absolute;inset:0;display:grid;place-items:center;padding:15px;color:#506c76;font-size:9px;text-align:center}
+.trail-library-card .p41-card-map:hover{border-color:#91adb6}
+@media(max-width:700px){
+  .trail-library-card .p41-card-map{height:174px}
+  .p41-card-map-mode{font-size:7px}
+  .p41-card-map-credit{font-size:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  .p41-card-map-open{transition:none}
+}
