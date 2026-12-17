@@ -1,5 +1,5 @@
 /* Toyama Central Snow Guide — Phase 42 Alpine Editorial design system app shell */
-const CACHE_NAME = "toyama-central-snow-guide-phase42-stage8.1-translation-observer-hotfix";
+const CACHE_NAME = "toyama-central-snow-guide-phase41-3d-topographic-map-engine";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -44,6 +44,9 @@ const APP_SHELL = [
   "./phase42-stage7.js",
   "./phase42-stage8.css",
   "./phase42-stage8.js",
+  "./phase41-terrain-map.css",
+  "./phase41-terrain-map.js",
+  "./PHASE41-3D-TOPOGRAPHIC-SKI-TRAIL-MAP-ENGINE.md",
   "./PHASE42-STAGE8-TRILINGUAL-RESPONSIVE-OPTIMISATION.md",
   "./PHASE42-STAGE7-MOTION-INTERACTION-SYSTEM.md",
   "./PHASE42-STAGE5-RESORT-REDESIGN.md",
