@@ -1,0 +1,117 @@
+{
+  "reviewedAt": "2026-12-17",
+  "host": "Wikimedia Commons",
+  "policy": "Destination-specific photographs; author, source page and licence retained for attribution.",
+  "images": [
+    {
+      "id": "iox-arosa",
+      "displayName": "IOX-AROSA — Toyama",
+      "author": "suri",
+      "file": "IOX-AROSA (6984536175).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:IOX-AROSA_(6984536175).jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/IOX-AROSA_%286984536175%29.jpg/1280px-IOX-AROSA_%286984536175%29.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "use": "Hero slide, resort fallback, regional photography and homepage conditions tile."
+    },
+    {
+      "id": "myoko-suginohara",
+      "displayName": "Myoko Suginohara — Niigata",
+      "author": "Алексей Чикишев",
+      "file": "Myoko, Niigata Prefecture, Japan - panoramio.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Myoko,_Niigata_Prefecture,_Japan_-_panoramio.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Myoko%2C_Niigata_Prefecture%2C_Japan_-_panoramio.jpg/1280px-Myoko%2C_Niigata_Prefecture%2C_Japan_-_panoramio.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "use": "Hero slide, resort fallback, Shinetsu regional image and homepage snow outlook tile."
+    },
+    {
+      "id": "fujiten",
+      "displayName": "Fujiten Snow Resort / Mount Fuji — Yamanashi",
+      "author": "Derek Springer",
+      "file": "Mt. Fuji from Fujiten Snow Resort (1) Dec 27, 2006.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Mt._Fuji_from_Fujiten_Snow_Resort_(1)_Dec_27,_2006.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Mt._Fuji_from_Fujiten_Snow_Resort_%281%29_Dec_27%2C_2006.jpg/1280px-Mt._Fuji_from_Fujiten_Snow_Resort_%281%29_Dec_27%2C_2006.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "use": "Hero slide, resort fallback and Chubu regional image. Original photograph dated 27 December 2006."
+    },
+    {
+      "id": "tateyama-snow-wall",
+      "displayName": "Tateyama Kurobe Snow Wall — Toyama",
+      "author": "くろふね",
+      "file": "立山雪の大谷20220507-IMG 2206.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:立山雪の大谷20220507-IMG_2206.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/%E7%AB%8B%E5%B1%B1%E9%9B%AA%E3%81%AE%E5%A4%A7%E8%B0%B720220507-IMG_2206.jpg/1280px-%E7%AB%8B%E5%B1%B1%E9%9B%AA%E3%81%AE%E5%A4%A7%E8%B0%B720220507-IMG_2206.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "use": "Hero slide 4; explicitly labelled as the seasonal spring snow corridor, not a midwinter ski slope."
+    },
+    {
+      "id": "gala-yuzawa",
+      "displayName": "GALA Yuzawa — Niigata",
+      "author": "Roodee",
+      "file": "Gala Yuzawa 01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Gala_Yuzawa_01.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Gala_Yuzawa_01.jpg/1280px-Gala_Yuzawa_01.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "use": "Resort fallback and homepage webcam tile."
+    },
+    {
+      "id": "myoko-akakura",
+      "displayName": "Akakura Onsen Ski Area — Myoko, Niigata",
+      "author": "663highland",
+      "file": "Akakura Onsen Ski Area.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Akakura_Onsen_Ski_Area.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Akakura_Onsen_Ski_Area.jpg/960px-Akakura_Onsen_Ski_Area.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "use": "Resort fallback and homepage trip-cost tile."
+    },
+    {
+      "id": "tanigawadake",
+      "displayName": "Tanigawadake Tenjindaira — Gunma",
+      "author": "Haruyuki Mase",
+      "file": "Tenjin03.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Tenjin03.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Tenjin03.jpg/960px-Tenjin03.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "use": "Resort fallback image for Tanigawadake."
+    },
+    {
+      "id": "kawaba",
+      "displayName": "Kawaba Ski Resort — Gunma",
+      "author": "Takkitakitaki",
+      "file": "Kawabaski.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Kawabaski.JPG",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Kawabaski.JPG/960px-Kawabaski.JPG",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Kawabaski.JPG",
+      "use": "Resort fallback and Kanto regional image."
+    },
+    {
+      "id": "naeba",
+      "displayName": "Naeba Ski Resort — Niigata",
+      "author": "Syced",
+      "file": "Naeba ski resort, January 2026 (65788).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Naeba_ski_resort,_January_2026_(65788).jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Naeba_ski_resort%2C_January_2026_%2865788%29.jpg/1280px-Naeba_ski_resort%2C_January_2026_%2865788%29.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "use": "Resort fallback. Photograph captioned by contributor as Naeba Ski Resort, December 2025."
+    },
+    {
+      "id": "unazuki-snow-park",
+      "displayName": "Unazuki Onsen Ski Area / Unazuki Snow Park — Toyama",
+      "author": "ネプチューン",
+      "file": "Unaduki Onsen Ski Area 001.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Unaduki_Onsen_Ski_Area_001.jpg",
+      "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Unaduki_Onsen_Ski_Area_001.jpg/1280px-Unaduki_Onsen_Ski_Area_001.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Unaduki_Onsen_Ski_Area_001.jpg",
+      "use": "Homepage nearby-guide tile and feature-strip background. Archive photograph dated 10 March 2008; not a current resort view."
+    }
+  ]
+}
