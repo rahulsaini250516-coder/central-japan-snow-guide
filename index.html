@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="phase30.css">
   <link rel="stylesheet" href="phase31.css">
   <link rel="stylesheet" href="phase32.css">
+  <link rel="stylesheet" href="phase33.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -49,7 +50,7 @@
       <a href="?page=lift-status">Conditions</a>
       <a href="?page=trip-planner">Trip planner</a>
       <details class="nav-more"><summary>Explore more</summary><div class="nav-more-menu">
-        <a href="?page=activities">Activities</a><a href="?page=trail-maps">Trail maps</a><a href="?page=map">Resort map</a><a href="?page=compare">Compare</a><a href="?page=webcams">Webcams</a><a href="?page=road-cameras">Road cams</a><a href="?page=nearby-guide">Nearby guide</a><a href="?page=costs">Ticket costs</a><a href="?page=trip-budget">Trip budget</a><a href="?page=mountain-notes">Mountain notes</a><a href="?page=checklist">Winter checklist</a><a href="?page=favourites">Saved resorts</a><a href="?page=smart-trip-planner">Smart ski trip planner</a><a href="?page=live-resort-conditions">Live resort conditions</a><a href="?page=winter-road-planner">Winter road planner</a><a href="?page=snow-alerts">Snow alerts</a><a href="?page=live-operations">Lift operations & snow reports</a><a href="?page=snow-history">Historical snow charts</a><a href="?page=crowd-reports">Crowd & queue observations</a><a href="?page=itinerary-builder">Multi-day itinerary builder</a><a href="?page=mobile-quality-audit">Mobile & QA</a>
+        <a href="?page=activities">Activities</a><a href="?page=trail-maps">Trail maps</a><a href="?page=map">Resort map</a><a href="?page=compare">Compare</a><a href="?page=webcams">Webcams</a><a href="?page=road-cameras">Road cams</a><a href="?page=nearby-guide">Nearby guide</a><a href="?page=costs">Ticket costs</a><a href="?page=trip-budget">Trip budget</a><a href="?page=mountain-notes">Mountain notes</a><a href="?page=checklist">Winter checklist</a><a href="?page=favourites">Saved resorts</a><a href="?page=smart-trip-planner">Smart ski trip planner</a><a href="?page=live-resort-conditions">Live resort conditions</a><a href="?page=winter-road-planner">Winter road planner</a><a href="?page=snow-alerts">Snow alerts</a><a href="?page=live-operations">Lift operations & snow reports</a><a href="?page=snow-history">Historical snow charts</a><a href="?page=crowd-reports">Crowd & queue observations</a><a href="?page=itinerary-builder">Multi-day itinerary builder</a><a href="?page=resort-rankings">Resort fit rankings</a><a href="?page=mobile-quality-audit">Mobile & QA</a>
       </div></details>
       <a class="nav-cta" href="?page=trip-budget">Estimate trip cost <span>↗</span></a>
     </nav>
@@ -717,6 +718,24 @@
  <p class="p32-status" id="p32Status" role="status" aria-live="polite">Plans are saved in this browser only.</p>
  <p class="p32-footnote">Ticket prices are comparison references, not guaranteed checkout prices or lift-pass recommendations. Confirm operating hours, lift status, tickets, lodging, weather and winter-road conditions with the relevant operator before departure.</p>
 </section>
+  
+<section class="phase33-section section" id="phase33-rankings" aria-labelledby="p33Title">
+ <div class="section-heading compact"><div><div class="eyebrow dark"><span></span> PHASE 33 · TRANSPARENT RESORT RANKINGS</div><h2>Find your best-fit <em>mountain.</em></h2></div><p class="heading-aside">Rank the directory by your riding level, budget and preferred experience. Every score shows its contributing data and coverage.</p></div>
+ <div class="p33-trust"><strong>Scoring policy:</strong> This is a preference-fit score, not an overall resort-quality, safety, snow or live-operation rating. Missing price or terrain data is excluded from the score rather than treated as zero. Coverage shows how much of the selected scoring model could be calculated.</div>
+ <div class="p33-controls">
+  <label>Riding level <select id="p33Skill"><option value="Intermediate" selected>Intermediate</option><option value="Beginner">Beginner</option><option value="Advanced">Advanced</option><option value="any">Any level</option></select></label>
+  <label>Maximum adult ticket budget (¥) <input id="p33Budget" type="number" min="0" max="50000" step="500" value="7000"></label>
+  <label>Prefecture <select id="p33Prefecture"><option value="">All prefectures</option></select></label>
+  <label>Trip style <select id="p33Style"><option value="all">All-round / no style preference</option><option value="Family">Family</option><option value="Powder">Powder</option><option value="Snowboard">Snowboard</option><option value="Night skiing">Night skiing</option><option value="Onsen">Onsen</option><option value="Tree runs">Tree runs</option><option value="Terrain park">Terrain park</option><option value="Long runs">Long runs</option><option value="Train access">Train access</option></select></label>
+  <label>Ranking priority <select id="p33Priority"><option value="balanced">Balanced</option><option value="budget">Lower ticket budget</option><option value="terrain">Terrain & mountain size</option><option value="beginner">Beginner suitability</option><option value="experience">Trip-style match</option></select></label>
+  <button class="button button-dark" id="p33Rank" type="button">Calculate resort fit ↻</button>
+ </div>
+ <div class="p33-summary" id="p33Summary" aria-live="polite"></div>
+ <p class="p33-status" id="p33Status" role="status" aria-live="polite">Calculating preference-fit rankings…</p>
+ <div class="p33-results" id="p33Results" aria-live="polite"></div>
+ <details class="p33-method"><summary>How the score is calculated</summary><div id="p33Method"></div></details>
+ <p class="p33-footnote">Inputs are the resort directory's recorded riding-level, tags, mountain statistics and 2026–27 adult counter-ticket benchmark where captured. Data sources and review-season labels are linked on each resort profile. Scores can change when the underlying directory is updated.</p>
+</section>
   </main>
 
   <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-mark">✳</span><span>CENTRAL JAPAN <b>SNOW GUIDE</b></span></a><span>Snow outlook · Resort comparison · Official mountain links</span><span>© <span id="year"></span> CENTRAL JAPAN SNOW GUIDE</span></footer>
@@ -746,6 +765,7 @@
   <script src="phase30.js" defer></script>
   <script src="phase31.js" defer></script>
   <script src="phase32.js" defer></script>
+  <script src="phase33.js" defer></script>
   <script>
 (() => {
   const pages = {
@@ -776,6 +796,7 @@
     'snow-history': { ids: ['phase30-snow-history'], title: 'Historical Snowfall & Snow Depth Charts' },
     'crowd-reports': { ids: ['phase31-crowd-log'], title: 'Crowd & Queue Observations' },
     'itinerary-builder': { ids: ['phase32-itinerary'], title: 'Multi-day Ski Itinerary Builder' },
+    'resort-rankings': { ids: ['phase33-rankings'], title: 'Transparent Resort Fit Rankings' },
     checklist: { ids: ['trip-checklist'], title: 'Winter Checklist' },
     favourites: { ids: ['favourites'], title: 'Saved Resorts' }
   };
@@ -811,7 +832,7 @@
     activities:'activities', resorts:'resorts', 'snow-report':'snow-report', 'operator-sources':'snow-report', 'snow-intelligence':'snow-intelligence', 'nearby-guide':'nearby-guide', 'multi-trip':'trip-budget', 'mountain-notes':'mountain-notes',
     'lift-status':'lift-status', 'trail-maps':'trail-maps',
     'map-section':'map', compare:'compare', 'trip-planner':'trip-planner',
-    'trip-checklist':'checklist', favourites:'favourites', 'smart-trip-planner':'smart-trip-planner', 'live-resort-conditions':'live-resort-conditions', 'winter-road-planner':'winter-road-planner', 'snow-alerts':'snow-alerts', 'mobile-quality-audit':'mobile-quality-audit', 'phase29-operations':'live-operations', 'phase30-snow-history':'snow-history', 'phase31-crowd-log':'crowd-reports', 'phase32-itinerary':'itinerary-builder', webcams:'webcams', 'road-cameras':'road-cameras', costs:'costs'
+    'trip-checklist':'checklist', favourites:'favourites', 'smart-trip-planner':'smart-trip-planner', 'live-resort-conditions':'live-resort-conditions', 'winter-road-planner':'winter-road-planner', 'snow-alerts':'snow-alerts', 'mobile-quality-audit':'mobile-quality-audit', 'phase29-operations':'live-operations', 'phase30-snow-history':'snow-history', 'phase31-crowd-log':'crowd-reports', 'phase32-itinerary':'itinerary-builder', 'phase33-rankings':'resort-rankings', webcams:'webcams', 'road-cameras':'road-cameras', costs:'costs'
   };
   document.querySelectorAll('a[href^="#"]').forEach(link => {
     const route = sectionRoutes[link.getAttribute('href').slice(1)];
