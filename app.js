@@ -1,4 +1,4 @@
-const state={resorts:[],filtered:[],visible:9,quick:"all",sort:"recommended",map:null,markers:new Map(),compareIds:[],weatherResortId:null,weatherCache:new Map(),favourites:new Set(),tripResortId:null,tripOrigin:"",activityFilter:"all",activityMap:null,activityMarkers:new Map(),animatedTrailMap:null,liftAnimationTimer:null,liftAnimationPaused:false,liftAnimationMarkers:[]};
+const state={resorts:[],filtered:[],visible:9,quick:"all",sort:"recommended",map:null,markers:new Map(),compareIds:[],weatherResortId:null,weatherCache:new Map(),favourites:new Set(),tripResortId:null,tripOrigin:"",activityFilter:"all",activityMap:null,activityMarkers:new Map()};
 const $=s=>document.querySelector(s);
 const escapeHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -327,126 +327,58 @@ function renderModalActivities(r){
   $("#modalSources").innerHTML=src.map(x=>`<a href="${escapeHTML(x.url)}" target="_blank" rel="noopener">${escapeHTML(x.label)} ↗</a>`).join("");
   $("#modalReviewed").textContent=`Database review date: ${r.dataReviewed||"not recorded"}. Completeness: ${r.dataQuality==="partial"?"partial — some fields still need verification":"basic — detailed statistics still need research"}.`;
 }
-function miniTerrainTiles(r){
-  // Every resort gets its own deterministic cable layout and travel direction.
-  // Decorative only; not a representation of real lift alignments.
-  const id=String(r.id||"").replace(/[^a-z0-9-]/gi,"");
-  const name=escapeHTML(r.name||"ski resort");
-  let h=2166136261; for(const ch of id){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}
-  const n=()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return (h>>>0)/4294967295;};
-  const angle=Math.round(-24+n()*49);
-  const top=15+Math.round(n()*42);
-  const left=8+Math.round(n()*18);
-  const width=62+Math.round(n()*25);
-  const reverse=n()>.5;
-  const duration=(6+n()*6).toFixed(1)+"s";
-  const count=2+(n()>.5?1:0);
-  const second=n()>.38;
-  const angle2=Math.round(-30+n()*60);
-  const top2=48+Math.round(n()*25);
-  const route=`--lift-angle:${angle}deg;--lift-top:${top}%;--lift-left:${left}%;--lift-width:${width}%;--lift-duration:${duration};--lift-sign:${reverse?-1:1};--lift-angle2:${angle2}deg;--lift-top2:${top2}%;`;
-  const cabinSVG=`<svg viewBox="0 0 30 28" aria-hidden="true" focusable="false"><path d="M15 1v5" stroke="#263f4b" stroke-width="1.6"/><path d="M8 6h14l3 4v12H5V10z" fill="#f8fbfc" stroke="#244653" stroke-width="1.5"/><path d="M8 9h14l1.5 3H6.5z" fill="#9cc9d6"/><path d="M8 14h14v6H8z" fill="#d9edf1"/><path d="M10 22v2m10-2v2" stroke="#244653" stroke-width="1.5" stroke-linecap="round"/><path d="M4 24h22" stroke="#244653" stroke-width="1.5" stroke-linecap="round"/></svg>`;
-  const cabins=Array.from({length:count},(_,i)=>`<i class="mini-cabin" style="--cabin-delay:${-(Number.parseFloat(duration)*i/count).toFixed(2)}s">${cabinSVG}</i>`).join("");
-  const chair=second?`<span class="mini-lift-route mini-lift-secondary" aria-hidden="true">${Array.from({length:3},(_,i)=>`<i class="mini-chair-cabin" style="--chair-delay:${-i*1.7}s"><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 1v5M5 7h14v7H5z" fill="#eaf5f7" stroke="#294957" stroke-width="1.4"/><path d="M7 14v4m10-4v4M4 18h16" fill="none" stroke="#294957" stroke-width="1.5" stroke-linecap="round"/></svg></i>`).join("")}</span>`:"";
-  return `<img class="mini-resort-art" src="assets/resort-mini/${id}.webp" alt="3D miniature winter mountain illustration for ${name}" loading="lazy" decoding="async"><span class="mini-art-snow" aria-hidden="true"></span><span class="mini-lift-layout" style="${route}" aria-hidden="true"><span class="mini-lift-route mini-lift-primary">${cabins}</span>${chair}</span>`;
-}
 function renderTrailLibrary(){
   const grid=document.querySelector("#trailLibraryGrid"),search=document.querySelector("#trailSearch"),pref=document.querySelector("#trailPrefecture");
   if(!grid||!search||!pref)return;
   const known=new Set([...pref.options].map(o=>o.value));
   [...new Set(state.resorts.map(r=>r.prefecture))].sort().forEach(name=>{if(!known.has(name)){const o=document.createElement("option");o.value=name;o.textContent=name;pref.append(o)}});
   const q=search.value.trim().toLowerCase(),p=pref.value;
-  const rows=state.resorts.filter(r=>(!p||r.prefecture===p)&&(!q||`${r.name} ${r.area} ${r.prefecture}`.toLowerCase().includes(q))).sort((a,b)=>a.prefecture.localeCompare(b.prefecture)||a.name.localeCompare(b.name));
-  $("#trailCount").textContent=`${rows.length} of ${state.resorts.length} resort profiles`;
+  const rows=state.resorts.filter(r=>(!p||r.prefecture===p)&&(!q||(r.name+" "+r.area+" "+r.prefecture).toLowerCase().includes(q))).sort((a,b)=>a.prefecture.localeCompare(b.prefecture)||a.name.localeCompare(b.name));
+  $("#trailCount").textContent=rows.length+" of "+state.resorts.length+" resort profiles";
   grid.innerHTML=rows.map(r=>{
-    const m=r.mountainStats||{}, direct=!!r.trailMapUrl;
-    const metrics=[m.courses?`${m.courses} courses`:null,m.lifts?`${m.lifts} lifts`:null,m.verticalDropM?`${Number(m.verticalDropM).toLocaleString()} m vertical`:null,m.longestRunM?`${Number(m.longestRunM).toLocaleString()} m longest run`:null].filter(Boolean);
-    const pilot=!!PILOT_TRAIL_MAPS[r.id];
-    const mapUrl=r.trailMapUrl||`https://www.google.com/search?q=${encodeURIComponent(`${r.name} ${r.prefecture} official ski trail map piste map`)}`;
-    const mapLabel=direct?(r.trailMapLabel||"Published map / resort guide"):"Search official trail map";
-    const mapBadge=direct?"OFFICIAL MAP LINK":(pilot?"SCHEMATIC PILOT":"MAP NOT VERIFIED");
-    return `<article class="trail-library-card"><div class="trail-library-top"><span>${escapeHTML(r.prefecture)} · ${escapeHTML(r.area)}</span><span class="trail-map-badge ${direct?"verified":"search"}">${mapBadge}</span></div><button type="button" class="resort-mini-map terrain-preview ${pilot?"pilot":"locator"}" data-resort-map="${escapeHTML(r.id)}" aria-label="Open large interactive map for ${escapeHTML(r.name)}">${miniTerrainTiles(r)}<span class="mini-map-label">${"ALPINE 3D · ILLUSTRATIVE"}</span><span class="mini-map-open">↗ Open map</span></button><h3>${escapeHTML(r.name)}</h3><p>${escapeHTML(r.description||"")}</p><div class="trail-metrics">${metrics.length?metrics.map(x=>`<span>${escapeHTML(x)}</span>`).join(""):'<span>Mountain figures not verified</span>'}</div><div class="trail-difficulty-tags">${(r.levels||[]).map(x=>`<span>${escapeHTML(x)}</span>`).join("")}</div><div class="trail-library-actions"><button type="button" class="trail-open-map" data-open-trail-map="${escapeHTML(r.id)}">Open large map →</button><a href="${escapeHTML(mapUrl)}" target="_blank" rel="noopener">${escapeHTML(mapLabel)} ↗</a></div></article>`;
+    const m=r.mountainStats||{},direct=!!r.trailMapUrl;
+    const metrics=[m.courses?m.courses+" courses":null,m.lifts?m.lifts+" lifts":null,m.verticalDropM?Number(m.verticalDropM).toLocaleString()+" m vertical":null,m.longestRunM?Number(m.longestRunM).toLocaleString()+" m longest run":null].filter(Boolean);
+    const mapUrl=r.trailMapUrl||r.official||("https://www.google.com/search?q="+encodeURIComponent(r.name+" "+r.prefecture+" official ski trail map"));
+    const mapLabel=direct?(r.trailMapLabel||"Published map / resort guide"):"Official resort website";
+    return '<article class="trail-library-card"><div class="trail-library-top"><span>'+escapeHTML(r.prefecture)+" · "+escapeHTML(r.area)+'</span><span class="trail-map-badge '+(direct?"verified":"search")+'">'+(direct?"OFFICIAL MAP LINK":"OFFICIAL SOURCE")+'</span></div><button type="button" class="resort-mini-map p41-card-map" data-p41-open-map="'+escapeHTML(r.id)+'" aria-label="Open real 3D terrain map for '+escapeHTML(r.name)+'"><span class="p41-card-map-symbol">⌖</span><span class="p41-card-map-title">3D TERRAIN EXPLORER</span><span class="p41-card-map-subtitle">Open elevation-based mountain map ↗</span></button><h3>'+escapeHTML(r.name)+'</h3><p>'+escapeHTML(r.description||"")+'</p><div class="trail-metrics">'+(metrics.length?metrics.map(x=>"<span>"+escapeHTML(x)+"</span>").join(""):"<span>Mountain figures not verified</span>")+'</div><div class="trail-difficulty-tags">'+(r.levels||[]).map(x=>"<span>"+escapeHTML(x)+"</span>").join("")+'</div><div class="trail-library-actions"><button type="button" class="trail-open-map" data-p41-open-map="'+escapeHTML(r.id)+'">Explore 3D terrain →</button><a href="'+escapeHTML(mapUrl)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(mapLabel)+' ↗</a></div></article>';
   }).join("")||'<p class="lift-status-empty">No resorts match this search.</p>';
-  grid.querySelectorAll("[data-trail-profile]").forEach(b=>b.addEventListener("click",()=>{const r=state.resorts.find(x=>x.id===b.dataset.trailProfile);if(r)openModal(r)}));
-  grid.querySelectorAll("[data-resort-map]").forEach(b=>b.addEventListener("click",()=>{const r=state.resorts.find(x=>x.id===b.dataset.resortMap);if(r)openResortMapModal(r)}));
-  grid.querySelectorAll("[data-open-trail-map]").forEach(b=>b.addEventListener("click",()=>{
-    const r=state.resorts.find(x=>x.id===b.dataset.openTrailMap);if(!r)return;
-    if(PILOT_TRAIL_MAPS[r.id]){
-      const select=$("#animatedResortSelect");if(select){select.value=r.id;drawAnimatedTrailMap(r.id);}
-      const m=r.mountainStats||{};
-      $("#selectedTrailName").textContent=r.name;
-      $("#selectedTrailLocation").textContent=`${r.area} · ${r.prefecture}`;
-      $("#selectedTrailMetrics").innerHTML=[[m.courses,"Courses"],[m.lifts,"Lifts"],[m.verticalDropM?`${Number(m.verticalDropM).toLocaleString()} m`:null,"Vertical drop"],[m.longestRunM?`${Number(m.longestRunM).toLocaleString()} m`:null,"Longest run"]].filter(x=>x[0]).map(x=>`<span><b>${escapeHTML(String(x[0]))}</b>${escapeHTML(x[1])}</span>`).join("")||"<span>Resort statistics not verified</span>";
-      $("#selectedTrailOfficial").href=r.official||"#";
-      $("#selectedTrailMapLink").href=r.trailMapUrl||`https://www.google.com/search?q=${encodeURIComponent(`${r.name} ${r.prefecture} official trail map`)}`;
-      $("#selectedTrailStatus").textContent="Live lift and course status is not confirmed in this guide. Open the official resort report for today's operating lifts, open courses, closures and hours.";
-      $("#animatedTrailPanel").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>state.animatedTrailMap?.invalidateSize(),350);
-    } else {openModal(r);}
+  grid.querySelectorAll("[data-p41-open-map]").forEach(button=>button.addEventListener("click",()=>{
+    const resort=state.resorts.find(item=>item.id===button.dataset.p41OpenMap);
+    if(!resort)return;
+    if(window.P41TrailMap&&typeof window.P41TrailMap.selectResort==="function")window.P41TrailMap.selectResort(resort.id,true);
+    else openResortMapModal(resort);
   }));
 }
 
 let resortDetailMap=null, resortDetailTimer=null, resortDetailMarkers=[];
 function openResortMapModal(r){
  const modal=$("#resortMapModal");if(!modal)return;
- const m=r.mountainStats||{},pilot=!!PILOT_TRAIL_MAPS[r.id];
- $("#resortMapTitle").textContent=r.name;$("#resortMapPlace").textContent=`${r.area} · ${r.prefecture}`;
- $("#resortMapMetrics").innerHTML=[[m.courses,"Courses"],[m.lifts,"Lifts"],[m.verticalDropM?`${Number(m.verticalDropM).toLocaleString()} m`:null,"Vertical drop"],[m.longestRunM?`${Number(m.longestRunM).toLocaleString()} m`:null,"Longest run"]].filter(x=>x[0]!==undefined&&x[0]!==null).map(x=>`<span><b>${escapeHTML(String(x[0]))}</b>${escapeHTML(x[1])}</span>`).join("")||"<span>Mountain statistics not verified</span>";
- $("#resortMapAccuracy").textContent=pilot?"Animated route preview only: lift and piste geometry is schematic, not verified for navigation.":"Location map only: detailed lift and piste geometry is not yet verified for this resort.";
- $("#resortMapOfficial").href=r.official||"#";$("#resortMapTrailLink").href=r.trailMapUrl||`https://www.google.com/search?q=${encodeURIComponent(`${r.name} ${r.prefecture} official ski trail map`)}`;
- $("#resortMapStatus").textContent="Checking the latest model weather… Lift and course opening status is not independently verified.";
+ const m=r.mountainStats||{};
+ $("#resortMapTitle").textContent=r.name;
+ $("#resortMapPlace").textContent=(r.area||"")+" · "+(r.prefecture||"");
+ $("#resortMapMetrics").innerHTML=[[m.courses,"Courses"],[m.lifts,"Lifts"],[m.verticalDropM?Number(m.verticalDropM).toLocaleString()+" m":null,"Vertical drop"],[m.longestRunM?Number(m.longestRunM).toLocaleString()+" m":null,"Longest run"]].filter(x=>x[0]!==undefined&&x[0]!==null).map(x=>"<span><b>"+escapeHTML(String(x[0]))+"</b>"+escapeHTML(x[1])+"</span>").join("")||"<span>Mountain statistics not verified</span>";
+ $("#resortMapAccuracy").textContent="Location marker only. This fallback does not show verified piste or cableway geometry.";
+ $("#resortMapOfficial").href=r.official||"#";
+ $("#resortMapTrailLink").href=r.trailMapUrl||r.official||"#";
+ $("#resortMapStatus").textContent="Opening a two-dimensional resort locator. Use the operator's official map for trail details.";
  modal.hidden=false;document.body.classList.add("map-modal-open");
  setTimeout(()=>{
-  if(!window.L){$("#resortDetailMap").innerHTML="Map library unavailable.";return}
-  if(resortDetailTimer){clearInterval(resortDetailTimer);resortDetailTimer=null}if(resortDetailMap){resortDetailMap.remove();resortDetailMap=null}
-  resortDetailMap=L.map("resortDetailMap",{scrollWheelZoom:true}).setView([r.lat,r.lng],13);
+  if(!window.L){$("#resortDetailMap").innerHTML='<div style="padding:30px;color:#344b57">Map library unavailable.</div>';return;}
+  if(resortDetailTimer){clearInterval(resortDetailTimer);resortDetailTimer=null;}
+  if(resortDetailMap){resortDetailMap.remove();resortDetailMap=null;}
+  resortDetailMap=L.map("resortDetailMap",{scrollWheelZoom:true}).setView([r.lat,r.lng],12);
   L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:'Map data: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · OpenTopoMap'}).addTo(resortDetailMap);
-  L.marker([r.lat,r.lng]).addTo(resortDetailMap).bindPopup(`<b>${escapeHTML(r.name)}</b><br>${escapeHTML(r.area)}`).openPopup();
-  const cfg=PILOT_TRAIL_MAPS[r.id],cabins=[];
-  if(cfg){cfg.paths.forEach(path=>{const coords=path.points.map(([dy,dx])=>[r.lat+dy,r.lng+dx]),isLift=path.type==="lift",color={beginner:"#45a66d",intermediate:"#e5a13a",advanced:"#d64f4f",lift:"#263f59"}[path.type];L.polyline(coords,{color,weight:isLift?4:5,dashArray:isLift?"8 7":null}).addTo(resortDetailMap).bindTooltip(`${path.name} · schematic preview`);if(isLift){const marker=L.marker(coords[0],{icon:L.divIcon({className:"moving-lift-icon",html:"<span>🚡</span>",iconSize:[28,28],iconAnchor:[14,14]})}).addTo(resortDetailMap);marker._route=coords;marker._progress=Math.random()*.5;cabins.push(marker)}});}
-  resortDetailMap.setView([r.lat,r.lng],cfg?13:12);setTimeout(()=>resortDetailMap.invalidateSize(),150);
-  if(cabins.length)resortDetailTimer=setInterval(()=>cabins.forEach(marker=>{const route=marker._route;marker._progress=(marker._progress+.003)%1;const scaled=marker._progress*(route.length-1),i=Math.floor(scaled),f=scaled-i,a=route[i],b=route[Math.min(i+1,route.length-1)];marker.setLatLng([a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f])}),55);
+  L.marker([r.lat,r.lng]).addTo(resortDetailMap).bindPopup("<b>"+escapeHTML(r.name)+"</b><br>"+escapeHTML(r.area||"")).openPopup();
+  setTimeout(()=>resortDetailMap&&resortDetailMap.invalidateSize(),150);
  },120);
  const params=new URLSearchParams({latitude:r.lat,longitude:r.lng,timezone:"Asia/Tokyo",current:"temperature_2m,apparent_temperature,weather_code,snowfall,wind_speed_10m",daily:"snowfall_sum,temperature_2m_min,temperature_2m_max",forecast_days:"1"});
- fetch(`https://api.open-meteo.com/v1/forecast?${params}`).then(x=>{if(!x.ok)throw Error("Weather unavailable");return x.json()}).then(d=>{const c=d.current||{},day=d.daily||{};$("#resortMapStatus").textContent=`Current model weather · ${c.temperature_2m??"—"}°C ${weatherIcon(c.weather_code??-1)} · Snowfall now ${c.snowfall??"—"} cm · Wind ${c.wind_speed_10m??"—"} km/h · Today's model snowfall ${day.snowfall_sum?.[0]??"—"} cm. Updated ${c.time||"recently"} JST. Lift operation: check official resort report.`}).catch(()=>{$("#resortMapStatus").textContent="Current weather is temporarily unavailable. Check the official resort report for live lift and course operation."});
+ fetch("https://api.open-meteo.com/v1/forecast?"+params).then(response=>{if(!response.ok)throw new Error("Weather unavailable");return response.json();}).then(data=>{
+  const current=data.current||{};
+  $("#resortMapStatus").textContent="Current model weather · "+(current.temperature_2m??"—")+"°C · Snowfall "+(current.snowfall??"—")+" cm · Wind "+(current.wind_speed_10m??"—")+" km/h. Lift and trail operation must be checked with the official resort.";
+ }).catch(()=>{$("#resortMapStatus").textContent="Current weather is temporarily unavailable. Check the official resort report.";});
 }
-function closeResortMapModal(){const modal=$("#resortMapModal");if(modal)modal.hidden=true;document.body.classList.remove("map-modal-open");if(resortDetailTimer){clearInterval(resortDetailTimer);resortDetailTimer=null}if(resortDetailMap){resortDetailMap.remove();resortDetailMap=null}}
 
-const PILOT_TRAIL_MAPS={
-  "hakuba-happo":{zoom:13,paths:[{type:"lift",name:"Gondola preview",points:[[0,0],[.003,.006],[.009,.011],[.015,.014]]},{type:"lift",name:"Chairlift preview",points:[[.015,.014],[.021,.009],[.026,.004]]},{type:"beginner",name:"Beginner-style run",points:[[.015,.014],[.012,.009],[.008,.004],[.004,-.001]]},{type:"intermediate",name:"Intermediate-style run",points:[[.026,.004],[.019,.001],[.012,-.004],[.006,-.008]]},{type:"advanced",name:"Advanced-style run",points:[[.021,.009],[.015,.003],[.009,-.004],[.002,-.011]]}]},
-  "gala-yuzawa":{zoom:13,paths:[{type:"lift",name:"Gondola preview",points:[[0,0],[.004,.005],[.009,.009],[.014,.013]]},{type:"lift",name:"Chairlift preview",points:[[.014,.013],[.019,.008],[.024,.003]]},{type:"beginner",name:"Beginner-style run",points:[[.014,.013],[.012,.008],[.009,.003],[.006,-.002]]},{type:"intermediate",name:"Intermediate-style run",points:[[.024,.003],[.018,0],[.012,-.005],[.006,-.009]]},{type:"advanced",name:"Advanced-style run",points:[[.019,.008],[.014,.002],[.008,-.004],[.001,-.01]]}]},
-  "naeba":{zoom:13,paths:[{type:"lift",name:"Gondola preview",points:[[0,0],[.004,.006],[.009,.012],[.014,.016]]},{type:"lift",name:"Chairlift preview",points:[[.014,.016],[.02,.011],[.026,.006]]},{type:"beginner",name:"Beginner-style run",points:[[.014,.016],[.012,.01],[.008,.004],[.004,-.002]]},{type:"intermediate",name:"Intermediate-style run",points:[[.026,.006],[.02,.001],[.013,-.004],[.006,-.01]]},{type:"advanced",name:"Advanced-style run",points:[[.02,.011],[.014,.004],[.008,-.003],[.001,-.011]]}]},
-  "nozawa":{zoom:13,paths:[{type:"lift",name:"Gondola preview",points:[[0,0],[.004,.006],[.009,.011],[.014,.015]]},{type:"lift",name:"Chairlift preview",points:[[.014,.015],[.02,.01],[.026,.005]]},{type:"beginner",name:"Beginner-style run",points:[[.014,.015],[.011,.009],[.008,.003],[.004,-.003]]},{type:"intermediate",name:"Intermediate-style run",points:[[.026,.005],[.019,.001],[.012,-.005],[.005,-.011]]},{type:"advanced",name:"Advanced-style run",points:[[.02,.01],[.014,.003],[.008,-.004],[.001,-.012]]}]},
-  "tateyama-sanroku":{zoom:13,paths:[{type:"lift",name:"Chairlift preview",points:[[0,0],[.004,.005],[.009,.01],[.014,.014]]},{type:"lift",name:"Second lift preview",points:[[.014,.014],[.02,.009],[.026,.004]]},{type:"beginner",name:"Beginner-style run",points:[[.014,.014],[.011,.008],[.008,.002],[.004,-.004]]},{type:"intermediate",name:"Intermediate-style run",points:[[.026,.004],[.019,0],[.012,-.006],[.005,-.012]]},{type:"advanced",name:"Advanced-style run",points:[[.02,.009],[.014,.002],[.008,-.005],[.001,-.013]]}]}
-};
-function initAnimatedTrailMap(){
- const root=$("#animatedTrailMap"),select=$("#animatedResortSelect"),toggle=$("#liftAnimationToggle");if(!root||!select||!toggle)return;
- if(!window.L){root.innerHTML='<p class="activity-map-fallback">Map library could not load. Check your internet connection.</p>';return}
- state.animatedTrailMap=L.map(root,{scrollWheelZoom:true}).setView([36.699,137.831],13);
- L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:'Map data: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Style: OpenTopoMap'}).addTo(state.animatedTrailMap);
- select.addEventListener("change",()=>drawAnimatedTrailMap(select.value));
- toggle.addEventListener("click",()=>{state.liftAnimationPaused=!state.liftAnimationPaused;toggle.textContent=state.liftAnimationPaused?"Play lift animation":"Pause lift animation"});
- drawAnimatedTrailMap(select.value);
-}
-function drawAnimatedTrailMap(id){
- const map=state.animatedTrailMap,r=state.resorts.find(x=>x.id===id),cfg=PILOT_TRAIL_MAPS[id];if(!map||!r||!cfg)return;
- if(state.liftAnimationTimer){clearInterval(state.liftAnimationTimer);state.liftAnimationTimer=null}
- state.liftAnimationMarkers.forEach(m=>map.removeLayer(m));state.liftAnimationMarkers=[];
- if(state.animatedTrailLayers)state.animatedTrailLayers.forEach(l=>map.removeLayer(l));state.animatedTrailLayers=[];
- const pointList=[];
- cfg.paths.forEach(path=>{
-  const coords=path.points.map(([dy,dx])=>[r.lat+dy,r.lng+dx]);pointList.push(...coords);
-  const isLift=path.type==="lift",color={beginner:"#45a66d",intermediate:"#e5a13a",advanced:"#d64f4f",lift:"#263f59"}[path.type];
-  const line=L.polyline(coords,{color,weight:isLift?4:5,opacity:.88,dashArray:isLift?"8 7":null,lineCap:"round"}).addTo(map);
-  line.bindTooltip(`${path.name} · schematic preview`,{sticky:true});state.animatedTrailLayers.push(line);
-  if(isLift){const cabin=L.marker(coords[0],{icon:L.divIcon({className:"moving-lift-icon",html:'<span>🚡</span>',iconSize:[28,28],iconAnchor:[14,14]})}).addTo(map);state.liftAnimationMarkers.push(cabin);cabin._route=coords;cabin._progress=Math.random()*.4;}
- });
- const resortLabel=L.marker([r.lat,r.lng],{icon:L.divIcon({className:"pilot-resort-label",html:`<span>${escapeHTML(r.name)}</span>`,iconSize:[150,28],iconAnchor:[75,14]})}).addTo(map);state.animatedTrailLayers.push(resortLabel);
- map.setView([r.lat,r.lng],cfg.zoom,{animate:true});
- const bounds=L.latLngBounds(pointList);map.fitBounds(bounds.pad(.45),{maxZoom:cfg.zoom});setTimeout(()=>map.invalidateSize(),250);setTimeout(()=>map.invalidateSize(),900);
- state.liftAnimationPaused=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches||false;
- const btn=$("#liftAnimationToggle");btn.textContent=state.liftAnimationPaused?"Play lift animation":"Pause lift animation";
- state.liftAnimationTimer=setInterval(()=>{if(state.liftAnimationPaused)return;state.liftAnimationMarkers.forEach(marker=>{const route=marker._route;marker._progress=(marker._progress+.0035)%1;const scaled=marker._progress*(route.length-1),idx=Math.floor(scaled),f=scaled-idx,a=route[idx],b=route[Math.min(idx+1,route.length-1)];marker.setLatLng([a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]);});},45);
-}
+function closeResortMapModal(){const modal=$("#resortMapModal");if(modal)modal.hidden=true;document.body.classList.remove("map-modal-open");if(resortDetailTimer){clearInterval(resortDetailTimer);resortDetailTimer=null}if(resortDetailMap){resortDetailMap.remove();resortDetailMap=null}}
 
 function renderDataAudit(){
   const summary=$("#dataAuditSummary"),grid=$("#dataAuditGrid");if(!summary||!grid)return;
@@ -1080,7 +1012,7 @@ function setupShortlistTransfer() {
 }
 
 function setupLazyMapInitialisation(){
-  const tasks=[['#resortMap',initMap],['#activityMap',initActivityMap],['#animatedTrailMap',initAnimatedTrailMap]];
+  const tasks=[['#resortMap',initMap],['#activityMap',initActivityMap]];
   const run=fn=>{try{fn()}catch(e){console.warn('Map initialisation failed',e)}};
   if(!('IntersectionObserver' in window)){tasks.forEach(([,fn])=>run(fn));return;}
   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
