@@ -9,7 +9,7 @@
   const currentId = () => params.get("id") || params.get("resort") || "";
 
   function resortIdFor(img) {
-    if (img.matches("#profileHeroImage,.profile-webcam-preview img,.profile-camera-preview")) return currentId();
+    if (img.matches("#profileHeroImage,.profile-webcam-preview img,.profile-camera-preview img")) return currentId();
     const card = img.closest(".profile-related-card");
     try { return new URL(card?.getAttribute("href") || "", location.href).searchParams.get("id") || ""; }
     catch (_) { return ""; }
@@ -31,7 +31,10 @@
     const media = img.closest(".profile-related-media");
     if (media) media.classList.remove("p521-photo-unavailable", "p522-media-empty", "p523-photo-unavailable");
     const preview = img.closest(".profile-webcam-preview");
-    if (preview) {
+    const isPhotoFallback = img.classList.contains("p521-camera-fallback") ||
+      img.classList.contains("p522-camera-photo-fallback") ||
+      /\/assets\/resort-mini\//i.test(img.currentSrc || img.src);
+    if (preview && isPhotoFallback) {
       preview.classList.add("p521-camera-photo-fallback", "p522-camera-photo-fallback");
       if (!preview.querySelector(".p523-not-live-label")) {
         const label = document.createElement("span");
