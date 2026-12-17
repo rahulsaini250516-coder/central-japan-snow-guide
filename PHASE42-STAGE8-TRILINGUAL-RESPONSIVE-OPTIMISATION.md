@@ -44,3 +44,10 @@ This is source-level implementation and validation. Native-speaker proofreading,
 ## Status
 
 **Stage 8 source implementation committed to \`main\`.** Real-device, native-language review and production QA remain outstanding.
+
+
+## Stage 8.1 hotfix — translation observer performance
+
+After the first deployment, a page-unresponsive report led to a review of the locale controller. The observer previously rescanned the entire document after every DOM mutation. The controller now batches mutation records, translates only affected nodes for ordinary updates, and performs a full pass only for large render batches. Header accessibility labels and document metadata are written only when their values actually change. The service-worker cache revision was advanced so visitors can receive the corrected script.
+
+**Validation:** updated JavaScript parses successfully. Browser profiling and real-device verification are still required; the reported freeze is not declared resolved until confirmed in the deployed browser.
