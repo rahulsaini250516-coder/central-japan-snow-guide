@@ -647,3 +647,12 @@ Implementation and verification boundaries are documented in `PHASE42-STAGE6-WEB
 - Translation applies to dynamically inserted UI text and common accessibility attributes, placeholders, page metadata and image alternatives.
 - Added Japanese and Chinese system-font stacks, tablet navigation, mobile form and card adjustments, larger touch targets, compact-width handling, safe-area spacing and responsive data-table scrolling.
 - No translation API, third-party fonts, framework or build process was added. Native-language proof-reading, real-device QA and production deployment checks remain outstanding.
+
+
+## Phase 41 — Immersive 3D Topographic Ski Trail Map Engine
+- Replaced the schematic Trail Maps animation with a lazy-loaded MapLibre GL JS 3D terrain engine using AWS/Mapzen Terrarium DEM tiles.
+- Added DEM-derived hillshade, OpenTopoMap contour/relief overlay, three map styles, terrain exaggeration, zoom, rotation, pitch, compass, fullscreen, metric scale and mobile touch controls.
+- Added resort-scoped OpenStreetMap Overpass loading for mapped downhill pistes, aerialways, stations, peaks, mapped facilities and ski-area polygons. Queries run for the selected resort only; local cache is 12 hours.
+- Added difficulty-specific piste layers, clickable feature details and approximate DEM-sampled elevation profiles where terrain values are available.
+- Removed fabricated schematic piste/lift geometry. Missing route data and operating status are not invented.
+- IOX-AROSA is the first researched pilot. Its official named course list is kept separate from community OSM line geometry. Browser, public tile/Overpass and Cloudflare runtime QA remain outstanding.
