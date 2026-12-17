@@ -80,7 +80,7 @@
    const author=node.dataset.p34Author||"Photo contributor",source=node.dataset.p34Source||"#",license=node.dataset.p34License||"Source",licenseUrl=node.dataset.p34LicenseUrl||source;
    const credit=document.createElement("span");credit.className="p34-image-credit";
    credit.innerHTML='Photo: <a href="'+escapeHTML(source)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(author)+'</a> · <a href="'+escapeHTML(licenseUrl)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(license)+'</a>';
-   node.append(credit);
+   if(node.tagName==="IMG"){node.insertAdjacentElement("afterend",credit);}else{node.append(credit);}
   });
  }
  function init(){
