@@ -1,6 +1,13 @@
-# Toyama Central Snow Guide — Phase 41
+# Toyama Central Snow Guide — Phase 42
 
 A responsive, static website for discovering ski and snowboard destinations across nine prefectures in Central Japan.
+
+## Phase 42 — Alpine Editorial experience reimagination
+- Started the major creative transformation using the supplied Alpine Editorial + modern ski culture + Japanese winter brief.
+- Audited the existing static HTML/CSS/JavaScript architecture, 30 route keys, 37 resort records, multilingual controls, Leaflet maps, Open-Meteo data integrations and current Cloudflare publishing setup.
+- Added a responsive design-system layer in `phase42.css`: midnight alpine navy, glacier blue, snow white, restrained copper, editorial typography, stronger photographic framing, reduced-radius surfaces, clearer spacing hierarchy and reduced-motion rules.
+- The stylesheet is linked from the existing `index.html` and included in the existing service-worker app shell.
+- This is a controlled first stage. The complete homepage re-composition, page-by-page layouts, photography coverage, resort discovery, multilingual visual QA and browser verification remain in the Phase 42 roadmap.
 
 ## Phase 41 — Homepage destination photography refresh
 - Replaced the hero IOX-AROSA image with a different winter panorama from the same named resort.
