@@ -1,4 +1,4 @@
 Central Japan Snow Guide
-Release: Phase 32.0 — Multi-day Ski Itinerary Builder
-Includes Phases 18.2–31.0 plus a browser-local 1–14-day itinerary builder with resort-per-day planning, overnight notes, Google Maps driving links, JSON export and known 2026–27 ticket benchmark subtotals.
-Ticket totals include only published current-season counter benchmarks. Unknown prices are not treated as zero. Route distances and travel times are not estimated.
+Release: Phase 33.0 — Transparent Resort Fit Rankings
+Includes Phases 18.2–32.0 plus preference-weighted resort rankings using recorded riding levels, terrain statistics, current-season adult ticket benchmarks and resort tags. Missing dimensions are excluded and a data-coverage percentage is shown.
+Rankings are preference-fit suggestions, not resort quality, safety or live operating ratings.
