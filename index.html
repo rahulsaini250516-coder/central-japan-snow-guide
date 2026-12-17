@@ -40,6 +40,7 @@
   <link rel="stylesheet" href="phase39.css">
   <link rel="stylesheet" href="phase40.css">
   <link rel="stylesheet" href="phase42.css">
+  <link rel="stylesheet" href="phase42-stage5.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -373,10 +374,11 @@
         <div class="heading-aside"><p>Explore the mountains of Hokuriku and neighbouring snow regions. Search by name, prefecture or riding level to find your next destination.</p><a href="?page=map" class="under-link">View all on the map <span>↗</span></a></div>
       </div>
       <div class="filter-row">
-        <div class="chip-group" id="quickFilters"><button class="chip active" data-quick="all">All resorts</button><button class="chip" data-quick="Hokuriku">Hokuriku</button><button class="chip" data-quick="Shinetsu">Niigata & Nagano</button><button class="chip" data-quick="Chubu">Chubu</button><button class="chip" data-quick="Kanto">Kanto</button></div>
+        <div class="chip-group" id="quickFilters"><button class="chip active" data-quick="all" aria-pressed="true">All resorts</button><button class="chip" data-quick="Hokuriku" aria-pressed="false">Hokuriku</button><button class="chip" data-quick="Shinetsu" aria-pressed="false">Niigata & Nagano</button><button class="chip" data-quick="Chubu" aria-pressed="false">Chubu</button><button class="chip" data-quick="Kanto" aria-pressed="false">Kanto</button><button class="chip discovery-saved-filter" data-quick="saved" aria-pressed="false">☆ Saved</button></div>
         <div class="result-count" id="resultCount">Loading destinations…</div>
       </div>
-      <p class="photo-policy-note">Resort photographs are searched by destination and displayed in a sliding gallery. Use the arrows to browse available images; photo credits link to their source.</p>
+      <div class="discovery-toolbar"><div class="discovery-summary"><strong>37 mountain listings</strong><span>4 regions · 9 prefectures · source-linked resort information</span></div><label class="discovery-sort"><span>ORDER BY</span><select id="resortSort" aria-label="Sort resorts"><option value="recommended">Guide order</option><option value="name">Name · A–Z</option><option value="prefecture">Prefecture</option><option value="summit">Highest summit</option><option value="vertical">Largest vertical drop</option><option value="courses">Most courses</option><option value="lifts">Most lifts</option></select></label></div>
+      <p class="photo-policy-note">Resort photographs are searched by destination and displayed in a sliding gallery. Use the arrows to browse available images; photo credits link to their source. Mountain statistics appear only where a source has been recorded.</p>
       <div class="resort-grid" id="resortGrid"></div>
       <div class="empty-state" id="emptyState" hidden><div class="empty-icon">⌕</div><h3>No mountains found</h3><p>Try another search or clear your filters.</p><button class="button button-dark" id="clearFilters">Clear filters</button></div>
       <div class="load-more-wrap"><button class="button button-outline" id="showMore">Show more resorts <span>↓</span></button></div>
