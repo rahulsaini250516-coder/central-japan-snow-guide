@@ -1,4 +1,4 @@
 Central Japan Snow Guide
-Release: Phase 26.0 — Winter Road & Travel Planner
-Includes Phases 18.2–25.0 plus route-aware prefectural road portals, Google Maps route links, visitor-entered fuel/toll/parking estimates and a browser-saved winter driving checklist.
-The guide does not provide live closure status or calculate route time/distance. Road portals are external sources; estimates use only user-entered assumptions.
+Release: Phase 27.0 — Browser Snow Alerts
+Includes Phases 18.2–26.0 plus browser-local resort watches, user-defined snowfall and wind-gust thresholds, optional browser notifications and visible-tab automatic forecast refresh.
+Alerts operate only while the page remains open and visible. No background push notifications are provided. Weather triggers use model forecasts at resort coordinates and are not measured observations, lift-closure notices or safety warnings.

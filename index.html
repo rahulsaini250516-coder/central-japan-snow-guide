@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="phase24.css">
   <link rel="stylesheet" href="phase25.css">
   <link rel="stylesheet" href="phase26.css">
+  <link rel="stylesheet" href="phase27.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -43,7 +44,7 @@
       <a href="?page=lift-status">Conditions</a>
       <a href="?page=trip-planner">Trip planner</a>
       <details class="nav-more"><summary>Explore more</summary><div class="nav-more-menu">
-        <a href="?page=activities">Activities</a><a href="?page=trail-maps">Trail maps</a><a href="?page=map">Resort map</a><a href="?page=compare">Compare</a><a href="?page=webcams">Webcams</a><a href="?page=road-cameras">Road cams</a><a href="?page=nearby-guide">Nearby guide</a><a href="?page=costs">Ticket costs</a><a href="?page=trip-budget">Trip budget</a><a href="?page=mountain-notes">Mountain notes</a><a href="?page=checklist">Winter checklist</a><a href="?page=favourites">Saved resorts</a><a href="?page=smart-trip-planner">Smart ski trip planner</a><a href="?page=live-resort-conditions">Live resort conditions</a><a href="?page=winter-road-planner">Winter road planner</a>
+        <a href="?page=activities">Activities</a><a href="?page=trail-maps">Trail maps</a><a href="?page=map">Resort map</a><a href="?page=compare">Compare</a><a href="?page=webcams">Webcams</a><a href="?page=road-cameras">Road cams</a><a href="?page=nearby-guide">Nearby guide</a><a href="?page=costs">Ticket costs</a><a href="?page=trip-budget">Trip budget</a><a href="?page=mountain-notes">Mountain notes</a><a href="?page=checklist">Winter checklist</a><a href="?page=favourites">Saved resorts</a><a href="?page=smart-trip-planner">Smart ski trip planner</a><a href="?page=live-resort-conditions">Live resort conditions</a><a href="?page=winter-road-planner">Winter road planner</a><a href="?page=snow-alerts">Snow alerts</a>
       </div></details>
       <a class="nav-cta" href="?page=trip-budget">Estimate trip cost <span>↗</span></a>
     </nav>
@@ -623,6 +624,28 @@
   <p class="phase26-footnote">Sources link to prefectural and national road portals. A camera image is one location at one time; it cannot confirm the entire route is clear. Follow road authority instructions and local restrictions.</p>
 </section>
 
+  
+
+<section class="phase27-section section" id="snow-alerts" aria-labelledby="p27Title">
+  <div class="section-heading compact"><div><div class="eyebrow dark"><span></span> PHASE 27 · YOUR SNOW WATCHLIST</div><h2>Never miss a <em>powder window.</em></h2></div><p class="heading-aside">Watch selected resorts for modelled fresh snowfall and strong wind gust forecasts. Set your own thresholds and see which watches are currently triggered.</p></div>
+  <div class="phase27-trust"><strong>Alert delivery:</strong> this page checks Open-Meteo model forecasts while it remains open and visible in your browser. Browser notifications require your permission. There is no server-side push service, and alerts will not arrive while this page/browser is closed. Forecasts are model estimates at resort coordinates, not measured snow or safety warnings.</div>
+  <div class="phase27-controls">
+    <label>RESORT<select id="p27Resort"></select></label>
+    <label>SNOWFALL THRESHOLD<select id="p27SnowThreshold"><option value="3">3 cm</option><option value="5" selected>5 cm</option><option value="10">10 cm</option><option value="15">15 cm</option><option value="20">20 cm</option></select></label>
+    <label>WIND GUST THRESHOLD<select id="p27WindThreshold"><option value="40">40 km/h</option><option value="50" selected>50 km/h</option><option value="60">60 km/h</option><option value="70">70 km/h</option><option value="80">80 km/h</option></select></label>
+    <label>SNOW WINDOW<select id="p27Horizon"><option value="24" selected>Next 24 hours</option><option value="48">Next 48 hours</option></select></label>
+    <button class="button button-dark" id="p27Add" type="button">Add resort watch +</button>
+  </div>
+  <div class="phase27-actions"><button class="button button-outline" id="p27Enable" type="button">Enable browser notifications</button><button class="button button-outline" id="p27Refresh" type="button">Check forecasts now ↻</button><span id="p27Permission" role="status" aria-live="polite">Notifications not enabled</span></div>
+  <div class="phase27-status" id="p27Status" role="status" aria-live="polite">Add a resort to begin watching its forecast.</div>
+  <div class="phase27-summary" id="p27Summary"></div>
+  <div class="phase27-section-heading"><div><span class="mini-label">ACTIVE WATCHES</span><h3>Your resort watchlist</h3></div><span id="p27WatchCount" class="status-count">0 / 10 watches</span></div>
+  <div id="p27Watchlist" class="phase27-watchlist"><div class="phase27-empty">No watches yet. Choose a resort and thresholds above.</div></div>
+  <div class="phase27-section-heading"><div><span class="mini-label">TRIGGERED CONDITIONS</span><h3>Forecast alerts</h3></div><span id="p27AlertCount" class="status-count">0 alerts</span></div>
+  <div id="p27Alerts" class="phase27-alerts" aria-live="polite"><div class="phase27-empty">Alerts will appear here when a watched threshold is met.</div></div>
+  <p class="phase27-footnote">Source: Open-Meteo Forecast API. Snowfall and wind are forecast variables for the mapped resort coordinates. A strong-wind alert is a prompt to check the resort’s official wind/lift notice; it is not a warning level or an automated closure determination. Refresh cadence is 30 minutes while this page is visible.</p>
+</section>
+
   </main>
 
   <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-mark">✳</span><span>CENTRAL JAPAN <b>SNOW GUIDE</b></span></a><span>Snow outlook · Resort comparison · Official mountain links</span><span>© <span id="year"></span> CENTRAL JAPAN SNOW GUIDE</span></footer>
@@ -646,6 +669,7 @@
   <script src="phase24.js" defer></script>
   <script src="phase25.js" defer></script>
   <script src="phase26.js" defer></script>
+  <script src="phase27.js" defer></script>
   <script>
 (() => {
   const pages = {
@@ -670,6 +694,7 @@
     'smart-trip-planner': { ids: ['smart-trip-planner'], title: 'Smart Ski Trip Planner' },
     'live-resort-conditions': { ids: ['live-resort-conditions'], title: 'Live Resort Conditions Monitor' },
     'winter-road-planner': { ids: ['winter-road-planner'], title: 'Winter Road & Travel Planner' },
+    'snow-alerts': { ids: ['snow-alerts'], title: 'Snow Alerts & Resort Watchlist' },
     checklist: { ids: ['trip-checklist'], title: 'Winter Checklist' },
     favourites: { ids: ['favourites'], title: 'Saved Resorts' }
   };
@@ -705,7 +730,7 @@
     activities:'activities', resorts:'resorts', 'snow-report':'snow-report', 'operator-sources':'snow-report', 'snow-intelligence':'snow-intelligence', 'nearby-guide':'nearby-guide', 'multi-trip':'trip-budget', 'mountain-notes':'mountain-notes',
     'lift-status':'lift-status', 'trail-maps':'trail-maps',
     'map-section':'map', compare:'compare', 'trip-planner':'trip-planner',
-    'trip-checklist':'checklist', favourites:'favourites', 'smart-trip-planner':'smart-trip-planner', 'live-resort-conditions':'live-resort-conditions', 'winter-road-planner':'winter-road-planner', webcams:'webcams', 'road-cameras':'road-cameras', costs:'costs'
+    'trip-checklist':'checklist', favourites:'favourites', 'smart-trip-planner':'smart-trip-planner', 'live-resort-conditions':'live-resort-conditions', 'winter-road-planner':'winter-road-planner', 'snow-alerts':'snow-alerts', webcams:'webcams', 'road-cameras':'road-cameras', costs:'costs'
   };
   document.querySelectorAll('a[href^="#"]').forEach(link => {
     const route = sectionRoutes[link.getAttribute('href').slice(1)];
