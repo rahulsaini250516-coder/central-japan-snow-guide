@@ -1,13 +1,1 @@
-YUKITERRA JAPAN
-Release: Phase 46.0 — Complete Photography Transformation
-
-Phase 46 changes:
-- Added Japanese photo-search aliases for all 37 resort records.
-- Replaced generic ski/snow keyword filtering with destination-name and Japanese-alias relevance scoring.
-- Required source image dimensions of at least 900×550 pixels and landscape aspect ratio between 1.12 and 2.45.
-- Accepted only explicit CC BY, CC BY-SA, CC0 or public-domain image licences; rejected NC, ND, unknown and source-page-only permissions.
-- Removed six fallback images whose source pages did not establish a clear reuse licence.
-- Improved image alt text, attribution links, photo credit overlays and unavailable-image states.
-- Bumped resort photo cache and service-worker cache revisions.
-- Preserved all 37 resort IDs, operating data, maps, weather, prices and 3D trail map.
-- Runtime result review and deployed iPhone/desktop QA remain pending.
+47.0.0
