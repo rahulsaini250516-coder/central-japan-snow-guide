@@ -49,12 +49,14 @@
     <nav class="main-nav" id="mainNav" aria-label="Main navigation">
       <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch website language">日本語</button>
       <a href="?page=resorts">Resorts</a>
-      <a href="?page=live-conditions">Live conditions</a>
       <a href="?page=snow-intelligence">Snow outlook</a>
-      <a href="?page=lift-status">Conditions</a>
-      <a href="?page=trip-planner">Trip planner</a>
-      <details class="nav-more"><summary>Explore more</summary><div class="nav-more-menu">
-        <a href="?page=activities">Activities</a><a href="?page=trail-maps">Trail maps</a><a href="?page=map">Resort map</a><a href="?page=compare">Compare</a><a href="?page=webcams">Webcams</a><a href="?page=road-cameras">Road cams</a><a href="?page=nearby-guide">Nearby guide</a><a href="?page=costs">Ticket costs</a><a href="?page=trip-budget">Trip budget</a><a href="?page=mountain-notes">Mountain notes</a><a href="?page=checklist">Winter checklist</a><a href="?page=favourites">Saved resorts</a><a href="?page=smart-trip-planner">Smart ski trip planner</a><a href="?page=live-resort-conditions">Live resort conditions</a><a href="?page=winter-road-planner">Winter road planner</a><a href="?page=snow-alerts">Snow alerts</a><a href="?page=live-operations">Lift operations & snow reports</a><a href="?page=snow-history">Historical snow charts</a><a href="?page=crowd-reports">Crowd & queue observations</a><a href="?page=itinerary-builder">Multi-day itinerary builder</a><a href="?page=resort-rankings">Resort fit rankings</a><a href="?page=mobile-quality-audit">Mobile & QA</a>
+      <a href="?page=live-operations">Live reports</a>
+      <a href="?page=trip-planner">Plan a trip</a>
+      <details class="nav-more"><summary>Explore</summary><div class="nav-more-menu">
+        <div class="nav-menu-group"><span>DISCOVER</span><a href="?page=activities">Winter activities</a><a href="?page=trail-maps">Trail maps</a><a href="?page=map">Resort map</a><a href="?page=compare">Compare resorts</a><a href="?page=webcams">Webcams</a><a href="?page=nearby-guide">Nearby places</a></div>
+        <div class="nav-menu-group"><span>SNOW & CONDITIONS</span><a href="?page=snow-report">Mountain forecast</a><a href="?page=live-conditions">Regional weather</a><a href="?page=lift-status">Operator links</a><a href="?page=live-resort-conditions">Resort condition monitor</a><a href="?page=live-operations">Lift & snow reports</a><a href="?page=snow-history">Historical snow</a><a href="?page=snow-alerts">Snow alerts</a><a href="?page=road-cameras">Road cameras</a><a href="?page=winter-road-planner">Winter road planner</a></div>
+        <div class="nav-menu-group"><span>TRIP PLANNING</span><a href="?page=smart-trip-planner">Find a ski day</a><a href="?page=costs">Ticket costs</a><a href="?page=trip-budget">Trip budget</a><a href="?page=itinerary-builder">Multi-day itinerary</a><a href="?page=checklist">Winter checklist</a></div>
+        <div class="nav-menu-group"><span>MY GUIDE</span><a href="?page=favourites">Saved resorts</a><a href="?page=crowd-reports">Crowd & snow journal</a><a href="?page=mobile-quality-audit">Site quality check</a></div>
       </div></details>
       <a class="nav-cta" href="?page=trip-budget">Estimate trip cost <span>↗</span></a>
     </nav>
@@ -579,28 +581,7 @@
       </div>
     </section>
 
-<section class="phase19-section section mountain-notes-section" id="mountain-notes">
-  <div class="section-heading compact">
-    <div><div class="eyebrow dark"><span></span> YOUR MOUNTAIN JOURNAL</div><h2>Record the <em>conditions.</em></h2></div>
-    <p class="heading-aside">Save your own observations about crowd levels, snow feel and lift queues while visiting a resort.</p>
-  </div>
-  <div class="phase19-trust-note"><strong>Private/local storage:</strong> Notes are saved only in this browser on this device. They are not public community reports and are not shared with other visitors. A shared crowd-report system requires a secure server and moderation.</div>
-  <form class="mountain-note-form" id="mountainNoteForm">
-    <label>Resort<select id="mountainNoteResort" required></select></label>
-    <div class="multi-trip-three">
-      <label>Crowd level<select id="mountainNoteCrowd"><option value="Quiet">Quiet</option><option value="Moderate" selected>Moderate</option><option value="Busy">Busy</option></select></label>
-      <label>Snow feel<select id="mountainNoteSnow"><option>Fresh powder</option><option>Packed</option><option>Mixed</option><option>Icy</option><option>Unknown</option></select></label>
-      <label>Lift queue (min)<input id="mountainNoteQueue" type="number" min="0" max="240" placeholder="Optional"></label>
-    </div>
-    <label>Observation note<textarea id="mountainNoteText" rows="3" maxlength="500" placeholder="e.g. Good visibility in the morning; queue increased after 10:30."></textarea></label>
-    <div class="mountain-note-actions"><button class="button button-dark" type="submit">Save private observation</button><button class="button button-outline" type="button" id="mountainNoteExport">Export my notes</button></div>
-  </form>
-  <div class="mountain-notes-heading"><h3>My saved observations</h3><button class="text-button" id="mountainNoteClear" type="button">Clear all notes</button></div>
-  <div class="mountain-notes-list" id="mountainNotesList" aria-live="polite"><div class="phase19-empty">No personal observations saved yet.</div></div>
-</section>
-
-
-    <section class="favourites-section section" id="favourites">
+<section class="favourites-section section" id="favourites">
       <div class="section-heading compact">
         <div><div class="eyebrow dark"><span></span> YOUR PERSONAL SHORTLIST</div><h2>Saved <em>mountains.</em></h2></div>
         <p class="heading-aside">Save resorts you want to visit. Your shortlist is stored in this browser on this device.</p>
@@ -822,7 +803,7 @@
     'live-conditions': { ids: ['live-conditions'], title: 'Live Winter Conditions' },
     'nearby-guide': { ids: ['nearby-guide'], title: 'Resort Surroundings Guide' },
     'trip-budget': { ids: ['multi-trip'], title: 'Multi-day Trip Budget' },
-    'mountain-notes': { ids: ['mountain-notes'], title: 'Personal Mountain Journal' },
+    'mountain-notes': { ids: ['phase31-crowd-log'], title: 'Crowd & Snow Observations' },
     'lift-status': { ids: ['lift-status'], title: 'Lift & Slope Status' },
     'trail-maps': { ids: ['trail-maps'], title: 'Trail Maps' },
     map: { ids: ['map-section'], title: 'Resort Map' },
@@ -838,7 +819,7 @@
     'mobile-quality-audit': { ids: ['mobile-quality-audit'], title: 'Mobile Optimisation & Quality Assurance' },
     'live-operations': { ids: ['phase29-operations'], title: 'Lift Operations & Official Snow Reports' },
     'snow-history': { ids: ['phase30-snow-history'], title: 'Historical Snowfall & Snow Depth Charts' },
-    'crowd-reports': { ids: ['phase31-crowd-log'], title: 'Crowd & Queue Observations' },
+    'crowd-reports': { ids: ['phase31-crowd-log'], title: 'Crowd & Snow Observations' },
     'itinerary-builder': { ids: ['phase32-itinerary'], title: 'Multi-day Ski Itinerary Builder' },
     'resort-rankings': { ids: ['phase33-rankings'], title: 'Transparent Resort Fit Rankings' },
     checklist: { ids: ['trip-checklist'], title: 'Winter Checklist' },
@@ -862,18 +843,68 @@
     section.setAttribute('aria-hidden', isVisible ? 'false' : 'true');
   });
 
+  const pageDescriptions = {
+    home: "Explore 37 ski and snowboard destinations across Toyama and Central Japan, with resort guides, snow forecasts, webcams, road information and trip planning.",
+    activities: "Discover ski, snowboard and other winter activities across Toyama and Central Japan, and find resorts listing each activity.",
+    resorts: "Search the full directory of 37 ski resorts across nine Central Japan prefectures, with destination filters, resort profiles and official links.",
+    resort: "Explore one ski resort's location, mountain statistics, official links, seasonal information, photography and coordinate-based weather outlook.",
+    "snow-report": "Check a selected resort's hourly and seven-day Open-Meteo mountain weather and snowfall forecast, clearly separated from measured resort reports.",
+    "snow-intelligence": "Compare modelled recent snowfall, forecast snowfall, wind and snow-depth estimates across 37 Central Japan resort locations.",
+    "live-conditions": "Compare refreshed Open-Meteo weather conditions at resort coordinates across Toyama and Central Japan. Figures are model estimates, not slope observations.",
+    "nearby-guide": "Find map-provider searches for onsen, accommodation, restaurants, rentals, stations and parking around a selected ski resort.",
+    "trip-budget": "Build a multi-day ski trip budget using recorded ticket references and visitor-entered travel and accommodation cost assumptions.",
+    "mountain-notes": "Record private crowd, snow-surface and lift-queue observations in the combined local mountain journal. Existing notes are retained on this device.",
+    "lift-status": "Find official operator links for ski resort lift and slope status. Check the resort's own dated daily report before travelling.",
+    "trail-maps": "Find resort-published trail maps and compare sourced course counts, lift counts, vertical drop and longest runs across the directory.",
+    map: "Explore ski resort locations across nine Central Japan prefectures using the interactive regional map.",
+    compare: "Compare selected ski resorts and review transparent recommendations based on recorded mountain data and trip preferences.",
+    webcams: "Browse resort webcam links and available camera previews from original providers across Central Japan.",
+    "road-cameras": "Open official prefectural and national winter road-camera portals to review snow-covered roads and access conditions.",
+    costs: "Compare recorded 2026–27 lift-ticket and rental price references. Missing or unverified prices are not estimated.",
+    "trip-planner": "Plan a ski day by destination, date, riding level, trip style, forecast and known ticket cost, then open external directions.",
+    "smart-trip-planner": "Match resorts for a selected date using riding preferences, seasonal records, ticket references and available model forecasts.",
+    "live-resort-conditions": "Review resort-coordinate weather beside the latest dated operator-status snapshot, with source links and freshness labels.",
+    "winter-road-planner": "Plan winter driving access with Google Maps directions, relevant official road portals and optional visitor-entered trip-cost assumptions.",
+    "snow-alerts": "Create a browser-local resort watchlist and receive in-page snowfall and wind-threshold alerts while the page remains open.",
+    "mobile-quality-audit": "Run a current-browser viewport check for layout overflow, accessibility names, images, touch targets and internal route links.",
+    "live-operations": "Review dated lift-operation and reported snow-depth snapshots where public source records are available, and open the original operator source.",
+    "snow-history": "Explore Open-Meteo historical snowfall and model snow-depth reanalysis by resort, with charts, daily records and CSV export.",
+    "crowd-reports": "Record, review and exchange visitor-submitted crowd, snow-surface and lift-queue observations. Reports are local or unverified imports, not live conditions.",
+    "itinerary-builder": "Build and save a multi-day ski itinerary across 37 resorts, with overnight notes, known ticket benchmarks, export and print tools.",
+    "resort-rankings": "Rank resorts by riding level, terrain, ticket budget and trip style, with transparent fit scores and data-coverage explanations.",
+    checklist: "Prepare for a winter trip with a browser-saved checklist covering tyres, chains, official road information, weather and resort status.",
+    favourites: "Manage your browser-local saved ski resorts and export or import your shortlist."
+  };
+  const canonicalPage = requested === "mountain-notes" ? "crowd-reports" : requested;
+  const description = pageDescriptions[requested] || pageDescriptions.home;
   document.title = page.title + ' | Toyama Central Snow Guide';
+  let descriptionNode = document.querySelector('meta[name="description"]');
+  if (!descriptionNode) { descriptionNode = document.createElement("meta"); descriptionNode.name = "description"; document.head.append(descriptionNode); }
+  descriptionNode.content = description;
+  const setProperty = (property, content) => {
+    let node = document.querySelector('meta[property="' + property + '"]');
+    if (!node) { node = document.createElement("meta"); node.setAttribute("property", property); document.head.append(node); }
+    node.content = content;
+  };
+  setProperty("og:title", document.title);
+  setProperty("og:description", description);
+  let canonicalNode = document.querySelector('link[rel="canonical"]');
+  if (!canonicalNode) { canonicalNode = document.createElement("link"); canonicalNode.rel = "canonical"; document.head.append(canonicalNode); }
+  const canonicalUrl = new URL(window.location.pathname, window.location.origin);
+  if (canonicalPage !== "home") canonicalUrl.searchParams.set("page", canonicalPage);
+  if (canonicalPage === "resort" && params.get("id")) canonicalUrl.searchParams.set("id", params.get("id"));
+  canonicalNode.href = canonicalUrl.toString();
   const brand = document.querySelector('.brand');
   if (brand) brand.href = './';
 
   document.querySelectorAll('.main-nav a[href*="page="]').forEach(link => {
     const key = new URL(link.href, window.location.href).searchParams.get('page');
-    link.setAttribute('aria-current', key === requested ? 'page' : 'false');
+    link.setAttribute('aria-current', key === (requested === "mountain-notes" ? "crowd-reports" : requested) ? 'page' : 'false');
   });
 
   // Route internal section shortcuts to the corresponding dedicated view.
   const sectionRoutes = {
-    activities:'activities', resorts:'resorts', 'snow-report':'snow-report', 'operator-sources':'snow-report', 'snow-intelligence':'snow-intelligence', 'nearby-guide':'nearby-guide', 'multi-trip':'trip-budget', 'mountain-notes':'mountain-notes',
+    activities:'activities', resorts:'resorts', 'snow-report':'snow-report', 'operator-sources':'snow-report', 'snow-intelligence':'snow-intelligence', 'nearby-guide':'nearby-guide', 'multi-trip':'trip-budget', 'mountain-notes':'crowd-reports',
     'lift-status':'lift-status', 'trail-maps':'trail-maps',
     'map-section':'map', compare:'compare', 'trip-planner':'trip-planner',
     'trip-checklist':'checklist', favourites:'favourites', 'smart-trip-planner':'smart-trip-planner', 'live-resort-conditions':'live-resort-conditions', 'winter-road-planner':'winter-road-planner', 'snow-alerts':'snow-alerts', 'mobile-quality-audit':'mobile-quality-audit', 'phase29-operations':'live-operations', 'phase30-snow-history':'snow-history', 'phase31-crowd-log':'crowd-reports', 'phase32-itinerary':'itinerary-builder', 'phase33-rankings':'resort-rankings', webcams:'webcams', 'road-cameras':'road-cameras', costs:'costs'
