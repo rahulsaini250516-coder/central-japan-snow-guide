@@ -156,7 +156,10 @@
     "Adds route-specific client-side page descriptions, canonical query URLs and Open Graph metadata, with resort-profile titles and descriptions personalised to the selected resort.",
     "Phase 42 Stage 7 adds progressive same-site page transitions, staggered destination masthead entrances and profile-specific scroll reveals.",
     "Phase 42 Stage 7 adds a document scroll-position indicator, tactile pressed states, active navigation feedback and concise dropdown/modal entrance motion.",
-    "Stage 7 reduced-motion overrides preserve accessibility and retain the existing Phase 34 reveal system and Phase 39 hero carousel."
+    "Stage 7 reduced-motion overrides preserve accessibility and retain the existing Phase 34 reveal system and Phase 39 hero carousel.",
+    "Phase 42 Stage 8 adds a persistent English / Japanese / Simplified Chinese selector with browser-local preference storage and compatibility with the prior English/Japanese preference.",
+    "Stage 8 extends the Japanese dictionary and adds a local Simplified Chinese interface dictionary for navigation, page introductions, planner controls, status terminology, nine prefectures and 37 resort names.",
+    "Stage 8 adds responsive tablet navigation, CJK typography, mobile form/card layouts, larger touch controls, safe-area spacing and horizontal data-table scrolling."
   ],
   "imageLibrary": {
     "resortThumbnails": 37,
@@ -724,6 +727,51 @@
         "manifestJsonParsing": "passed",
         "indexWiring": "passed",
         "serviceWorkerAssetDeclarations": "passed"
+      }
+    },
+    "stage8": {
+      "status": "source-implementation-committed",
+      "date": "2026-12-17",
+      "report": "PHASE42-STAGE8-TRILINGUAL-RESPONSIVE-OPTIMISATION.md",
+      "verified": {
+        "languageOptions": [
+          "en",
+          "ja",
+          "zh-CN"
+        ],
+        "japaneseDictionaryReusedAndExtended": true,
+        "simplifiedChineseInterfaceDictionary": true,
+        "dynamicTextAndAccessibilityTranslation": true,
+        "translatedPageMetadataAndImageAlternatives": true,
+        "prefectureNamesCoverage": 9,
+        "resortNamesCoverage": 37,
+        "cjkTypography": true,
+        "tabletAndMobileNavigation": true,
+        "responsiveFormsCardsAndDataTables": true,
+        "touchTargetAndSafeAreaEnhancements": true,
+        "noTranslationApiOrNewFramework": true
+      },
+      "preserved": [
+        "30 route keys and query-string routing",
+        "37 resort records and nine prefectures",
+        "maps, weather feeds, camera and road links, local storage and trip tools",
+        "Phase 34, Phase 39 and Stage 7 motion systems",
+        "Cloudflare Pages static architecture"
+      ],
+      "pending": [
+        "native-speaker proofreading",
+        "real-device layout checks at 320/360/390/430/768/1024 px",
+        "keyboard and screen-reader testing",
+        "locale-storage migration and all-route dynamic-text testing",
+        "live browser console/network checks in all three languages",
+        "Cloudflare production deployment confirmation"
+      ],
+      "sourceValidation": {
+        "javascriptSyntax": "passed",
+        "cssBraceBalance": "passed",
+        "manifestJsonParsing": "passed",
+        "localeSelectorWiring": "passed",
+        "serviceWorkerCacheAndAssets": "passed"
       }
     }
   }

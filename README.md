@@ -639,3 +639,11 @@ Implementation and verification boundaries are documented in `PHASE42-STAGE6-WEB
 - Added a subtle scroll-position indicator, tactile button feedback, active-navigation cues, dropdown and modal entrance motion.
 - Added reduced-motion overrides and preserved the Phase 39 hero carousel and Phase 34 reveal behaviour.
 - No new dependencies, frameworks, APIs or build steps were introduced. Browser and production QA remain outstanding.
+
+
+## Phase 42 — Stage 8: Responsive and trilingual experience
+- Replaced the binary language toggle with a persistent English, Japanese and Simplified Chinese selector.
+- Reused the existing Japanese translation dictionary and added a local Simplified Chinese interface dictionary for navigation, page introductions, forms, common controls, status text, prefectures and all 37 resort names.
+- Translation applies to dynamically inserted UI text and common accessibility attributes, placeholders, page metadata and image alternatives.
+- Added Japanese and Chinese system-font stacks, tablet navigation, mobile form and card adjustments, larger touch targets, compact-width handling, safe-area spacing and responsive data-table scrolling.
+- No translation API, third-party fonts, framework or build process was added. Native-language proof-reading, real-device QA and production deployment checks remain outstanding.

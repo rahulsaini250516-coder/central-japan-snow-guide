@@ -65,3 +65,14 @@ Date: 2026-12-17
 - Added explicit reduced-motion handling and retained all existing Phase 34 and Phase 39 motion behaviour.
 - Added Stage 7 assets and report to the offline service-worker app shell.
 - Real-browser and Cloudflare production QA remain outstanding.
+
+
+Phase: 42 — Stage 8
+Status: Trilingual locale controller and responsive experience implemented in source
+Date: 2026-12-17
+- Replaced the English/Japanese toggle with a persistent English / 日本語 / 中文（简体）selector.
+- Reused and extended the Japanese dictionary; added a local Simplified Chinese interface dictionary for navigation, page introductions, planner controls, status terminology, nine prefectures and 37 resort names.
+- Added translation of dynamically inserted UI text, accessible labels, placeholders, titles and image alternatives.
+- Added CJK system-font handling, tablet navigation, mobile form layouts and touch targets, compact-screen rules, safe-area spacing and scrollable data tables.
+- Preserved the static architecture, existing route keys and data integrations.
+- Native-language review, real-device testing and Cloudflare production QA remain outstanding.

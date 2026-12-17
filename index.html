@@ -43,6 +43,7 @@
   <link rel="stylesheet" href="phase42-stage5.css">
   <link rel="stylesheet" href="phase42-stage6.css">
   <link rel="stylesheet" href="phase42-stage7.css">
+  <link rel="stylesheet" href="phase42-stage8.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -54,7 +55,6 @@
     </a>
     <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-      <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch website language">日本語</button>
       <a href="?page=resorts">Resorts</a>
       <a href="?page=snow-intelligence">Snow outlook</a>
       <a href="?page=live-operations">Live reports</a>
@@ -67,6 +67,14 @@
       </div></details>
       <a class="nav-cta" href="?page=trip-budget">Estimate trip cost <span>↗</span></a>
     </nav>
+    <label class="language-select-wrap" for="languageSelect">
+      <span class="sr-only">Choose language</span>
+      <select id="languageSelect" aria-label="Choose language">
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="zh-CN">中文（简体）</option>
+      </select>
+    </label>
   </header>
 
   <main id="main-content" tabindex="-1">
@@ -824,6 +832,7 @@
   <script src="phase39.js" defer></script>
   <script src="phase42-stage6.js" defer></script>
   <script src="phase42-stage7.js" defer></script>
+  <script src="phase42-stage8.js" defer></script>
   <script>
 (() => {
   const pages = {

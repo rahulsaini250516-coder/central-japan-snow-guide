@@ -1293,6 +1293,7 @@ document.addEventListener("DOMContentLoaded",init);
 });
   const PREF={Toyama:"富山県",Ishikawa:"石川県",Fukui:"福井県",Niigata:"新潟県",Nagano:"長野県",Gifu:"岐阜県",Gunma:"群馬県",Yamanashi:"山梨県",Tochigi:"栃木県"};
   const RESORT={"IOX-AROSA":"イオックス・アローザ","Tateyama Sanroku":"立山山麓","Ushidake Onsen":"牛岳温泉","Taira Ski":"たいらスキー場","Gokayama IO":"五箇山IOX","Ichirino":"一里野温泉","Ski Jam Katsuyama":"スキージャム勝山","Lotte Arai":"ロッテアライリゾート","Naeba":"苗場","GALA Yuzawa":"GALA湯沢","Kagura":"かぐら","Ishiuchi Maruyama":"石打丸山","Myoko Akakura":"妙高赤倉","Myoko Suginohara":"妙高杉ノ原","Maiko":"舞子","Hakuba Happo":"白馬八方尾根","Hakuba Goryu":"エイブル白馬五竜","Hakuba 47":"白馬47","Tsugaike":"つがいけマウンテンリゾート","Nozawa Onsen":"野沢温泉","Shiga Kogen":"志賀高原","Madarao":"斑尾高原","Marunuma":"丸沼高原","Kawaba":"川場","Fujiten":"ふじてんスノーリゾート","Hunter Mountain":"ハンターマウンテン"};
+  window.CJSnowI18n = { ja: DICT, prefectures: PREF, resorts: RESORT };
   let lang="en", busy=false, observer=null;
   try{lang=localStorage.getItem(KEY)==="ja"?"ja":"en";}catch(_e){}
   function translate(s){const trimmed=String(s).trim();const translated=DICT[trimmed]||PREF[trimmed]||RESORT[trimmed];if(!translated)return s;const lead=String(s).match(/^\s*/)?.[0]||"";const tail=String(s).match(/\s*$/)?.[0]||"";return lead+translated+tail;}
