@@ -1,0 +1,16 @@
+/* Phase 46 — destination photography presentation and editorial controls */
+.photo-carousel{position:relative;isolation:isolate;width:100%;height:100%;min-height:0;overflow:hidden;background:linear-gradient(135deg,#dce8ed,#7896a7)}
+.photo-carousel .photo-slide{position:absolute;inset:0;width:100%;height:100%}
+.photo-carousel .photo-slide[hidden]{display:none!important}
+.photo-carousel .photo-slide img{width:100%;height:100%;display:block;object-fit:cover;object-position:center;background:#dce8ed}
+.photo-carousel .photo-slide.photo-failed{display:none}
+.photo-carousel .photo-credit{position:absolute;z-index:4;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:3px 6px;padding:7px 10px;color:#f7fbfc;background:linear-gradient(transparent,rgba(4,19,29,.82));font-size:9px;line-height:1.35;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.photo-carousel .photo-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.photo-carousel .photo-arrow{z-index:5;width:36px;height:36px;border:1px solid rgba(255,255,255,.55);border-radius:50%;color:#fff;background:rgba(5,24,36,.72);backdrop-filter:blur(8px)}
+.photo-carousel .photo-counter{z-index:5;padding:5px 8px;border-radius:20px;color:#fff;background:rgba(5,24,36,.72);font-size:10px;font-variant-numeric:tabular-nums}
+.photo-carousel .photo-dots{z-index:5}
+.photo-illustration-fallback .photo-credit{position:absolute;left:0;right:0;bottom:0;display:block;padding:8px 10px;color:#fff;background:rgba(5,20,30,.72);font-size:9px}
+.photo-illustration-fallback .photo-fallback-note{left:10px;bottom:42px;max-width:calc(100% - 20px)}
+.photo-carousel.image-unavailable{background:linear-gradient(135deg,#dce8ed,#7896a7)}
+.photo-carousel.image-unavailable:after{content:"Destination photograph unavailable";position:absolute;inset:auto 10px 10px;z-index:2;padding:8px 10px;color:#fff;background:rgba(5,20,30,.76);font-size:10px;text-align:center}
+@media(max-width:760px){.photo-carousel,.photo-frame{aspect-ratio:16/10}.photo-carousel .photo-credit{font-size:8px;padding:6px 8px}.photo-carousel .photo-arrow{width:34px;height:34px}}
