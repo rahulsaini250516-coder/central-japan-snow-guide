@@ -248,7 +248,20 @@
       img.classList.add("p521-related-image");
       const media = img.closest(".profile-related-media");
       if (photos?.length) {
-        applyPhoto(img, photos);
+        applyPhoto(img, photos, photo => {
+          if (!media || !safeUrl(photo.source)) return;
+          let credit = $(".p521-photo-credit", media);
+          if (!credit) {
+            credit = document.createElement("a");
+            credit.className = "p521-photo-credit";
+            credit.target = "_blank";
+            credit.rel = "noopener noreferrer";
+            media.append(credit);
+          }
+          credit.href = photo.source;
+          credit.textContent = photo.author || "Photo source";
+          credit.setAttribute("aria-label", "Photo credit: " + (photo.author || "Image source"));
+        });
         img.addEventListener("p521:photo-failed", () => {
           img.hidden = true;
           media?.classList.add("p521-photo-unavailable");
