@@ -2,6 +2,11 @@
 
 A responsive, static winter travel and snow intelligence platform for discovering ski and snowboard destinations across nine prefectures in Central Japan.
 
+## Cloudflare Workers Builds / Preview configuration
+- `wrangler.jsonc` declares the existing Worker name, the root static asset directory, the project compatibility date, Worker Preview URLs and the required empty `previews` block.
+- `.assetsignore` excludes repository documentation, Git metadata and the nested historical archive from the uploaded static asset bundle.
+- The existing Workers Builds deployment command is intentionally unchanged. No production routing, DNS, secrets or bindings were modified.
+
 ## Phase 44 — YUKITERRA JAPAN brand migration
 - Official brand: **YUKITERRA JAPAN**; tagline: **Explore Japan's Snow Country**.
 - Updated active-site header/footer, homepage brand copy, route titles, SEO metadata, PWA identity and service-worker cache revision.
