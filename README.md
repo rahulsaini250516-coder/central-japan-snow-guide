@@ -1,6 +1,14 @@
-# Toyama Central Snow Guide — Phase 40
+# Toyama Central Snow Guide — Phase 41
 
 A responsive, static website for discovering ski and snowboard destinations across nine prefectures in Central Japan.
+
+## Phase 41 — Homepage destination photography refresh
+- Replaced the hero IOX-AROSA image with a different winter panorama from the same named resort.
+- Replaced the hero Fujiten image with a different Mount Fuji view photographed from Fujiten Snow Resort.
+- Replaced the hero Tateyama image with a separately credited Tateyama Snow Wall photograph.
+- Updated the GALA Yuzawa feature card to a gondola-view photograph, the Naeba card to a different ski-area panorama, and the nearby-guide card to a snowy road scene in Ainokura.
+- Replaced all four generic regional background images with Central Japan destination-matched photography.
+- Updated visible photo credits and `PHOTO-CREDITS.md`; service-worker cache advanced to Phase 41.
 
 ## Phase 40 — Resort discovery and profile experience
 - Refined the 37-resort directory cards with stronger photographic framing, clearer destination labels, more consistent terrain tags and responsive actions.
