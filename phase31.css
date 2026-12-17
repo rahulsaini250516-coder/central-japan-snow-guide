@@ -1,0 +1,43 @@
+/* Phase 31 — crowd and queue observation log */
+.phase31-section{padding:72px clamp(20px,4vw,64px) 82px;background:#f2f6f7}
+.p31-trust{margin:-8px 0 18px;padding:14px 17px;background:#eaf1f4;border-left:3px solid #df8054;color:#58717e;font-size:10px;line-height:1.75}
+.p31-trust strong{color:#183f52}
+.p31-form-card,.p31-history-card{padding:18px;background:#fff;border:1px solid #dfe8eb;border-radius:7px}
+.p31-form-head,.p31-history-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.p31-form-head h3,.p31-history-head h3{margin:4px 0;color:#21485a;font:800 18px var(--display)}
+.p31-form-head>span{color:#82939b;font-size:7px;font-weight:900;letter-spacing:.7px}
+.p31-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:14px}
+.p31-form label{display:grid;gap:6px;color:#59717c;font-size:9px;font-weight:800}
+.p31-form input,.p31-form select,.p31-form textarea,.p31-history-head select{width:100%;min-height:41px;padding:9px;border:1px solid #d7e2e6;border-radius:4px;background:#fff;color:#23495b}
+.p31-form textarea{resize:vertical}
+.p31-wide{grid-column:1/-1}
+.p31-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.p31-actions button{min-height:42px}
+.p31-import{display:inline-flex!important;align-items:center;gap:8px;padding:10px 12px;border:1px solid #d5e1e5;border-radius:4px;color:#31586a!important;cursor:pointer}
+.p31-import input{max-width:220px;min-height:auto;padding:0;border:0;font-size:8px}
+#p31Status{margin:12px 0 0;color:#72858e;font-size:9px}
+.p31-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}
+.p31-summary>div{padding:14px;background:#fff;border:1px solid #dfe8eb;border-radius:6px}
+.p31-summary span{display:block;color:#82939b;font-size:7px;font-weight:900;letter-spacing:.6px}
+.p31-summary b{display:block;margin-top:5px;color:#1d4558;font:800 21px var(--display)}
+.p31-history-head label{display:flex;align-items:center;gap:8px;color:#627985;font-size:8px;font-weight:800}
+.p31-history-head select{min-width:180px}
+.p31-chart{margin-top:12px;padding:12px;background:#f7fafb;border:1px solid #e7eef0;border-radius:5px}
+.p31-chart svg{display:block;width:100%;height:auto;min-width:520px}
+.p31-chart{overflow-x:auto}
+.p31-chart>p{margin:6px 0 0;color:#81919a;font-size:8px}
+.p31-chart-legend{display:flex;justify-content:space-between;color:#788b94;font-size:8px}
+.p31-records{display:grid;gap:8px;margin-top:13px}
+.p31-record{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:12px;background:#f5f8f9;border:1px solid #e6edef;border-radius:5px}
+.p31-record>div:first-child{display:grid;gap:4px}
+.p31-record>div:first-child b{color:#31576a;font-size:10px}
+.p31-record>div:first-child span,.p31-record-tags span{color:#81919a;font-size:8px}
+.p31-record-tags{display:flex;align-items:center;gap:8px}
+.p31-record-tags strong{padding:5px 7px;border-radius:3px;font-size:8px}
+.p31-level-quiet{background:#e8f1ec;color:#4a8060}.p31-level-moderate{background:#e8f1f4;color:#527d90}.p31-level-busy{background:#f7eee3;color:#9a7441}.p31-level-very-busy{background:#f5e5e2;color:#a6574c}
+.p31-record p{grid-column:1/-1;margin:2px 0;color:#667d88;font-size:9px;line-height:1.5}
+.p31-record button{grid-column:2;justify-self:end;padding:5px 8px;border:1px solid #e0e7e9;border-radius:3px;background:#fff;color:#8a6862;font-size:8px}
+.p31-empty{padding:25px;text-align:center;color:#81929a;font-size:9px}
+.p31-footnote{margin-top:14px;color:#84939a;font-size:8px;line-height:1.7}
+@media(max-width:850px){.p31-summary{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.phase31-section{padding:56px 18px 64px}.p31-form{grid-template-columns:1fr}.p31-form-head,.p31-history-head{align-items:flex-start;flex-direction:column}.p31-history-head label{width:100%;display:grid}.p31-history-head select{width:100%}.p31-record{grid-template-columns:1fr}.p31-record-tags{flex-wrap:wrap}.p31-record button{grid-column:1}.p31-chart-legend{display:grid}.p31-import{width:100%;justify-content:space-between}}
