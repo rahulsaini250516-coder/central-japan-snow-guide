@@ -97,3 +97,8 @@ The new trail-map card art is original YUKITERRA vector artwork. It is explicitl
 | Gunma winter experience — Tenjindaira Tajirizawa course | Haruyuki Mase (間瀬晴之) | https://commons.wikimedia.org/wiki/File:Tenjin03.jpg | CC BY-SA 3.0 (also offered under GFDL and other CC BY-SA versions) |
 
 The Phase 45.3 terrain-atlas image and field-journal card are original YUKITERRA SVG illustrations. Neither depicts live or surveyed geography; the interactive 3D terrain explorer remains the source of mapped trail and elevation information.
+
+
+## Phase 46 — destination-photo reuse policy
+
+Runtime resort-detail images are discovered through the Wikimedia Commons MediaWiki Imageinfo API. The UI links each selected image to its original Commons file page and the declared licence deed. Only explicit CC BY, CC BY-SA, CC0 and public-domain licences are accepted. Non-commercial, no-derivatives, unknown and source-page-only permissions are rejected. Six legacy third-party source-page-only fallback images were removed in Phase 46; those resorts now use the labelled local illustrative fallback if no destination-matched Commons image is found. See PHASE46-PHOTOGRAPHY-TRANSFORMATION.md for the matching and quality criteria.

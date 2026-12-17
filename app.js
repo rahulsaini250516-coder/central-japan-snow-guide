@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s);
 const escapeHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 // Resort-specific photo carousels. Images are discovered from Wikimedia Commons only.
-const PHOTO_CACHE_KEY = "cjsnow-resort-photos-v10";
+const PHOTO_CACHE_KEY = "yukiterra-resort-photos-v11";
 const photoCache = new Map();
 const photoJobs = new Map();
 const photoAttempted = new Set();
@@ -18,12 +18,6 @@ const RESORT_PHOTO_FALLBACKS = {
   "naeba": {thumb:"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Naeba_Ski_Resort_01.JPG/960px-Naeba_Ski_Resort_01.JPG",source:"https://commons.wikimedia.org/wiki/File:Naeba_Ski_Resort_01.JPG",author:"Abasaa (あばさー)",license:"Public domain",licenseUrl:"https://commons.wikimedia.org/wiki/File:Naeba_Ski_Resort_01.JPG"},
   "kawaba": {thumb:"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Kawabaski.JPG/960px-Kawabaski.JPG",source:"https://commons.wikimedia.org/wiki/File:Kawabaski.JPG",author:"Takkitakitaki",license:"Public domain",licenseUrl:"https://commons.wikimedia.org/wiki/File:Kawabaski.JPG"},
   "tanigawadake": {thumb:"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Tenjin03.jpg/960px-Tenjin03.jpg",source:"https://commons.wikimedia.org/wiki/File:Tenjin03.jpg",author:"Haruyuki Mase",license:"CC BY-SA 3.0",licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0/"},
-  "ushidake-onsen": {thumb:"https://ak-d.tripcdn.com/images/0104g12000gmts188A6E9.jpg",source:"https://www.trip.com/travel-guide/attraction/toyama/ushidake-onsen-ski-resort-55845138/",author:"Trip.com",license:"Source page",licenseUrl:"https://www.trip.com/travel-guide/attraction/toyama/ushidake-onsen-ski-resort-55845138/"},
-  "taira-ski": {thumb:"https://www.info-toyama.com/storage/tourism_attractions/41016/mn1Xg1ThJJBh8tuFz6vVMrc2igavdKinf6i4ZejH.jpeg",source:"https://www.tabi-nanto.jp/archives/4634",author:"Tabi Tabi Nanto",license:"Source page",licenseUrl:"https://www.tabi-nanto.jp/archives/4634"},
-  "gokayama-io": {thumb:"https://gokayama-info.jp/en/wp-content/uploads/2017/12/66acdd78002bb1e821d313e05b25b184.jpg",source:"https://gokayama-info.jp/en/archives/382",author:"Gokayama Official Travel Guide",license:"Source page",licenseUrl:"https://gokayama-info.jp/en/archives/382"},
-  "ichirino": {thumb:"https://www.kanazawa-kankoukyoukai.or.jp/lsc/upfile/plan/0000/1914/1914_6_l.jpg",source:"https://www.kanazawa-kankoukyoukai.or.jp/plan/detail_1914.html",author:"Kanazawa City Tourism Association",license:"Source page",licenseUrl:"https://www.kanazawa-kankoukyoukai.or.jp/plan/detail_1914.html"},
-  "senjagaoka": {thumb:"https://ikw-media-prod.s3.ap-northeast-1.amazonaws.com/media/34AzpzIkiJAnWHieihB5VP__en-US__img_spot_175_01.jpg",source:"https://www.ishikawatravel.jp/spots/hakusan-seymour-ski-resort",author:"Ishikawa Travel",license:"Source page",licenseUrl:"https://www.ishikawatravel.jp/spots/hakusan-seymour-ski-resort"},
-  "fukui-washigatake": {thumb:"https://res.klook.com/images/fl_lossy.progressive%2Cq_65/c_fill%2Cw_1295%2Ch_862/w_80%2Cx_15%2Cy_15%2Cg_south_west%2Cl_Klook_water_br_trans_yhcmh3/activities/ysga9vbpsekpmrqm1yf8/FukuiIzumiSkiResortOne-DayTrip.jpg",source:"https://www.klook.com/en-PH/activity/187007-fukui-izumi-ski-resort-one-day-trip/",author:"Klook",license:"Source page",licenseUrl:"https://www.klook.com/en-PH/activity/187007-fukui-izumi-ski-resort-one-day-trip/"}
 };
 
 function plainMetadata(value) {
@@ -47,12 +41,12 @@ function photoMarkup(r, mode="card") {
   const photos = photoList(r.id);
   const imageClass = mode === "webcam" ? "resort-photo webcam-photo" : "resort-photo";
   if (photos.length) {
-    const slides = photos.map((photo, index) => `<div class="photo-slide${index===0?" active":""}" data-photo-slide="${index}" ${index===0?"":"hidden"}><img class="${imageClass}" ${index===0 && mode==="modal"?'loading="eager"':'loading="lazy"'} decoding="async" src="${escapeHTML(photo.thumb)}" alt="${escapeHTML(r.name)} ski area photograph ${index+1}" onerror="this.closest('.photo-slide')?.classList.add('photo-failed')"><span class="photo-credit">Photo: <a href="${escapeHTML(photo.source)}" target="_blank" rel="noopener">${escapeHTML(photo.author)}</a> · <a href="${escapeHTML(photo.licenseUrl || photo.source)}" target="_blank" rel="noopener">${escapeHTML(photo.license || "Source")}</a></span></div>`).join("");
+    const slides = photos.map((photo, index) => `<div class="photo-slide${index===0?" active":""}" data-photo-slide="${index}" ${index===0?"":"hidden"}><img class="${imageClass}" ${index===0 && mode==="modal"?'loading="eager"':'loading="lazy"'} decoding="async" src="${escapeHTML(photo.thumb)}" alt="${escapeHTML(photo.title || `${r.name} ski area photograph`)}" onerror="this.closest('.photo-slide')?.classList.add('photo-failed')"><span class="photo-credit">Photo: <a href="${escapeHTML(photo.source)}" target="_blank" rel="noopener">${escapeHTML(photo.author)}</a> · <a href="${escapeHTML(photo.licenseUrl || photo.source)}" target="_blank" rel="noopener">${escapeHTML(photo.license || "Source")}</a></span></div>`).join("");
     const controls = photos.length > 1 ? `<button class="photo-arrow photo-prev" type="button" data-photo-prev aria-label="Previous photo">‹</button><span class="photo-counter" aria-live="polite">1 / ${photos.length}</span><button class="photo-arrow photo-next" type="button" data-photo-next aria-label="Next photo">›</button><div class="photo-dots">${photos.map((_,i)=>`<span class="photo-dot${i===0?" active":""}"></span>`).join("")}</div>` : "";
     return `<div class="photo-carousel" data-photo-index="0">${slides}${controls}</div>`;
   }
   const fallback = RESORT_PHOTO_FALLBACKS[r.id];
-  if (fallback) return `<div class="photo-carousel photo-fallback"><img class="${imageClass}" src="${escapeHTML(fallback.thumb)}" alt="${escapeHTML(r.name)} ski area photograph" loading="lazy" decoding="async" onerror="this.closest('.photo-carousel')?.classList.add('image-unavailable')"><span class="photo-credit">Photo: <a href="${escapeHTML(fallback.source)}" target="_blank" rel="noopener">${escapeHTML(fallback.author)}</a> · <a href="${escapeHTML(fallback.licenseUrl)}" target="_blank" rel="noopener">Source</a></span></div>`;
+  if (fallback) return `<div class="photo-carousel photo-fallback"><img class="${imageClass}" src="${escapeHTML(fallback.thumb)}" alt="${escapeHTML(r.name)} ski area photograph" loading="lazy" decoding="async" onerror="this.closest('.photo-carousel')?.classList.add('image-unavailable')"><span class="photo-credit">Photo: <a href="${escapeHTML(fallback.source)}" target="_blank" rel="noopener">${escapeHTML(fallback.author)}</a> · <a href="${escapeHTML(fallback.licenseUrl || fallback.source)}" target="_blank" rel="noopener">${escapeHTML(fallback.license || "License details")}</a></span></div>`;
   // Use a known local resort image only when the requested file exists in the
   // checked-in image set. The alt text clearly identifies this as an illustration,
   // not documentary photography of the resort or current snow conditions.
@@ -61,13 +55,13 @@ function photoMarkup(r, mode="card") {
   return `<div class="photo-carousel photo-illustration-fallback" data-photo-placeholder="${escapeHTML(r.id)}"><img class="${imageClass}" src="${localVisual}" alt="Illustrative winter mountain visual for ${escapeHTML(r.name)}; not a verified photograph of this resort or live conditions" loading="lazy" decoding="async" onerror="this.closest('.photo-carousel')?.classList.add('image-unavailable')"><span class="photo-credit">Illustrative visual · <a href="${escapeHTML(r.official)}" target="_blank" rel="noopener">Official resort information ↗</a></span><span class="photo-fallback-note">${attempted ? "Destination photograph unavailable" : "Destination photograph loading"}</span></div>`;
 }
 function photoLicenseAllowed(value) {
-  const license = String(value || '').toLowerCase().replace(/_/g, '-');
-  if (license.includes('cc0') || license.includes('public domain')) return true;
-  // Accept attribution and attribution-sharealike licences, but exclude
-  // non-commercial and no-derivatives variants.
-  const attribution = /(^|[^a-z])by(-sa)?([0-9.]|$)/.test(license) ||
-    license.includes('cc by') || license.includes('cc-by');
-  return attribution && !license.includes('nc') && !license.includes('nd');
+  const license = String(value || "").toLowerCase().replace(/_/g, "-").trim();
+  if (/^(cc0|cc0 1\.0|public domain|pd|pdm)(\b|$)/.test(license)) return true;
+  // Commercial reuse is allowed only for CC BY / CC BY-SA or public-domain media.
+  // Reject NC, ND, unknown, and source-page-only permissions.
+  const attribution = /\bcc\s*by(?:-sa)?(?:\s|$|-)/.test(license) ||
+    /\bcc-by(?:-sa)?(?:-|\s|$)/.test(license);
+  return attribution && !/\b(nc|nd)\b/.test(license);
 }
 async function fetchPhotoJSON(url, timeoutMs = 10000) {
   const controller = new AbortController();
@@ -84,6 +78,36 @@ async function fetchPhotoJSON(url, timeoutMs = 10000) {
   }
 }
 
+function photoSearchText(value) {
+  return String(value || "").toLowerCase().normalize("NFKC")
+    .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+function photoRelevanceScore(r, corpus) {
+  const normalized = photoSearchText(corpus);
+  const compactCorpus = normalized.replace(/\s+/g, "");
+  const stop = new Set(["ski","skis","skiing","resort","snow","winter","mountain","japan","area","park","the","and","of","at","on","by","no","in"]);
+  const candidates = [...new Set([r.name, r.photoQuery, ...(Array.isArray(r.photoQueries) ? r.photoQueries : [])].filter(Boolean))];
+  let best = 0;
+  for (const candidate of candidates) {
+    const target = photoSearchText(candidate);
+    if (!target) continue;
+    const compactTarget = target.replace(/\s+/g, "").replace(/スキー場|スキー|ゲレンデ|日本|雪山|スノーリゾート/g, "");
+    if (compactTarget.length >= 2 && compactCorpus.includes(compactTarget)) {
+      best = Math.max(best, 125);
+      continue;
+    }
+    const tokens = target.split(/\s+/).filter(token => token.length >= 3 && !stop.has(token) && !/^\d+$/.test(token));
+    if (!tokens.length) continue;
+    const hits = tokens.filter(token => normalized.includes(token));
+    const needed = tokens.length === 1 ? 1 : Math.min(2, tokens.length);
+    if (hits.length >= needed) best = Math.max(best, 55 + hits.length * 16 + (hits.length === tokens.length ? 12 : 0));
+  }
+  const prefecture = photoSearchText(r.prefecture), area = photoSearchText(r.area);
+  if (prefecture && normalized.includes(prefecture)) best += 8;
+  if (area && area.length >= 2 && normalized.includes(area)) best += 10;
+  return best;
+}
+
 async function searchCommonsPhrase(r, phrase) {
   const params = new URLSearchParams({
     action: "query", generator: "search", gsrsearch: phrase,
@@ -98,17 +122,21 @@ async function searchCommonsPhrase(r, phrase) {
     const title = page.title || "";
     const description = plainMetadata(meta.ImageDescription?.value || "");
     const objectName = plainMetadata(meta.ObjectName?.value || "");
-    const corpus = `${title} ${description} ${objectName}`.toLowerCase();
+    const corpus = `${title} ${description} ${objectName}`;
     const license = plainMetadata(meta.LicenseShortName?.value || "");
     const author = plainMetadata(meta.Artist?.value || meta.Credit?.value || "Wikimedia Commons contributor");
-    const relevant = /ski|snow|mountain|resort|winter|滑|スキー|雪山|ゲレンデ/i.test(corpus);
-    const pixels = (info.width || 0) * (info.height || 0);
-    if (info.thumburl?.startsWith("https://upload.wikimedia.org/") && photoLicenseAllowed(license) && relevant) {
+    const width = Number(info.width || 0), height = Number(info.height || 0);
+    const pixels = width * height, ratio = height ? width / height : 0;
+    const relevance = photoRelevanceScore(r, corpus);
+    const hasLandscapeResolution = width >= 900 && height >= 550 && ratio >= 1.12 && ratio <= 2.45;
+    if (info.thumburl?.startsWith("https://upload.wikimedia.org/") &&
+        photoLicenseAllowed(license) && relevance >= 55 && hasLandscapeResolution) {
       found.push({
         title, thumb: info.thumburl,
         source: page.fullurl || `https://commons.wikimedia.org/wiki/${encodeURIComponent(title.replace(/ /g, "_"))}`,
         license, licenseUrl: plainMetadata(meta.LicenseUrl?.value || ""), author,
-        score: 100 + Math.min(30, Math.round(Math.sqrt(pixels) / 100)), pixels
+        score: relevance + Math.min(24, Math.round(Math.sqrt(pixels) / 120)),
+        pixels, width, height, relevance
       });
     }
   }
@@ -139,11 +167,9 @@ async function searchOpenversePhrase(r, phrase) {
 }
 
 async function searchCommonsPhotos(r) {
-  // Query both providers concurrently. Each request has a hard timeout so a
-  // slow image index cannot leave a resort card in its loading state forever.
-  // Japanese resort names are essential for Hokuriku: many local resorts are
-  // indexed under their Japanese names, not their English transliterations.
-  // Search the resort's explicit Japanese aliases first, then English fallbacks.
+  // Search Japanese and English destination aliases. A result must match the
+  // named resort or area, meet landscape-resolution requirements, and carry
+  // an explicit reusable licence before it can be displayed.
   const queries = [...new Set([
     ...(Array.isArray(r.photoQueries) ? r.photoQueries : []),
     r.photoQuery || `${r.name} ${r.prefecture} Japan ski`,
@@ -159,12 +185,12 @@ async function searchCommonsPhotos(r) {
   for (const result of results) {
     if (result.status !== "fulfilled") continue;
     for (const photo of result.value) {
-      const key = photo.source || photo.thumb;
+      const key = photo.thumb || photo.source;
       if (!collected.has(key)) collected.set(key, photo);
     }
   }
   return [...collected.values()]
-    .sort((a, b) => b.score - a.score || b.pixels - a.pixels)
+    .sort((a, b) => b.score - a.score || b.relevance - a.relevance || b.pixels - a.pixels)
     .slice(0, 5);
 }
 function refreshPhotoElements(r) {
