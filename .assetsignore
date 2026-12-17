@@ -1,9 +1,8 @@
-# Keep repository metadata and documentation out of the public static asset bundle
+# Exclude repository internals and the archived duplicate project.
+# Keep markdown and release metadata files because the existing service worker
+# includes several of them in its offline app shell.
 .git/
 .github/
 central-japan-snow-guide-phase17.3-premium-alpine-3d/
-*.md
-VERSION.txt
-release-manifest.json
 wrangler.jsonc
 .assetsignore
