@@ -1,0 +1,9 @@
+# Keep repository metadata and documentation out of the public static asset bundle
+.git/
+.github/
+central-japan-snow-guide-phase17.3-premium-alpine-3d/
+*.md
+VERSION.txt
+release-manifest.json
+wrangler.jsonc
+.assetsignore
