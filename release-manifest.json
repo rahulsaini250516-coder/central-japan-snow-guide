@@ -883,7 +883,8 @@
       "stagedMapInitialisation": "passed",
       "leafletFallbackWiring": "passed",
       "fallbackOverlays": "passed",
-      "statusDiagnostics": "passed"
+      "statusDiagnostics": "passed",
+      "partialMapLibreDomCleanup": "passed"
     },
     "recovery": {
       "date": "2026-12-17",
@@ -904,7 +905,8 @@
       "diagnostics": "The UI reports the active rendering mode and retains the MapLibre initialisation exception. GPUInitializationError is labelled as a WebGL2 graphics-context failure; tile/terrain and Overpass issues are identified separately.",
       "deployedBrowserVerification": "pending",
       "note": "The screenshot showed a generic map initialisation failure but did not expose a readable browser-console exception; the exact device-specific cause remains unconfirmed.",
-      "cacheRevision": "toyama-central-snow-guide-phase41-3d-topographic-map-engine-r4"
+      "cacheRevision": "toyama-central-snow-guide-phase41-3d-topographic-map-engine-r5",
+      "partialMapLibreDomCleanup": true
     }
   }
 }
