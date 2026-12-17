@@ -674,3 +674,11 @@ Implementation and verification boundaries are documented in `PHASE42-STAGE6-WEB
 - Enforced a larger map viewport and a scrollable layer panel on desktop, with responsive mobile heights.
 
 - Retry 3D is available for both full MapLibre fallback and MapLibre basemap-without-DEM states. Startup error details remain in the status even when the selected resort has no returned OSM pistes/lifts.
+
+
+### Phase 41 — individual 3D terrain previews on Trail Maps resort cards
+- The Trail Maps directory now mounts a unique, tilted MapLibre DEM terrain preview for each resort card, using the resort's stored coordinates.
+- Mapped OpenStreetMap downhill pistes use the difficulty palette; community-mapped lift routes are shown separately. No trail geometry is invented; missing piste coverage is labelled as terrain-only.
+- Mini maps are lazy-loaded near the viewport, with at most three live preview map instances and two simultaneous initialisations. Off-screen and filtered-out maps are released to conserve GPU memory.
+- Browsers without usable WebGL2 receive a clearly labelled 2D OpenTopoMap preview. Each card links to the matching resort in the full-size terrain explorer.
+- DEM, hillshade and piste data are loaded independently so a missing DEM does not suppress available mapped pistes.
