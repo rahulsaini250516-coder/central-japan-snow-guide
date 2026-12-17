@@ -399,7 +399,7 @@
       const time=savedAt?new Date(savedAt).toLocaleTimeString("en-JP",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Tokyo"}):"";
       setStatus(parts.join(" · ")+(cached?" · cached OSM data":" · live OSM query")+renderMode+(time?" · retrieved "+time+" JST":"")+". Community mapping, not operator-verified; opening status is not supplied.","success");
     }else{
-      const surface=state.leafletMap?"The 2D topographic fallback remains available.":(state.terrainAvailable?"3D DEM terrain remains available.":"The basemap remains available without DEM relief.");
+      const surface=state.leafletMap?"The 2D topographic fallback remains available"+(state.renderFailureReason?" because "+state.renderFailureReason:"")+".":(state.terrainAvailable?"3D DEM terrain remains available.":"The basemap remains available without DEM relief.");
       setStatus("No mapped downhill piste or lift geometry was returned for "+(state.current?.name||"this resort")+". This does not mean the resort has no runs. "+surface+" Check the official resort map.","warning");
     }
   }
@@ -413,7 +413,7 @@
     }catch(error){
       if(requestId!==state.requestId)return;
       applyNetwork(empty());setLoading(false);
-      setStatus("OpenStreetMap geometry is unavailable: "+(error.message||"network error")+". "+(state.leafletMap?"The 2D topographic map remains available.":(state.terrainAvailable?"3D terrain remains interactive.":"The base map remains available."))+" Retry or use the official resort map.","warning");
+      setStatus("OpenStreetMap geometry is unavailable: "+(error.message||"network error")+". "+(state.leafletMap?"The 2D topographic map remains available"+(state.renderFailureReason?" because "+state.renderFailureReason:"")+".":(state.terrainAvailable?"3D terrain remains interactive.":"The base map remains available."))+" Retry or use the official resort map.","warning");
     }
   }
   function haversine(a,b){
