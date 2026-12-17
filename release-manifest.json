@@ -1,6 +1,6 @@
 {
   "product": "YUKITERRA JAPAN",
-  "release": "49.0",
+  "release": "50.0",
   "cumulativePhases": [
     "18.2",
     "18.3",
@@ -33,7 +33,8 @@
     "45.3",
     "46.0",
     "48.0",
-    "49.0"
+    "49.0",
+    "50.0"
   ],
   "base": "18.1",
   "resorts": 37,
@@ -181,7 +182,8 @@
     "Resort directory search includes destination-specific Japanese and English aliases.",
     "Added resort data-completeness sorting while preserving the dedicated terrain explorer.",
     "Phase 49 makes resort cards, resort-map pins, saved-resort shortcuts and resort status detail actions open the full shareable individual resort profile directly, bypassing the quick-view modal.",
-    "Phase 49 updates individual resort page titles to YUKITERRA JAPAN and versions the offline app-shell cache."
+    "Phase 49 updates individual resort page titles to YUKITERRA JAPAN and versions the offline app-shell cache.",
+    "Phase 50 enhances each resort profile with the complete resort-specific webcam collection, using the same preview, YouTube playback, provider links and periodic still refresh behaviour as the dedicated Webcams directory. The dedicated Webcams page and its filtering remain unchanged."
   ],
   "imageLibrary": {
     "resortThumbnails": 37,
