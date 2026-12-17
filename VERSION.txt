@@ -96,3 +96,10 @@ Date: 2026-12-17
 - The 2D recovery view supports resort switching, OpenStreetMap piste/lift overlays, feature details and trail visibility filters.
 - Map status now identifies 3D DEM, 2D topographic fallback, and cases where DEM relief could not be loaded.
 - Browser/device-specific WebGL2 status and live production rendering must still be verified on the user's deployed site.
+
+
+Phase 41 — Fallback diagnostic refinement
+Date: 2026-12-17
+- Explicitly identifies MapLibre GPUInitializationError / WebGL2 context failures in the map status.
+- Persists the detected startup error alongside the 2D fallback mode after resort-specific OpenStreetMap results load.
+- Keeps the browser/device error separate from map tile, terrain and Overpass service errors.
