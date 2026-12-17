@@ -34,6 +34,7 @@
     if(state==="opened-reported")return {label:"Opened · dated report",className:"open"};
     if(record.plannedOpeningDate){
       if(record.plannedOpeningDate>todayJst())return {label:"Scheduled · not confirmed open",className:"upcoming"};
+      if(record.plannedOpeningDate===todayJst())return {label:"Scheduled today · confirm operation",className:"attention"};
       return {label:"Schedule date passed · verify today",className:"attention"};
     }
     return {label:"Operating status not captured",className:""};
@@ -51,20 +52,20 @@
     };
     if(reference.status==="current-season-reference")return {
       value:money(reference.adult),
-      meta:"Ticket-counter benchmark · "+reference.season
+      meta:"Ticket-counter benchmark · "+reference.season+" · checked "+dateText(reference.checkedAt)
     };
     return {value:"Not listed",meta:"No current comparison benchmark"};
   }
   function renderSummary(records) {
     const root=$("#seasonSummary");if(!root)return;
     const postponed=records.filter(r=>["postponed","postponed-reported"].includes(r.operatorState)).length;
-    const snapshots=records.filter(r=>["partial-reported","suspended-reported","postponed","postponed-reported","opened-reported"].includes(r.operatorState)).length;
+    const snapshots=records.filter(r=>["official","secondary-snapshot"].includes(r.statusSourceType)).length;
     const currentPrices=records.filter(r=>r.ticketCounter?.status==="current-season-reference").length;
     const planned=records.filter(r=>r.plannedOpeningDate).length;
     const values=[
       ["RESORTS IN DIRECTORY",records.length],
       ["PUBLISHED OPENING DATES",planned],
-      ["POSTPONEMENT NOTICES",postponed],
+      ["DATED STATUS SNAPSHOTS",snapshots],
       ["2026–27 PRICE REFERENCES",currentPrices]
     ];
     root.innerHTML=values.map(([label,value])=>'<article class="phase23-summary-card"><span>'+esc(label)+'</span><b>'+esc(value)+'</b></article>').join("");
@@ -90,11 +91,13 @@
     const officialUrl=safeUrl(resorts.find(r=>r.id===record.id)?.official);
     const refs=[];
     if(sourceUrl)refs.push('<a href="'+esc(sourceUrl)+'" target="_blank" rel="noopener">Schedule source ↗</a>');
-    if(statusUrl)refs.push('<a href="'+esc(statusUrl)+'" target="_blank" rel="noopener">Status source ↗</a>');
+    if(statusUrl){const statusLabel=record.statusSourceType==="official"?"Dated operator notice ↗":record.statusSourceType==="secondary-snapshot"?"Dated status snapshot ↗":"Official resort site ↗";refs.push('<a href="'+esc(statusUrl)+'" target="_blank" rel="noopener">'+statusLabel+'</a>');}
     if(officialUrl)refs.push('<a href="'+esc(officialUrl)+'" target="_blank" rel="noopener">Official resort ↗</a>');
     const priceMeta=record.ticketCounter?.status==="prior-season-reference"?"Previous season only; do not use as a 2026–27 quote.":price.meta;
+    const priceNote=record.ticketCounter?.note||"No additional price conditions recorded.";
+    const priceSource=safeUrl(record.ticketCounter?.sourceUrl);
     const priceMarkup=record.ticketCounter
-      ? '<div class="phase23-price"><div><span class="phase23-price-label">ADULT 1-DAY · COUNTER COMPARISON</span><b class="phase23-price-value">'+esc(price.value)+'</b><small>'+esc(priceMeta)+'</small></div><div><span class="phase23-price-label">CHILD / SENIOR</span><b class="phase23-price-value">'+esc(money(record.ticketCounter.child))+' / '+esc(money(record.ticketCounter.senior))+'</b><small>Half day: '+esc(money(record.ticketCounter.half))+'</small></div></div>'
+      ? '<div class="phase23-price"><div><span class="phase23-price-label">ADULT 1-DAY · COUNTER COMPARISON</span><b class="phase23-price-value">'+esc(price.value)+'</b><small>'+esc(priceMeta)+'</small><small>'+esc(priceNote)+'</small>'+(priceSource?'<small><a href="'+esc(priceSource)+'" target="_blank" rel="noopener">Ticket reference source ↗</a></small>':"")+'</div><div><span class="phase23-price-label">CHILD / SENIOR</span><b class="phase23-price-value">'+esc(money(record.ticketCounter.child))+' / '+esc(money(record.ticketCounter.senior))+'</b><small>Half day: '+esc(money(record.ticketCounter.half))+'</small></div></div>'
       : '<div class="phase23-price"><div><span class="phase23-price-label">TICKET COMPARISON</span><b class="phase23-price-value">Not captured</b><small>Use the current resort pricing page.</small></div></div>';
     const summary=record.statusSummary||"No current operating update is recorded. Check the operator before travelling.";
     const sourceLabel=record.statusSourceType==="official"?"Operator notice":record.statusSourceType==="secondary-snapshot"?"Secondary snapshot":"Operator page";
@@ -116,7 +119,6 @@
       return (a.plannedOpeningDate||"9999-99-99").localeCompare(b.plannedOpeningDate||"9999-99-99")||a.name.localeCompare(b.name);
     });
     const all=Object.values(dataset.records||{});
-    const pending=rows.filter(r=>attentionStates.has(r.operatorState)).length;
     $("#seasonDataStatus").textContent="Showing "+rows.length+" of "+all.length+" resorts · season "+dataset.season+" · data reviewed "+dateText(dataset.reviewedAt)+". Planned dates remain subject to snow and operator changes.";
     grid.innerHTML=rows.map(renderSeasonCard).join("")||'<div class="phase23-empty">No resorts match these filters. Try another prefecture or status.</div>';
   }
@@ -137,10 +139,11 @@
     if(!record){root.textContent="Seasonal data has not yet been captured for this resort.";return;}
     const state=statePresentation(record);
     const price=priceText(record.ticketCounter);
-    const source=safeUrl(record.scheduleSourceUrl), status=safeUrl(record.statusSourceUrl), official=safeUrl(resorts.find(r=>r.id===id)?.official);
+    const source=safeUrl(record.scheduleSourceUrl), status=safeUrl(record.statusSourceUrl), official=safeUrl(resorts.find(r=>r.id===id)?.official), priceSource=safeUrl(record.ticketCounter?.sourceUrl);
     const counter=record.ticketCounter;
     const metrics=counter?'<div class="profile-seasonal-metrics"><span>Adult '+esc(money(counter.adult))+'</span><span>Child '+esc(money(counter.child))+'</span><span>Senior '+esc(money(counter.senior))+'</span><span>Half day '+esc(money(counter.half))+'</span></div>':"";
     const priceExtra=counter?.status==="prior-season-reference"?"Prior season only — not a 2026–27 quote.":price.meta;
+    const priceNote=counter?.note||"No additional price conditions recorded.";
     root.innerHTML='<div class="profile-seasonal-panel"><div class="profile-seasonal-state"><strong>'+esc(state.label)+'</strong><span>'+esc(record.statusSummary||"No current operator update captured.")+'</span></div><div class="profile-seasonal-state"><strong>'+(record.plannedOpeningDate?esc(dateText(record.plannedOpeningDate)):"Not published")+'</strong><span>Opening date · planned dates are not operation confirmation</span><span style="margin-top:6px">Planned close: '+esc(dateText(record.plannedClosingDate))+'</span></div><div class="profile-seasonal-price"><strong>'+esc(price.value)+'</strong><span>Adult one-day counter comparison · '+esc(priceExtra)+'</span>'+metrics+'</div><p>Season '+esc(dataset.season)+' · seasonal record reviewed '+esc(dateText(dataset.reviewedAt))+'. Status snapshot date: '+esc(dateText(record.statusAsOf))+'. Check the operator immediately before travel.</p><div class="profile-seasonal-links">'+(source?'<a href="'+esc(source)+'" target="_blank" rel="noopener">Schedule source ↗</a>':"")+(status?'<a href="'+esc(status)+'" target="_blank" rel="noopener">Status source ↗</a>':"")+(official?'<a href="'+esc(official)+'" target="_blank" rel="noopener">Official resort ↗</a>':"")+'<a href="./?page=snow-intelligence#seasonal-status">Regional season watch ↗</a></div></div>';
   }
   async function init() {
