@@ -20,8 +20,8 @@
  async function init(){
   const section=$("phase29-operations");if(!section||section.style.display==="none"||section.getAttribute("aria-hidden")==="true")return;
   try{
-   const [a,b]=await Promise.all([fetch("data/resort-operations.json",{cache:"no-store"}),fetch("data/resorts.json")]);if(!a.ok||!b.ok)throw new Error("Operations or resort data could not be loaded.");
-   state.data=await a.json();state.resorts=await b.json();state.rows=state.data.resorts;
+   const [operations,resorts]=await Promise.all([CJSnowData.operations(),CJSnowData.resorts()]);
+   state.data=operations;state.resorts=resorts;state.rows=state.data.resorts;
    [...new Set(state.rows.map(r=>r.prefecture))].sort().forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;$("p29Prefecture").append(o);});
    ["p29Search","p29Prefecture","p29Filter"].forEach(id=>$(id).addEventListener(id==="p29Search"?"input":"change",render));
    $("p29Refresh").addEventListener("click",async()=>{render();$("p29Status").textContent="Re-read the latest locally bundled snapshot. Open the operator link for live changes.";});
