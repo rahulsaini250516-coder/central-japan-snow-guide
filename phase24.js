@@ -139,7 +139,8 @@
     }finally{$("p24Refresh").disabled=false;}
   }
   async function init(){
-    if(!$("smart-trip-planner"))return;
+    const section = $("smart-trip-planner");
+    if(!section || section.style.display === "none" || section.getAttribute("aria-hidden") === "true") return;
     const controls=["p24Date","p24Level","p24Style","p24Prefecture","p24Budget","p24Priority"];
     controls.forEach(id=>$(id).addEventListener(id==="p24Date"?"change":"change",run));
     $("p24Refresh").addEventListener("click",run);
