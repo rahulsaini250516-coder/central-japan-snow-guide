@@ -76,3 +76,14 @@ Date: 2026-12-17
 - Added CJK system-font handling, tablet navigation, mobile form layouts and touch targets, compact-screen rules, safe-area spacing and scrollable data tables.
 - Preserved the static architecture, existing route keys and data integrations.
 - Native-language review, real-device testing and Cloudflare production QA remain outstanding.
+
+
+Phase 41 — Immersive 3D Topographic Ski Trail Map Engine
+Status: MapLibre DEM terrain viewer and resort-scoped OSM piste overlay implemented in source
+Date: 2026-12-17
+- Replaced the schematic animated piste prototype in Trail Maps with a lazy-loaded MapLibre GL JS 3D terrain explorer using public Terrarium DEM tiles.
+- Added DEM hillshade, topographic overlay, terrain exaggeration, three map styles, zoom, rotation, pitch, compass, fullscreen and mobile touch controls.
+- Added selected-resort OpenStreetMap queries for mapped downhill pistes, lifts, stations, peaks, facilities and winter-sports polygons; geometry is cached locally for 12 hours.
+- Added difficulty layers, selected-feature details and approximate DEM-sampled elevation profiles where terrain samples are available.
+- Removed fabricated schematic piste/lift lines. Missing data remains missing. Existing Leaflet maps outside Trail Maps are retained.
+- Live terrain tiles, Overpass responses, WebGL rendering, mobile gestures and Cloudflare runtime still require browser verification.
