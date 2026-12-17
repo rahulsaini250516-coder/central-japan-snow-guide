@@ -1,4 +1,14 @@
 YUKITERRA JAPAN
+Release: Phase 45 — Complete Immersive Visual Rebirth
+
+Phase 45 implementation:
+- Added a new editorial visual layer in phase45.css and lightweight motion/fallback layer in phase45.js.
+- Reworked homepage hero, destination discovery, snow summary, mountain toolkit, terrain-atlas teaser, winter-experience cards and closing composition.
+- Introduced four destination-specific Commons hero photographs and credited all additional Commons imagery.
+- Updated service-worker cache revision and precached Phase 45 static files.
+- Preserved Phase 44 brand migration, 37 resort records, existing routes, interactive maps, 3D trail-map engine, data integrations and Cloudflare Workers configuration.
+- Full per-resort image review and live mobile/desktop regression testing remain pending preview QA.
+
 Release: Phase 44.0 — Brand Replacement & Identity Migration
 
 Phase 44 implementation:
