@@ -1,6 +1,6 @@
 {
   "product": "Toyama Central Snow Guide",
-  "release": "40.0",
+  "release": "41.0",
   "cumulativePhases": [
     "18.2",
     "18.3",
@@ -405,5 +405,96 @@
       "cloudflareDeployment": "not-verified-after-phase40-commit"
     },
     "report": "PHASE40-RESORT-EXPERIENCE-REPORT.md"
+  },
+  "phase41Photography": {
+    "checkedAt": "2026-12-17",
+    "status": "image-source-replacements-committed-browser-visual-check-pending",
+    "actualImageReferencesChanged": 10,
+    "changedAreas": {
+      "hero": [
+        {
+          "place": "IOX-AROSA, Toyama",
+          "old": "IOX-AROSA (6984536175).jpg",
+          "new": "IOX-AROSA (8360433999).jpg",
+          "author": "suri",
+          "license": "CC BY-SA 2.0"
+        },
+        {
+          "place": "Fujiten / Mount Fuji, Yamanashi",
+          "old": "Mt. Fuji from Fujiten Snow Resort (1) Dec 27, 2006.jpg",
+          "new": "View of Mount Fuji from Fujiten Snow Resort - Mar 30, 2009.jpg",
+          "author": "ProfMoyen",
+          "license": "CC BY 2.0"
+        },
+        {
+          "place": "Tateyama Snow Wall, Toyama",
+          "old": "立山雪の大谷20220507-IMG_2206.jpg",
+          "new": "国立公園立山 雪の大谷.jpg",
+          "author": "タチヤマカムイ",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "featureCards": [
+        {
+          "place": "GALA Yuzawa",
+          "old": "Gala Yuzawa 01.jpg",
+          "new": "Gala Yuzawa 04.jpg",
+          "author": "Roodee",
+          "license": "CC BY 2.0"
+        },
+        {
+          "place": "Naeba Ski Resort",
+          "old": "Naeba Ski Resort 01.JPG",
+          "new": "Naeba Ski Resort (6788805622).jpg",
+          "author": "suri",
+          "license": "CC BY-SA 2.0"
+        },
+        {
+          "place": "Ainokura / Gokayama",
+          "old": "Gassho-zukuri hotel near Akiba Shrine in Shirakawa, Gifu.JPG",
+          "new": "Road with thick snow in Ainokura, Gokayama, Nanto, Toyama 20150121.JPG",
+          "author": "そらみみ",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "regionalBackgrounds": [
+        {
+          "region": "Hokuriku",
+          "place": "IOX-AROSA"
+        },
+        {
+          "region": "Shinetsu",
+          "place": "Myoko Suginohara"
+        },
+        {
+          "region": "Chubu",
+          "place": "Fujiten / Mount Fuji"
+        },
+        {
+          "region": "Kanto",
+          "place": "Naeba Ski Resort"
+        }
+      ]
+    },
+    "imageCreditsUpdated": [
+      "index.html",
+      "PHOTO-CREDITS.md"
+    ],
+    "serviceWorkerCache": "toyama-central-snow-guide-phase41-photo-refresh",
+    "preserved": [
+      "30 route keys",
+      "37 resort records",
+      "existing API providers",
+      "existing image discovery and fallback behaviour",
+      "all nine homepage feature card destinations and links",
+      "existing Cloudflare deployment setup"
+    ],
+    "verification": {
+      "imageSourceStringsChanged": "10 references in homepage and regional CSS",
+      "photoCredits": "updated",
+      "imageFilesDownloadedIntoRepository": "0; photographs are loaded from their Wikimedia Commons thumbnail URLs, consistent with the existing project architecture",
+      "browserImageRendering": "not-tested",
+      "cloudflareDeployment": "not-verified"
+    }
   }
 }
