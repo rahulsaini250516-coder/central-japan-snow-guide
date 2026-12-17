@@ -46,7 +46,7 @@
  }
  async function init(){
   const section=$("phase31-crowd-log");if(!section||section.style.display==="none"||section.getAttribute("aria-hidden")==="true")return;
-  try{const res=await fetch("data/resorts.json");if(!res.ok)throw new Error("Resort directory unavailable.");state.resorts=await res.json();state.records=read().filter(r=>state.resorts.some(x=>x.id===r.resortId)&&LEVEL[r.crowd]&&Number.isFinite(new Date(r.observedAt).getTime()));
+  try{state.resorts=await CJSnowData.resorts();state.records=read().filter(r=>state.resorts.some(x=>x.id===r.resortId)&&LEVEL[r.crowd]&&Number.isFinite(new Date(r.observedAt).getTime()));
    state.resorts.forEach(r=>{const opt=document.createElement("option");opt.value=r.id;opt.textContent=r.name+" — "+r.prefecture;$("p31Resort").append(opt);const f=opt.cloneNode(true);$("p31Filter").append(f);});
    $("p31Time").value=toLocalInput(new Date());$("p31Filter").addEventListener("change",render);$("p31Save").addEventListener("click",save);$("p31Export").addEventListener("click",downloadJson);$("p31Import").addEventListener("change",e=>importJson(e.target.files?.[0]));render();
   }catch(e){$("p31Status").textContent="Observation log could not start: "+e.message;}
