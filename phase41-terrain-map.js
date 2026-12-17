@@ -86,6 +86,7 @@
     const map=state.map;
     map.addSource("p41-network",{type:"geojson",data:empty(),lineMetrics:true});
     map.addSource("p41-resort-point",{type:"geojson",data:empty()});
+    map.addSource("p41-trail-endpoints",{type:"geojson",data:empty()});
     map.addLayer({id:"p41-boundary-fill",type:"fill",source:"p41-network",filter:["==",["get","kind"],"boundary"],paint:{"fill-color":"#b6c9bf","fill-opacity":0.12}});
     map.addLayer({id:"p41-boundary-line",type:"line",source:"p41-network",filter:["==",["get","kind"],"boundary"],paint:{"line-color":"#73938d","line-width":2,"line-dasharray":[3,2]}});
     map.addLayer({id:"p41-lifts",type:"line",source:"p41-network",filter:["==",["get","kind"],"lift"],layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#e2a94a","line-width":["interpolate",["linear"],["zoom"],9,1.5,15,3.4],"line-dasharray":[2,1],"line-opacity":0.96}});
@@ -96,6 +97,8 @@
     });
     map.addLayer({id:"p41-selected",type:"line",source:"p41-network",filter:["==",["get","osmId"],""],layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#ffd36c","line-width":7}});
     map.addLayer({id:"p41-stations",type:"circle",source:"p41-network",filter:["==",["get","kind"],"station"],paint:{"circle-radius":6,"circle-color":"#f7f8f6","circle-stroke-color":"#283d4b","circle-stroke-width":2}});
+    map.addLayer({id:"p41-trail-start",type:"circle",source:"p41-trail-endpoints",filter:["==",["get","role"],"start"],paint:{"circle-radius":7,"circle-color":"#28a36b","circle-stroke-color":"#fff","circle-stroke-width":2.5}});
+    map.addLayer({id:"p41-trail-finish",type:"circle",source:"p41-trail-endpoints",filter:["==",["get","role"],"finish"],paint:{"circle-radius":7,"circle-color":"#d94e48","circle-stroke-color":"#fff","circle-stroke-width":2.5}});
     map.addLayer({id:"p41-peaks",type:"circle",source:"p41-network",filter:["==",["get","kind"],"peak"],paint:{"circle-radius":5,"circle-color":"#d5e4e6","circle-stroke-color":"#415d69","circle-stroke-width":1.5}});
     map.addLayer({id:"p41-peak-labels",type:"symbol",source:"p41-network",filter:["==",["get","kind"],"peak"],layout:{"text-field":["coalesce",["get","name"],"Peak"],"text-size":11,"text-offset":[0,1],"text-anchor":"top"},paint:{"text-color":"#2c4755","text-halo-color":"#fff","text-halo-width":1.5}});
     map.addLayer({id:"p41-facilities",type:"circle",source:"p41-network",filter:["==",["get","kind"],"facility"],paint:{"circle-radius":5,"circle-color":"#f0d2a0","circle-stroke-color":"#7c5732","circle-stroke-width":1.5}});
@@ -128,14 +131,14 @@
     if(name==="dark"&&$("p41ContoursToggle"))$("p41ContoursToggle").checked=false;
     applyControls();
   }
-  function resetCamera(){if(state.map&&state.current)state.map.easeTo({center:[Number(state.current.lng),Number(state.current.lat)],zoom:13.2,pitch:63,bearing:-18,duration:1000,essential:true});}
+  function resetCamera(){if(state.map&&state.current)state.map.easeTo({center:[Number(state.current.lng),Number(state.current.lat)],zoom:13.2,pitch:58,bearing:-18,duration:1000,essential:true});}
 
   function loadMap(){
     if(state.map)return Promise.resolve(state.map);
     if(state.mapPromise)return state.mapPromise;
     state.mapPromise=loadMapLibre().then(lib=>{
       if(state.map){try{state.map.remove();}catch(_){}state.map=null;}
-      state.map=new lib.Map({container:$("p41Map"),style:makeStyle(),center:[136.827,36.533],zoom:13.2,pitch:63,bearing:-18,minZoom:5,maxZoom:18,maxPitch:85,renderWorldCopies:false,dragRotate:true,touchZoomRotate:true,cooperativeGestures:false,attributionControl:{compact:false},canvasContextAttributes:{antialias:true}});
+      state.map=new lib.Map({container:$("p41Map"),style:makeStyle(),center:[136.827,36.533],zoom:13.2,pitch:58,bearing:-18,minZoom:5,maxZoom:18,maxPitch:85,renderWorldCopies:false,dragRotate:true,touchZoomRotate:true,touchPitch:true,cooperativeGestures:false,attributionControl:{compact:false},canvasContextAttributes:{antialias:true}});
       state.map.addControl(new lib.NavigationControl({showCompass:true,showZoom:true,visualizePitch:true}),"top-right");
       state.map.addControl(new lib.FullscreenControl(),"top-right");
       state.map.addControl(new lib.ScaleControl({maxWidth:120,unit:"metric"}),"bottom-left");
@@ -265,6 +268,7 @@
     const panel=$("p41FeaturePanel"),profile=$("p41ElevationProfile");
     if(panel)panel.hidden=true;if(profile)profile.hidden=true;
     if(state.ready&&state.map.getLayer("p41-selected"))state.map.setFilter("p41-selected",["==",["get","osmId"],""]);
+    if(state.ready&&state.map.getSource("p41-trail-endpoints"))state.map.getSource("p41-trail-endpoints").setData(empty());
   }
   function featureKind(kind){return({trail:"Mapped downhill piste",lift:"Mapped cableway / lift",station:"Lift station",peak:"Mountain peak",facility:"Mountain facility",boundary:"Mapped winter-sports area"})[kind]||"Map feature";}
   function selectFeature(feature){
@@ -279,6 +283,14 @@
       addFact(facts,"Difficulty",({beginner:"Beginner · OSM tag",intermediate:"Intermediate · OSM tag",advanced:"Advanced · OSM tag",expert:"Expert · OSM tag",unclassified:"Difficulty not tagged"})[props.difficulty]||"Difficulty not tagged");
       if(length>0)addFact(facts,"Mapped geometry length",(length/1000).toFixed(2)+" km");
       addFact(facts,"OSM feature","way/"+props.osmId);
+      if(coords.length>=2){
+        addFact(facts,"Trail start",coords[0][1].toFixed(5)+", "+coords[0][0].toFixed(5));
+        addFact(facts,"Trail end",coords[coords.length-1][1].toFixed(5)+", "+coords[coords.length-1][0].toFixed(5));
+        state.map.getSource("p41-trail-endpoints").setData({type:"FeatureCollection",features:[
+          {type:"Feature",properties:{role:"start"},geometry:{type:"Point",coordinates:coords[0]}},
+          {type:"Feature",properties:{role:"finish"},geometry:{type:"Point",coordinates:coords[coords.length-1]}}
+        ]});
+      }
       setText("p41FeatureCaveat","Community-mapped OpenStreetMap line. It has not been matched to the operator's current piste drawing. Calculated line length is not a published resort distance. Operating status is unknown.");
       $("p41ElevationProfile").hidden=false;setText("p41ProfileChart","Sampling terrain elevations from the DEM…");setText("p41ProfileStats","");
       sampleElevationProfile(coords,token);
