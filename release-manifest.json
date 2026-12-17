@@ -1,6 +1,6 @@
 {
   "product": "Central Japan Snow Guide",
-  "release": "23.0",
+  "release": "24.0",
   "cumulativePhases": [
     "18.2",
     "18.3",
@@ -12,7 +12,8 @@
     "20.0",
     "21.0",
     "22.0",
-    "23.0"
+    "23.0",
+    "24.0"
   ],
   "base": "18.1",
   "resorts": 37,
@@ -33,7 +34,10 @@
     "Ticket-counter comparison references are separate from online offers, multi-area passes, flex-time products and other ticket types shown in the product-specific pricing data.",
     "Price records labelled 2025–26 are prior-season references and are not 2026–27 quotes.",
     "Snow forecast spread is ensemble-model variation, not a calibrated probability, guarantee or safety assessment.",
-    "Snow depth and snowfall values are modelled at mapped resort coordinates, not on-slope measurements."
+    "Snow depth and snowfall values are modelled at mapped resort coordinates, not on-slope measurements.",
+    "Smart trip match scores describe directory-feature fit, not resort quality, safety or guaranteed suitability.",
+    "Date-specific forecasts are available only inside the forecast provider's seven-day window and are model outputs at resort coordinates.",
+    "Ticket budget filtering uses only captured 2026–27 adult benchmark rates; resorts with unknown rates remain visible and are labelled unknown."
   ],
   "features": [
     "Premium full-width homepage hero slideshow with four local winter photographs",
@@ -58,7 +62,12 @@
     "Snow intelligence expanded to previous 24h and next 24h, 48h, 72h and 7-day model snowfall",
     "Modelled snow depth, forecast temperature, wind gusts, precipitation probability and freezing-level indicators",
     "Optional Open-Meteo ensemble mean snowfall spread summaries with narrow/moderate/wide spread labels; no confidence percentages",
-    "Seasonal status and price references integrated into individual resort profile pages"
+    "Seasonal status and price references integrated into individual resort profile pages",
+    "Date-specific smart ski trip planner with riding-level, trip-style, ticket-budget and prefecture filters",
+    "Preference-match scores with explicit explanations and penalties for known postponed/suspended notices",
+    "Date-specific seven-day Open-Meteo forecasts for snowfall, wind gusts, precipitation probability and temperature",
+    "Side-by-side comparison for up to five resorts, with season-status, ticket-price and model-forecast fields",
+    "Driving directions open in Google Maps; no unverified travel-time or distance estimates"
   ],
   "imageLibrary": {
     "resortThumbnails": 37,

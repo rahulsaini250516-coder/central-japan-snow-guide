@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="visual-polish.css">
   <link rel="stylesheet" href="resort-profiles.css">
   <link rel="stylesheet" href="phase23.css">
+  <link rel="stylesheet" href="phase24.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -40,7 +41,7 @@
       <a href="?page=lift-status">Conditions</a>
       <a href="?page=trip-planner">Trip planner</a>
       <details class="nav-more"><summary>Explore more</summary><div class="nav-more-menu">
-        <a href="?page=activities">Activities</a><a href="?page=trail-maps">Trail maps</a><a href="?page=map">Resort map</a><a href="?page=compare">Compare</a><a href="?page=webcams">Webcams</a><a href="?page=road-cameras">Road cams</a><a href="?page=nearby-guide">Nearby guide</a><a href="?page=costs">Ticket costs</a><a href="?page=trip-budget">Trip budget</a><a href="?page=mountain-notes">Mountain notes</a><a href="?page=checklist">Winter checklist</a><a href="?page=favourites">Saved resorts</a>
+        <a href="?page=activities">Activities</a><a href="?page=trail-maps">Trail maps</a><a href="?page=map">Resort map</a><a href="?page=compare">Compare</a><a href="?page=webcams">Webcams</a><a href="?page=road-cameras">Road cams</a><a href="?page=nearby-guide">Nearby guide</a><a href="?page=costs">Ticket costs</a><a href="?page=trip-budget">Trip budget</a><a href="?page=mountain-notes">Mountain notes</a><a href="?page=checklist">Winter checklist</a><a href="?page=favourites">Saved resorts</a><a href="?page=smart-trip-planner">Smart ski trip planner</a>
       </div></details>
       <a class="nav-cta" href="?page=trip-budget">Estimate trip cost <span>↗</span></a>
     </nav>
@@ -562,6 +563,28 @@
       <div class="about-kicker">BUILT FOR THE LOVE OF SNOW</div><div class="about-main"><h2>Your next<br>snow day starts <em>here.</em></h2><p>Central Japan Snow Guide is an independent discovery guide for skiers and snowboarders. Find destinations, compare the basics and plan a winter adventure across the region.</p></div>
       <div class="about-bottom"><span>INDEPENDENT · REGIONAL · RIDER-FOCUSED</span><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top ↑</a></div>
     </section>
+  
+
+<section class="phase24-section section" id="smart-trip-planner" aria-labelledby="p24Title">
+  <div class="section-heading compact"><div><div class="eyebrow dark"><span></span> PHASE 24 · PLAN WITH THE DATA</div><h2 id="p24Title">Find your <em>best ski day.</em></h2></div><p class="heading-aside">Compare resorts for one date using your riding preferences, the published season record, current-season ticket references and available model forecasts.</p></div>
+  <div class="phase24-trust"><strong>How matching works:</strong> the match score compares recorded resort features with your preferences. Snow and weather values are model forecasts, not slope observations. Ticket values appear only when a 2026–27 benchmark is recorded. Lift and course operation is not assumed from a planned opening date.</div>
+  <div class="phase24-controls">
+    <label>PLANNED DATE<input id="p24Date" type="date"></label>
+    <label>RIDING LEVEL<select id="p24Level"><option value="any">Any level</option><option value="Beginner">Beginner</option><option value="Intermediate">Intermediate</option><option value="Advanced">Advanced</option></select></label>
+    <label>TRIP STYLE<select id="p24Style"><option value="any">Any style</option><option value="Family">Family</option><option value="Snowboard">Snowboarding</option><option value="Night skiing">Night skiing</option><option value="Freeride">Freeride / powder</option><option value="Onsen">Onsen nearby</option></select></label>
+    <label>PREFECTURE<select id="p24Prefecture"><option value="">All prefectures</option></select></label>
+    <label>ADULT TICKET BUDGET<select id="p24Budget"><option value="any">No budget limit</option><option value="5000">Up to ¥5,000</option><option value="7000">Up to ¥7,000</option><option value="9000">Up to ¥9,000</option><option value="11000">Up to ¥11,000</option></select></label>
+    <label>PRIORITY<select id="p24Priority"><option value="balanced">Balanced day</option><option value="snow">Fresh snowfall</option><option value="beginner">Beginner-friendly</option><option value="budget">Lower ticket price</option><option value="nearby">Toyama / Hokuriku</option></select></label>
+    <label class="p24-origin">STARTING POINT<input id="p24Origin" type="text" placeholder="e.g. Takaoka Station, Toyama"></label>
+    <button class="button button-dark" id="p24Refresh" type="button">Find matching resorts ↗</button>
+  </div>
+  <div class="phase24-status" id="p24Status" role="status" aria-live="polite">Choose your date and preferences to compare resorts.</div>
+  <div class="phase24-summary" id="p24Summary"></div>
+  <div class="phase24-results" id="p24Results" aria-live="polite"><div class="phase24-empty">Your resort matches will appear here.</div></div>
+  <div class="phase24-compare-block"><div class="phase24-compare-head"><div><span class="mini-label">SIDE-BY-SIDE</span><h3>Compare your shortlist</h3><p>Select up to five resorts from the results.</p></div><button class="button button-outline" id="p24CompareButton" type="button">Compare selected (0/5)</button></div><div class="phase24-compare-table" id="p24CompareTable"><div class="phase24-empty">Select two or more resorts to build a comparison.</div></div></div>
+  <p class="phase24-footnote">Forecast source: Open-Meteo Forecast API. Seasonal status and ticket references: this guide’s dated Phase 23 records. Driving time and distance are not estimated here; each resort opens a route in Google Maps from your starting point.</p>
+</section>
+
   </main>
 
   <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-mark">✳</span><span>CENTRAL JAPAN <b>SNOW GUIDE</b></span></a><span>Snow outlook · Resort comparison · Official mountain links</span><span>© <span id="year"></span> CENTRAL JAPAN SNOW GUIDE</span></footer>
@@ -582,6 +605,7 @@
   <script src="phase21.js" defer></script>
   <script src="phase22.js" defer></script>
   <script src="phase23.js" defer></script>
+  <script src="phase24.js" defer></script>
   <script>
 (() => {
   const pages = {
@@ -603,6 +627,7 @@
     'road-cameras': { ids: ['road-cameras'], title: 'Winter Road Cameras' },
     costs: { ids: ['costs'], title: 'Lift Tickets & Trip Costs' },
     'trip-planner': { ids: ['trip-planner'], title: 'Trip Planner' },
+    'smart-trip-planner': { ids: ['smart-trip-planner'], title: 'Smart Ski Trip Planner' },
     checklist: { ids: ['trip-checklist'], title: 'Winter Checklist' },
     favourites: { ids: ['favourites'], title: 'Saved Resorts' }
   };
@@ -638,7 +663,7 @@
     activities:'activities', resorts:'resorts', 'snow-report':'snow-report', 'operator-sources':'snow-report', 'snow-intelligence':'snow-intelligence', 'nearby-guide':'nearby-guide', 'multi-trip':'trip-budget', 'mountain-notes':'mountain-notes',
     'lift-status':'lift-status', 'trail-maps':'trail-maps',
     'map-section':'map', compare:'compare', 'trip-planner':'trip-planner',
-    'trip-checklist':'checklist', favourites:'favourites', webcams:'webcams', 'road-cameras':'road-cameras', costs:'costs'
+    'trip-checklist':'checklist', favourites:'favourites', 'smart-trip-planner':'smart-trip-planner', webcams:'webcams', 'road-cameras':'road-cameras', costs:'costs'
   };
   document.querySelectorAll('a[href^="#"]').forEach(link => {
     const route = sectionRoutes[link.getAttribute('href').slice(1)];
