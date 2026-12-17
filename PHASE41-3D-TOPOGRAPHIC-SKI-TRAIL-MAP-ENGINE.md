@@ -20,7 +20,8 @@
 - Terrain exaggeration, camera reset, zoom, compass, bearing, pitch, fullscreen and metric scale controls.
 - On-demand Overpass queries for one selected resort at a time: downhill piste ways, aerialway lines, station nodes, mountain peaks, mapped winter-sports areas and mapped facilities.
 - Local 12-hour geometry cache. The app does not request detailed geometry for all 37 resorts at startup.
-- Difficulty-colored community-mapped piste layers, lift lines, stations, peaks, facilities, mapped boundary polygons, feature selection and an approximate DEM-sampled profile when enough terrain samples are available.
+- Two-finger touch pitch is enabled; selecting a piste marks its actual first and last mapped OSM vertices. Switching to another feature clears the previous piste highlight and profile.
+- Difficulty-colored community-mapped piste layers, lift lines, stations, peaks, facilities, mapped boundary polygons, feature selection, distinct green piste-start and red piste-finish markers, and an approximate DEM-sampled profile when enough terrain samples are available.
 - Missing geometry is reported as unavailable. No piste or lift lines are invented.
 - Responsive controls support mouse and touch navigation. The existing English/Japanese/Simplified Chinese locale controller is retained.
 
