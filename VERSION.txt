@@ -1,4 +1,4 @@
 Central Japan Snow Guide
-Release: Phase 31.0 — Crowd & Queue Observation Log
-Includes Phases 18.2–30.0 plus browser-local visitor observations for crowd level and reported lift-queue minutes, with local history and JSON import/export for manual sharing.
-Reports are user-submitted and unverified. They are not live resort-wide measurements or official wait-time feeds. Data stays in the browser unless the visitor exports it.
+Release: Phase 32.0 — Multi-day Ski Itinerary Builder
+Includes Phases 18.2–31.0 plus a browser-local 1–14-day itinerary builder with resort-per-day planning, overnight notes, Google Maps driving links, JSON export and known 2026–27 ticket benchmark subtotals.
+Ticket totals include only published current-season counter benchmarks. Unknown prices are not treated as zero. Route distances and travel times are not estimated.
