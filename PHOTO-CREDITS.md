@@ -84,3 +84,16 @@ The following Commons images are now used in the homepage regional and toolkit c
 | Mountain journal / winter onsen | Syuzo Tsushima | https://commons.wikimedia.org/wiki/File:Winter_open-air_bath_(10722386613).jpg | CC BY 2.0 |
 
 The new trail-map card art is original YUKITERRA vector artwork. It is explicitly labelled as illustrative topographic artwork and does not claim to show real piste geometry. The interactive trail map remains the source for actual mapped terrain.
+
+## Phase 45.3 — experience and regional image refresh
+
+| Placement | Photographer / author | Commons source | License |
+|---|---|---|---|
+| Toyama regional feature — Ainokura snowy day 3 | そらみみ | https://commons.wikimedia.org/wiki/File:Ainokura,_Gokayama,_Nanto,_Toyama_in_a_snowy_day_3.JPG | CC BY-SA 4.0 |
+| Toyama winter experience — Ainokura snowy day 2 | そらみみ | https://commons.wikimedia.org/wiki/File:Ainokura,_Gokayama,_Nanto,_Toyama_in_a_snowy_day_2.JPG | CC BY-SA 4.0 |
+| Niigata winter experience — Naeba Ski Resort | suri | https://commons.wikimedia.org/wiki/File:Naeba_Ski_Resort_(6788805622).jpg | CC BY-SA 2.0 |
+| Nagano regional feature — Hakuba Iwatake Snow Field | Ski Mania | https://commons.wikimedia.org/wiki/File:Hakuba_Iwatake_Snow_Field.JPG | Public domain (author dedication) |
+| Nagano winter experience — Hakuba Iwatake Snow Field 2 | Ski Mania | https://commons.wikimedia.org/wiki/File:Hakuba_Iwatake_Snow_Field_2.JPG | Public domain (author dedication) |
+| Gunma winter experience — Tenjindaira Tajirizawa course | Haruyuki Mase (間瀬晴之) | https://commons.wikimedia.org/wiki/File:Tenjin03.jpg | CC BY-SA 3.0 (also offered under GFDL and other CC BY-SA versions) |
+
+The Phase 45.3 terrain-atlas image and field-journal card are original YUKITERRA SVG illustrations. Neither depicts live or surveyed geography; the interactive 3D terrain explorer remains the source of mapped trail and elevation information.
