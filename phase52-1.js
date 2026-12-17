@@ -244,13 +244,18 @@
       const img = $("img", card);
       if (!resort || !img) return;
       const photos = photoMap.get(id) || readCache(id) || fallbackForResort(resort);
-      if (photos?.length) applyPhoto(img, photos);
       img.classList.add("p521-related-image");
-      img.addEventListener("error", () => {
+      const media = img.closest(".profile-related-media");
+      if (photos?.length) {
+        applyPhoto(img, photos);
+        img.addEventListener("p521:photo-failed", () => {
+          img.hidden = true;
+          media?.classList.add("p521-photo-unavailable");
+        }, { once: true });
+      } else {
         img.hidden = true;
-        const media = img.closest(".profile-related-media");
-        if (media) media.classList.add("p521-photo-unavailable");
-      }, { once: true });
+        media?.classList.add("p521-photo-unavailable");
+      }
     });
   }
 
@@ -259,7 +264,7 @@
     if (!root) return;
     const fallback = heroPhotos?.[0];
     $$(".profile-webcam-card", root).forEach(card => {
-      const preview = $(".profile-webcam-preview", card);
+      const preview = $(".profile-webcam-preview, .profile-webcam-preview-empty", card);
       if (!preview) return;
       let img = $("img", preview);
       if (!img) {
