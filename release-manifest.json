@@ -236,7 +236,7 @@
   "phase38Qa": {
     "checkedAt": "2026-12-17",
     "scope": "user-supplied production browser console evidence plus repository source diagnosis and fixes",
-    "status": "user-network-screenshot-forecast-200-duplicate-static-fetches-fixed-live-retest-pending",
+    "status": "phase38-1-shared-json-single-request-browser-verified-route-and-functional-qa-pending",
     "browserEvidence": {
       "phase34HeroSelectorTypeError": "Observed in user screenshot at phase34.js:27:48 during setupHero().",
       "openMeteoRateLimitResponses": 2,
@@ -252,28 +252,50 @@
       "phase34SharedDataDeduplication": "Replaced direct fetches of data/resorts.json and data/resort-operations.json with CJSnowData.resorts() and CJSnowData.operations() so concurrent modules share the same in-document requests."
     },
     "forecastRequestPolicy": "The existing Open-Meteo provider and feature behaviour are retained. Hidden pages no longer initiate their respective multi-resort forecast requests.",
-    "productionVerificationAfterFixes": "User screenshot shows one Open-Meteo request returning 200 and no visible 429; Phase 34 duplicate static JSON requests then identified and fixed in source; verify after Phase 38.1 deploy.",
+    "productionVerificationAfterFixes": "Shared static-data single-request behaviour verified by user Network screenshot; route coverage, functionality, service-worker version and performance audit remain pending.",
     "report": "PHASE38-LIVE-QA-REPORT.md",
     "latestUserNetworkEvidence": {
       "observedAt": "2026-12-17",
-      "pageView": "User screenshot shows live mountain conditions page; exact query route not readable.",
-      "openMeteo": {
-        "visibleForecastRequests": 1,
-        "status": 200,
-        "initiator": "app.js:561",
-        "prior429Errors": "not visible in this screenshot"
-      },
-      "duplicateStaticRequests": {
-        "resortsJson": "Three visible requests: one shared-data.js request and two direct Phase 34 requests.",
-        "operationsJson": "One visible direct request initiated by phase34.js.",
-        "pricingSeasonRoadCameras": "One shared-data request each; status 200."
-      },
-      "networkSession": {
-        "requestCount": "96 of 175",
-        "transferred": "151 kB / 1,279 kB",
-        "finish": "3.63 s",
-        "note": "Single DevTools session measurement; not a controlled benchmark."
-      }
+      "capture": "Follow-up Chrome DevTools Network screenshot",
+      "sharedDatasets": [
+        {
+          "file": "data/resorts.json",
+          "requests": 1,
+          "status": 200,
+          "initiator": "shared-data.js:13",
+          "durationMs": 35
+        },
+        {
+          "file": "data/resort-pricing.json",
+          "requests": 1,
+          "status": 200,
+          "initiator": "shared-data.js:13",
+          "durationMs": 34
+        },
+        {
+          "file": "data/resort-season.json",
+          "requests": 1,
+          "status": 200,
+          "initiator": "shared-data.js:13",
+          "durationMs": 32
+        },
+        {
+          "file": "data/road-cameras.json",
+          "requests": 1,
+          "status": 200,
+          "initiator": "shared-data.js:13",
+          "durationMs": 31
+        },
+        {
+          "file": "data/resort-operations.json",
+          "requests": 1,
+          "status": 200,
+          "initiator": "shared-data.js:13",
+          "durationMs": 26
+        }
+      ],
+      "result": "PASS: exactly one successful request per shared static dataset in the captured page session; no duplicate Phase 34 direct-fetch rows visible.",
+      "caveat": "The capture does not show the service-worker cache name, full-page request waterfall, every feature route or a controlled performance measurement."
     },
     "serviceWorkerCacheVersion": "toyama-central-snow-guide-phase38-1-shared-data-dedupe"
   }
