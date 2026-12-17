@@ -58,13 +58,13 @@
       .filter(x=>Number.isFinite(x.stamp)&&x.stamp>=now&&x.stamp<now+24*hourMs&&Number.isFinite(x.value)).map(x=>x.value);
     const past24=sum(now-24*hourMs,now),next24=sum(now,now+24*hourMs);
     const next48=sum(now,now+48*hourMs),next72=sum(now,now+72*hourMs);
+    const next7=sum(now,now+7*24*hourMs);
+    const forwardHours=times.reduce((count,time,i)=>count+(Number.isFinite(parsed[i])&&parsed[i]>=now&&parsed[i]<now+7*24*hourMs?1:0),0);
+    const forecastDays=Math.floor(forwardHours/24);
     const gusts=windowValues("wind_gusts_10m"),temps=windowValues("temperature_2m");
     const probs=windowValues("precipitation_probability"),freezing=windowValues("freezing_level_height");
     const depthIdx=parsed.findIndex(stamp=>Number.isFinite(stamp)&&stamp>=now);
     const depth=depthIdx>=0?Number(hourly.snow_depth?.[depthIdx]):NaN;
-    const today=localISODate();
-    const next7=(daily.time||[]).reduce((acc,date,i)=>acc+(date>=today?Number(daily.snowfall_sum?.[i])||0:0),0);
-    const forecastDays=(daily.time||[]).filter(date=>date>=today).length;
     return {
       past24,next24,next48,next72,next7,forecastDays,
       currentSnowDepthCm:Number.isFinite(depth)?depth*100:null,
