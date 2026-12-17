@@ -889,7 +889,14 @@
       "fallbackControlState": "passed",
       "retry3DAction": "passed",
       "viewportSizing": "passed",
-      "failureReasonPersistence": "passed"
+      "failureReasonPersistence": "passed",
+      "cardPreviewJavascriptSyntax": "passed",
+      "cardPreviewLazyLoading": "passed",
+      "cardPreviewMemoryCap": "passed",
+      "cardPreviewDemAndHillshade": "passed",
+      "cardPreviewOSMPisteLiftOverlays": "passed",
+      "cardPreviewFallback": "passed",
+      "cardPreviewAttribution": "passed"
     },
     "recovery": {
       "date": "2026-12-17",
@@ -910,7 +917,7 @@
       "diagnostics": "The UI reports the active rendering mode and retains the MapLibre initialisation exception. GPUInitializationError is labelled as a WebGL2 graphics-context failure; tile/terrain and Overpass issues are identified separately.",
       "deployedBrowserVerification": "pending",
       "note": "The screenshot showed a generic map initialisation failure but did not expose a readable browser-console exception; the exact device-specific cause remains unconfirmed.",
-      "cacheRevision": "toyama-central-snow-guide-phase41-3d-topographic-map-engine-r7",
+      "cacheRevision": "toyama-central-snow-guide-phase41-card-terrain-previews-r1",
       "partialMapLibreDomCleanup": true
     },
     "screenshotFollowUp": {
@@ -931,6 +938,25 @@
       "desktopLayerPanel": "independently scrollable",
       "deployedBrowserVerification": "pending",
       "failureReasonPersistsWhenNoOSMGeometry": true
+    },
+    "cardTerrainPreviews": {
+      "date": "2026-12-17",
+      "status": "implemented-source-validated",
+      "rendering": "MapLibre GL JS with Terrarium raster DEM, terrain exaggeration, hillshade, topographic raster and resort-specific camera",
+      "trails": "OpenStreetMap community-mapped downhill piste geometry; difficulty-coloured, never invented",
+      "lifts": "OpenStreetMap mapped aerialway line geometry",
+      "missingData": "Terrain-only label when no piste geometry is returned; no synthetic runs",
+      "performance": {
+        "lazyViewportMounting": true,
+        "maxActivePreviewMaps": 3,
+        "maxConcurrentInitialisations": 2,
+        "offscreenMapDisposal": true,
+        "filteredCardCleanup": true
+      },
+      "fallback": "Leaflet + OpenTopoMap, explicitly labelled 2D when MapLibre/WebGL2 is unavailable",
+      "attribution": "OSM contributors, CARTO, Mapzen/AWS Terrain Tiles, OpenTopoMap",
+      "cardClick": "Opens the matching resort in the existing full-size terrain explorer",
+      "liveBrowserVerification": "pending"
     }
   }
 }
