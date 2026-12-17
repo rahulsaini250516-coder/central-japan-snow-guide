@@ -895,6 +895,7 @@
   if (canonicalPage !== "home") canonicalUrl.searchParams.set("page", canonicalPage);
   if (canonicalPage === "resort" && params.get("id")) canonicalUrl.searchParams.set("id", params.get("id"));
   canonicalNode.href = canonicalUrl.toString();
+  setProperty("og:url", canonicalNode.href);
   const brand = document.querySelector('.brand');
   if (brand) brand.href = './';
 
