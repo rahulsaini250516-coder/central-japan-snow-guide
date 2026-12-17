@@ -1,4 +1,4 @@
-/* Central Japan Snow Guide — Phase 19.4 offline image and slideshow cache */
+/* Toyama Central Snow Guide — Phase 37 shared-data and offline app shell */
 const CACHE_NAME = "toyama-central-snow-guide-phase37-content-audit";
 const APP_SHELL = [
   "./",
