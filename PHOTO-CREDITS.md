@@ -15,7 +15,10 @@ The following destination-matched photographs are served from Wikimedia Commons.
 | Naeba Ski Resort, Niigata | Abasaa (あばさー) | Public domain | [File page](https://commons.wikimedia.org/wiki/File:Naeba_Ski_Resort_01.JPG) |
 | Unazuki Onsen Ski Area / Unazuki Snow Park, Toyama | ネプチューン | Public domain | [File page](https://commons.wikimedia.org/wiki/File:Unaduki_Onsen_Ski_Area_001.jpg) |
 
-## Context notes
+## Phase 36 — homepage feature card photography\n\n
+| Gassho-zukuri hotel near Akiba Shrine, Shirakawa | そらみみ | CC BY-SA 4.0 | [File page](https://commons.wikimedia.org/wiki/File:Gassho-zukuri_hotel_near_Akiba_Shrine_in_Shirakawa,_Gifu.JPG) · [Licence](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Road near Ainokura, Gokayama | tsuda | CC BY-SA 2.0 | [File page](https://commons.wikimedia.org/wiki/File:Near_Ainokura_in_Jan_2006.jpg) · [Licence](https://creativecommons.org/licenses/by-sa/2.0/) |
+\n## Context notes
 
 - The Tateyama Snow Wall is the seasonal spring snow corridor on the Tateyama Kurobe Alpine Route; it is not an in-season ski-slope photograph.
 - The Fujiten image is dated 27 December 2006.
