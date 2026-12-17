@@ -317,10 +317,10 @@ function renderCards(){
     const qualityLabel=r.dataQuality==="verified"?"SOURCE VERIFIED":r.dataQuality==="partial"?"PARTIAL DATA":"DATA NOT VERIFIED";
     const qualityClass=r.dataQuality==="verified"?"is-verified":r.dataQuality==="partial"?"is-partial":"is-unverified";
     const qualityMarkup=`<span class="discovery-data-quality ${qualityClass}" title="${escapeHTML(r.statsStatus||"Mountain statistics may be incomplete")}">${qualityLabel}</span>`;
-    const card=document.createElement("article");card.className="resort-card";card.dataset.resortId=r.id;card.tabIndex=0;card.setAttribute("role","group");card.setAttribute("aria-label",`Resort card: ${r.name}. Press Enter or Space to open the quick view.`);
+    const card=document.createElement("article");card.className="resort-card";card.dataset.resortId=r.id;card.tabIndex=0;card.setAttribute("role","group");card.setAttribute("aria-label",`Resort card: ${r.name}. Select this card to open the full resort profile.`);
     card.innerHTML=`<div class="card-image photo-frame" data-photo-mode="card">${photoMarkup(r)}<span class="card-region">${escapeHTML((r.region||"JAPAN").toUpperCase())}</span><span class="card-open" aria-hidden="true">↗</span></div><div class="card-body"><div class="discovery-card-overline"><span>${escapeHTML(r.area||"Area not listed")} · ${escapeHTML(r.prefecture||"Japan")}</span><span>${String(index+1).padStart(2,"0")}</span></div><h3>${escapeHTML(r.name)}</h3><p class="discovery-card-description">${escapeHTML(r.description||"Explore this mountain destination in the official resort guide.")}</p><div class="discovery-card-tags">${levelMarkup}${tagMarkup}</div><div class="discovery-card-quality-row">${qualityMarkup}<span class="discovery-card-location">${escapeHTML(r.prefecture||"Japan")}</span></div><div class="discovery-card-facts">${factMarkup}</div><div class="card-actions discovery-card-actions"><a class="card-link card-profile-link discovery-primary-link" href="./?page=resort&amp;id=${encodeURIComponent(r.id)}" aria-label="Explore full resort profile for ${escapeHTML(r.name)}">Explore resort <span aria-hidden="true">↗</span></a><button class="compare-add" data-compare="${escapeHTML(r.id)}" type="button">${state.compareIds.includes(r.id)?"✓ Added":"＋ Compare"}</button><button class="favourite-toggle ${state.favourites.has(r.id)?"saved":""}" data-favourite="${escapeHTML(r.id)}" type="button" aria-label="${state.favourites.has(r.id)?"Remove":"Save"} ${escapeHTML(r.name)}" aria-pressed="${state.favourites.has(r.id)}">${state.favourites.has(r.id)?"★":"☆"}</button></div></div></div>`;
-    card.addEventListener("click",e=>{if(e.target.closest("[data-compare],[data-favourite],a"))return;openModal(r)});
-    card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){if(e.target.closest("[data-compare],[data-favourite],a"))return;e.preventDefault();openModal(r)}});
+    card.addEventListener("click",e=>{if(e.target.closest("[data-compare],[data-favourite],a"))return;openResortProfile(r)});
+    card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){if(e.target.closest("[data-compare],[data-favourite],a"))return;e.preventDefault();openResortProfile(r)}});
     card.querySelector("[data-compare]")?.addEventListener("click",e=>{e.stopPropagation();toggleCompare(r.id)});
     card.querySelector("[data-favourite]")?.addEventListener("click",e=>{e.stopPropagation();toggleFavourite(r.id)});
     grid.append(card);
@@ -330,6 +330,8 @@ function renderCards(){
   $("#showMore").hidden=state.visible>=state.filtered.length||state.filtered.length===0;
   $("#showMore").textContent=`Show ${Math.min(9,state.filtered.length-state.visible)} more resorts ↓`;
 }
+
+function openResortProfile(r){if(!r?.id)return;window.location.assign(`./?page=resort&id=${encodeURIComponent(r.id)}`)}
 
 function renderMountainStats(r){
   const s=r.mountainStats||{};
@@ -451,7 +453,7 @@ function renderLiftStatus(){
     const known=Object.entries(r.mountainStats||{}).filter(([k,v])=>["summitElevationM","baseElevationM","verticalDropM","longestRunM","courses","lifts","maxGradientDeg"].includes(k)&&typeof v==="number"&&v>0).length;
     return `<article class="lift-status-card"><div class="lift-status-card-top"><span>${escapeHTML(r.prefecture)} · ${escapeHTML(r.area)}</span><span class="${direct?'status-source-operator':'status-unverified'}">${direct?'OPERATOR UPDATE PAGE':'SOURCE LINK ONLY'}</span></div><h3>${escapeHTML(r.name)}</h3><div class="lift-status-lines"><div><span>Lift operation</span><b>Check operator's current report</b></div><div><span>Trail / course status</span><b>Check operator's current report</b></div><div><span>This guide's feed state</span><b>${direct?'Operator page linked · not polled':'No direct status feed integrated'}</b></div></div><div class="condition-card-meta"><span>${known}/7 key mountain fields recorded</span><span>Statistics: ${escapeHTML(stat)}</span></div><div class="lift-status-actions"><a href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">${direct?'Open operator status page ↗':'Open official resort site ↗'}</a><button type="button" data-status-guide="${escapeHTML(r.id)}">Resort details</button></div></article>`;
   }).join("")||'<p class="lift-status-empty">No resorts match this search. Try another name or prefecture.</p>';
-  grid.querySelectorAll("[data-status-guide]").forEach(button=>button.addEventListener("click",()=>{const resort=state.resorts.find(r=>r.id===button.dataset.statusGuide);if(resort)openModal(resort)}));
+  grid.querySelectorAll("[data-status-guide]").forEach(button=>button.addEventListener("click",()=>{const resort=state.resorts.find(r=>r.id===button.dataset.statusGuide);if(resort)openResortProfile(resort)}));
 }
 function openModal(r){
   $("#modalName").textContent=r.name;$("#modalLocation").textContent=`${r.area} · ${r.prefecture}`;$("#modalRegion").textContent=r.region.toUpperCase();
@@ -477,8 +479,7 @@ function initMap(){
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(state.map);
   state.resorts.forEach(r=>{
     const marker=L.circleMarker([r.lat,r.lng],{radius:7,color:"#fff",weight:2,fillColor:"#3f8098",fillOpacity:1}).addTo(state.map);
-    marker.bindPopup(`<div class="map-popup"><b>${escapeHTML(r.name)}</b><span>${escapeHTML(r.area)}, ${escapeHTML(r.prefecture)}</span><br><a href="#" data-resort="${escapeHTML(r.id)}">Open resort guide ↗</a></div>`);
-    marker.on("popupopen",e=>{const a=e.popup.getElement().querySelector("[data-resort]");a?.addEventListener("click",ev=>{ev.preventDefault();openModal(r)})});
+    marker.bindPopup(`<div class="map-popup"><b>${escapeHTML(r.name)}</b><span>${escapeHTML(r.area)}, ${escapeHTML(r.prefecture)}</span><br><a href="./?page=resort&amp;id=${encodeURIComponent(r.id)}">Open full resort profile ↗</a></div>`);
     state.markers.set(r.id,marker);
   });
 }
@@ -802,7 +803,7 @@ function renderFavourites(){
   const saved=state.resorts.filter(r=>state.favourites.has(r.id));
   if(!saved.length){grid.innerHTML='<div class="favourites-empty">No saved resorts yet. Select the ☆ on any resort card to build your shortlist.</div>';return}
   grid.innerHTML=saved.map(r=>`<article class="saved-card"><div><span>${escapeHTML(r.prefecture.toUpperCase())} · ${escapeHTML(r.area)}</span><b>${escapeHTML(r.name)}</b></div><button data-open-saved="${escapeHTML(r.id)}">View ↗</button><button data-remove-saved="${escapeHTML(r.id)}" aria-label="Remove ${escapeHTML(r.name)}">×</button></article>`).join("");
-  grid.querySelectorAll("[data-open-saved]").forEach(b=>b.addEventListener("click",()=>openModal(state.resorts.find(r=>r.id===b.dataset.openSaved))));
+  grid.querySelectorAll("[data-open-saved]").forEach(b=>b.addEventListener("click",()=>openResortProfile(state.resorts.find(r=>r.id===b.dataset.openSaved))));
   grid.querySelectorAll("[data-remove-saved]").forEach(b=>b.addEventListener("click",()=>toggleFavourite(b.dataset.removeSaved)));
 }
 function initTripPlanner(){
