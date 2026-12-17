@@ -1,4 +1,4 @@
 Central Japan Snow Guide
-Release: Phase 30.0 — Historical Snowfall & Snow-Depth Charts
-Includes Phases 18.2–29.0 plus resort-selectable historical snowfall and snow-depth charts with CSV export using Open-Meteo ERA5 / ERA5-Land reanalysis.
-Historical values are model/reanalysis estimates at mapped resort coordinates, not resort snow-stake measurements. Recent archive data may be delayed.
+Release: Phase 31.0 — Crowd & Queue Observation Log
+Includes Phases 18.2–30.0 plus browser-local visitor observations for crowd level and reported lift-queue minutes, with local history and JSON import/export for manual sharing.
+Reports are user-submitted and unverified. They are not live resort-wide measurements or official wait-time feeds. Data stays in the browser unless the visitor exports it.
