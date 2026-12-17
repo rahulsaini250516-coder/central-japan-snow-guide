@@ -243,7 +243,8 @@
       const resort = resorts.find(item => item.id === id);
       const img = $("img", card);
       if (!resort || !img) return;
-      const photos = photoMap.get(id) || readCache(id) || fallbackForResort(resort);
+      const cached = readCache(id);
+      const photos = photoMap.get(id) || (cached.length ? cached : fallbackForResort(resort));
       img.classList.add("p521-related-image");
       const media = img.closest(".profile-related-media");
       if (photos?.length) {
@@ -342,7 +343,8 @@
       }
     }
 
-    const heroPhotos = photoMap.get(currentId) || readCache(currentId);
+    const cachedHero = readCache(currentId);
+    const heroPhotos = photoMap.get(currentId) || (cachedHero.length ? cachedHero : fallbackForResort(current));
     hydrateHero(current, heroPhotos);
     hydrateRelated(resorts, photoMap);
     hydrateWebcams(heroPhotos);
