@@ -23,11 +23,11 @@ The inspected homepage already contains a curated photography set:
 | Regional photographic discovery cards | 4 |
 | Local resort mini fallback assets | 37 |
 
-The nine homepage feature cards already have distinct destination-matched photographs and individual credits. The four hero slides retain their Commons author, source and licence attribution. The 37 named resort fallback assets and the existing photo-discovery process are also retained.
+The nine homepage feature cards already have distinct destination-matched photographs and individual credits. The four hero slides retain their Commons author, source and licence attribution. The 37 named resort fallback assets and the existing photo-discovery process are also retained. The image audit confirmed markup inventory, unique homepage image source assignments and attribution presence; a full pixel-by-pixel visual inspection of every resort fallback asset was not completed in this environment.
 
 The Unazuki winter-escape feature keeps its archival 2008 image and the explicit archival context. It is not relabelled as a current resort photograph.
 
-No AI-generated scene was substituted for a named resort's real photograph or used to imply current snow, lift or operating conditions. Synthetic scenery is unsuitable as evidence of a specific resort's current appearance. The existing source-attributed photography and labelled fallbacks remain the truthful choice for the location-specific cards.
+Two original alpine concept visuals were generated during art direction exploration. They were not committed as destination photography because they do not document any named resort; synthetic scenery would risk implying a real location or current resort conditions. The existing source-attributed photographs and labelled resort fallbacks remain the truthful choice for location-specific cards.
 
 ## 2. Hero carousel implementation
 
@@ -86,7 +86,7 @@ The pointer-follow behaviour runs only on fine-pointer devices and is disabled f
 |---|---|
 | Phase 39 JavaScript syntax | PASS |
 | Service-worker JavaScript syntax | PASS |
-| Phase 39 CSS brace balance | PASS — 39 opening / 39 closing braces |
+| Phase 39 CSS brace balance | PASS — 40 opening / 40 closing braces |
 | Phase 39 CSS and JS linked in `index.html` | PASS |
 | Phase 39 CSS and JS listed in service-worker app shell | PASS |
 | Route keys in router | 30 preserved |
