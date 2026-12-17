@@ -466,7 +466,7 @@
     const resort=state.resorts.find(row=>row.id===record.id);
     if(!resort||!record.visible||!record.element.isConnected)return;
     const token=++record.token;record.status="loading";record.lastUsed=Date.now();
-    cardPreview.active.set(record.id,record);cardPreview.busy++;
+    cardPreview.active.set(record.key,record);cardPreview.busy++;
     cardMapBadge(record,"3D TERRAIN · LOADING","loading");
     try{
       const lib=await loadMapLibre();
@@ -509,7 +509,7 @@
     record.token++;record.status="idle";
     if(record.map){try{record.map.remove();}catch(_){}record.map=null;}
     if(record.leafletMap){try{record.leafletMap.remove();}catch(_){}record.leafletMap=null;record.leafletNetwork=null;}
-    cardPreview.active.delete(record.id);
+    cardPreview.active.delete(record.key);
     cardMapBadge(record,"3D TERRAIN · SCROLL TO LOAD","idle");
   }
   function pumpCardPreviewQueue(){
@@ -519,10 +519,10 @@
     }
   }
   function observeCardPreview(element){
-    const id=element.dataset.p41CardMap;if(!id||cardPreview.records.has(id))return;
-    const record={id,element,canvas:element.querySelector(".p41-card-map-canvas"),visible:false,status:"idle",token:0,map:null,leafletMap:null,leafletNetwork:null,terrain:false};
+    const key=element.dataset.p41CardMap,id=element.dataset.p41ResortId||key;if(!key||!id||cardPreview.records.has(key))return;
+    const record={key,id,element,canvas:element.querySelector(".p41-card-map-canvas"),visible:false,status:"idle",token:0,map:null,leafletMap:null,leafletNetwork:null,terrain:false};
     if(!record.canvas)return;
-    cardPreview.records.set(id,record);
+    cardPreview.records.set(key,record);
     if(!("IntersectionObserver"in window)){record.visible=true;record.status="queued";cardPreview.queue.push(record);pumpCardPreviewQueue();return;}
     if(!cardPreview.observer){
       cardPreview.observer=new IntersectionObserver(entries=>{
@@ -779,6 +779,7 @@
     observer.observe(shell);
     window.P41TrailMap=Object.freeze({
       selectResort:selectResort,
+      observeCardPreviews:root=>observeAllCardPreviews(root||document),
       refresh:()=>state.current?loadResortNetwork(state.current,true):Promise.resolve(),
       getMap:()=>state.map
     });
