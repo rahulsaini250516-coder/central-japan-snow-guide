@@ -1,12 +1,23 @@
 Toyama Central Snow Guide
-Release: Phase 42.0 — Alpine Editorial Experience Reimagination
+Release: Phase 42.3 — Editorial Homepage Transformation
 
-Phase 42 begins the major visual transformation requested in the supplied creative brief. The repository is already at Phase 41, so the brief's Phase 40 label is treated as a creative brief rather than a release-number rollback.
+Phase 42 Stage 1: existing static architecture, route map, resort dataset, language toggle, Leaflet, Open-Meteo and Cloudflare deployment audited.
+Phase 42 Stage 2: Alpine Editorial design system created in phase42.css.
+Phase 42 Stage 3: homepage re-composed into an editorial Central Japan winter journey:
+- Cinematic hero headline and action hierarchy.
+- Five destination discovery cards: Hokuriku, Niigata, Nagano, Gunma and Yamanashi.
+- Regional snowfall outlook retained as the forecast-led information module.
+- Mountain toolkit section reframed around the visitor journey.
+- New editorial trip-planning feature section.
+- Regional discovery and existing Unazuki winter escape retained.
+- New homepage content has English/Japanese text dictionary entries.
+- Existing resort images are reused from the checked-in assets/resort-mini directory; no unverified external asset references added in this stage.
 
-Stage 1 audit: existing static HTML/CSS/JavaScript architecture confirmed; 30 route keys; 37 resort records; multilingual controls and translation infrastructure retained; Leaflet and Open-Meteo integrations retained; current Cloudflare static deployment retained. The homepage and all page sections remain within the existing index.html router architecture.
+Preservation:
+- 30 route keys retained.
+- 37 resort records retained.
+- Existing application architecture, search, resort profiles, maps, weather integrations, trip planners, cameras, local storage features, and current Cloudflare deployment setup retained.
+- New homepage sections are included only in the home route.
+- Service worker cache: toyama-central-snow-guide-phase42-stage3-homepage.
 
-Stage 2 design system: added phase42.css with Alpine Editorial direction — midnight alpine navy, glacier blue, snow white, restrained copper accent, editorial typography, large photographic compositions, reduced-radius surfaces, stronger spacing hierarchy and responsive mobile rules. Existing functionality and page selectors remain in place.
-
-Phase 42 CSS is linked in index.html and included in the service-worker app shell. Cache name: toyama-central-snow-guide-phase42-alpine-editorial.
-
-This is the first controlled implementation stage, not a declaration that the complete 10-stage creative transformation is finished. Homepage composition, destination photography coverage, resort discovery, other page templates, motion, multilingual layout QA and production verification remain in the Phase 42 roadmap.
+Status: Stages 1–3 implemented in source. Full Phase 42 remains in progress: photography audit/asset generation, remaining route redesign, deeper responsive and multilingual testing, accessibility/performance and real-browser/production QA are outstanding.
