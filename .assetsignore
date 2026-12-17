@@ -1,0 +1,8 @@
+# Exclude repository internals and the archived duplicate project.
+# Keep markdown and release metadata files because the existing service worker
+# includes several of them in its offline app shell.
+.git/
+.github/
+central-japan-snow-guide-phase17.3-premium-alpine-3d/
+wrangler.jsonc
+.assetsignore

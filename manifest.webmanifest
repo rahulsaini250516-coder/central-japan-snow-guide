@@ -1,13 +1,13 @@
 {
   "id": "./",
-  "name": "Toyama Central Snow Guide",
-  "short_name": "Toyama Snow",
-  "description": "Explore ski resorts, snow information and winter trips across Toyama and Central Japan.",
+  "name": "YUKITERRA JAPAN",
+  "short_name": "YUKITERRA",
+  "description": "Explore Japan’s snow country with ski resort guides, mountain conditions, trail maps, webcams and winter trip planning across Central Japan.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#071827",
-  "theme_color": "#071827",
+  "background_color": "#10283D",
+  "theme_color": "#10283D",
   "orientation": "any",
   "icons": [
     {

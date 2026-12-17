@@ -1,6 +1,19 @@
-# Toyama Central Snow Guide — Phase 42
+# YUKITERRA JAPAN — Phase 44
 
-A responsive, static website for discovering ski and snowboard destinations across nine prefectures in Central Japan.
+A responsive, static winter travel and snow intelligence platform for discovering ski and snowboard destinations across nine prefectures in Central Japan.
+
+## Cloudflare Workers Builds / Preview configuration
+- `wrangler.jsonc` declares the existing Worker name, the root static asset directory, the project compatibility date, Worker Preview URLs and the required empty `previews` block.
+- `.assetsignore` excludes repository documentation, Git metadata and the nested historical archive from the uploaded static asset bundle.
+- The existing Workers Builds deployment command is intentionally unchanged. No production routing, DNS, secrets or bindings were modified.
+
+## Phase 44 — YUKITERRA JAPAN brand migration
+- Official brand: **YUKITERRA JAPAN**; tagline: **Explore Japan's Snow Country**.
+- Updated active-site header/footer, homepage brand copy, route titles, SEO metadata, PWA identity and service-worker cache revision.
+- Added the horizontal brand logo at `assets/yukiterra-logo.svg` and refreshed the application mark at `assets/icon.svg`.
+- Existing root-level static HTML/CSS/JavaScript architecture, 37 resort records, route handling, maps, trail-map engine, forecasts, webcams, trip planners and Cloudflare publishing setup are retained.
+- Historical phase notes and the nested legacy project snapshot are intentionally preserved as archive records.
+- Source implementation is on branch `phase-44-yukiterra-brand-migration`. Production browser regression testing and deployment are not claimed by this source-only implementation.
 
 ## Phase 42 — Alpine Editorial experience reimagination
 - Stage 1 audited the existing static application, 30 route keys, 37 resort records, English/Japanese language toggle, Leaflet maps, Open-Meteo integrations and current Cloudflare publishing setup.

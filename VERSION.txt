@@ -1,4 +1,16 @@
-Toyama Central Snow Guide
+YUKITERRA JAPAN
+Release: Phase 44.0 — Brand Replacement & Identity Migration
+
+Phase 44 implementation:
+- Updated the active root website header, footer, homepage introduction, page titles and SEO descriptions to YUKITERRA JAPAN.
+- Added a primary horizontal YUKITERRA JAPAN logo and refreshed the SVG application mark/favicon.
+- Updated PWA name, short name, description and alpine theme colours.
+- Versioned the service-worker cache and added the new brand assets to the app shell.
+- Preserved existing resort records, route handling, maps, trail-map functionality, data integrations and Cloudflare static-site architecture.
+- Source changes are on the isolated phase-44-yukiterra-brand-migration branch; production browser QA and deployment remain pending.
+
+Historical phase notes follow.
+
 Release: Phase 42.3 — Editorial Homepage Transformation
 
 Phase 42 Stage 1: existing static architecture, route map, resort dataset, language toggle, Leaflet, Open-Meteo and Cloudflare deployment audited.
