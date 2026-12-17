@@ -1,0 +1,21 @@
+/* YUKITERRA JAPAN — Phase 52.4 source provenance and freshness */
+.p524-provenance{margin:18px 0 0;padding:22px;border:1px solid #d9e5e9;border-radius:9px;background:linear-gradient(145deg,#f8fbfc,#edf4f6);color:#183c4e}
+.p524-heading{margin-bottom:16px}
+.p524-eyebrow{display:block;color:#718994;font-size:8px;font-weight:850;letter-spacing:1.5px}
+.p524-heading h3{margin:7px 0;color:#173d50;font:800 clamp(19px,2vw,25px)/1.15 var(--display)}
+.p524-heading p{max-width:720px;margin:0;color:#637b86;font-size:10px;line-height:1.65}
+.p524-source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.p524-source-row{min-width:0;padding:13px;border:1px solid #dce7eb;border-radius:6px;background:#fff}
+.p524-source-row-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.p524-source-label{color:#718691;font-size:8px;font-weight:850;letter-spacing:1px}
+.p524-source-value{max-width:60%;color:#1b4a5e;font-size:11px;text-align:right;text-transform:capitalize}
+.p524-source-meta{margin:8px 0 0;color:#70848c;font-size:9px;line-height:1.6;overflow-wrap:anywhere}
+.p524-source-link{display:inline-block;margin-top:8px;color:#245f78;font-size:9px;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.p524-footer{display:flex;align-items:center;gap:12px;margin-top:14px}
+.p524-footer p{margin:0;color:#71858d;font-size:9px;line-height:1.6}
+.p524-freshness{flex:none;padding:6px 8px;border-radius:3px;font-size:8px;font-weight:850;letter-spacing:.4px}
+.p524-freshness.recent{background:#e5f2eb;color:#286343}
+.p524-freshness.aging{background:#f7f0dc;color:#80621e}
+.p524-freshness.stale,.p524-freshness.unknown{background:#edf1f3;color:#667982}
+.p524-disclaimer{margin:12px 0 0;padding-top:10px;border-top:1px solid #dce7eb;color:#71858d;font-size:9px;line-height:1.65}
+@media(max-width:760px){.p524-provenance{padding:16px}.p524-source-grid{grid-template-columns:minmax(0,1fr)}.p524-source-row-top{align-items:flex-start}.p524-footer{align-items:flex-start;flex-direction:column;gap:7px}.p524-source-value{max-width:62%}}
