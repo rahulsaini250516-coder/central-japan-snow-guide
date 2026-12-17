@@ -8,11 +8,28 @@
   const CACHE_PREFIX="p41-osm-v1:",CACHE_TTL=12*60*60*1000,DEFAULT_ID="iox-arosa";
   const $=id=>document.getElementById(id);
   const empty=()=>({type:"FeatureCollection",features:[]});
-  const state={resorts:[],current:null,map:null,mapPromise:null,libraryPromise:null,dataPromise:null,ready:false,terrainAvailable:false,started:false,initialised:false,requestId:0,featureToken:0,network:empty(),leafletMap:null,leafletMarker:null,leafletBase:null,leafletNetwork:null,leafletSelection:null,renderFailureReason:null};
+  const state={resorts:[],current:null,map:null,mapPromise:null,libraryPromise:null,dataPromise:null,ready:false,terrainAvailable:false,started:false,initialised:false,requestId:0,featureToken:0,network:empty(),leafletMap:null,leafletMarker:null,leafletBase:null,leafletNetwork:null,leafletSelection:null,renderFailureReason:null,topoAvailable:false};
 
   function setText(id,value){const node=$(id);if(node)node.textContent=String(value==null?"":value);}
   function setStatus(value,tone){const node=$("p41DataStatus");if(node){node.textContent=value;node.dataset.tone=tone||"normal";}}
   function setLoading(active,title,message){const node=$("p41MapLoading");if(!node)return;node.hidden=!active;if(title)setText("p41LoadingTitle",title);if(message)setText("p41LoadingMessage",message);}
+  function setRenderMode(mode,detail){
+    const badge=$("p41MapModeBadge");
+    if(badge)badge.dataset.mode=mode;
+    setText("p41RenderModeLabel",mode==="3d"?"3D TERRAIN ACTIVE":mode==="2d-dem-unavailable"?"2D MAP · DEM UNAVAILABLE":mode==="fallback"?"2D TOPOGRAPHIC FALLBACK":"MAP INITIALISING");
+    setText("p41MapScaleNote",mode==="3d"?"Real DEM elevation surface · approximate model · not a navigation-grade survey":
+      mode==="fallback"?"Flat topographic map · no 3D terrain or DEM elevation profile":
+      mode==="2d-dem-unavailable"?"2D basemap · DEM relief could not be enabled":"Map loading");
+    const retry=$("p41Retry3D");if(retry)retry.hidden=mode!=="fallback";
+    if(detail&&mode==="fallback")setText("p41LoadingMessage",detail);
+  }
+  function setTerrainControls(terrainAvailable,contoursAvailable){
+    const terrain=$("p41TerrainToggle"),hillshade=$("p41HillshadeToggle"),contours=$("p41ContoursToggle"),exaggeration=$("p41Exaggeration");
+    if(terrain){terrain.disabled=!terrainAvailable;if(!terrainAvailable)terrain.checked=false;}
+    if(hillshade){hillshade.disabled=!terrainAvailable;if(!terrainAvailable)hillshade.checked=false;}
+    if(exaggeration){exaggeration.disabled=!terrainAvailable;}
+    if(contours){contours.disabled=!contoursAvailable;if(!contoursAvailable)contours.checked=false;}
+  }
 
   function loadMapLibre(){
     if(window.maplibregl)return Promise.resolve(window.maplibregl);
@@ -94,7 +111,8 @@
     try{
       map.addSource("p41-topo",{type:"raster",tiles:["https://a.tile.opentopomap.org/{z}/{x}/{y}.png","https://b.tile.opentopomap.org/{z}/{x}/{y}.png","https://c.tile.opentopomap.org/{z}/{x}/{y}.png"],tileSize:256,maxzoom:17,attribution:topo});
       map.addLayer({id:"p41-topo-overlay",type:"raster",source:"p41-topo",layout:{visibility:"visible"},paint:{"raster-opacity":0.42}});
-    }catch(error){console.warn("[Phase 41] Topographic overlay unavailable:",error);}
+      state.topoAvailable=true;
+    }catch(error){state.topoAvailable=false;console.warn("[Phase 41] Topographic overlay unavailable:",error);}
 
     state.terrainAvailable=false;
     try{
@@ -233,6 +251,7 @@
       if(resort)state.leafletMarker=window.L.marker(center).addTo(state.leafletMap).bindPopup(resort.name);
       state.leafletSelection=window.L.layerGroup().addTo(state.leafletMap);
       state.ready=false;state.terrainAvailable=false;state.renderFailureReason=reason||"MapLibre could not initialise.";
+      setTerrainControls(false,false);setRenderMode("fallback",state.renderFailureReason);
       setLoading(false);
       const webglFailure=/webgl|gpu|graphics context/i.test(state.renderFailureReason);
       setStatus((webglFailure?"3D WebGL2 initialisation failed: ":"3D map initialisation failed: ")+state.renderFailureReason+". Showing the 2D topographic fallback. Update the browser or graphics driver and enable hardware acceleration to retry 3D rendering.","warning");
@@ -268,8 +287,10 @@
         state.map.once("load",()=>{
           clearTimeout(timeout);
           try{
-            state.ready=true;
+            state.ready=true;state.renderFailureReason=null;
             addOptionalMapSources();
+            setTerrainControls(state.terrainAvailable,state.topoAvailable);
+            setRenderMode(state.terrainAvailable?"3d":"2d-dem-unavailable");
             addGeoLayers();
             applyControls();
             if(!state.terrainAvailable)setStatus("Topographic map loaded. 3D elevation tiles are temporarily unavailable, so the map is shown without 3D relief.","warning");
@@ -551,6 +572,20 @@
     $("p41StyleSelect")?.addEventListener("change",event=>applyStyle(event.target.value));
     $("p41ResetCamera")?.addEventListener("click",resetCamera);
     $("p41RetryData")?.addEventListener("click",()=>{if(state.current){state.requestId++;loadResortNetwork(state.current,true);}});
+    $("p41Retry3D")?.addEventListener("click",()=>{
+      const resortId=state.current?.id||DEFAULT_ID;
+      if(state.leafletMap){try{state.leafletMap.remove();}catch(_){}}
+      state.leafletMap=null;state.leafletMarker=null;state.leafletBase=null;state.leafletNetwork=null;state.leafletSelection=null;
+      const container=$("p41Map");
+      if(container){
+        container.innerHTML="";
+        container.classList.remove("leaflet-container","leaflet-touch","leaflet-fade-anim","leaflet-grab","leaflet-touch-drag","leaflet-touch-zoom");
+      }
+      state.map=null;state.mapPromise=null;state.ready=false;state.terrainAvailable=false;state.topoAvailable=false;state.renderFailureReason=null;
+      setRenderMode("loading");setLoading(true,"Retrying 3D terrain","Checking WebGL2 and restarting MapLibre.");
+      selectResort(resortId,false);
+    });
+
     $("p41CloseFeature")?.addEventListener("click",closeFeature);
     ["p41TerrainToggle","p41HillshadeToggle","p41ContoursToggle","p41TrailsToggle","p41BeginnerToggle","p41IntermediateToggle","p41AdvancedToggle","p41ExpertToggle","p41UnclassifiedToggle","p41LiftsToggle","p41StationsToggle","p41PeaksToggle","p41FacilitiesToggle","p41BoundariesToggle"].forEach(id=>$(id)?.addEventListener("change",applyControls));
     $("p41Exaggeration")?.addEventListener("input",event=>{
