@@ -968,5 +968,37 @@
       },
       "observerFallback": "bounded preview loading without IntersectionObserver"
     }
+  },
+  "phase43": {
+    "title": "Complete Cinematic Homepage Redesign",
+    "status": "implemented-source-validation",
+    "homeSections": [
+      "hero",
+      "search-band",
+      "home-destinations",
+      "home-snow-summary",
+      "home-tools",
+      "home-terrain-showcase",
+      "home-experiences",
+      "home-closing"
+    ],
+    "featureImageSources": "Nine feature cards use distinct existing local destination assets; webcam image explicitly labelled reference photograph, not live.",
+    "preserved": [
+      "Open-Meteo forecast integration",
+      "resort database",
+      "existing routes",
+      "Phase 41 terrain engine"
+    ],
+    "locales": [
+      "en",
+      "ja",
+      "zh-CN"
+    ],
+    "qa": {
+      "javascriptSyntax": "passed",
+      "cssBraceBalance": "passed",
+      "browserVisualQa": "not-run",
+      "cloudflareDeployment": "not-verified"
+    }
   }
 }
