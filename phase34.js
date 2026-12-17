@@ -59,18 +59,30 @@
  }
  async function setupOperationsCards(){
   try{
-   const response=await fetch("data/resort-operations.json",{cache:"no-store"});if(!response.ok)return;
-   const data=await response.json(),rows=new Map((data.resorts||[]).map(r=>[r.id,r]));
+   const [response,resortResponse]=await Promise.all([
+    fetch("data/resort-operations.json",{cache:"no-store"}),
+    fetch("data/resorts.json")
+   ]);
+   if(!response.ok||!resortResponse.ok)return;
+   const [data,resortList]=await Promise.all([response.json(),resortResponse.json()]);
+   const rows=new Map((data.resorts||[]).map(r=>[r.id,r]));
+   const resorts=new Map((resortList||[]).map(r=>[r.id,r]));
    const decorate=card=>{
-    const id=card.dataset.resortId,r=rows.get(id);if(!id||!r||r.feedStatus!=="dated-public-snapshot"||card.querySelector(".p34-card-report"))return;
+    const id=card.dataset.resortId,r=rows.get(id),directory=resorts.get(id);
+    if(!id||card.querySelector(".p34-card-report"))return;
     const body=$(".card-body",card),place=$(".card-location",body);if(!body||!place)return;
     const report=document.createElement("div");report.className="p34-card-report";
-    const stateLabel=({"partially-open":"Partially open","temporarily-closed":"Temporarily closed","open":"Open","closed":"Closed"})[r.operationState]||"Unknown";
-    const date=r.asOf?new Date(r.asOf):null;
-    const dateLabel=date&&!Number.isNaN(date.getTime())?new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Tokyo",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}).format(date)+" JST":"Time not supplied";
-    const age=date?(Date.now()-date.getTime())/36e5:Infinity;
-    const ageLabel=age<0?"Check report time":age<8?"Recent snapshot":age<24?"Earlier today":"Older snapshot";
-    report.innerHTML='<strong>'+escapeHTML(stateLabel)+'</strong><span>Source snapshot</span>'+(r.snowDepthCm==null?"":'<span class="p34-report-depth">Reported snow '+escapeHTML(r.snowDepthCm)+' cm</span>')+'<span class="p34-report-age">'+escapeHTML(ageLabel)+' · '+escapeHTML(dateLabel)+'</span><a href="'+escapeHTML(r.sourceUrl||"#")+'" target="_blank" rel="noopener noreferrer">Source ↗</a>';
+    if(r?.feedStatus==="dated-public-snapshot"){
+     const stateLabel=({"partially-open":"Partially open","temporarily-closed":"Temporarily closed","open":"Open","closed":"Closed"})[r.operationState]||"Unknown";
+     const date=r.asOf?new Date(r.asOf):null;
+     const dateLabel=date&&!Number.isNaN(date.getTime())?new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Tokyo",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}).format(date)+" JST":"Time not supplied";
+     const age=date?(Date.now()-date.getTime())/36e5:Infinity;
+     const ageLabel=age<0?"Check report time":age<8?"Recent snapshot":age<24?"Earlier today":"Older snapshot";
+     report.innerHTML='<strong>'+escapeHTML(stateLabel)+'</strong><span>Operator snapshot</span>'+(r.snowDepthCm==null?"":'<span class="p34-report-depth">Reported snow '+escapeHTML(r.snowDepthCm)+' cm</span>')+'<span class="p34-report-age">'+escapeHTML(ageLabel)+' · '+escapeHTML(dateLabel)+'</span><a href="'+escapeHTML(r.sourceUrl||"#")+'" target="_blank" rel="noopener noreferrer">Source ↗</a>';
+    }else{
+     const source=(r?.sourceUrl&&r.sourceUrl!=="#"?r.sourceUrl:directory?.official)||"#";
+     report.innerHTML='<strong class="p34-report-unknown">Status unknown</strong><span>No dated operations snapshot in this guide</span><a href="'+escapeHTML(source)+'" target="_blank" rel="noopener noreferrer">Official resort source ↗</a>';
+    }
     place.insertAdjacentElement("afterend",report);
    };
    const grid=$("#resortGrid");if(!grid)return;
