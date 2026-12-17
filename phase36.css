@@ -230,3 +230,23 @@
   #home-tools .home-tool-card:hover{transform:none}
   #home-tools .home-tool-card:hover .home-tool-image{transform:none;filter:none}
 }
+
+#home-tools .home-tool-image-error{
+  display:grid;
+  place-items:center;
+  width:100%;
+  height:clamp(174px,18vw,214px);
+  flex:0 0 auto;
+  background:linear-gradient(145deg,#dce8ed,#9fb9c5);
+  color:#284b5d;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.35px;
+}
+#home-tools .home-tool-card.image-source-unavailable::before{display:none}
+@media(max-width:960px){
+  #home-tools .home-tool-image-error{height:clamp(190px,25vw,225px)}
+}
+@media(max-width:560px){
+  #home-tools .home-tool-image-error{height:auto;min-height:190px;aspect-ratio:16/9}
+}
