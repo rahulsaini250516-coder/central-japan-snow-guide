@@ -480,12 +480,14 @@
       await new Promise((resolve,reject)=>{
         const timeout=setTimeout(()=>reject(new Error("Preview map load timed out")),22000);
         map.once("load",()=>{clearTimeout(timeout);resolve();});
-        map.once("error",event=>{if(!map.loaded()&&event?.error){clearTimeout(timeout);reject(event.error);}});
+        map.once("error",event=>{const message=event?.error?.message||"";if(/webgl|gpu|context/i.test(message)){clearTimeout(timeout);reject(event.error);}});
       });
       if(token!==record.token||!record.visible||!record.element.isConnected)return;
       record.terrain=cardNetworkLayers(map);
       cardMapBadge(record,record.terrain?"3D TERRAIN · PISTES LOADING":"2D TOPOGRAPHIC · DEM UNAVAILABLE",record.terrain?"3d":"2d");
-      const collection=await cardPreviewNetwork(resort);
+      let collection=empty();
+      try{collection=await cardPreviewNetwork(resort);}
+      catch(error){if(token===record.token&&record.map)cardMapBadge(record,record.terrain?"3D TERRAIN · PISTE DATA UNAVAILABLE":"2D MAP · PISTE DATA UNAVAILABLE",record.terrain?"3d":"2d");return;}
       if(token!==record.token||!record.visible||!record.map)return;
       if(map.getSource("card-network"))map.getSource("card-network").setData(collection);
       const counts=collection.features||[],pistes=counts.filter(f=>f.properties?.kind==="trail").length,lifts=counts.filter(f=>f.properties?.kind==="lift").length;
