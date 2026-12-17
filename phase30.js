@@ -63,7 +63,7 @@
  }
  async function init(){
   const section=$("phase30-snow-history");if(!section||section.style.display==="none"||section.getAttribute("aria-hidden")==="true")return;
-  try{const r=await fetch("data/resorts.json");if(!r.ok)throw new Error("Resort directory unavailable.");state.resorts=await r.json();
+  try{state.resorts=await CJSnowData.resorts();
    state.resorts.forEach(x=>{const o=document.createElement("option");o.value=x.id;o.textContent=x.name+" — "+x.prefecture;$("p30Resort").append(o);});
    $("p30Resort").value=state.resorts.find(x=>x.prefecture==="Toyama")?.id||state.resorts[0]?.id||"";
    $("p30Load").addEventListener("click",load);$("p30Resort").addEventListener("change",load);$("p30Days").addEventListener("change",load);$("p30Csv").addEventListener("click",exportCsv);await load();
