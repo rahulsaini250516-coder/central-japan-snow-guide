@@ -1,4 +1,6 @@
 Central Japan Snow Guide
-Release: Phase 19.0-professional-platform
-Final cumulative release: all six user-requested priorities with snowfall intelligence, resort surroundings search, multi-day trip cost planner, private mountain journal, and responsive/accessibility polish.
-Base: Phase 18.1 Mountain Intelligence Suite
+Release: Phase 23.0 — Seasonal Accuracy & Snow Intelligence
+Cumulative release includes all existing resort discovery, trip planning, resort profiles, maps, cameras, weather and offline features.
+Seasonal dataset: 37 resorts · season 2026–27
+Snow Intelligence: rolling snowfall windows, modelled snow-depth and weather indicators, plus ensemble spread where available.
+Data policy: planned schedules, dated operating snapshots, current/prior ticket benchmarks and model outputs are individually labelled. Missing or uncertain data is never presented as a confirmed measurement.
