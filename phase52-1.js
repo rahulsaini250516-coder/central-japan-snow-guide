@@ -226,14 +226,19 @@
     const hero = $("#profileHeroImage");
     if (!hero) return;
     const credit = $("#profileHeroCredit");
+    const frame = $(".profile-hero-media");
+    if (frame) frame.classList.add("p521-photo-frame");
     const choices = photos.length ? photos : fallbackForResort(resort);
     if (!choices.length) {
       hero.classList.add("p521-image-failed");
+      frame?.classList.add("p521-hero-unavailable");
       return;
     }
-    applyPhoto(hero, choices, photo => setCredit(photo, credit));
-    const frame = $(".profile-hero-media");
-    if (frame) frame.classList.add("p521-photo-frame");
+    hero.addEventListener("p521:photo-failed", () => frame?.classList.add("p521-hero-unavailable"), { once: true });
+    applyPhoto(hero, choices, photo => {
+      frame?.classList.remove("p521-hero-unavailable");
+      setCredit(photo, credit);
+    });
   }
 
   function hydrateRelated(resorts, photoMap) {
