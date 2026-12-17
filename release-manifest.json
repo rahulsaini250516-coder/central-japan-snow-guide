@@ -1,6 +1,6 @@
 {
   "product": "Toyama Central Snow Guide",
-  "release": "37.0",
+  "release": "38.0",
   "cumulativePhases": [
     "18.2",
     "18.3",
@@ -232,5 +232,26 @@
       "All declared routes map to an existing primary content section in the static source. Real browser routing, console and mobile interaction still need deployed-browser testing."
     ],
     "report": "PHASE37-DUPLICATION-AUDIT.md"
+  },
+  "phase38Qa": {
+    "checkedAt": "2026-12-17",
+    "scope": "user-supplied production browser console evidence plus repository source diagnosis and fixes",
+    "status": "confirmed-console-defects-fixed-live-retest-required",
+    "browserEvidence": {
+      "phase34HeroSelectorTypeError": "Observed in user screenshot at phase34.js:27:48 during setupHero().",
+      "openMeteoRateLimitResponses": 2,
+      "deprecatedAppleMobileWebAppMetaWarning": true,
+      "beforeInstallPromptMessage": "Browser reports that the automatic install banner was suppressed by preventDefault(); the site uses its own Install guide button and calls prompt() after a user click."
+    },
+    "fixes": {
+      "phase34HeroSelector": "Changed the hero image query from querySelector to the shared querySelectorAll helper.",
+      "phase24SmartTripPlanner": "Added active-route visibility guard before multi-resort forecast request.",
+      "phase25LiveResortConditions": "Added active-route visibility guard before multi-resort forecast request.",
+      "mobileWebAppCapabilityMeta": true,
+      "serviceWorkerCacheVersion": "toyama-central-snow-guide-phase38-live-qa-fixes"
+    },
+    "forecastRequestPolicy": "The existing Open-Meteo provider and feature behaviour are retained. Hidden pages no longer initiate their respective multi-resort forecast requests.",
+    "productionVerificationAfterFixes": "not-yet-tested",
+    "report": "PHASE38-LIVE-QA-REPORT.md"
   }
 }
