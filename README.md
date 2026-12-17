@@ -16,6 +16,17 @@ A responsive, static winter travel and snow intelligence platform for discoverin
 - Updated the active hero carousel photo author and license metadata.
 - This patch is awaiting the latest Cloudflare preview build and iPhone review; production remains untouched.
 
+## Phase 45.3 — iPhone screenshot refinements
+- Raised the phone breakpoint to 760px to match the actual 706px iPhone screenshot viewport, preventing the hero statistic row from colliding with the CTA area.
+- Rebuilt resort search controls as a clean single-column mobile form with consistent heights and no nested grey input background.
+- Corrected the Toyama region image source and replaced the Nagano region tile with a distinct Hakuba Iwatake Snow Field photograph.
+- Replaced four winter-experience images with distinct destination imagery for Ainokura, Naeba, Hakuba Iwatake and Tenjindaira.
+- Replaced the mountain journal photograph with original YUKITERRA field-notes SVG artwork.
+- Replaced concentric-ring terrain teaser artwork with an original abstract alpine atlas illustration and corrected its label to make clear it is not surveyed terrain or verified piste geometry.
+- Added both original SVG artworks to the service-worker app shell and bumped its cache revision.
+- Added corresponding Commons photo/license entries to `PHOTO-CREDITS.md`.
+- Awaiting final Cloudflare preview build and iPhone review; production remains untouched.
+
 ## Phase 45 — Complete immersive visual rebirth
 - Added an image-first editorial homepage and mobile-first layout refinements in `phase45.css`.
 - Added the Phase 45 one-time reveal/fallback motion layer in `phase45.js`; reduced-motion users receive no reveal motion.
