@@ -38,8 +38,8 @@
     const target=$("#profile-sources",shell)||$(".p52-dashboard-grid",shell)||shell;
     const panel=element("section","p524-provenance");panel.id="p524-provenance";panel.setAttribute("aria-labelledby","p524-title");
     const heading=element("div","p524-heading");
-    heading.append(element("span","p524-eyebrow","TRANSPARENCY & DATA QUALITY"),element("h3","","Source & freshness record"),
-      element("p","","See what this profile is based on, when the guide last reviewed it, and which values still need operator confirmation."));
+    heading.append(element("span","p524-eyebrow","TRANSPARENCY & DATA QUALITY"),element("h3","","Verification details"),
+      element("p","","Review dates, source references and confirmation status for the key resort data on this page."));
     panel.append(heading);
     const grid=element("div","p524-source-grid"),stats=resort.mountainStats||{};
     const statSource=stats.source||(resort.profileSources||[]).find(item=>/mountain|ski|resort/i.test(item.label||""))?.url;
