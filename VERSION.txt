@@ -1,4 +1,4 @@
 Central Japan Snow Guide
-Release: Phase 24.0 — Smart Ski Trip Planner
-Includes Phases 18.2–23.0 plus date-specific resort matching, preference scoring, side-by-side comparisons, current-season ticket references, forecast indicators and route links.
-The planner supports up to five selected resorts. Weather values are Open-Meteo model forecasts at resort coordinates, not on-slope observations. Resort operation is unverified unless a dated operator status is available. Driving times and distances are provided by the linked mapping service, not estimated by this guide.
+Release: Phase 25.0 — Live Resort Conditions Monitor
+Includes Phases 18.2–24.0 plus refreshed model weather for all mapped resorts and a source-aware operator status board.
+Operating-state records retain their source type and as-of date. General operator homepage links are not treated as live feeds; dated snapshots may be stale and must be rechecked before travel.

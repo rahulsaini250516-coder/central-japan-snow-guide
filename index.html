@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="resort-profiles.css">
   <link rel="stylesheet" href="phase23.css">
   <link rel="stylesheet" href="phase24.css">
+  <link rel="stylesheet" href="phase25.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -41,7 +42,7 @@
       <a href="?page=lift-status">Conditions</a>
       <a href="?page=trip-planner">Trip planner</a>
       <details class="nav-more"><summary>Explore more</summary><div class="nav-more-menu">
-        <a href="?page=activities">Activities</a><a href="?page=trail-maps">Trail maps</a><a href="?page=map">Resort map</a><a href="?page=compare">Compare</a><a href="?page=webcams">Webcams</a><a href="?page=road-cameras">Road cams</a><a href="?page=nearby-guide">Nearby guide</a><a href="?page=costs">Ticket costs</a><a href="?page=trip-budget">Trip budget</a><a href="?page=mountain-notes">Mountain notes</a><a href="?page=checklist">Winter checklist</a><a href="?page=favourites">Saved resorts</a><a href="?page=smart-trip-planner">Smart ski trip planner</a>
+        <a href="?page=activities">Activities</a><a href="?page=trail-maps">Trail maps</a><a href="?page=map">Resort map</a><a href="?page=compare">Compare</a><a href="?page=webcams">Webcams</a><a href="?page=road-cameras">Road cams</a><a href="?page=nearby-guide">Nearby guide</a><a href="?page=costs">Ticket costs</a><a href="?page=trip-budget">Trip budget</a><a href="?page=mountain-notes">Mountain notes</a><a href="?page=checklist">Winter checklist</a><a href="?page=favourites">Saved resorts</a><a href="?page=smart-trip-planner">Smart ski trip planner</a><a href="?page=live-resort-conditions">Live resort conditions</a>
       </div></details>
       <a class="nav-cta" href="?page=trip-budget">Estimate trip cost <span>↗</span></a>
     </nav>
@@ -585,6 +586,18 @@
   <p class="phase24-footnote">Forecast source: Open-Meteo Forecast API. Seasonal status and ticket references: this guide’s dated Phase 23 records. Driving time and distance are not estimated here; each resort opens a route in Google Maps from your starting point.</p>
 </section>
 
+  
+
+<section class="phase25-section section" id="live-resort-conditions" aria-labelledby="p25Title">
+  <div class="section-heading compact"><div><div class="eyebrow dark"><span></span> PHASE 25 · MOUNTAIN CONDITION CHECK</div><h2>Check the <em>mountain now.</em></h2></div><p class="heading-aside">See refreshed model weather beside the latest dated operator-status record captured by this guide. Open the original resort report before making a travel decision.</p></div>
+  <div class="phase25-trust"><strong>Important distinction:</strong> weather values are refreshed model estimates at mapped resort coordinates. Operating status is a dated source snapshot, not a continuous live lift feed. An official website link alone does not prove that lifts or trails are open.</div>
+  <div class="phase25-toolbar"><label>SEARCH RESORT / AREA<input id="p25Search" type="search" placeholder="Search resort, area or prefecture"></label><label>PREFECTURE<select id="p25Prefecture"><option value="">All prefectures</option></select></label><label>STATUS TYPE<select id="p25StatusFilter"><option value="all">All status records</option><option value="attention">Postponed / partial / suspended</option><option value="dated">Dated status snapshot</option><option value="unknown">No dated status</option></select></label><button class="button button-dark" id="p25Refresh" type="button">Refresh model weather ↻</button></div>
+  <div class="phase25-status" id="p25Status" role="status" aria-live="polite">Loading resort source records and current model weather…</div>
+  <div class="phase25-summary" id="p25Summary"></div>
+  <div class="phase25-grid" id="p25Grid" aria-live="polite"><div class="phase25-empty">Loading the 37 resort condition cards…</div></div>
+  <p class="phase25-footnote">Weather provider: Open-Meteo Forecast API. Operating snapshots and source labels: Phase 23 seasonal records. Snapshot dates are shown in Japan Standard Time; old snapshots may no longer reflect current operation. Always check the resort’s own report and official warnings on the day of travel.</p>
+</section>
+
   </main>
 
   <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-mark">✳</span><span>CENTRAL JAPAN <b>SNOW GUIDE</b></span></a><span>Snow outlook · Resort comparison · Official mountain links</span><span>© <span id="year"></span> CENTRAL JAPAN SNOW GUIDE</span></footer>
@@ -606,6 +619,7 @@
   <script src="phase22.js" defer></script>
   <script src="phase23.js" defer></script>
   <script src="phase24.js" defer></script>
+  <script src="phase25.js" defer></script>
   <script>
 (() => {
   const pages = {
@@ -628,6 +642,7 @@
     costs: { ids: ['costs'], title: 'Lift Tickets & Trip Costs' },
     'trip-planner': { ids: ['trip-planner'], title: 'Trip Planner' },
     'smart-trip-planner': { ids: ['smart-trip-planner'], title: 'Smart Ski Trip Planner' },
+    'live-resort-conditions': { ids: ['live-resort-conditions'], title: 'Live Resort Conditions Monitor' },
     checklist: { ids: ['trip-checklist'], title: 'Winter Checklist' },
     favourites: { ids: ['favourites'], title: 'Saved Resorts' }
   };
@@ -663,7 +678,7 @@
     activities:'activities', resorts:'resorts', 'snow-report':'snow-report', 'operator-sources':'snow-report', 'snow-intelligence':'snow-intelligence', 'nearby-guide':'nearby-guide', 'multi-trip':'trip-budget', 'mountain-notes':'mountain-notes',
     'lift-status':'lift-status', 'trail-maps':'trail-maps',
     'map-section':'map', compare:'compare', 'trip-planner':'trip-planner',
-    'trip-checklist':'checklist', favourites:'favourites', 'smart-trip-planner':'smart-trip-planner', webcams:'webcams', 'road-cameras':'road-cameras', costs:'costs'
+    'trip-checklist':'checklist', favourites:'favourites', 'smart-trip-planner':'smart-trip-planner', 'live-resort-conditions':'live-resort-conditions', webcams:'webcams', 'road-cameras':'road-cameras', costs:'costs'
   };
   document.querySelectorAll('a[href^="#"]').forEach(link => {
     const route = sectionRoutes[link.getAttribute('href').slice(1)];
