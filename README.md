@@ -727,3 +727,11 @@ Implementation and verification boundaries are documented in `PHASE42-STAGE6-WEB
 - A map tile or Overpass failure is isolated from the terrain preview: when DEM rendering is working, a temporary piste-data failure does not discard the 3D map.
 
 - The card preview loader also has a bounded fallback path for browsers without IntersectionObserver, and records completed preview mounts to avoid duplicate initialisation.
+
+## Phase 46 — Complete Photography Transformation
+- Added destination-specific Japanese image-search aliases across all 37 resort records.
+- Runtime Wikimedia Commons photo selection now requires a match against resort name/aliases and a reusable licence; generic snow/mountain keyword matches alone are rejected.
+- Requires landscape source images at least 900×550 pixels.
+- Removes six source-page-only third-party fallback photos without clear reuse permissions; uses the labelled local illustration if no suitable photo exists.
+- Improves photo attribution, alt text, mobile image presentation and cache invalidation.
+- See PHASE46-PHOTOGRAPHY-TRANSFORMATION.md for scope and outstanding QA.
