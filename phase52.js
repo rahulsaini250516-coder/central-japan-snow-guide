@@ -11,7 +11,7 @@
   ];
 
   function cachedPhotoFor(id) {
-    const keys = ["yukiterra-resort-photos-v11", "cjsnow-resort-photos-v10"];
+    const keys = ["yukiterra-resort-photos-v12", "yukiterra-resort-photos-v11", "cjsnow-resort-photos-v10"];
     for (const key of keys) {
       try {
         const entries = JSON.parse(localStorage.getItem(key) || "[]");
@@ -244,10 +244,7 @@
       briefing.appendChild(intelligence);
     }
     hydratePhotos(shell);
-    if (shell.dataset.p52PhotoLoadStarted !== "true") {
-      shell.dataset.p52PhotoLoadStarted = "true";
-      loadDestinationPhotos();
-    }
+    // Phase 52.1 owns destination photo discovery and resilient image fallbacks.
     return Boolean(briefing && intelligence);
   }
 

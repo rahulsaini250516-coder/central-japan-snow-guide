@@ -102,3 +102,17 @@ The Phase 45.3 terrain-atlas image and field-journal card are original YUKITERRA
 ## Phase 46 — destination-photo reuse policy
 
 Runtime resort-detail images are discovered through the Wikimedia Commons MediaWiki Imageinfo API. The UI links each selected image to its original Commons file page and the declared licence deed. Only explicit CC BY, CC BY-SA, CC0 and public-domain licences are accepted. Non-commercial, no-derivatives, unknown and source-page-only permissions are rejected. Six legacy third-party source-page-only fallback images were removed in Phase 46; those resorts now use the labelled local illustrative fallback if no destination-matched Commons image is found. See PHASE46-PHOTOGRAPHY-TRANSFORMATION.md for the matching and quality criteria.
+
+
+## Phase 52.1 — resort-profile photography
+
+The resort profile hero and related-resort cards now prefer destination-matched imagery. Curated Toyama selections are used first where a verified resort or tourism source is available; other resort profiles use a broader, location-aware Wikimedia Commons search. Camera fallback images are labelled as resort photographs and are never represented as live camera frames.
+
+| Placement | Author / publisher | Image source page | Usage note |
+|---|---|---|---|
+| Tateyama Sanroku hero / related card | Tateyama Sanroku Ski Resort | https://tateyama36.co.jp/course | Official resort course photography |
+| IOX-AROSA related card | Visit Toyama | https://visit-toyama-japan.com/en/image-gallery/1537 | Official Toyama tourism image gallery |
+| Ushidake Onsen related card | Trip.com | https://www.trip.com/travel-guide/attraction/toyama/ushidake-onsen-ski-resort-55845138/ | Travel photography; source page retained |
+| Taira Ski Area related card | Tabi Tabi Nanto | https://www.tabi-nanto.jp/archives/4634 | Nanto tourism image/source page |
+
+All photo captions link back to their source pages where a source is available. A destination photograph is not a live snow report or proof of current operating conditions.
