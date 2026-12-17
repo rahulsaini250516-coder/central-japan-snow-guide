@@ -186,26 +186,31 @@
         '" target="_blank" rel="noopener">Open source ↗</a></div>').join("")
       : '<div class="profile-source-row"><span>No detailed profile source has been recorded yet.</span></div>';
 
-    const webcams = Array.isArray(resort.webcams) ? resort.webcams : [];
+    const webcams = (Array.isArray(resort.webcams) ? resort.webcams : [])
+      .filter(camera => camera && https(camera.url));
     const cameraMarkup = webcams.map((camera,index) => {
       const url = https(camera.url);
-      if (!url) return "";
+      const videoMatch = url.match(/(?:youtube\\.com\\/(?:watch\\?(?:.*&)?v=|embed\\/|live\\/)|youtu\\.be\\/)([A-Za-z0-9_-]{6,})/i);
+      const videoId = videoMatch ? videoMatch[1] : "";
       const preview = https(camera.previewUrl);
-      const video = url.match(/[?&]v=([A-Za-z0-9_-]{6,})/);
-      const previewUrl = preview || (video ? "https://img.youtube.com/vi/" + video[1] + "/hqdefault.jpg" : "");
-      const image = previewUrl
-        ? '<img class="profile-camera-preview" src="' + esc(previewUrl) +
-          '" alt="' + esc(resort.name + " camera preview " + (index+1)) +
-          '" loading="lazy" onerror="this.style.display=\'none\'">'
-        : '<div class="profile-camera-preview" aria-hidden="true"></div>';
-      return '<article class="profile-camera-card">' + image +
-        '<div class="profile-camera-card-body"><span>' + esc(camera.type || "Camera link") +
-        '</span><b>' + esc(camera.label || ("Camera " + (index+1))) +
-        '</b><a href="' + esc(url) +
-        '" target="_blank" rel="noopener noreferrer">Open original camera ↗</a></div></article>';
+      const previewUrl = preview || (videoId ? "https://i.ytimg.com/vi/" + videoId + "/hqdefault_live.jpg" : "");
+      const refresh = Math.max(30,Number(camera.previewRefreshSeconds) || (videoId ? 120 : 60));
+      const bucket = Math.floor(Date.now() / (refresh * 1000));
+      const previewMarkup = previewUrl
+        ? '<div class="webcam-preview profile-webcam-preview" data-profile-webcam-preview><img class="webcam-preview-image" src="' + esc(previewUrl + (previewUrl.includes("?") ? "&" : "?") + "yukiterra=" + bucket) + '" data-profile-preview-src="' + esc(previewUrl) + '" data-profile-preview-refresh="' + refresh + '" alt="' + esc(camera.label || (resort.name + " live camera")) + ' preview" loading="lazy" decoding="async"><span class="webcam-preview-tag">' + (videoId ? "YOUTUBE CAMERA FRAME" : "LIVE CAMERA PREVIEW") + '</span><span class="webcam-preview-unavailable" hidden>Preview is unavailable right now</span>' + (videoId ? '<button class="webcam-play-btn" type="button" data-profile-webcam-play="' + esc(videoId) + '">▶ Play live feed</button>' : '') + '</div>'
+        : '<div class="webcam-preview webcam-preview-empty profile-webcam-preview-empty"><div class="webcam-preview-empty-icon">◉</div><div><strong>Preview hosted by camera provider</strong><span>This source does not expose a reusable still image. Open the original or alternative viewer.</span></div><span class="webcam-preview-tag">EXTERNAL VIEWER</span></div>';
+      const viewer = https(camera.viewerUrl)
+        ? '<a class="webcam-alternative-link" href="' + esc(https(camera.viewerUrl)) + '" target="_blank" rel="noopener noreferrer">' + esc(camera.viewerLabel || "Alternative camera viewer") + ' ↗</a>'
+        : "";
+      const sourceNote = camera.previewSourceLabel || (videoId ? "YouTube live camera thumbnail" : preview ? "Original camera still" : "Original camera provider");
+      return '<article class="profile-camera-card profile-webcam-card">' + previewMarkup +
+        '<div class="profile-camera-card-body"><span>' + esc(camera.type || "Camera link") + '</span><b>' + esc(camera.label || ("Camera " + (index+1))) +
+        '</b><small>' + esc(sourceNote) + ' · Preview availability depends on the camera provider.</small><div class="webcam-card-actions"><a class="webcam-open-link" href="' + esc(url) +
+        '" target="_blank" rel="noopener noreferrer">Open original camera ↗</a>' + viewer + '</div></div></article>';
     }).join("");
     const cameraContent = cameraMarkup ||
       '<div class="profile-camera-empty">No matched camera link is recorded for this resort yet. This does not mean the resort has no webcam. Check the official website for current camera availability.</div>';
+
 
     const photoThumbs = photo.photos.length > 1
       ? '<div class="profile-photo-thumbs">' + photo.photos.slice(0,5).map((item,index) =>
@@ -272,6 +277,7 @@
     mount.innerHTML = page.join("");
 
     bindProfile(resort,photo.photos);
+    initProfileWebcams();
     loadWeather(resort);
   }
 
@@ -402,6 +408,50 @@
     }
   }
 
+
+  function initProfileWebcams() {
+    const root = document.getElementById("profile-cameras");
+    if (!root) return;
+    const refresh = () => {
+      if (document.hidden) return;
+      root.querySelectorAll("img[data-profile-preview-src]").forEach(img => {
+        const seconds = Math.max(30,Number(img.dataset.profilePreviewRefresh) || 60);
+        const bucket = Math.floor(Date.now() / (seconds * 1000));
+        const source = img.dataset.profilePreviewSrc;
+        img.src = source + (source.includes("?") ? "&" : "?") + "yukiterra=" + bucket;
+      });
+    };
+    root.querySelectorAll("img[data-profile-preview-src]").forEach(img => {
+      img.addEventListener("error",() => {
+        img.hidden = true;
+        const wrap = img.closest(".profile-webcam-preview");
+        if (wrap) {
+          wrap.classList.add("webcam-preview-failed");
+          const note = wrap.querySelector(".webcam-preview-unavailable");
+          if (note) note.hidden = false;
+        }
+      },{once:true});
+    });
+    root.querySelectorAll("[data-profile-webcam-play]").forEach(button => {
+      button.addEventListener("click",() => {
+        const id = button.dataset.profileWebcamPlay;
+        const wrap = button.closest(".profile-webcam-preview");
+        if (!id || !wrap) return;
+        const frame = document.createElement("iframe");
+        frame.className = "webcam-video-frame";
+        frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&mute=1&controls=1&rel=0";
+        frame.title = "Live " + document.getElementById("profilePageTitle")?.textContent + " resort camera";
+        frame.loading = "lazy";
+        frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = "strict-origin-when-cross-origin";
+        wrap.replaceChildren(frame);
+      });
+    });
+    if (!window.__yukiterraProfileWebcamRefresh) {
+      window.__yukiterraProfileWebcamRefresh = window.setInterval(refresh,30000);
+    }
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded",init,{once:true});
   else init();
 })();
