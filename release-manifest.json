@@ -389,13 +389,21 @@
     ],
     "serviceWorkerCache": "toyama-central-snow-guide-phase40-resort-discovery",
     "validation": {
-      "appJsSyntax": "pending",
-      "phase22JsSyntax": "pending",
-      "serviceWorkerSyntax": "pending",
-      "cssBraceBalance": "pending",
-      "routeInventory": "30 existing route keys; unchanged by targeted edits",
+      "appJsSyntax": "passed",
+      "phase22JsSyntax": "passed",
+      "serviceWorkerSyntax": "passed",
+      "phase39JsSyntax": "passed",
+      "cssBraceBalance": "passed-89-opening-and-89-closing-braces",
+      "cssLinkedInIndex": "passed-after-phase39",
+      "cssIncludedInServiceWorker": "passed",
+      "directoryAndProfilePhotoCacheKeys": "passed-both-use-cjsnow-resort-photos-v10",
+      "resortCardSemantics": "passed-labelled-group-with-Enter-and-Space-quick-view-handler",
+      "declaredRoutes": "30-preserved",
+      "duplicateHtmlIds": "0-found",
       "desktopMobileRendering": "not-tested",
-      "liveBrowserInteractions": "not-tested"
-    }
+      "browserInteractions": "not-tested",
+      "cloudflareDeployment": "not-verified-after-phase40-commit"
+    },
+    "report": "PHASE40-RESORT-EXPERIENCE-REPORT.md"
   }
 }
