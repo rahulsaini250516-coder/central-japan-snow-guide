@@ -276,6 +276,8 @@
     const props=feature.properties,geometry=feature.geometry||{},token=++state.featureToken;
     const panel=$("p41FeaturePanel"),facts=$("p41FeatureFacts");if(!panel||!facts)return;
     panel.hidden=false;facts.innerHTML="";
+    if(state.ready&&state.map.getLayer("p41-selected"))state.map.setFilter("p41-selected",["==",["get","osmId"],""]);
+    if(state.ready&&state.map.getSource("p41-trail-endpoints"))state.map.getSource("p41-trail-endpoints").setData(empty());
     setText("p41FeatureName",props.name||props.ref||featureKind(props.kind));
     setText("p41FeatureType",featureKind(props.kind));
     if(props.kind==="trail"){
@@ -368,7 +370,7 @@
       setStatus("Selected "+resort.name+". Loading real terrain and available community-mapped piste data…","loading");
       setLoading(true,"Loading 3D terrain","Fetching elevation tiles and resort-specific map data.");
       await loadMap();
-      state.map.flyTo({center:[Number(resort.lng),Number(resort.lat)],zoom:13.2,pitch:63,bearing:-18,duration:1100,essential:true});
+      state.map.flyTo({center:[Number(resort.lng),Number(resort.lat)],zoom:13.2,pitch:58,bearing:-18,duration:1100,essential:true});
       state.map.getSource("p41-resort-point").setData({type:"FeatureCollection",features:[{type:"Feature",properties:{name:resort.name},geometry:{type:"Point",coordinates:[Number(resort.lng),Number(resort.lat)]}}]});
       await loadResortNetwork(resort,false);return true;
     }catch(error){setLoading(true,"Map initialisation failed",error.message||"Try again when the map service is available.");setStatus(error.message||"The resort could not be loaded.","error");return false;}
