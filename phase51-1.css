@@ -1,0 +1,35 @@
+/* YUKITERRA JAPAN — Phase 51.1 visual completion */
+.profile-hero{min-height:clamp(390px,42vw,590px);background:#102b3b}
+.profile-hero-media{background:radial-gradient(ellipse at 72% 38%,#496b79 0%,#233f4d 42%,#102b3b 100%)}
+.profile-hero-media img{opacity:0;transition:opacity .35s ease}
+.profile-hero-photo-ready .profile-hero-media img{opacity:1}
+.profile-hero.p511-hero-no-photo:before{content:"YUKITERRA JAPAN  /  MOUNTAIN PROFILE";position:absolute;inset:auto 0 0;padding:0 0 22px 28px;color:rgba(255,255,255,.55);font-size:9px;font-weight:800;letter-spacing:2px;z-index:0}
+.profile-hero.p511-hero-no-photo:after{background:radial-gradient(ellipse at 70% 25%,rgba(107,151,165,.26),transparent 48%),linear-gradient(90deg,rgba(4,17,27,.88),rgba(4,17,27,.36) 70%),linear-gradient(0deg,rgba(4,17,27,.72),transparent 70%)}
+.profile-content-section{padding-top:25px;padding-bottom:5px}
+.profile-section-heading{margin-bottom:14px}
+.p511-terrain-section .profile-stat-grid{gap:10px}
+.p511-terrain-visual{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);min-height:178px;margin:0 0 14px;overflow:hidden;border:1px solid #dce6e9;border-radius:7px;background:#eef3f4}
+.p511-terrain-art{position:relative;display:flex;align-items:flex-end;min-height:178px;overflow:hidden;background:linear-gradient(145deg,#dce9e9,#b8ced0 52%,#8caeb4)}
+.p511-terrain-art svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(28,75,88,.48);stroke-width:1.2}
+.p511-terrain-art svg path:nth-child(2n){stroke:rgba(255,255,255,.68);stroke-width:1.5}
+.p511-terrain-art span{position:relative;margin:0 0 15px 17px;padding:7px 9px;background:rgba(9,39,52,.78);color:#fff;font-size:8px;font-weight:800;letter-spacing:1.5px}
+.p511-terrain-summary{display:flex;flex-direction:column;justify-content:center;padding:18px 20px}
+.p511-terrain-summary .profile-section-kicker{margin-bottom:11px}
+.p511-terrain-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.p511-terrain-facts>div{padding:9px 10px;background:#fff;border:1px solid #e0e8eb;border-radius:4px}
+.p511-terrain-facts small{display:block;color:#82929a;font-size:7px;font-weight:800;letter-spacing:.7px}
+.p511-terrain-facts b{display:block;margin-top:4px;color:#183e50;font:800 17px var(--display)}
+.p511-terrain-facts p{grid-column:1/-1;margin:0;color:#6f8189;font-size:10px;line-height:1.6}
+.p511-terrain-summary>p{margin:10px 0 0;color:#7b8b92;font-size:8px;line-height:1.55}
+.p511-camera-section .profile-section-heading p{max-width:520px}
+.p511-camera-section .profile-camera-grid{align-items:stretch;gap:13px}
+.p511-camera-section .profile-webcam-card,.p511-camera-section .profile-camera-card{min-width:0;box-shadow:0 5px 18px rgba(14,43,57,.045)}
+.p511-camera-section .profile-webcam-preview,.p511-camera-section .profile-camera-preview{background:linear-gradient(135deg,#d9e5e9,#9eb8c1)}
+.p511-preview-unavailable{object-fit:contain!important;padding:25px;background:linear-gradient(135deg,#e7eef0,#cbd9de)!important}
+.p511-camera-empty{grid-column:1/-1;display:grid;gap:8px;padding:24px;background:#fff;border:1px dashed #c7d6dc;border-radius:7px}
+.p511-camera-empty span{color:#8b9ba2;font-size:8px;font-weight:800;letter-spacing:1.2px}
+.p511-camera-empty b{color:#23485a;font:750 16px var(--display)}
+.p511-camera-empty p{margin:0;color:#71838c;font-size:10px;line-height:1.6}
+@media(max-width:760px){.profile-hero{min-height:420px}.p511-terrain-visual{grid-template-columns:1fr}.p511-terrain-art{min-height:130px}.p511-terrain-summary{padding:15px}.profile-content-section{padding-top:21px}}
+@media(max-width:520px){.profile-hero{min-height:390px}.p511-terrain-facts{gap:7px}.p511-terrain-facts>div{padding:8px}.p511-terrain-facts b{font-size:15px}.p511-camera-empty{padding:18px}}
+@media(prefers-reduced-motion:reduce){.profile-hero-media img{transition:none}}
