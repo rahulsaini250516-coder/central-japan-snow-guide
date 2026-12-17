@@ -56,12 +56,12 @@ function photoMarkup(r, mode="card") {
 }
 function photoLicenseAllowed(value) {
   const license = String(value || "").toLowerCase().replace(/_/g, "-").trim();
-  if (/^(cc0|cc0 1\\.0|public domain|pd|pdm)(\\b|$)/.test(license)) return true;
+  if (/^(cc0|cc0 1\.0|public domain|pd|pdm)(\b|$)/.test(license)) return true;
   // Commercial reuse is allowed only for CC BY / CC BY-SA or public-domain media.
   // Reject NC, ND, unknown, and source-page-only permissions.
-  const attribution = /\\bcc\\s*by(?:-sa)?(?:\\s|$|-)/.test(license) ||
-    /\\bcc-by(?:-sa)?(?:-|\\s|$)/.test(license);
-  return attribution && !/\\b(nc|nd)\\b/.test(license);
+  const attribution = /\bcc\s*by(?:-sa)?(?:\s|$|-)/.test(license) ||
+    /\bcc-by(?:-sa)?(?:-|\s|$)/.test(license);
+  return attribution && !/\b(nc|nd)\b/.test(license);
 }
 async function fetchPhotoJSON(url, timeoutMs = 10000) {
   const controller = new AbortController();
@@ -80,23 +80,23 @@ async function fetchPhotoJSON(url, timeoutMs = 10000) {
 
 function photoSearchText(value) {
   return String(value || "").toLowerCase().normalize("NFKC")
-    .replace(/[^\\p{L}\\p{N}]+/gu, " ").trim();
+    .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
 function photoRelevanceScore(r, corpus) {
   const normalized = photoSearchText(corpus);
-  const compactCorpus = normalized.replace(/\\s+/g, "");
+  const compactCorpus = normalized.replace(/\s+/g, "");
   const stop = new Set(["ski","skis","skiing","resort","snow","winter","mountain","japan","area","park","the","and","of","at","on","by","no","in"]);
   const candidates = [...new Set([r.name, r.photoQuery, ...(Array.isArray(r.photoQueries) ? r.photoQueries : [])].filter(Boolean))];
   let best = 0;
   for (const candidate of candidates) {
     const target = photoSearchText(candidate);
     if (!target) continue;
-    const compactTarget = target.replace(/\\s+/g, "").replace(/スキー場|スキー|ゲレンデ|日本|雪山|スノーリゾート/g, "");
+    const compactTarget = target.replace(/\s+/g, "").replace(/スキー場|スキー|ゲレンデ|日本|雪山|スノーリゾート/g, "");
     if (compactTarget.length >= 2 && compactCorpus.includes(compactTarget)) {
       best = Math.max(best, 125);
       continue;
     }
-    const tokens = target.split(/\\s+/).filter(token => token.length >= 3 && !stop.has(token) && !/^\\d+$/.test(token));
+    const tokens = target.split(/\s+/).filter(token => token.length >= 3 && !stop.has(token) && !/^\d+$/.test(token));
     if (!tokens.length) continue;
     const hits = tokens.filter(token => normalized.includes(token));
     const needed = tokens.length === 1 ? 1 : Math.min(2, tokens.length);
