@@ -612,3 +612,8 @@ Static repository checks cover route registration, navigation links, asset refer
 - Added route-specific descriptions, dynamic canonical URLs and Open Graph metadata in the existing query-route controller. Resort profile titles and descriptions include the selected resort.
 - Updated the service-worker cache name and app shell to include the shared loader. Existing static deployment architecture, APIs, data files and declared routes are retained.
 - Source checks recorded in `PHASE37-DUPLICATION-AUDIT.md`. Browser-based desktop/mobile QA, live console inspection and deployed route clicks remain outstanding because this environment has no interactive browser access.
+
+
+## Phase 42 — Stage 4: Photography audit
+
+Stage 4 audits the active image inventory and improves image presentation without changing the static HTML/CSS/JavaScript architecture, route data, maps, forecasts or deployment approach. The audit report is `PHASE42-STAGE4-PHOTOGRAPHY-AUDIT.md`. It records the 37 resort assets, four slideshow assets, known rights-verification items and browser QA limitations. Do not interpret the presence of a local image file as proof of resort identity.
