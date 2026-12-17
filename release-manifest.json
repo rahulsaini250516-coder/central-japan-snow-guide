@@ -514,7 +514,7 @@
   "phase42CreativeReimagination": {
     "briefReceived": "Phase 40 Complete Digital Experience Reimagination",
     "phaseNumberingNote": "Repository had already advanced to Phase 41; the supplied Phase 40 brief is being executed as Phase 42 to preserve release history.",
-    "status": "stage-1-audit-and-stage-2-design-system-implemented",
+    "status": "stages-1-2-3-implemented",
     "audit": {
       "architecture": "existing-static-html-css-javascript-single-document-route-sections",
       "routeKeys": 30,
@@ -544,9 +544,9 @@
     "roadmap": {
       "stage1": "complete",
       "stage2": "initial implementation complete",
-      "stage3": "pending — homepage composition reimagining",
-      "stage4": "pending — full photography audit and image coverage",
-      "stage5": "pending — resort discovery experience",
+      "stage3": "complete",
+      "stage4": "in progress — full photography audit and AI image asset production",
+      "stage5": "pending — resort discovery redesign",
       "stage6": "pending — page-by-page redesign",
       "stage7": "pending — motion and interaction system",
       "stage8": "pending — responsive and multilingual optimisation",
@@ -561,7 +561,38 @@
       "README.md",
       "release-manifest.json"
     ],
-    "serviceWorkerCache": "toyama-central-snow-guide-phase42-alpine-editorial",
-    "report": "PHASE42-CREATIVE-REIMAGINATION-REPORT.md"
+    "serviceWorkerCache": "toyama-central-snow-guide-phase42-stage3-homepage",
+    "report": "PHASE42-CREATIVE-REIMAGINATION-REPORT.md",
+    "stage3": {
+      "status": "implemented",
+      "homepageOrder": [
+        "hero",
+        "search-band",
+        "home-destinations",
+        "home-snow-summary",
+        "home-tools",
+        "home-journey",
+        "regions",
+        "unazuki-winter-escape",
+        "about"
+      ],
+      "destinationCards": [
+        "Hokuriku",
+        "Niigata",
+        "Nagano",
+        "Gunma",
+        "Yamanashi"
+      ],
+      "reusedCheckedInImages": [
+        "iox-arosa.webp",
+        "myoko-suginohara.webp",
+        "hakuba-goryu.webp",
+        "kawaba.webp",
+        "fujiten.webp",
+        "hakuba-happo.webp"
+      ],
+      "bilingualContent": "English/Japanese dictionary entries added to existing language layer",
+      "preservation": "existing homepage tools and route sections retained"
+    }
   }
 }
