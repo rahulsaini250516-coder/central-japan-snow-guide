@@ -142,9 +142,8 @@
 
   async function discoverPhotos(resort) {
     const curated = CURATED[resort.id] || [];
-    if (curated.length) return curated;
     const cached = readCache(resort.id);
-    if (cached.length) return cached;
+    if (cached.length) return [...curated, ...cached.filter(photo => !curated.some(item => item.thumb === photo.thumb))].slice(0,5);
 
     const queries = [...new Set([
       ...(Array.isArray(resort.photoQueries) ? resort.photoQueries : []),
@@ -169,8 +168,9 @@
         console.warn("Destination photo search failed for " + resort.name + ":", error);
       }
     }
-    const result = [...collected.values()]
-      .sort((a,b) => b.score - a.score || (b.width*b.height) - (a.width*a.height))
+    const result = [...curated, ...[...collected.values()]
+      .sort((a,b) => b.score - a.score || (b.width*b.height) - (a.width*a.height))]
+      .filter((photo,index,all) => all.findIndex(item => item.thumb === photo.thumb) === index)
       .slice(0,5);
     if (result.length) writeCache(resort.id, result);
     return result;
