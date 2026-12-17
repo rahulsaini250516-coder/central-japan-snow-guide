@@ -494,7 +494,21 @@
       "photoCredits": "updated",
       "imageFilesDownloadedIntoRepository": "0; photographs are loaded from their Wikimedia Commons thumbnail URLs, consistent with the existing project architecture",
       "browserImageRendering": "not-tested",
-      "cloudflareDeployment": "not-verified"
-    }
+      "cloudflareDeployment": "not-verified",
+      "sourceFilesChanged": [
+        "index.html",
+        "styles.css",
+        "PHOTO-CREDITS.md",
+        "service-worker.js",
+        "VERSION.txt",
+        "README.md",
+        "release-manifest.json"
+      ],
+      "visibleCreditsUpdated": true,
+      "featureCardCountPreserved": 9,
+      "regionalBackgroundCountPreserved": 4,
+      "routeCountPreserved": 30
+    },
+    "report": "PHASE41-HOMEPAGE-PHOTOGRAPHY-REFRESH.md"
   }
 }
