@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="phase27.css">
   <link rel="stylesheet" href="phase28.css">
   <link rel="stylesheet" href="phase29.css">
+  <link rel="stylesheet" href="phase30.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -46,7 +47,7 @@
       <a href="?page=lift-status">Conditions</a>
       <a href="?page=trip-planner">Trip planner</a>
       <details class="nav-more"><summary>Explore more</summary><div class="nav-more-menu">
-        <a href="?page=activities">Activities</a><a href="?page=trail-maps">Trail maps</a><a href="?page=map">Resort map</a><a href="?page=compare">Compare</a><a href="?page=webcams">Webcams</a><a href="?page=road-cameras">Road cams</a><a href="?page=nearby-guide">Nearby guide</a><a href="?page=costs">Ticket costs</a><a href="?page=trip-budget">Trip budget</a><a href="?page=mountain-notes">Mountain notes</a><a href="?page=checklist">Winter checklist</a><a href="?page=favourites">Saved resorts</a><a href="?page=smart-trip-planner">Smart ski trip planner</a><a href="?page=live-resort-conditions">Live resort conditions</a><a href="?page=winter-road-planner">Winter road planner</a><a href="?page=snow-alerts">Snow alerts</a><a href="?page=live-operations">Lift operations & snow reports</a><a href="?page=mobile-quality-audit">Mobile & QA</a>
+        <a href="?page=activities">Activities</a><a href="?page=trail-maps">Trail maps</a><a href="?page=map">Resort map</a><a href="?page=compare">Compare</a><a href="?page=webcams">Webcams</a><a href="?page=road-cameras">Road cams</a><a href="?page=nearby-guide">Nearby guide</a><a href="?page=costs">Ticket costs</a><a href="?page=trip-budget">Trip budget</a><a href="?page=mountain-notes">Mountain notes</a><a href="?page=checklist">Winter checklist</a><a href="?page=favourites">Saved resorts</a><a href="?page=smart-trip-planner">Smart ski trip planner</a><a href="?page=live-resort-conditions">Live resort conditions</a><a href="?page=winter-road-planner">Winter road planner</a><a href="?page=snow-alerts">Snow alerts</a><a href="?page=live-operations">Lift operations & snow reports</a><a href="?page=snow-history">Historical snow charts</a><a href="?page=mobile-quality-audit">Mobile & QA</a>
       </div></details>
       <a class="nav-cta" href="?page=trip-budget">Estimate trip cost <span>↗</span></a>
     </nav>
@@ -672,6 +673,17 @@
  <div class="p29-sources"><h3>Operations sources</h3><a href="https://www.hakubavalley.com/en/weather_en/" target="_blank" rel="noopener noreferrer">Hakuba Valley official weather & lift status ↗</a><a href="https://snolio.ski/en/conditions/" target="_blank" rel="noopener noreferrer">SNOLIO nationwide status directory ↗</a></div>
  <p class="p29-footnote">Snapshot review date: 17 December 2026. The four Hakuba Valley records are point-in-time page observations with their own reported timestamps. This guide does not scrape resort sites, infer lift operation, or guarantee that the displayed values remain current.</p>
 </section>
+  
+<section class="phase30-section section" id="phase30-snow-history" aria-labelledby="p30Title">
+ <div class="section-heading compact"><div><div class="eyebrow dark"><span></span> PHASE 30 · HISTORICAL SNOW</div><h2>See the snow <em>over time.</em></h2></div><p class="heading-aside">Explore recent snowfall totals and modelled snow depth at each resort's mapped coordinates, with a downloadable daily data table.</p></div>
+ <div class="p30-trust"><strong>Model boundary:</strong> Historical values come from Open-Meteo ERA5 / ERA5-Land reanalysis, not resort snow-stake readings or direct mountain observations. Terrain elevation and local exposure can cause large differences. Recent dates may be delayed or unavailable in the archive.</div>
+ <div class="p30-controls"><label>Resort <select id="p30Resort"><option value="">Loading resorts…</option></select></label><label>Period <select id="p30Days"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></label><button class="button button-dark" id="p30Load" type="button">Load snow history ↻</button><button class="button button-outline" id="p30Csv" type="button" disabled>Export CSV ↓</button></div>
+ <p class="p30-status" id="p30Status" role="status" aria-live="polite">Choose a resort and load historical data.</p>
+ <div class="p30-summary" id="p30Summary" aria-live="polite"></div>
+ <div class="p30-chart-card"><div class="p30-chart-head"><div><span class="mini-label">DAILY REANALYSIS SERIES</span><h3 id="p30ChartTitle">Snow history</h3></div><div class="p30-legend"><span><i class="p30-key-snow"></i> Daily snowfall (cm)</span><span><i class="p30-key-depth"></i> Model snow depth (cm)</span></div></div><div class="p30-chart-wrap" id="p30Chart" role="img" aria-label="Historical daily snowfall bars and snow depth line"><div class="p30-empty">Load a resort history to draw the chart.</div></div></div>
+ <div class="p30-table-wrap"><table class="p30-table"><thead><tr><th>Date (JST)</th><th>Daily snowfall (cm)</th><th>Model snow depth (cm)</th></tr></thead><tbody id="p30Rows"><tr><td colspan="3">No data loaded.</td></tr></tbody></table></div>
+ <p class="p30-footnote">Source: <a href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noopener noreferrer">Open-Meteo Historical Weather API</a>. Daily snowfall is the sum of hourly model output. Daily snow depth uses the last available hourly reanalysis value for that JST date. Values are not calibrated as on-slope conditions or safety guidance.</p>
+</section>
   </main>
 
   <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-mark">✳</span><span>CENTRAL JAPAN <b>SNOW GUIDE</b></span></a><span>Snow outlook · Resort comparison · Official mountain links</span><span>© <span id="year"></span> CENTRAL JAPAN SNOW GUIDE</span></footer>
@@ -698,6 +710,7 @@
   <script src="phase27.js" defer></script>
   <script src="phase28.js" defer></script>
   <script src="phase29.js" defer></script>
+  <script src="phase30.js" defer></script>
   <script>
 (() => {
   const pages = {
@@ -725,6 +738,7 @@
     'snow-alerts': { ids: ['snow-alerts'], title: 'Snow Alerts & Resort Watchlist' },
     'mobile-quality-audit': { ids: ['mobile-quality-audit'], title: 'Mobile Optimisation & Quality Assurance' },
     'live-operations': { ids: ['phase29-operations'], title: 'Lift Operations & Official Snow Reports' },
+    'snow-history': { ids: ['phase30-snow-history'], title: 'Historical Snowfall & Snow Depth Charts' },
     checklist: { ids: ['trip-checklist'], title: 'Winter Checklist' },
     favourites: { ids: ['favourites'], title: 'Saved Resorts' }
   };
@@ -760,7 +774,7 @@
     activities:'activities', resorts:'resorts', 'snow-report':'snow-report', 'operator-sources':'snow-report', 'snow-intelligence':'snow-intelligence', 'nearby-guide':'nearby-guide', 'multi-trip':'trip-budget', 'mountain-notes':'mountain-notes',
     'lift-status':'lift-status', 'trail-maps':'trail-maps',
     'map-section':'map', compare:'compare', 'trip-planner':'trip-planner',
-    'trip-checklist':'checklist', favourites:'favourites', 'smart-trip-planner':'smart-trip-planner', 'live-resort-conditions':'live-resort-conditions', 'winter-road-planner':'winter-road-planner', 'snow-alerts':'snow-alerts', 'mobile-quality-audit':'mobile-quality-audit', 'phase29-operations':'live-operations', webcams:'webcams', 'road-cameras':'road-cameras', costs:'costs'
+    'trip-checklist':'checklist', favourites:'favourites', 'smart-trip-planner':'smart-trip-planner', 'live-resort-conditions':'live-resort-conditions', 'winter-road-planner':'winter-road-planner', 'snow-alerts':'snow-alerts', 'mobile-quality-audit':'mobile-quality-audit', 'phase29-operations':'live-operations', 'phase30-snow-history':'snow-history', webcams:'webcams', 'road-cameras':'road-cameras', costs:'costs'
   };
   document.querySelectorAll('a[href^="#"]').forEach(link => {
     const route = sectionRoutes[link.getAttribute('href').slice(1)];
