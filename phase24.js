@@ -13,9 +13,9 @@
   function getSeason(r){ return state.seasons.records?.[r.id] || {}; }
   function currentTicket(r){
     const t=getSeason(r).ticketCounter || {};
-    if(t.season==="2026-27" && t.status==="current-season-reference" && Number.isFinite(Number(t.adult))) return {price:Number(t.adult),label:"2026–27 ticket-counter reference",source:t.sourceUrl||"",checked:t.checkedAt||""};
+    if(t.season==="2026-27" && t.status==="current-season-reference" && typeof t.adult === "number" && Number.isFinite(t.adult)) return {price:t.adult,label:"2026–27 ticket-counter reference",source:t.sourceUrl||"",checked:t.checkedAt||""};
     const p=state.pricing[r.id] || {};
-    if(p.season==="2026-27" && Number.isFinite(Number(p.adultDay))) return {price:Number(p.adultDay),label:"2026–27 operator rate",source:p.ticketUrl||"",checked:p.reviewedDate||""};
+    if(p.season==="2026-27" && typeof p.adultDay === "number" && Number.isFinite(p.adultDay)) return {price:p.adultDay,label:"2026–27 operator rate",source:p.ticketUrl||"",checked:p.reviewedDate||""};
     return null;
   }
   function operationLabel(r,date){
