@@ -23,7 +23,7 @@
     const d=new Date(value+"T12:00:00+09:00");
     return Number.isNaN(d.getTime())?value:d.toLocaleDateString("en-GB",{timeZone:"Asia/Tokyo",day:"numeric",month:"short",year:"numeric"});
   };
-  const money = value => value===0?"Free":Number.isFinite(Number(value))?"¥"+Math.round(Number(value)).toLocaleString("ja-JP"):"Not listed";
+  const money = value => value===null||value===undefined||value===""?"Not listed":Number(value)===0?"Free":Number.isFinite(Number(value))?"¥"+Math.round(Number(value)).toLocaleString("ja-JP"):"Not listed";
   const attentionStates = new Set(["postponed","postponed-reported","partial-reported","suspended-reported"]);
   function statePresentation(record) {
     const state=record.operatorState||"not-verified";
