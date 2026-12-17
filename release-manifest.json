@@ -1,6 +1,6 @@
 {
   "product": "Toyama Central Snow Guide",
-  "release": "34.0",
+  "release": "36.0",
   "cumulativePhases": [
     "18.2",
     "18.3",
@@ -23,7 +23,8 @@
     "31.0",
     "32.0",
     "33.0",
-    "34.0"
+    "34.0",
+    "36.0"
   ],
   "base": "18.1",
   "resorts": 37,
@@ -71,7 +72,8 @@
     "Missing scoring dimensions are excluded from the weighted mean and reduce displayed data coverage; unlisted resort tags are treated as neutral rather than proof a facility is absent.",
     "Phase 34 curated destination images are externally hosted on Wikimedia Commons. Each image links to its source file page and applicable licence; images may require an internet connection and are not precached in the offline app shell.",
     "The homepage Tateyama Snow Wall image shows the seasonal spring corridor, and the Unazuki Snow Park feature image is an archive photograph dated March 2008; neither is presented as a current ski condition image.",
-    "Resort card lift/snow details are labelled dated operator-source snapshots with their source timestamps, not continuously live status."
+    "Resort card lift/snow details are labelled dated operator-source snapshots with their source timestamps, not continuously live status.",
+    "Phase 36 feature-card photographs link to their source and licence pages; when a remote photograph fails, the matching local resort visual is shown and explicitly labelled illustrative."
   ],
   "features": [
     "Premium full-width homepage hero slideshow with four local winter photographs",
@@ -137,12 +139,20 @@
     "Adds source-attributed dated lift and reported snow-depth notes to resort cards only where a captured Phase 29 operations snapshot exists; all other resorts remain without an invented status.",
     "Adds prefecture filtering to the existing Leaflet resort map without changing tile provider or resort location data.",
     "Adds selective intersection-based content reveal transitions, subtle visual loading treatments and reduced-motion overrides.",
-    "Updates branding and PWA display name to Toyama Central Snow Guide while retaining the existing static HTML/CSS/JavaScript and Cloudflare Pages architecture."
+    "Updates branding and PWA display name to Toyama Central Snow Guide while retaining the existing static HTML/CSS/JavaScript and Cloudflare Pages architecture.",
+    "Phase 36 premium homepage discovery section with nine destination-specific feature cards preserving all existing feature routes.",
+    "Nine distinct winter photo sources for snow outlook, webcams, trail maps, mountain conditions, resort comparison, nearby guide, winter road access, trip cost planning and mountain journal.",
+    "Photo-source and Creative Commons licence attributions displayed directly on relevant homepage cards and recorded in PHOTO-CREDITS.md.",
+    "Responsive three-column desktop, two-column tablet and single-column narrow-mobile feature-card layout with consistent image framing, rounded surfaces, refined typography and aligned actions.",
+    "Keyboard-visible focus treatments, restrained hover motion, image zoom transitions and reduced-motion support for homepage feature cards.",
+    "Graceful image-load handling with matching local visual fallbacks that are explicitly labelled illustrative."
   ],
   "imageLibrary": {
     "resortThumbnails": 37,
     "homepageSlides": 4,
     "thumbnailDirectory": "assets/resort-mini",
-    "slideshowDirectory": "assets/home-slideshow"
+    "slideshowDirectory": "assets/home-slideshow",
+    "homepageFeatureCards": 9,
+    "homepageFeaturePhotoSources": 9
   }
 }
