@@ -665,3 +665,10 @@ Implementation and verification boundaries are documented in `PHASE42-STAGE6-WEB
 - Status text identifies the active rendering mode and reports the initialisation reason. Browser-console and Cloudflare production verification are still required.
 
 - The fallback status preserves the MapLibre startup error. A GPUInitializationError is reported as a WebGL2 graphics-context failure; tile/terrain/Overpass errors remain separate.
+
+
+### Phase 41 screenshot follow-up — render-mode clarity
+- The map frame now displays its real rendering mode instead of always claiming 3D elevation terrain.
+- In 2D fallback, 3D terrain, hillshade, terrain exaggeration and unsupported separate contour-overlay controls are disabled. The OpenTopoMap basemap remains available.
+- Added a Retry 3D mode action so users can retry MapLibre after enabling WebGL2 or updating their graphics/browser configuration.
+- Enforced a larger map viewport and a scrollable layer panel on desktop, with responsive mobile heights.
