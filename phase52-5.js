@@ -46,6 +46,7 @@
     img.decoding = "async";
     const check = () => {
       if (!img.isConnected || img.naturalWidth > 0) return;
+      if (img.classList.contains('p521-image-loading')) { window.setTimeout(check, 7000); return; }
       const id = idForImage(img);
       if (!id) return;
       useLocalFallback(img, id);
@@ -59,13 +60,12 @@
     $$("#profileHeroImage,.profile-related-media img", scope).forEach(watchImage);
   }
 
-  function widenProvenance(scope) {
+  function integrateProvenance(scope) {
     const panel = $("#p524-provenance", scope);
-    const grid = $(".p52-dashboard-grid", scope);
-    if (!panel || !grid || panel.parentElement === grid) return;
-    panel.remove();
-    panel.classList.add("p525-provenance-wide");
-    grid.append(panel);
+    const sourceSection = $("#profile-sources", scope);
+    if (!panel || !sourceSection) return;
+    panel.classList.add("p525-provenance-wide", "p526-provenance-integrated");
+    if (panel.parentElement !== sourceSection) sourceSection.append(panel);
   }
 
   function refineLayout(scope) {
@@ -76,7 +76,7 @@
     const grid = $(".p52-dashboard-grid", shell);
     if (grid) grid.classList.add("p525-balanced-grid");
     const provenance = $("#p524-provenance", shell);
-    if (provenance) widenProvenance(shell);
+    if (provenance) integrateProvenance(scope);
   }
 
   function run() {
@@ -85,7 +85,7 @@
     const shell = $(".profile-shell", mount);
     if (shell) {
       refineLayout(mount);
-      widenProvenance(mount);
+      integrateProvenance(mount);
       repairImages(mount);
     }
   }
