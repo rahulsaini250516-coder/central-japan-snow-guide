@@ -1,6 +1,6 @@
 {
   "product": "Central Japan Snow Guide",
-  "release": "27.0",
+  "release": "28.0",
   "cumulativePhases": [
     "18.2",
     "18.3",
@@ -16,7 +16,8 @@
     "24.0",
     "25.0",
     "26.0",
-    "27.0"
+    "27.0",
+    "28.0"
   ],
   "base": "18.1",
   "resorts": 37,
@@ -49,7 +50,9 @@
     "A road-camera image shows one camera point at one time and cannot establish route-wide safety or road clearance.",
     "Snow alerts refresh only while the page is open and visible; they are not server-side push notifications and do not run when the browser is closed.",
     "Threshold alerts are generated from Open-Meteo forecast model output at mapped resort coordinates, not measured snow or on-mountain wind observations.",
-    "A high-wind forecast prompt does not determine lift closures or provide a mountain safety assessment; consult operator notices and official warnings."
+    "A high-wind forecast prompt does not determine lift closures or provide a mountain safety assessment; consult operator notices and official warnings.",
+    "The in-browser QA panel reports the viewport and DOM of the device running the audit; it does not emulate other devices or browsers.",
+    "Real-device, cross-browser, offline and third-party embed testing remains a manual deployment QA task."
   ],
   "features": [
     "Premium full-width homepage hero slideshow with four local winter photographs",
@@ -95,7 +98,14 @@
     "Open-Meteo multi-resort forecast refresh with in-page threshold alerts",
     "Optional browser notifications gated by explicit user permission",
     "Automatic refresh every 30 minutes while the snow-alert page is open and visible",
-    "Local notification deduplication to limit repeated notifications for the same resort and alert type on the same Japan date"
+    "Local notification deduplication to limit repeated notifications for the same resort and alert type on the same Japan date",
+    "Mobile navigation drawer submenu adapted to inline expansion with larger touch targets",
+    "Mobile form controls use 16px input text to reduce unwanted browser zoom and buttons receive larger tap height",
+    "Additional narrow-screen handling for 380px layouts, comparison tables and resort map dialog",
+    "Global overflow containment and responsive media constraints",
+    "Reduced-motion accessibility overrides across the site",
+    "Current-viewport QA panel for horizontal overflow, viewport meta, duplicate IDs, image alternatives/load failures, control labels, link names, touch-target size, page routes and primary heading count",
+    "Browser-local manual mobile/desktop testing checklist"
   ],
   "imageLibrary": {
     "resortThumbnails": 37,
