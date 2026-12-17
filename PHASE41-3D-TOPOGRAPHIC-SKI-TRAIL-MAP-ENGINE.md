@@ -56,3 +56,18 @@ JavaScript syntax, CSS structure, route wiring, schematic-code removal, service-
 ## Status
 
 **Source implementation committed to \`main\`; live browser and production verification remain outstanding.**
+
+
+## Recovery follow-up — map initialisation failure
+
+A user screenshot showed the 3D map frame reporting "Map initialisation failed". The startup pipeline has now been revised:
+
+- The initial MapLibre style contains only the essential CARTO raster basemap. DEM, hillshade, topographic overlay and resort vector layers are attached after that initial style fires its load event.
+- Failure to attach the optional DEM/hillshade source is treated as a terrain warning, not a fatal map initialisation error.
+- If MapLibre construction fails (including a WebGL2/GPU context failure, which MapLibre GL JS 6 can throw from its constructor), the viewer removes the failed canvas and mounts a Leaflet/OpenTopoMap fallback in the same map container.
+- Resort marker, resort selection, OSM piste/lift geometry, difficulty filters, feature detail panel, and trail start/finish markers are supported in fallback mode. A raster-DEM elevation profile cannot be produced in that 2D mode.
+- The map status reports whether it is showing full 3D DEM terrain, the 2D fallback, or the base map without DEM relief.
+
+The screenshot did not include a readable browser-console exception, so the exact cause on the user's device cannot be confirmed from the image alone. This change is designed to handle the likely WebGL2/GPU failure and the separate optional-terrain failure modes without leaving the page blank.
+
+**Still pending:** open the deployed page on the same browser/device and verify the actual rendering mode, check the displayed diagnostic message if it falls back, and inspect browser-console/network errors if the 3D path still fails.
