@@ -1,6 +1,15 @@
-# Toyama Central Snow Guide — Phase 37
+# Toyama Central Snow Guide — Phase 39
 
 A responsive, static website for discovering ski and snowboard destinations across nine prefectures in Central Japan.
+
+## Phase 39 — Creative winter experience
+- Implemented the homepage hero carousel controls: auto-advance, pause/play, previous/next, selectable slide indicators, keyboard arrows and touch swipes.
+- Added visibility-aware autoplay so the carousel pauses when the tab or hero is not visible, and respects reduced-motion preferences.
+- Added subtle cinematic motion refinements for the hero, destination cards and regional cards, including pointer-follow light on fine-pointer devices only.
+- Kept the four existing destination-attributed hero photographs, nine unique homepage feature-card photographs, regional photo credits and labelled resort-image fallbacks.
+- The new Phase 39 CSS/JS files are loaded by the existing static page and included in the service-worker app shell.
+- Full browser and mobile QA must still be performed after the existing Cloudflare deployment publishes the Phase 39 release.
+
 
 ## Included
 - Responsive homepage and mobile navigation
