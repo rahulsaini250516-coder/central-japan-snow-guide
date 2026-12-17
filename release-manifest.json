@@ -1,6 +1,6 @@
 {
-  "product": "Central Japan Snow Guide",
-  "release": "33.0",
+  "product": "Toyama Central Snow Guide",
+  "release": "34.0",
   "cumulativePhases": [
     "18.2",
     "18.3",
@@ -22,7 +22,8 @@
     "30.0",
     "31.0",
     "32.0",
-    "33.0"
+    "33.0",
+    "34.0"
   ],
   "base": "18.1",
   "resorts": 37,
@@ -67,7 +68,10 @@
     "Phase 32 itinerary plans are stored locally in the visitor's browser unless exported. Ticket estimates include only current-season published counter benchmarks; missing prices stay unknown.",
     "Google Maps links are external directions links; the guide does not estimate route distance, travel time, traffic, road closure or lodging price.",
     "Phase 33 scores are preference-fit suggestions based on selected weights and recorded directory data; they are not universal resort rankings, safety ratings, live conditions or quality judgments.",
-    "Missing scoring dimensions are excluded from the weighted mean and reduce displayed data coverage; unlisted resort tags are treated as neutral rather than proof a facility is absent."
+    "Missing scoring dimensions are excluded from the weighted mean and reduce displayed data coverage; unlisted resort tags are treated as neutral rather than proof a facility is absent.",
+    "Phase 34 curated destination images are externally hosted on Wikimedia Commons. Each image links to its source file page and applicable licence; images may require an internet connection and are not precached in the offline app shell.",
+    "The homepage Tateyama Snow Wall image shows the seasonal spring corridor, and the Unazuki Snow Park feature image is an archive photograph dated March 2008; neither is presented as a current ski condition image.",
+    "Resort card lift/snow details are labelled dated operator-source snapshots with their source timestamps, not continuously live status."
   ],
   "features": [
     "Premium full-width homepage hero slideshow with four local winter photographs",
@@ -126,7 +130,14 @@
     "Phase 30 historical snowfall and model snow-depth charts for any of the 37 resorts, with 7/30/90-day range selection, daily table and CSV export.",
     "Phase 31 local crowd and lift-queue observation log with resort filters, recent trend chart, browser-local storage, JSON import/export and contributor-source labelling.",
     "Phase 32 multi-day itinerary builder for up to 14 ski days and all 37 resorts, with day-by-day destination, overnight and note fields, Google Maps directions, local save, JSON export, print view and current-season ticket benchmark subtotals.",
-    "Phase 33 transparent resort-fit ranking across the 37 resort directory, with riding-level, terrain, adult-ticket budget, trip-style and prefecture filters, configurable priority weights, per-factor explanations and missing-data coverage."
+    "Phase 33 transparent resort-fit ranking across the 37 resort directory, with riding-level, terrain, adult-ticket budget, trip-style and prefecture filters, configurable priority weights, per-factor explanations and missing-data coverage.",
+    "Phase 34 premium visual system applied across the homepage, resort directory, resort profile views, weather/snow/operations dashboards, trip tools, maps, navigation, footer and mobile layouts.",
+    "Destination-specific Wikimedia Commons photography for IOX-AROSA, Myoko Suginohara, Fujiten/Mount Fuji, Tateyama Snow Wall, GALA Yuzawa, Akakura Onsen, Tanigawadake, Kawaba, Naeba and Unazuki Snow Park, with visible author, source and licence attributions.",
+    "Fixes lazy resort-photo discovery so illustrative fallbacks trigger the existing viewport-based Commons search, with curated destination-specific fallback photos where no searchable photo is available.",
+    "Adds source-attributed dated lift and reported snow-depth notes to resort cards only where a captured Phase 29 operations snapshot exists; all other resorts remain without an invented status.",
+    "Adds prefecture filtering to the existing Leaflet resort map without changing tile provider or resort location data.",
+    "Adds selective intersection-based content reveal transitions, subtle visual loading treatments and reduced-motion overrides.",
+    "Updates branding and PWA display name to Toyama Central Snow Guide while retaining the existing static HTML/CSS/JavaScript and Cloudflare Pages architecture."
   ],
   "imageLibrary": {
     "resortThumbnails": 37,
