@@ -615,6 +615,43 @@
         "desktop and mobile browser QA",
         "Cloudflare deployment confirmation"
       ]
+    },
+    "stage5": {
+      "status": "source-implementation-committed",
+      "date": "2026-12-17",
+      "report": "PHASE42-STAGE5-RESORT-REDESIGN.md",
+      "verified": {
+        "resortRecords": 37,
+        "regions": 4,
+        "prefectures": 9,
+        "directorySortModes": [
+          "guide-order",
+          "name",
+          "prefecture",
+          "summit-elevation",
+          "vertical-drop",
+          "courses",
+          "lifts"
+        ],
+        "savedResortFilter": true,
+        "profileRelatedRecommendations": true,
+        "profileQuickFacts": true
+      },
+      "preserved": [
+        "30 route keys",
+        "37 resort records",
+        "existing search and prefecture/level filters",
+        "comparison and favourites",
+        "Leaflet map",
+        "Open-Meteo forecast integration",
+        "seasonal and pricing data",
+        "Cloudflare static deployment architecture"
+      ],
+      "pending": [
+        "desktop and mobile browser interaction QA",
+        "Cloudflare production deployment confirmation",
+        "visual verification of all related resort image contents"
+      ]
     }
   }
 }
