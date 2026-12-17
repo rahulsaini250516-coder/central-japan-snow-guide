@@ -656,3 +656,10 @@ Implementation and verification boundaries are documented in `PHASE42-STAGE6-WEB
 - Added difficulty-specific piste layers, clickable feature details and approximate DEM-sampled elevation profiles where terrain values are available.
 - Removed fabricated schematic piste/lift geometry. Missing route data and operating status are not invented.
 - IOX-AROSA is the first researched pilot. Its official named course list is kept separate from community OSM line geometry. Browser, public tile/Overpass and Cloudflare runtime QA remain outstanding.
+
+
+### Phase 41 recovery fix — MapLibre startup failure
+- The MapLibre map now starts with a minimal CARTO raster basemap; optional DEM, hillshade and OpenTopoMap overlay sources are attached after the base style has loaded.
+- A WebGL2/GPU/context or other MapLibre initialisation failure now switches the map container to a Leaflet + OpenTopoMap 2D fallback instead of leaving a blank canvas.
+- Resort selection and community-mapped OSM piste/lift GeoJSON overlays continue to work in fallback mode, including trail difficulty filtering and selected-feature information. DEM profiles are unavailable in fallback mode.
+- Status text identifies the active rendering mode and reports the initialisation reason. Browser-console and Cloudflare production verification are still required.
