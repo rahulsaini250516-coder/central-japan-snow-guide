@@ -350,9 +350,7 @@
   async function init() {
     mount.innerHTML = '<div class="profile-loading"><span class="profile-loading-mark">✳</span><h1>Loading resort profile…</h1><p>Reading the destination directory.</p></div>';
     try {
-      const response = await fetch("data/resorts.json",{cache:"no-cache"});
-      if (!response.ok) throw new Error("Could not load the resort directory (HTTP " + response.status + ").");
-      const resorts = await response.json();
+      const resorts = await CJSnowData.resorts();
       const resort = resorts.find(item => item.id === requestedId);
       if (!resort) {
         mount.innerHTML = '<div class="profile-not-found"><h1>Resort profile not found</h1><p>The resort ID in this link is missing or does not match the current directory.</p><a class="button button-dark" href="./?page=resorts">Browse all resorts ↗</a></div>';
