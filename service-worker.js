@@ -1,5 +1,5 @@
-/* Toyama Central Snow Guide — Phase 39 winter experience and hero motion app shell */
-const CACHE_NAME = "toyama-central-snow-guide-phase39-winter-experience";
+/* Toyama Central Snow Guide — Phase 40 resort discovery and profile experience app shell */
+const CACHE_NAME = "toyama-central-snow-guide-phase40-resort-discovery";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -35,6 +35,7 @@ const APP_SHELL = [
   "./phase34.js",
   "./phase36.css",
   "./phase39.css",
+  "./phase40.css",
   "./phase36.js",
   "./phase39.js",
   "./data/phase34-photo-credits.json",
