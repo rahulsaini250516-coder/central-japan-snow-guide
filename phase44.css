@@ -1,1 +1,6 @@
-/* PHASE 44 — YUKITERRA JAPAN brand assets */\n.brand{gap:12px;min-width:0}\n.brand-logo{display:block;width:clamp(172px,18vw,218px);height:auto;max-height:48px;object-fit:contain;object-position:left center}\n.footer-brand .brand-logo{width:205px;max-height:48px}\n@media(max-width:1000px){.brand-logo{width:190px;max-height:44px}}\n@media(max-width:700px){.brand-logo{width:164px;max-height:40px}.footer-brand .brand-logo{width:190px}}\n
+/* PHASE 44 — YUKITERRA JAPAN brand assets */
+.brand{gap:12px;min-width:0}
+.brand-logo{display:block;width:clamp(172px,18vw,218px);height:auto;max-height:48px;object-fit:contain;object-position:left center}
+.footer-brand .brand-logo{width:205px;max-height:48px}
+@media(max-width:1000px){.brand-logo{width:190px;max-height:44px}}
+@media(max-width:700px){.brand-logo{width:164px;max-height:40px}.footer-brand .brand-logo{width:190px}}
