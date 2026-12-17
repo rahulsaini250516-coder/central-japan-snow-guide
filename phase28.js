@@ -3,7 +3,7 @@
   "use strict";
   const $=id=>document.getElementById(id),KEY="cjsnow-phase28-manual-qa-v1";
   const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const ROUTES=["home","activities","resorts","resort","snow-report","snow-intelligence","live-conditions","nearby-guide","trip-budget","mountain-notes","lift-status","trail-maps","map","compare","webcams","road-cameras","costs","trip-planner","smart-trip-planner","live-resort-conditions","winter-road-planner","snow-alerts","mobile-quality-audit","checklist","favourites"];
+  const ROUTES=["home","activities","resorts","resort","snow-report","snow-intelligence","live-conditions","nearby-guide","trip-budget","mountain-notes","lift-status","trail-maps","map","compare","webcams","road-cameras","costs","trip-planner","smart-trip-planner","live-resort-conditions","winter-road-planner","snow-alerts","mobile-quality-audit","live-operations","snow-history","crowd-reports","itinerary-builder","resort-rankings","checklist","favourites"];
   const checks=[];
   function add(name,status,detail){checks.push({name,status,detail});}
   function manualRead(){try{const v=JSON.parse(localStorage.getItem(KEY)||"{}");return v&&typeof v==="object"?v:{};}catch(_){return {};}}
