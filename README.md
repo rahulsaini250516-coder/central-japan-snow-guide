@@ -554,3 +554,17 @@ See PHOTO-CREDITS.md and data/phase34-photo-credits.json for image-level source 
 ### Phase 34 verification scope
 
 Static repository checks cover route registration, navigation links, asset references, service-worker entries, release metadata and JavaScript syntax. This task environment does not provide a live browser session for visual inspection at desktop/mobile breakpoints, actual image-load verification, third-party map interaction, or browser-console testing. Those live checks remain required after the updated GitHub main branch deploys through Cloudflare Pages.
+
+## Phase 36.0 — Premium Homepage Feature Cards
+
+- Rebuilds the existing nine-card homepage discovery section in place; all existing destinations and query routes are preserved.
+- Adds nine distinct photo sources with image-level attribution and matching repository-local illustrative fallbacks.
+- Adds the Phase 36 responsive card layer, image crop consistency, keyboard focus, hover feedback and reduced-motion behavior.
+- Adds Phase 36 CSS and JavaScript to the page and the versioned offline cache shell.
+
+## Phase 36.1 — QA checkpoint (17 December 2026)
+
+- Source-level QA passed: nine cards, nine unique photo URLs, nine existing routes, nine valid local fallback assets, CSS / JavaScript loading references, responsive grid rules, reduced-motion and focus rules, release metadata and service-worker cache references were checked.
+- `phase36.js` passed `node --check`; `phase36.css` parsed with zero CSS syntax errors.
+- All nine external image URLs returned image content during source inspection. This is an endpoint spot-check, not a guarantee of future availability on every visitor network.
+- Production visual QA remains pending: the live Cloudflare Pages URL is not recorded in the repository or README, and there are no GitHub Actions runs or commit status checks confirming deployment. No production browser/console test is claimed. See `PHASE36.1-QA.md` for the full results and limitations.
