@@ -1,0 +1,62 @@
+/* Phase 42 — Stage 5: Resort discovery and profile design */
+.discovery-toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 0 21px;border-bottom:1px solid #dfe7eb;margin-bottom:20px}
+.discovery-summary{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.discovery-summary strong{font:800 17px/1 var(--display);letter-spacing:-.4px;color:#153748}
+.discovery-summary span{color:#778992;font-size:9px;letter-spacing:.35px}
+.discovery-sort{display:flex;align-items:center;gap:10px;color:#82929a;font-size:8px;font-weight:800;letter-spacing:1.2px}
+.discovery-sort select{min-width:185px;height:40px;padding:0 34px 0 12px;border:1px solid #d5e0e5;border-radius:2px;background:#fff;color:#24495c;font-size:10px;font-weight:700}
+.discovery-saved-filter{border-color:#b9cbd3!important}
+.discovery-card-overline{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#85949b;font-size:8px;font-weight:800;letter-spacing:1.05px;text-transform:uppercase}
+.discovery-card-overline span:last-child{color:#b0bdc3;font-size:8px}
+.discovery-card-description{min-height:54px;margin:0;color:#697d87;font-size:10px;line-height:1.75}
+.discovery-card-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:15px}
+.discovery-card-tags .level-tag{background:#eaf1f4;color:#3c6072}
+.discovery-tag{display:inline-flex;align-items:center;padding:5px 7px;border:1px solid #e2e9ec;color:#71838c;font-size:8px;line-height:1;border-radius:2px}
+.discovery-card-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:15px;border-top:1px solid #e8eef0;border-bottom:1px solid #e8eef0}
+.discovery-card-fact{display:flex;flex-direction:column;gap:5px;min-width:0;padding:10px 8px 10px 0}
+.discovery-card-fact+.discovery-card-fact{padding-left:9px;border-left:1px solid #e8eef0}
+.discovery-card-fact span{color:#8a9aa1;font-size:7px;font-weight:800;letter-spacing:.8px}
+.discovery-card-fact b{color:#1d4356;font:800 12px/1.2 var(--display);overflow-wrap:anywhere}
+.discovery-card-fact-empty{grid-column:1/-1;padding:10px 0}
+.discovery-card-fact-empty b{font:600 10px var(--font);color:#89989f}
+.discovery-card-actions{display:flex;align-items:center;gap:7px;margin-top:auto;padding-top:15px}
+.discovery-primary-link{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:38px;padding:0 12px;background:#102b3c;color:#fff!important;font-size:9px;font-weight:800;letter-spacing:.35px;text-decoration:none!important}
+.discovery-primary-link:hover{background:#244c61}
+.discovery-card-actions .compare-add,.discovery-card-actions .favourite-toggle{min-height:36px;border:1px solid #d8e3e7;background:#fff;color:#34596b;cursor:pointer;border-radius:2px;font-size:9px;font-weight:800}
+.discovery-card-actions .compare-add{padding:0 9px}
+.discovery-card-actions .favourite-toggle{width:36px;font-size:17px}
+.discovery-card-actions .favourite-toggle.saved{background:#f4f0e9;border-color:#dac7a9;color:#8a6336}
+.discovery-primary-link:focus-visible,.discovery-card-actions button:focus-visible,.discovery-sort select:focus-visible{outline:3px solid #87b7ca;outline-offset:3px}
+.resort-card{display:flex;flex-direction:column;min-width:0;border:1px solid #dce6ea;background:#fff;box-shadow:0 4px 18px rgba(7,24,39,.035);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.resort-card:hover{border-color:#a9c1cb;box-shadow:0 18px 38px rgba(7,24,39,.09);transform:translateY(-4px)}
+.resort-card .card-image{height:auto;aspect-ratio:16/10;background:#dce8ed}
+.resort-card .card-image>.photo-carousel{position:absolute;inset:0;width:100%;height:100%}
+.resort-card .card-body{display:flex;flex:1;flex-direction:column;padding:17px 18px 16px}
+.resort-card .card-body h3{margin:9px 0 9px;color:#153747;font:800 20px/1.15 var(--display);letter-spacing:-.7px}
+.resort-card .card-location{color:#89979d}
+.card-region{background:rgba(5,23,35,.88);letter-spacing:1.3px}
+.card-open{width:35px;height:35px;border-radius:2px}
+.profile-glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:16px 0 18px;border-top:1px solid #dce6ea;border-bottom:1px solid #dce6ea;background:#fff}
+.profile-glance-item{display:flex;flex-direction:column;gap:9px;min-width:0;padding:18px 22px}
+.profile-glance-item+.profile-glance-item{border-left:1px solid #e4ebee}
+.profile-glance-item span{color:#84949c;font-size:8px;font-weight:800;letter-spacing:1.3px}
+.profile-glance-item b{color:#153b4e;font:800 clamp(15px,2vw,22px)/1.15 var(--display);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.profile-related-section{padding-top:45px}
+.profile-related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.profile-related-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #dce6ea;color:inherit;text-decoration:none;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.profile-related-card:hover{transform:translateY(-4px);border-color:#a9c1cb;box-shadow:0 14px 32px rgba(7,24,39,.09)}
+.profile-related-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#dce8ed}
+.profile-related-media:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,18,29,.65),transparent 60%)}
+.profile-related-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.profile-related-card:hover .profile-related-media img{transform:scale(1.045)}
+.profile-related-media span,.profile-related-media i{position:absolute;z-index:1;color:#fff;font-size:7px;font-style:normal;font-weight:800;letter-spacing:1px}
+.profile-related-media span{left:12px;bottom:12px}
+.profile-related-media i{right:12px;top:12px}
+.profile-related-body{display:flex;flex-direction:column;gap:7px;padding:15px}
+.profile-related-body small{color:#84939b;font-size:8px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
+.profile-related-body b{color:#163b4f;font:800 16px/1.2 var(--display)}
+.profile-related-body em{color:#71838c;font-size:9px;font-style:normal}
+.profile-related-body strong{margin-top:5px;color:#315d72;font-size:9px;letter-spacing:.4px}
+@media(max-width:1000px){.discovery-toolbar{align-items:flex-start;flex-direction:column}.discovery-sort{width:100%;justify-content:space-between}.discovery-sort select{flex:1;max-width:280px}.profile-glance{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-glance-item:nth-child(3){border-left:0;border-top:1px solid #e4ebee}.profile-glance-item:nth-child(4){border-top:1px solid #e4ebee}.profile-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.discovery-toolbar{gap:12px;padding:13px 0 17px}.discovery-summary{display:block}.discovery-summary strong{display:block;margin-bottom:6px;font-size:16px}.discovery-summary span{font-size:8px}.discovery-sort{font-size:7px}.discovery-sort select{height:38px;min-width:0;font-size:9px}.resort-grid{grid-template-columns:1fr;gap:13px}.resort-card .card-image{aspect-ratio:16/9}.resort-card .card-body{padding:15px}.resort-card .card-body h3{font-size:19px}.discovery-card-description{min-height:0}.discovery-card-actions{gap:6px}.discovery-primary-link{flex:1}.profile-glance-item{padding:14px 13px}.profile-glance-item span{font-size:7px;letter-spacing:.8px}.profile-glance-item b{font-size:16px}.profile-related-grid{grid-template-columns:1fr;gap:10px}.profile-related-card{display:grid;grid-template-columns:42% 1fr}.profile-related-media{height:100%;min-height:142px;aspect-ratio:auto}.profile-related-body{justify-content:center;padding:12px}.profile-related-body b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.resort-card,.profile-related-card,.profile-related-media img{transition:none!important}.resort-card:hover,.profile-related-card:hover{transform:none}}
