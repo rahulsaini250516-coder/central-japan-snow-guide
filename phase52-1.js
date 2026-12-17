@@ -195,6 +195,7 @@
     const valid = photos.filter(photo => safeUrl(photo.thumb));
     if (!valid.length) return false;
     let index = 0;
+    img.hidden = false;
     const tryNext = () => {
       if (index >= valid.length) {
         img.classList.add("p521-image-failed");
