@@ -74,7 +74,8 @@
     }).join("")||'<div class="phase25-empty">No resort records match these filters.</div>';
   }
   async function init(){
-    if(!$("live-resort-conditions"))return;
+    const section = $("live-resort-conditions");
+    if(!section || section.style.display === "none" || section.getAttribute("aria-hidden") === "true") return;
     try{
       const [resorts,seasonal]=await Promise.all([CJSnowData.resorts(),CJSnowData.season()]);
       state.resorts=resorts;state.seasonal=seasonal;fillFilters();render();await refresh(false);
