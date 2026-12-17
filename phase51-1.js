@@ -9,6 +9,7 @@
     const hero=$(".profile-hero"),img=$("#profileHeroImage");
     if(!hero||!img||img.dataset.p511Bound)return;
     img.dataset.p511Bound="1";
+    img.addEventListener("load",()=>hero.classList.add("p511-hero-photo-ready"),{once:true});
     const resortId=params.get("id")||params.get("resort")||"";
     img.addEventListener("error",()=>{
       if(!img.dataset.p511FallbackTried&&resortId){
