@@ -55,13 +55,13 @@ The following photographs are hosted by Wikimedia Commons. Their source pages st
 | Website placement | Photographer / author | Commons source | License |
 |---|---|---|---|
 | Hero 01 — Toyama / Tateyama range | タチヤマカムイ | https://commons.wikimedia.org/wiki/File:Toyamaken-top.JPG | CC BY-SA 4.0 |
-| Hero 02 — Myoko / Niigata | Алексей Чикишев | https://commons.wikimedia.org/wiki/File:Myoko,_Niigata_Prefecture,_Japan_-_panoramio.jpg | CC BY 3.0 |
-| Hero 03 — Hakuba Happo-One / Nagano | Ski Mania | https://commons.wikimedia.org/wiki/File:Hakuba_Happo-one_Winter_Resort.JPG | Public domain (author dedication) |
-| Hero 04 — Mount Fuji from Fujiten / Yamanashi | Derek Springer | https://commons.wikimedia.org/wiki/File:Mt._Fuji_from_Fujiten_Snow_Resort_(3)_Dec_27,_2006.jpg | CC BY-SA 2.0 |
-| Mountain toolkit — Tateyama Snow Wall | タチヤマカムイ | https://commons.wikimedia.org/wiki/File:国立公園立山_雪の大谷.jpg | CC BY-SA 4.0 |
-| Mountain toolkit — Hakuba Iwatake reference view | Ski Mania | https://commons.wikimedia.org/wiki/File:Hakuba_Iwatake_Snow_Field_2.JPG | Public domain (author dedication) |
+| Hero 02 — Myoko / Niigata | uka0310 | https://commons.wikimedia.org/wiki/File:Myoko_Suginohara_Ski_Resort_-_Jan_13,_2014_(1).jpg | CC BY 2.0 |
+| Hero 03 — Hakuba Happo-One / Nagano | Raita Futo | https://commons.wikimedia.org/wiki/File:Hakuba_Happo-One_Snow_Resort_(51846678465).jpg | CC BY 2.0 |
+| Hero 04 — Mount Fuji from Fujiten / Yamanashi | ProfMoyen | https://commons.wikimedia.org/wiki/File:View_of_Mount_Fuji_from_Fujiten_Snow_Resort_-_Mar_30,_2009.jpg | CC BY 2.0 |
+| Mountain toolkit — Snow outlook / Myoko panorama | Алексей Чикишев | https://commons.wikimedia.org/wiki/File:Myoko,_Niigata_Prefecture,_Japan_-_panoramio.jpg | CC BY 3.0 |
+| Mountain toolkit — Webcams reference image | Raita Futo | https://commons.wikimedia.org/wiki/File:Hakuba_Happo-One_Snow_Resort_(51846678465).jpg | CC BY 2.0 |
 | Niigata regional tile — Myoko Suginohara | uka0310 | https://commons.wikimedia.org/wiki/File:Myoko_Suginohara_Ski_Resort_-_Jan_13,_2014_(1).jpg | CC BY 2.0 |
-| Mountain conditions — Fujiten Snow Resort reference image | Derek Springer | https://commons.wikimedia.org/wiki/File:Fujiten_Snow_Resort_(2)_Dec_27,_2006.jpg | CC BY-SA 2.0 |
+| Mountain conditions — Kawaba Ski Area | alala_p | https://commons.wikimedia.org/wiki/File:Kawaba_ski_area_-_panoramio.jpg | CC BY-SA 3.0 |
 
 Images are used as destination photographs, not as live webcam frames or real-time condition evidence. The website's separate live-condition and forecast data labels remain authoritative.
 
