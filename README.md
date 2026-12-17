@@ -672,3 +672,5 @@ Implementation and verification boundaries are documented in `PHASE42-STAGE6-WEB
 - In 2D fallback, 3D terrain, hillshade, terrain exaggeration and unsupported separate contour-overlay controls are disabled. The OpenTopoMap basemap remains available.
 - Added a Retry 3D mode action so users can retry MapLibre after enabling WebGL2 or updating their graphics/browser configuration.
 - Enforced a larger map viewport and a scrollable layer panel on desktop, with responsive mobile heights.
+
+- Retry 3D is available for both full MapLibre fallback and MapLibre basemap-without-DEM states. Startup error details remain in the status even when the selected resort has no returned OSM pistes/lifts.
