@@ -107,8 +107,7 @@
     $("p27Refresh").addEventListener("click",()=>refresh(true));
     $("p27Enable").addEventListener("click",enableNotifications);
     try{
-      const response=await fetch("data/resorts.json");if(!response.ok)throw new Error("Resort dataset could not be loaded.");
-      state.resorts=await response.json();
+      state.resorts=await CJSnowData.resorts();
       state.resorts.forEach(r=>{const o=document.createElement("option");o.value=r.id;o.textContent=r.name+" — "+r.prefecture;$("p27Resort").append(o);});
       state.watches=read(WATCH_KEY,[]).filter(w=>w&&state.resorts.some(r=>r.id===w.id)&&Number.isFinite(w.snow)&&Number.isFinite(w.wind)&&[24,48].includes(w.horizon)).slice(0,MAX_WATCHES);
       render();startPolling();
