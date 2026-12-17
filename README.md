@@ -401,3 +401,39 @@ This cumulative release includes Phases 18.2 through 19.0 on top of the Phase 18
 ## Phase 19.0-professional-platform
 
 Final cumulative release: all six user-requested priorities with snowfall intelligence, resort surroundings search, multi-day trip cost planner, private mountain journal, and responsive/accessibility polish.
+
+## Phase 22 — Individual Resort Profiles
+
+- Adds dedicated, shareable `?page=resort&id=<resort-id>` profile pages for all 37 directory resorts.
+- Profiles use credited cached resort photographs where available and the local illustrative resort artwork as a clearly labelled fallback.
+- Includes available sourced mountain statistics, riding levels, winter activities, resort highlights, trail-map links, webcam sources, map directions and trip-planning shortcuts.
+- Displays a resort-specific three-day Open-Meteo forecast at the resort's mapped coordinates.
+- Missing data remains explicitly unverified; schematic trail artwork is not presented as navigational geometry.
+- Profile links are available from resort cards and existing detail dialogs. Favourites are stored in the visitor's browser.
+
+## Phase 23 — Seasonal Accuracy & Snow Intelligence
+
+- Adds a separate 2026–27 seasonal data record for every resort in the directory.
+- Shows 35 published opening schedules, planned closing dates where recorded, dated postponement/partial/suspension notices, and per-record schedule/status source links.
+- Planned dates are not proof that a resort is operating. Opening schedules are subject to snow, staged terrain opening, operator changes and daily closures.
+- Adds 2026–27 ticket-counter comparison references where captured. Each benchmark records adult/child/senior/half-day amounts, season, source and last-check date. Two entries remain explicitly marked as 2025–26 references; missing prices are not inferred.
+- The ticket-counter benchmark is kept separate from product-specific online offers, multi-area passes, weekday/holiday products and other rates in `data/resort-pricing.json`.
+- Snow Intelligence now compares previous 24 hours and rolling next 24/48/72 hours and 7 days of modelled snowfall, modelled snow depth, minimum forecast temperature, peak wind gusts, freezing-level height and precipitation probability.
+- Adds a separate Open-Meteo Ensemble Mean API request for snowfall and snow-depth spread. The spread is model disagreement, not a confidence percentage or safety assessment. Display bands are illustrative ratios of spread to mean snowfall.
+- Snowfall and snow-depth figures remain model outputs at mapped resort coordinates, not measured on-slope observations. Use resort reports and official warnings for operating status and safety.
+- Updates the service-worker cache and release manifest to 23.0.
+
+### Phase 23 reference sources
+
+- 2026–27 planned opening and closing schedule: https://japan-ski.com/opening-dates
+- Opening-date index sourced from resort announcements: https://letsoto.com/en/guide/opening-dates
+- Ticket-counter comparison (adult/child/senior/half-day; tax included; season and last-check date shown per row): https://japan-ski.com/lift-ticket-prices
+- Open-Meteo Ensemble Mean API: https://open-meteo.com/en/docs/ensemble-mean-api
+- Resort-level postponement and operational snapshots link to the official operator or dated source on each seasonal card.
+
+### Phase 23 data boundaries
+
+- “Scheduled” means a date was published; it is not confirmation that the resort is open or that all lifts/courses are operating.
+- Dated status snapshots can become stale. Check the operator again on the planned travel date.
+- A prior-season price is not a 2026–27 quote. A missing price means “not captured in this comparison”, not free or unavailable.
+- The ensemble spread describes model-output variation. It is not a calibrated probability of snowfall, a guarantee, or a mountain-safety indicator.

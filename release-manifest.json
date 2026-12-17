@@ -1,6 +1,6 @@
 {
   "product": "Central Japan Snow Guide",
-  "release": "22.0",
+  "release": "23.0",
   "cumulativePhases": [
     "18.2",
     "18.3",
@@ -11,7 +11,8 @@
     "19.4",
     "20.0",
     "21.0",
-    "22.0"
+    "22.0",
+    "23.0"
   ],
   "base": "18.1",
   "resorts": 37,
@@ -26,7 +27,13 @@
     "Individual resort profiles only display recorded mountain statistics; missing values remain marked not verified.",
     "Individual resort weather is Open-Meteo model output at mapped coordinates, not on-slope observation.",
     "Webcam links are source links and are not proof that a camera is currently live.",
-    "Trail maps use direct operator links where recorded; fallback search links are not verified maps."
+    "Trail maps use direct operator links where recorded; fallback search links are not verified maps.",
+    "Planned opening/closing dates are schedules, not proof of current operation or full terrain availability.",
+    "Operational status snapshots include a source and an as-of date; they may be stale and must be rechecked with the operator on the day of travel.",
+    "Ticket-counter comparison references are separate from online offers, multi-area passes, flex-time products and other ticket types shown in the product-specific pricing data.",
+    "Price records labelled 2025–26 are prior-season references and are not 2026–27 quotes.",
+    "Snow forecast spread is ensemble-model variation, not a calibrated probability, guarantee or safety assessment.",
+    "Snow depth and snowfall values are modelled at mapped resort coordinates, not on-slope measurements."
   ],
   "features": [
     "Premium full-width homepage hero slideshow with four local winter photographs",
@@ -43,7 +50,15 @@
     "Riding levels, activities, highlights, trail-map links and webcam directory",
     "On-demand Open-Meteo weather for a resort's mapped coordinates",
     "Map directions, nearby planning shortcuts, shortlist saving and profile-link copying",
-    "Resort cards and existing modal guides link to dedicated individual profiles"
+    "Resort cards and existing modal guides link to dedicated individual profiles",
+    "2026–27 resort-season status records for all 37 directory resorts",
+    "Published opening and closing schedules separated from actual and reported operation",
+    "Dated postponement, partial-operation and suspension snapshots with source links",
+    "Season-aware ticket-counter benchmark references kept separate from resort-specific ticket products",
+    "Snow intelligence expanded to previous 24h and next 24h, 48h, 72h and 7-day model snowfall",
+    "Modelled snow depth, forecast temperature, wind gusts, precipitation probability and freezing-level indicators",
+    "Optional Open-Meteo ensemble mean snowfall spread summaries with narrow/moderate/wide spread labels; no confidence percentages",
+    "Seasonal status and price references integrated into individual resort profile pages"
   ],
   "imageLibrary": {
     "resortThumbnails": 37,
