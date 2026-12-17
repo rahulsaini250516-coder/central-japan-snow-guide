@@ -44,6 +44,7 @@
   <link rel="stylesheet" href="phase42-stage6.css">
   <link rel="stylesheet" href="phase42-stage7.css">
   <link rel="stylesheet" href="phase42-stage8.css">
+  <link rel="stylesheet" href="phase41-terrain-map.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -255,23 +256,84 @@
 
     <section class="trail-library-section section" id="trail-maps">
       <div class="section-heading compact">
-        <div><div class="eyebrow dark"><span></span> MOUNTAIN NAVIGATION</div><h2>Trail maps &amp; <em>resort profiles.</em></h2></div>
-        <p class="heading-aside">Find published piste maps and compare mountain scale, vertical drop and run length where the directory has sourced figures.</p>
+        <div><div class="eyebrow dark"><span></span> MOUNTAIN NAVIGATION · 3D TERRAIN</div><h2>Explore the mountain <em>in real terrain.</em></h2></div>
+        <p class="heading-aside">Tilt, rotate and inspect elevation-based terrain. Piste and lift lines appear only when geographical map data is available; missing routes are never drawn by hand.</p>
       </div>
-      <div class="trail-library-note"><strong>Map policy:</strong> Direct map links are provided only where a published resort or resort-network map was identified. Other resorts link to their operator website and a targeted map search. Trail geometry and individual run details are never fabricated.</div>
+      <div class="trail-library-note"><strong>Map data policy:</strong> Terrain is rendered from public elevation tiles. Ski-piste and lift geometry is queried from OpenStreetMap community mapping and is not automatically operator-verified or a live operating-status feed. Always check the operator’s current trail map and daily report before skiing.</div>
       <div class="trail-library-controls">
         <label>Search mountain <input id="trailSearch" type="search" placeholder="Resort, town or prefecture..."></label>
         <label>Prefecture <select id="trailPrefecture"><option value="">All prefectures</option></select></label>
         <span id="trailCount" class="status-count">37 resort profiles</span>
       </div>
+      <section class="p41-engine" id="p41Engine" aria-label="Three-dimensional topographic ski resort map">
+        <div class="p41-engine-head">
+          <div class="p41-engine-title"><span class="p41-kicker">MAPLIBRE · RASTER DEM · LIVE MAP DATA</span><h3>3D mountain explorer</h3><p>Real elevation surface · mapped pistes · responsive camera controls</p></div>
+          <div class="p41-engine-selects">
+            <label for="p41RegionSelect">Region <select id="p41RegionSelect"><option value="">All regions</option><option value="Toyama">Toyama</option><option value="Niigata">Niigata</option><option value="Yamanashi">Yamanashi</option><option value="Gunma">Gunma</option></select></label>
+            <label for="p41ResortSelect">Ski resort <select id="p41ResortSelect"><option value="iox-arosa">Loading resort directory…</option></select></label>
+            <label for="p41StyleSelect">Map style <select id="p41StyleSelect"><option value="winter">Winter Topographic</option><option value="dark">Dark Alpine</option><option value="classic">Classic Outdoor</option></select></label>
+            <button type="button" class="p41-reset-camera" id="p41ResetCamera">Reset camera</button>
+          </div>
+        </div>
+        <div class="p41-map-layout">
+          <div class="p41-map-main">
+            <div class="p41-map-frame">
+              <div id="p41Map" class="p41-map-canvas" role="application" aria-label="Interactive 3D terrain map. Drag to move, mouse wheel or pinch to zoom, and rotate or tilt the camera."></div>
+              <div class="p41-map-loading" id="p41MapLoading"><span class="p41-loading-mark">◇</span><strong id="p41LoadingTitle">3D terrain is ready to initialise</strong><span id="p41LoadingMessage">The map loads when this feature is opened.</span></div>
+              <div class="p41-map-corner-label"><span class="p41-live-dot"></span> ELEVATION-BASED TERRAIN</div>
+              <div class="p41-map-scale-note">DEM relief · approximate terrain model · not a navigation-grade survey</div>
+            </div>
+            <div class="p41-map-status-row"><span id="p41DataStatus" role="status" aria-live="polite">Choose a resort to inspect mapped terrain and available piste data.</span><button type="button" id="p41RetryData">Refresh map data</button></div>
+            <div class="p41-map-attribution"><span>Terrain: Mapzen / AWS Terrain Tiles · Basemap: CARTO / OpenTopoMap · Trails &amp; lifts: © OpenStreetMap contributors (ODbL)</span><a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Report a map issue ↗</a></div>
+          </div>
+          <aside class="p41-map-controls">
+            <div class="p41-control-block">
+              <div class="p41-control-heading"><span>01 / TERRAIN</span><b>Surface controls</b></div>
+              <label class="p41-toggle-row"><span><b>3D terrain</b><small>Elevation mesh from DEM tiles</small></span><input id="p41TerrainToggle" type="checkbox" checked></label>
+              <label class="p41-toggle-row"><span><b>Hillshade</b><small>Relief shading derived from DEM</small></span><input id="p41HillshadeToggle" type="checkbox" checked></label>
+              <label class="p41-toggle-row"><span><b>Topographic contours</b><small>OpenTopoMap contour and relief overlay</small></span><input id="p41ContoursToggle" type="checkbox" checked></label>
+              <div class="p41-range-wrap"><label for="p41Exaggeration">Terrain exaggeration <output id="p41ExaggerationValue">1.3×</output></label><input id="p41Exaggeration" type="range" min="0.6" max="2.2" step="0.1" value="1.3"></div>
+            </div>
+            <div class="p41-control-block">
+              <div class="p41-control-heading"><span>02 / PISTES</span><b>Trail visibility</b></div>
+              <label class="p41-toggle-row"><span><b>Ski pistes</b><small>OSM downhill geometry only</small></span><input id="p41TrailsToggle" type="checkbox" checked></label>
+              <div class="p41-difficulty-list">
+                <label><i class="p41-difficulty-dot beginner"></i> Beginner <input id="p41BeginnerToggle" type="checkbox" checked></label>
+                <label><i class="p41-difficulty-dot intermediate"></i> Intermediate <input id="p41IntermediateToggle" type="checkbox" checked></label>
+                <label><i class="p41-difficulty-dot advanced"></i> Advanced <input id="p41AdvancedToggle" type="checkbox" checked></label>
+                <label><i class="p41-difficulty-dot expert"></i> Expert <input id="p41ExpertToggle" type="checkbox" checked></label>
+                <label><i class="p41-difficulty-dot unclassified"></i> Unclassified <input id="p41UnclassifiedToggle" type="checkbox" checked></label>
+              </div>
+            </div>
+            <div class="p41-control-block">
+              <div class="p41-control-heading"><span>03 / INFRASTRUCTURE</span><b>Mountain features</b></div>
+              <label class="p41-toggle-row"><span><b>Gondolas &amp; chairlifts</b><small>Mapped cableway geometry</small></span><input id="p41LiftsToggle" type="checkbox" checked></label>
+              <label class="p41-toggle-row"><span><b>Lift stations</b><small>Mapped station nodes</small></span><input id="p41StationsToggle" type="checkbox" checked></label>
+              <label class="p41-toggle-row"><span><b>Mountain peaks</b><small>OSM natural=peak points</small></span><input id="p41PeaksToggle" type="checkbox" checked></label>
+              <label class="p41-toggle-row"><span><b>Facilities &amp; restaurants</b><small>Mapped food and mountain facilities</small></span><input id="p41FacilitiesToggle" type="checkbox"></label>
+              <label class="p41-toggle-row"><span><b>Ski-area polygons</b><small>Mapped winter-sports areas, if present</small></span><input id="p41BoundariesToggle" type="checkbox" checked></label>
+            </div>
+            <div class="p41-control-foot">Rotate with right-drag or the compass · Tilt with touch gestures · Reset returns to the resort overview.</div>
+          </aside>
+        </div>
+        <div class="p41-lower-layout">
+          <section class="p41-resort-facts">
+            <div class="p41-lower-heading"><span>SELECTED MOUNTAIN</span><b id="p41SelectedResortName">IOX-AROSA</b></div>
+            <div class="p41-facts-grid" id="p41MountainFacts"></div>
+            <p id="p41ResortDataNote" class="p41-data-note">Directory coordinates and sourced mountain facts are displayed separately from mapped trail geometry.</p>
+            <div class="p41-external-links"><a id="p41OfficialLink" href="https://iox-arosa.jp/gelande" target="_blank" rel="noopener noreferrer">Official resort map &amp; trail information ↗</a><a id="p41OsmLink" href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">Open mapped OSM features ↗</a></div>
+          </section>
+          <aside class="p41-feature-panel" id="p41FeaturePanel" hidden>
+            <div class="p41-lower-heading"><span>SELECTED MAP FEATURE</span><button type="button" id="p41CloseFeature" aria-label="Close selected feature panel">×</button></div>
+            <h4 id="p41FeatureName">Map feature</h4><p class="p41-feature-type" id="p41FeatureType"></p>
+            <div class="p41-facts-grid" id="p41FeatureFacts"></div><p class="p41-data-note" id="p41FeatureCaveat"></p>
+            <section class="p41-elevation-profile" id="p41ElevationProfile" hidden><div class="p41-profile-heading"><b>Terrain elevation profile</b><span>DEM samples along selected line</span></div><div id="p41ProfileChart" class="p41-profile-chart"></div><div id="p41ProfileStats" class="p41-profile-stats"></div><p>Approximate raster DEM values, not a surveyed piste profile.</p></section>
+            <a id="p41FeatureSource" href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">Open original OpenStreetMap feature ↗</a>
+          </aside>
+        </div>
+        <p class="p41-safety-note"><strong>Navigation notice:</strong> Community-mapped lines can be incomplete, outdated or classified differently from the operator’s current trail map. They do not show which runs or lifts are open today. This feature is for geographical exploration, not on-slope routing or avalanche/safety decisions.</p>
+      </section>
       <div class="trail-library-grid" id="trailLibraryGrid" aria-live="polite"></div>
-      <div class="animated-trail-panel" id="animatedTrailPanel">
-        <div class="animated-trail-heading"><div><span class="eyebrow dark">PHASE 16 · INTERACTIVE PILOT</span><h3>Animated mountain <em>map preview.</em></h3><p>Explore five pilot resorts with a terrain-style map, coloured piste-style overlays and moving lift markers.</p></div><div class="animated-trail-controls"><label for="animatedResortSelect">Choose pilot resort</label><select id="animatedResortSelect"><option value="hakuba-happo">Hakuba Happo-One</option><option value="gala-yuzawa">GALA Yuzawa</option><option value="naeba">Naeba</option><option value="nozawa">Nozawa Onsen</option><option value="tateyama-sanroku">Tateyama Sanroku</option></select><button class="button button-dark" id="liftAnimationToggle" type="button">Pause lift animation</button></div></div>
-        <div id="animatedTrailMap" class="animated-trail-map" role="region" aria-label="Animated ski resort map"></div>
-        <div class="animated-trail-legend"><span><i class="legend-line beginner"></i> Beginner-style run</span><span><i class="legend-line intermediate"></i> Intermediate-style run</span><span><i class="legend-line advanced"></i> Advanced-style run</span><span><i class="legend-line lift"></i> Lift / gondola route</span><span><i class="legend-cabin">●</i> Moving lift cabin</span></div>
-        <p class="animated-trail-disclaimer"><strong>Important:</strong> This first release is an animation and map-interface pilot. The coloured routes and lift paths are schematic visual examples, not surveyed piste or cable alignments. They are not for on-mountain navigation. We will replace them with verified operator map data before presenting any route as an actual resort trail or lift.</p>
-      </div>
-      <div class="trail-legend"><span><i class="trail-dot beginner"></i> Beginner</span><span><i class="trail-dot intermediate"></i> Intermediate</span><span><i class="trail-dot advanced"></i> Advanced</span><small>Difficulty colours are a general reading aid; each operator's own map legend takes precedence.</small></div>
     </section>
 
     <section class="snow-section" id="snow-report">
@@ -833,6 +895,7 @@
   <script src="phase42-stage6.js" defer></script>
   <script src="phase42-stage7.js" defer></script>
   <script src="phase42-stage8.js" defer></script>
+  <script src="phase41-terrain-map.js" defer></script>
   <script>
 (() => {
   const pages = {
