@@ -52,8 +52,15 @@
       try{const url=new URL(a.href,location.href),page=url.searchParams.get("page");return page&&!ROUTES.includes(page);}catch(_){return true;}
     });
     add("Internal page routes",badRoutes.length?"fail":"pass",badRoutes.length?"Unknown page route(s): "+badRoutes.map(a=>a.href).slice(0,5).join(", "):links.length+" routed links use known page identifiers.");
-    const h1=document.querySelectorAll("main h1");
-    add("Main heading structure",h1.length===1?"pass":"warning",h1.length+" main h1 element(s) found. A page view should expose one primary heading.");
+    const h1=[...document.querySelectorAll("main h1")].filter(el=>{
+      let node=el;
+      while(node&&node.tagName!=="MAIN"){
+        if(node.hidden||getComputedStyle(node).display==="none"||node.getAttribute("aria-hidden")==="true")return false;
+        node=node.parentElement;
+      }
+      return true;
+    });
+    add("Main heading structure",h1.length===1?"pass":"warning",h1.length+" visible main h1 element(s) found. A page view should expose one primary heading.");
     const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
     add("Reduced-motion preference", "info", reduced?"This device requests reduced motion.":"This device has not requested reduced motion.");
     const fail=checks.filter(x=>x.status==="fail").length,warn=checks.filter(x=>x.status==="warning").length,passed=checks.filter(x=>x.status==="pass").length;
