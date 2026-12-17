@@ -244,10 +244,7 @@
       briefing.appendChild(intelligence);
     }
     hydratePhotos(shell);
-    if (shell.dataset.p52PhotoLoadStarted !== "true") {
-      shell.dataset.p52PhotoLoadStarted = "true";
-      loadDestinationPhotos();
-    }
+    // Phase 52.1 owns destination photo discovery and resilient image fallbacks.
     return Boolean(briefing && intelligence);
   }
 
