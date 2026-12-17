@@ -104,3 +104,5 @@ Implementation:
 - Each card opens the existing full-size 3D terrain explorer for the same resort. Tile and data attribution is displayed in the preview.
 
 Source validation passed for JavaScript syntax and CSS structure. Actual tile delivery, per-resort OSM coverage, visual accuracy and browser GPU performance still require live browser verification after deployment.
+
+- Reliability refinement: basemap tile errors no longer trigger a premature 2D fallback during style loading. OpenStreetMap/Overpass failures are isolated from DEM rendering, so a working 3D terrain preview remains visible with an explicit piste-data-unavailable label.
