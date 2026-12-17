@@ -31,7 +31,8 @@
     "45.1",
     "45.2",
     "45.3",
-    "46.0"
+    "46.0",
+    "48.0"
   ],
   "base": "18.1",
   "resorts": 37,
@@ -174,7 +175,10 @@
     "Phase 45: added an immersive editorial homepage layout, destination-specific Wikimedia hero imagery with attribution, separate photo-and-copy mountain toolkit panels, regional discovery and winter-experience refinements, a dark topographic atlas teaser, mobile-first sizing and a reduced-motion-aware reveal/fallback layer.",
     "Phase 45.1: replaced misleading homepage toolkit and regional photos with verified destination-matched Wikimedia Commons images, original illustrative topographic card art, and corrected iPhone hero controls to prevent statistics/action overlap. Updated photographer/license metadata and photo credit ledger.",
     "Phase 45.3: raised mobile breakpoint to 760px, corrected Safari resort-search fields, replaced regional and experience imagery with destination-matched photos, created original field-journal and alpine-atlas SVG illustrations, clarified illustrative/non-surveyed map labelling, and updated service-worker cache and photo credits.",
-    "Phase 46.0: destination-specific resort photography search across all 37 resorts, Japanese alias coverage, relevance scoring, image resolution/aspect-ratio gates, explicit CC BY/CC BY-SA/CC0/public-domain licence filtering, removal of six source-page-only fallbacks, accessible attribution and responsive image presentation."
+    "Phase 46.0: destination-specific resort photography search across all 37 resorts, Japanese alias coverage, relevance scoring, image resolution/aspect-ratio gates, explicit CC BY/CC BY-SA/CC0/public-domain licence filtering, removal of six source-page-only fallbacks, accessible attribution and responsive image presentation.",
+    "Phase 48 photo-first discovery cards with explicit mountain-data quality labels.",
+    "Resort directory search includes destination-specific Japanese and English aliases.",
+    "Added resort data-completeness sorting while preserving the dedicated terrain explorer."
   ],
   "imageLibrary": {
     "resortThumbnails": 37,
@@ -1080,8 +1084,26 @@
     "removedUnlicensedFallbacks": 6,
     "qaStatus": "Source-level checks implemented; live per-resort photo rendering and Cloudflare preview QA pending."
   },
-  "version": "47.0.0",
-  "phase": "Phase 47 — 3D Topographic Resort Cards",
-  "description": "Compact, lazy-loaded 3D topographic terrain previews on all 37 resort discovery cards, reusing the Phase 41 map engine.",
-  "updatedAt": "2026-12-17"
+  "version": "48.0.0",
+  "phase": "Phase 48 — Resort Discovery Refinement",
+  "description": "Photo-first resort discovery cards with data-quality labels, destination-alias search and completeness sorting; dedicated terrain explorer remains available.",
+  "updatedAt": "2026-12-17",
+  "phase48": {
+    "branch": "phase-48-resort-discovery-refinement",
+    "base": "phase-47-3d-topographic-resort-cards",
+    "removed": "Miniature 3D terrain previews and map actions from resort discovery cards",
+    "preserved": [
+      "All 37 resort records",
+      "Resort profiles, search and filters, favourites, compare and load-more",
+      "Phase 41 full-size 3D terrain explorer and trail-map library"
+    ],
+    "changes": [
+      "Photo-first card hierarchy",
+      "Verified/partial/unverified data labels",
+      "Search includes destination aliases",
+      "Most complete data sort",
+      "Responsive card sizing and mobile layout"
+    ],
+    "qa": "Source validation pending"
+  }
 }
