@@ -21,3 +21,13 @@ Preservation:
 - Service worker cache: toyama-central-snow-guide-phase42-stage3-homepage.
 
 Status: Stages 1–3 implemented in source. Full Phase 42 remains in progress: photography audit/asset generation, remaining route redesign, deeper responsive and multilingual testing, accessibility/performance and real-browser/production QA are outstanding.
+
+
+Phase: 42 — Stage 4
+Status: Source-level photography audit and image-system corrections implemented
+Date: 2026-12-17
+- Audited 37 resort records and 37 active resort-mini assets.
+- Replaced two legacy generic Unsplash backgrounds with local winter imagery.
+- Clarified that guaranteed resort fallback visuals are illustrative, not verified documentary photographs.
+- Added consistent image-frame and responsive crop safeguards.
+- Full binary-image identity and deployed browser QA remain pending.
