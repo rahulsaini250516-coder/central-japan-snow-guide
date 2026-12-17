@@ -1,6 +1,6 @@
 {
   "product": "Toyama Central Snow Guide",
-  "release": "39.0",
+  "release": "40.0",
   "cumulativePhases": [
     "18.2",
     "18.3",
@@ -356,6 +356,46 @@
       "generatedConceptVisuals": 2,
       "committedAsResortPhotography": 0,
       "rationale": "The generated alpine concepts do not document a named resort. Authentic source-attributed destination photos and clearly labelled fallback assets are retained for location-specific content."
+    }
+  },
+  "phase40ResortExperience": {
+    "checkedAt": "2026-12-17",
+    "status": "source-implemented-browser-verification-pending",
+    "changes": {
+      "resortCardSemantics": "Changed directory cards from role=button to labelled role=group because the card contains independent compare/favourite buttons and a full-profile link. Card-level click and Enter/Space quick-view behaviour remain implemented.",
+      "photoCacheContinuity": "Aligned phase22.js individual resort profile photo-cache key to cjsnow-resort-photos-v10, matching app.js directory gallery cache. Previously it read v9 and could miss discovered gallery photos.",
+      "visualLayer": "Added phase40.css for resort card presentation and individual profile hero, photo thumbnails, statistics, camera cards and source rows."
+    },
+    "preserved": [
+      "37 resort records",
+      "Photo discovery and photo attribution rules",
+      "Directory filters and sorting",
+      "Compare and favourites actions",
+      "Resort quick-view modal",
+      "Individual resort detail routes",
+      "Seasonal information and Open-Meteo weather",
+      "Webcam links and map access",
+      "Existing Cloudflare deployment configuration"
+    ],
+    "files": [
+      "app.js",
+      "phase22.js",
+      "index.html",
+      "phase40.css",
+      "service-worker.js",
+      "VERSION.txt",
+      "README.md",
+      "release-manifest.json"
+    ],
+    "serviceWorkerCache": "toyama-central-snow-guide-phase40-resort-discovery",
+    "validation": {
+      "appJsSyntax": "pending",
+      "phase22JsSyntax": "pending",
+      "serviceWorkerSyntax": "pending",
+      "cssBraceBalance": "pending",
+      "routeInventory": "30 existing route keys; unchanged by targeted edits",
+      "desktopMobileRendering": "not-tested",
+      "liveBrowserInteractions": "not-tested"
     }
   }
 }
