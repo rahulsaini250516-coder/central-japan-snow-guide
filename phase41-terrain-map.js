@@ -382,6 +382,165 @@
     }
     throw lastError||new Error("OpenStreetMap data services are unavailable.");
   }
+  // Lazy, bounded 3D previews for the resort directory. Only cards near the viewport
+  // receive a WebGL context; off-screen previews are destroyed to protect GPU memory.
+  const cardPreview={observer:null,records:new Map(),active:new Map(),queue:[],busy:0,maxActive:3,maxConcurrent:2};
+  function cardMapBadge(record,label,mode){
+    const badge=record.element.querySelector(".p41-card-map-mode");
+    if(badge){badge.textContent=label;badge.dataset.mode=mode||"loading";}
+  }
+  function cardPreviewStyle(){
+    const osm='<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>';
+    const carto=osm+' · <a href="https://carto.com/attributions" target="_blank" rel="noopener">© CARTO</a>';
+    const topo=osm+' · <a href="https://opentopomap.org/" target="_blank" rel="noopener">OpenTopoMap (CC-BY-SA)</a>';
+    return {version:8,glyphs:"https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",
+      sources:{
+        "card-base":{type:"raster",tiles:["https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png"],tileSize:256,maxzoom:20,attribution:carto},
+        "card-topo":{type:"raster",tiles:["https://a.tile.opentopomap.org/{z}/{x}/{y}.png","https://b.tile.opentopomap.org/{z}/{x}/{y}.png","https://c.tile.opentopomap.org/{z}/{x}/{y}.png"],tileSize:256,maxzoom:17,attribution:topo}
+      },
+      layers:[
+        {id:"card-bg",type:"background",paint:{"background-color":"#dce7e9"}},
+        {id:"card-base-layer",type:"raster",source:"card-base"},
+        {id:"card-topo-layer",type:"raster",source:"card-topo",paint:{"raster-opacity":0.34}}
+      ]};
+  }
+  function cardNetworkLayers(map){
+    map.addSource("card-dem",{type:"raster-dem",tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:15,attribution:'Mapzen / AWS Terrain Tiles'});
+    map.addLayer({id:"card-hillshade",type:"hillshade",source:"card-dem",paint:{"hillshade-exaggeration":0.38,"hillshade-shadow-color":"#334b4f","hillshade-highlight-color":"#f5f7ef","hillshade-accent-color":"#81938b","hillshade-illumination-direction":315}});
+    map.setTerrain({source:"card-dem",exaggeration:1.35});
+    map.addSource("card-network",{type:"geojson",data:empty()});
+    const colors={beginner:"#36a66b",intermediate:"#347fd1",advanced:"#df574e",expert:"#171b20",unclassified:"#7e8990"};
+    Object.entries(colors).forEach(([difficulty,color])=>{
+      map.addLayer({id:"card-piste-"+difficulty,type:"line",source:"card-network",filter:["all",["==",["get","kind"],"trail"],["==",["get","difficulty"],difficulty]],layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#fff","line-width":4,"line-opacity":0.9}});
+      map.addLayer({id:"card-run-"+difficulty,type:"line",source:"card-network",filter:["all",["==",["get","kind"],"trail"],["==",["get","difficulty"],difficulty]],layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":color,"line-width":2.4,"line-opacity":0.98}});
+    });
+    map.addLayer({id:"card-lifts",type:"line",source:"card-network",filter:["==",["get","kind"],"lift"],layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#d89b3e","line-width":1.8,"line-dasharray":[2,1],"line-opacity":0.95}});
+  }
+  async function cardPreviewNetwork(resort){
+    const cached=readCache(resort.id);
+    if(cached)return cached.collection;
+    let lastError=null;
+    for(const endpoint of OVERPASS){
+      const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),18000);
+      try{
+        const response=await fetch(endpoint+"?data="+encodeURIComponent(overpassQuery(resort)),{signal:controller.signal,headers:{Accept:"application/json"}});
+        if(!response.ok)throw new Error("OpenStreetMap HTTP "+response.status);
+        const data=await response.json();
+        if(!data||!Array.isArray(data.elements))throw new Error("Unexpected OpenStreetMap response");
+        const collection=toCollection(data);writeCache(resort.id,collection);return collection;
+      }catch(error){lastError=error;}finally{clearTimeout(timeout);}
+    }
+    throw lastError||new Error("OpenStreetMap data unavailable");
+  }
+  function renderCardLeafletNetwork(record,collection){
+    if(!record.leafletMap||!window.L)return;
+    if(record.leafletNetwork){record.leafletMap.removeLayer(record.leafletNetwork);record.leafletNetwork=null;}
+    const features=(collection.features||[]).filter(feature=>["trail","lift","peak","station"].includes(feature.properties?.kind));
+    record.leafletNetwork=window.L.geoJSON({type:"FeatureCollection",features},{
+      style:feature=>{
+        const p=feature.properties||{};
+        const colors={beginner:"#36a66b",intermediate:"#347fd1",advanced:"#df574e",expert:"#171b20",unclassified:"#7e8990"};
+        return p.kind==="trail"?{color:colors[p.difficulty]||colors.unclassified,weight:3,opacity:0.98,lineCap:"round"}:p.kind==="lift"?{color:"#d89b3e",weight:2,dashArray:"5 5"}:{color:"#496b78",weight:2};
+      },
+      pointToLayer:(feature,latlng)=>window.L.circleMarker(latlng,{radius:3,color:"#fff",weight:1,fillColor:"#355765",fillOpacity:1})
+    }).addTo(record.leafletMap);
+    const pistes=features.filter(f=>f.properties?.kind==="trail").length;
+    cardMapBadge(record,pistes?pistes+" MAPPED PISTES":"TERRAIN ONLY", "2d");
+  }
+  function mountCardLeaflet(record,resort){
+    if(!window.L)throw new Error("Neither WebGL2 nor Leaflet is available.");
+    const map=window.L.map(record.canvas,{zoomControl:false,attributionControl:false,scrollWheelZoom:false,dragging:false,doubleClickZoom:false,touchZoom:false,keyboard:false,boxZoom:false,preferCanvas:true});
+    record.leafletMap=map;
+    window.L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:"© OpenStreetMap contributors · OpenTopoMap"}).addTo(map);
+    map.setView([Number(resort.lat),Number(resort.lng)],12,{animate:false});
+    cardMapBadge(record,"2D TOPOGRAPHIC FALLBACK","2d");
+    setTimeout(()=>{if(record.leafletMap)record.leafletMap.invalidateSize({pan:false});},80);
+    cardPreviewNetwork(resort).then(collection=>{if(record.leafletMap)renderCardLeafletNetwork(record,collection);}).catch(()=>{if(record.leafletMap)cardMapBadge(record,"TERRAIN · PISTES UNAVAILABLE","2d");});
+  }
+  async function mountCardMap(record){
+    const resort=state.resorts.find(row=>row.id===record.id);
+    if(!resort||!record.visible||!record.element.isConnected)return;
+    const token=++record.token;record.status="loading";record.lastUsed=Date.now();
+    cardPreview.active.set(record.id,record);cardPreview.busy++;
+    cardMapBadge(record,"3D TERRAIN · LOADING","loading");
+    try{
+      const lib=await loadMapLibre();
+      if(token!==record.token||!record.visible||!record.element.isConnected)return;
+      if(typeof lib.supported==="function"&&!lib.supported({failIfMajorPerformanceCaveat:false})){
+        mountCardLeaflet(record,resort);return;
+      }
+      const bearing=(Array.from(record.id).reduce((sum,ch)=>sum+ch.charCodeAt(0),0)%70)-35;
+      const map=new lib.Map({container:record.canvas,style:cardPreviewStyle(),center:[Number(resort.lng),Number(resort.lat)],zoom:12.15,pitch:62,bearing,
+        minZoom:10,maxZoom:15,maxPitch:72,interactive:false,attributionControl:false,renderWorldCopies:false,canvasContextAttributes:{antialias:false}});
+      record.map=map;
+      await new Promise((resolve,reject)=>{
+        const timeout=setTimeout(()=>reject(new Error("Preview map load timed out")),22000);
+        map.once("load",()=>{clearTimeout(timeout);resolve();});
+        map.once("error",event=>{if(!map.loaded()&&event?.error){clearTimeout(timeout);reject(event.error);}});
+      });
+      if(token!==record.token||!record.visible||!record.element.isConnected)return;
+      try{cardNetworkLayers(map);record.terrain=true;cardMapBadge(record,"3D TERRAIN · PISTES LOADING","3d");}
+      catch(error){record.terrain=false;console.warn("[Phase 41] Card DEM terrain unavailable:",resort.name,error);cardMapBadge(record,"2D TOPOGRAPHIC · DEM UNAVAILABLE","2d");}
+      const collection=await cardPreviewNetwork(resort);
+      if(token!==record.token||!record.visible||!record.map)return;
+      if(map.getSource("card-network"))map.getSource("card-network").setData(collection);
+      const counts=collection.features||[],pistes=counts.filter(f=>f.properties?.kind==="trail").length,lifts=counts.filter(f=>f.properties?.kind==="lift").length;
+      if(record.terrain)cardMapBadge(record,pistes?pistes+" MAPPED PISTES"+(lifts?" · "+lifts+" LIFTS":""):"3D TERRAIN · NO PISTE DATA","3d");
+      else cardMapBadge(record,pistes?pistes+" PISTES · 2D MAP":"2D TERRAIN · NO PISTE DATA","2d");
+    }catch(error){
+      if(token!==record.token)return;
+      console.warn("[Phase 41] Resort card 3D preview fallback:",resort.name,error);
+      if(record.map){try{record.map.remove();}catch(_){}record.map=null;}
+      try{mountCardLeaflet(record,resort);}
+      catch(fallbackError){cardMapBadge(record,"MAP PREVIEW UNAVAILABLE","error");record.canvas.innerHTML='<span class="p41-card-map-error">Map preview unavailable</span>';console.warn("[Phase 41] Card map fallback failed:",fallbackError);}
+    }finally{
+      cardPreview.busy=Math.max(0,cardPreview.busy-1);pumpCardPreviewQueue();
+    }
+  }
+  function disposeCardMap(record){
+    record.token++;record.status="idle";
+    if(record.map){try{record.map.remove();}catch(_){}record.map=null;}
+    if(record.leafletMap){try{record.leafletMap.remove();}catch(_){}record.leafletMap=null;record.leafletNetwork=null;}
+    cardPreview.active.delete(record.id);
+    cardMapBadge(record,"3D TERRAIN · SCROLL TO LOAD","idle");
+  }
+  function pumpCardPreviewQueue(){
+    while(cardPreview.busy<cardPreview.maxConcurrent&&cardPreview.active.size<cardPreview.maxActive&&cardPreview.queue.length){
+      const record=cardPreview.queue.shift();
+      if(record&&record.visible&&record.status==="queued")mountCardMap(record);
+    }
+  }
+  function observeCardPreview(element){
+    const id=element.dataset.p41CardMap;if(!id||cardPreview.records.has(id))return;
+    const record={id,element,canvas:element.querySelector(".p41-card-map-canvas"),visible:false,status:"idle",token:0,map:null,leafletMap:null,leafletNetwork:null,terrain:false};
+    if(!record.canvas)return;
+    cardPreview.records.set(id,record);
+    if(!cardPreview.observer){
+      cardPreview.observer=new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{
+          const item=cardPreview.records.get(entry.target.dataset.p41CardMap);if(!item)return;
+          if(entry.isIntersecting){
+            item.visible=true;item.lastUsed=Date.now();
+            if(item.status==="idle"){item.status="queued";cardPreview.queue.push(item);}
+          }else if(item.visible){
+            item.visible=false;cardPreview.queue=cardPreview.queue.filter(queued=>queued!==item);
+            if(cardPreview.active.has(item.id))disposeCardMap(item);
+          }
+        });
+        pumpCardPreviewQueue();
+      },{rootMargin:"90px 0px"});
+    }
+    cardPreview.observer.observe(element);
+  }
+  function observeAllCardPreviews(root){
+    (root||document).querySelectorAll("[data-p41-card-map]").forEach(observeCardPreview);
+  }
+  function initCardPreviewObserver(){
+    observeAllCardPreviews();
+    const grid=$("trailLibraryGrid");if(!grid||!window.MutationObserver)return;
+    const mutation=new MutationObserver(()=>observeAllCardPreviews(grid));
+    mutation.observe(grid,{childList:true,subtree:true});
+  }
   function applyNetwork(collection){
     state.network=collection||empty();
     if(state.ready&&state.map&&state.map.getSource("p41-network")){
@@ -602,7 +761,7 @@
     });
   }
   function init(){
-    if(state.initialised)return;state.initialised=true;wireControls();
+    if(state.initialised)return;state.initialised=true;wireControls();initCardPreviewObserver();
     loadResorts().then(()=>populateResorts(DEFAULT_ID)).catch(error=>setStatus("Resort directory could not be loaded: "+error.message,"error"));
     const shell=$("p41Engine");if(!shell)return;
     if(!("IntersectionObserver"in window)){startEngine();return;}
