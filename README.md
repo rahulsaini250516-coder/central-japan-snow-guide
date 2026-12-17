@@ -624,3 +624,10 @@ Stage 4 audits the active image inventory and improves image presentation withou
 Stage 5 adds sort modes for name, prefecture, summit elevation, vertical drop, recorded course count and recorded lift count. A saved-resort filter and richer directory cards expose the available mountain facts without inventing missing values. Individual resort profiles gain a mountain-at-a-glance summary and related destinations from the same prefecture or region. Existing search, filters, favourites, compare controls, official links, maps, seasonal data and Open-Meteo integrations remain in place.
 
 See `PHASE42-STAGE5-RESORT-REDESIGN.md` for implementation scope and verification boundaries.
+
+
+## Phase 42 — Stage 6: Website-wide destination page redesign
+
+Stage 6 adds a route-aware editorial page-intro system and a consistent presentation layer across the dedicated destination, snow, weather, camera, road, reporting, planning and utility views. It covers 28 routed views while preserving the Stage 3 homepage, Stage 5 individual resort profile, existing page sections, data sources, maps, local browser features and static Cloudflare architecture. The existing English/Japanese toggle receives translations for the new page-intro content.
+
+Implementation and verification boundaries are documented in `PHASE42-STAGE6-WEBSITE-WIDE-REDESIGN.md`. Real-browser and production checks remain outstanding.
