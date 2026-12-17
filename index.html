@@ -280,10 +280,10 @@
             <div class="p41-map-frame">
               <div id="p41Map" class="p41-map-canvas" role="application" aria-label="Interactive 3D terrain map. Drag to move, mouse wheel or pinch to zoom, and rotate or tilt the camera."></div>
               <div class="p41-map-loading" id="p41MapLoading"><span class="p41-loading-mark">◇</span><strong id="p41LoadingTitle">3D terrain is ready to initialise</strong><span id="p41LoadingMessage">The map loads when this feature is opened.</span></div>
-              <div class="p41-map-corner-label"><span class="p41-live-dot"></span> ELEVATION-BASED TERRAIN</div>
-              <div class="p41-map-scale-note">DEM relief · approximate terrain model · not a navigation-grade survey</div>
+              <div class="p41-map-corner-label" id="p41MapModeBadge" data-mode="loading"><span class="p41-live-dot"></span><span id="p41RenderModeLabel">3D TERRAIN · LOADING</span></div>
+              <div class="p41-map-scale-note" id="p41MapScaleNote">DEM relief · approximate terrain model · not a navigation-grade survey</div>
             </div>
-            <div class="p41-map-status-row"><span id="p41DataStatus" role="status" aria-live="polite">Choose a resort to inspect mapped terrain and available piste data.</span><button type="button" id="p41RetryData">Refresh map data</button></div>
+            <div class="p41-map-status-row"><span id="p41DataStatus" role="status" aria-live="polite">Choose a resort to inspect mapped terrain and available piste data.</span><div class="p41-status-actions"><button type="button" id="p41Retry3D" hidden>Retry 3D mode</button><button type="button" id="p41RetryData">Refresh map data</button></div></div>
             <div class="p41-map-attribution"><span>Terrain: Mapzen / AWS Terrain Tiles · Basemap: CARTO / OpenTopoMap · Trails &amp; lifts: © OpenStreetMap contributors (ODbL)</span><a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Report a map issue ↗</a></div>
           </div>
           <aside class="p41-map-controls">
