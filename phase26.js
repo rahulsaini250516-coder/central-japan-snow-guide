@@ -49,9 +49,8 @@
   async function init(){
     if(!$("winter-road-planner"))return;
     try{
-      const pair=await Promise.all([fetch("data/resorts.json"),fetch("data/road-cameras.json")]);
-      if(pair.some(r=>!r.ok))throw new Error("Resort or road-portal dataset could not be loaded.");
-      state.resorts=await pair[0].json();state.roads=await pair[1].json();
+      const [resorts,roads]=await Promise.all([CJSnowData.resorts(),CJSnowData.roadCameras()]);
+      state.resorts=resorts;state.roads=roads;
       const origin=$("p26OriginPrefecture");
       [...new Set(state.resorts.map(r=>r.prefecture).concat(state.roads.map(r=>r.prefecture)).filter(Boolean))].sort().forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;origin.append(o);});
       origin.value="Toyama";
