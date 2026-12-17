@@ -47,6 +47,7 @@ const APP_SHELL = [
   "./phase41-terrain-map.css",
   "./phase41-terrain-map.js",
 "./phase43.css",
+  "./phase44.css",
 "./phase43.js",
 "./PHASE43-CINEMATIC-HOMEPAGE-REDESIGN.md",
   "./PHASE41-3D-TOPOGRAPHIC-SKI-TRAIL-MAP-ENGINE.md",
