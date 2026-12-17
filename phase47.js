@@ -25,7 +25,7 @@
       <div class="resort-mini-map p41-card-map p47-mini-map"
            data-p41-card-map="directory-${id}"
            data-p41-resort-id="${id}"
-           role="img"
+           role="group"
            aria-label="Topographic elevation preview for this resort. Open the full map for available mapped pistes.">
         <div class="p41-card-map-canvas" aria-hidden="true"></div>
         <span class="p41-card-map-mode" data-mode="loading">3D TERRAIN · SCROLL TO LOAD</span>
