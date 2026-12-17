@@ -58,3 +58,13 @@ body.stage6-enabled .page-current :is(.phase23-summary,.phase25-summary,.phase27
 body.stage6-enabled .page-current :is(.phase23-card-grid,.phase25-grid,.phase29-grid,.p33-results){grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.stage6-intro-actions a{transition:none}.stage6-intro-actions a:hover{transform:none}}
+
+/* Masthead layout: breadcrumb spans the top row; copy and coverage panel align below. */
+.stage6-page-intro-inner{grid-template-rows:auto 1fr}
+.stage6-breadcrumb{grid-column:1/-1;grid-row:1}
+.stage6-intro-copy{grid-column:1;grid-row:2}
+.stage6-intro-aside{grid-column:2;grid-row:2}
+@media(max-width:700px){
+ .stage6-page-intro-inner{display:block}
+ .stage6-breadcrumb,.stage6-intro-copy,.stage6-intro-aside{grid-column:auto;grid-row:auto}
+}
