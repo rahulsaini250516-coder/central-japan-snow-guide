@@ -1,5 +1,5 @@
-/* Toyama Central Snow Guide — Phase 41 refreshed destination photography app shell */
-const CACHE_NAME = "toyama-central-snow-guide-phase41-photo-refresh";
+/* Toyama Central Snow Guide — Phase 42 Alpine Editorial design system app shell */
+const CACHE_NAME = "toyama-central-snow-guide-phase42-alpine-editorial";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -36,6 +36,7 @@ const APP_SHELL = [
   "./phase36.css",
   "./phase39.css",
   "./phase40.css",
+  "./phase42.css",
   "./phase36.js",
   "./phase39.js",
   "./data/phase34-photo-credits.json",
