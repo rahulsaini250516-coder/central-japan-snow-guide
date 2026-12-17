@@ -561,6 +561,7 @@
       "README.md",
       "release-manifest.json"
     ],
-    "serviceWorkerCache": "toyama-central-snow-guide-phase42-alpine-editorial"
+    "serviceWorkerCache": "toyama-central-snow-guide-phase42-alpine-editorial",
+    "report": "PHASE42-CREATIVE-REIMAGINATION-REPORT.md"
   }
 }
