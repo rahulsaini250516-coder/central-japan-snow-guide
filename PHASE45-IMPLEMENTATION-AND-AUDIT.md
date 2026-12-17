@@ -44,3 +44,15 @@ No forecast values, resort facts, webcam feed status, lift status, trail geometr
 7. Test hero next/previous, pause/play and swipe.
 8. Check image fallback behaviour with network disabled or a blocked image.
 9. Confirm no horizontal overflow and no animation under reduced-motion preference.
+
+
+## Phase 45.1 — corrections from iPhone screenshot review
+- Replaced the snow-outlook photograph that depicted the Tateyama snow wall and tourists with a wide, destination-matched Myoko winter resort panorama.
+- Replaced the webcam feature photo with a verified Hakuba Happo-One resort image; it remains labelled as a reference photograph, not a live feed.
+- Replaced the trail-map feature photo with original abstract SVG contour artwork, explicitly labelled as illustrative and not a real piste map.
+- Replaced the road-camera card's generic resort image with a verified snow-packed Ainokura village road reference photo and clarified it is not live camera footage.
+- Replaced the trip-cost planner's generic chalet image with a verified winter rail journey photograph.
+- Replaced regional Toyama, Nagano and Gunma thumbnails with destination-matched photography; refreshed Yamanashi with a clear Mount Fuji/Fujiten photograph.
+- Corrected the Fujiten hero slide's photographer and license metadata to ProfMoyen / CC BY 2.0.
+- Hid the three hero statistics on narrow screens and rebalanced bottom controls/credit spacing to prevent overlap with the calls to action.
+- Actual preview browser QA and external image load verification are still required after Cloudflare builds this revision.
