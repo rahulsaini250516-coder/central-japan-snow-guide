@@ -33,3 +33,62 @@
 @media(max-width:760px){.profile-hero{min-height:420px}.p511-terrain-visual{grid-template-columns:1fr}.p511-terrain-art{min-height:130px}.p511-terrain-summary{padding:15px}.profile-content-section{padding-top:21px}}
 @media(max-width:520px){.profile-hero{min-height:390px}.p511-terrain-facts{gap:7px}.p511-terrain-facts>div{padding:8px}.p511-terrain-facts b{font-size:15px}.p511-camera-empty{padding:18px}}
 @media(prefers-reduced-motion:reduce){.profile-hero-media img{transition:none}}
+
+/* Screenshot-led refinement: use more of the mobile viewport and avoid an empty hero. */
+.profile-shell{width:min(1320px,calc(100% - 40px))}
+.profile-hero-media{background-image:linear-gradient(90deg,rgba(4,17,27,.78),rgba(4,17,27,.18)),url("./assets/home-slideshow/slide-ski.webp");background-size:cover;background-position:center 44%}
+.profile-hero-media img{object-fit:cover;object-position:center 42%;min-height:100%;filter:saturate(1.08) contrast(1.04)}
+.profile-hero:after{background:linear-gradient(90deg,rgba(4,17,27,.72),rgba(4,17,27,.18) 72%),linear-gradient(0deg,rgba(4,17,27,.68),transparent 72%)}
+.profile-hero.p511-hero-no-photo .profile-hero-media{background-image:linear-gradient(90deg,rgba(4,17,27,.52),rgba(4,17,27,.08)),url("./assets/home-slideshow/slide-ski.webp")}
+.profile-anchor-nav{scrollbar-width:none}
+.profile-anchor-nav a{padding:10px 13px}
+.profile-section-heading h2{max-width:100%;text-wrap:balance}
+.p51-intelligence{margin:18px 0 24px}
+@media(max-width:700px){
+ .profile-shell{width:calc(100% - 24px)}
+ .profile-breadcrumbs{padding:13px 0;font-size:10px}
+ .profile-hero{min-height:clamp(350px,92vw,470px);border-radius:7px}
+ .profile-hero-content{padding:24px 20px 28px}
+ .profile-hero h1{font-size:clamp(34px,10vw,48px);letter-spacing:-1.8px}
+ .profile-hero-subtitle{font-size:12px}
+ .profile-hero-tags{gap:6px;margin-top:14px}
+ .profile-hero-tags span{font-size:8px;padding:6px 8px}
+ .profile-hero-actions{gap:7px;margin-top:17px}
+ .profile-hero-actions .button{min-height:38px;padding:0 10px;font-size:9px}
+ .profile-photo-thumbs{right:10px;top:10px}
+ .profile-photo-thumb{width:46px;height:34px}
+ .profile-glance{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .profile-glance-item{padding:9px 5px;min-width:0}
+ .profile-glance-item span{font-size:6px;letter-spacing:.35px}
+ .profile-glance-item b{font-size:12px;overflow-wrap:anywhere}
+ .profile-anchor-nav{margin:11px 0 18px;padding:6px;gap:2px}
+ .profile-anchor-nav a{padding:9px 10px;font-size:9px}
+ .profile-content-section{padding-top:22px}
+ .profile-section-heading{align-items:flex-start;flex-direction:column;gap:7px}
+ .profile-section-heading p{max-width:none;font-size:10px}
+ .profile-intro-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+ .profile-panel{padding:17px}
+ .profile-side-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .profile-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .profile-stat-card{min-height:92px;padding:13px}
+ .profile-detail-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+ .profile-weather-current{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .profile-weather-primary{grid-column:1/-1}
+ .profile-forecast-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .profile-camera-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .profile-location-grid{grid-template-columns:minmax(0,1fr)}
+ .profile-link-grid{grid-template-columns:minmax(0,1fr)}
+ .p51-intelligence{padding:16px 14px}
+ .p51-intel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .p51-intel-card{min-height:104px}
+}
+@media(max-width:390px){
+ .profile-shell{width:calc(100% - 20px)}
+ .profile-hero{min-height:350px}
+ .profile-glance-item b{font-size:11px}
+ .p51-intel-card-top{font-size:7px}
+ .p51-intel-card>b{font-size:16px}
+ .profile-weather-panel{padding:17px}
+ .profile-stat-card b{font-size:21px}
+ .profile-camera-grid{grid-template-columns:1fr}
+}
