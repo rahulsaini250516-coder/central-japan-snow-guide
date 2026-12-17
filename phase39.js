@@ -141,6 +141,27 @@
     window.addEventListener("pageshow",schedule);
   }
 
-  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",initHeroCarousel,{once:true});
-  else initHeroCarousel();
+  function initCardLightTracking(){
+    if(window.matchMedia?.("(hover: none), (pointer: coarse)").matches ||
+       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    document.querySelectorAll("#home-tools .home-tool-card").forEach(card=>{
+      card.addEventListener("pointermove",event=>{
+        const rect=card.getBoundingClientRect();
+        card.style.setProperty("--phase39-pointer-x",(event.clientX-rect.left)+"px");
+        card.style.setProperty("--phase39-pointer-y",(event.clientY-rect.top)+"px");
+      },{passive:true});
+      card.addEventListener("pointerleave",()=>{
+        card.style.removeProperty("--phase39-pointer-x");
+        card.style.removeProperty("--phase39-pointer-y");
+      },{passive:true});
+    });
+  }
+
+  function init(){
+    initHeroCarousel();
+    initCardLightTracking();
+  }
+
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init,{once:true});
+  else init();
 })();
