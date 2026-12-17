@@ -124,8 +124,7 @@
   async function init(){
     const section=$("#live-conditions");if(!section||section.style.display==="none"||section.getAttribute("aria-hidden")==="true")return;
     try{
-      const response=await fetch("data/resorts.json");if(!response.ok)throw new Error("Could not load resort directory");
-      resorts=await response.json();
+      resorts=await CJSnowData.resorts();
       populateFilters();
       await load(false);
     }catch(error){$("#phase20Status").textContent="Dashboard setup failed: "+error.message;}
