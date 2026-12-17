@@ -1,0 +1,27 @@
+# Phase 34 — Photo credits
+
+The following destination-matched photographs are served from Wikimedia Commons. Each photograph remains hosted by Wikimedia; the website uses the linked thumbnail URL and keeps the original file page and licence linked in the UI or here.
+
+| Destination / image | Author | Licence | Source |
+|---|---|---|---|
+| IOX-AROSA, Toyama | suri | CC BY-SA 2.0 | [File page](https://commons.wikimedia.org/wiki/File:IOX-AROSA_(6984536175).jpg) · [Licence](https://creativecommons.org/licenses/by-sa/2.0/) |
+| Myoko Suginohara, Niigata | Алексей Чикишев | CC BY 3.0 | [File page](https://commons.wikimedia.org/wiki/File:Myoko,_Niigata_Prefecture,_Japan_-_panoramio.jpg) · [Licence](https://creativecommons.org/licenses/by/3.0/) |
+| Fujiten / Mount Fuji, Yamanashi | Derek Springer | CC BY-SA 2.0 | [File page](https://commons.wikimedia.org/wiki/File:Mt._Fuji_from_Fujiten_Snow_Resort_(1)_Dec_27,_2006.jpg) · [Licence](https://creativecommons.org/licenses/by-sa/2.0/) |
+| Tateyama Kurobe Snow Wall, Toyama | くろふね | CC BY 4.0 | [File page](https://commons.wikimedia.org/wiki/File:立山雪の大谷20220507-IMG_2206.jpg) · [Licence](https://creativecommons.org/licenses/by/4.0/) |
+| GALA Yuzawa, Niigata | Roodee | CC BY 2.0 | [File page](https://commons.wikimedia.org/wiki/File:Gala_Yuzawa_01.jpg) · [Licence](https://creativecommons.org/licenses/by/2.0/) |
+| Akakura Onsen / Myoko, Niigata | 663highland | CC BY-SA 3.0 | [File page](https://commons.wikimedia.org/wiki/File:Akakura_Onsen_Ski_Area.jpg) · [Licence](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Tanigawadake Tenjindaira, Gunma | Haruyuki Mase | CC BY-SA 3.0 | [File page](https://commons.wikimedia.org/wiki/File:Tenjin03.jpg) · [Licence](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Kawaba Ski Resort, Gunma | Takkitakitaki | Public domain | [File page](https://commons.wikimedia.org/wiki/File:Kawabaski.JPG) |
+| Naeba Ski Resort, Niigata | Abasaa (あばさー) | Public domain | [File page](https://commons.wikimedia.org/wiki/File:Naeba_Ski_Resort_01.JPG) |
+| Unazuki Onsen Ski Area / Unazuki Snow Park, Toyama | ネプチューン | Public domain | [File page](https://commons.wikimedia.org/wiki/File:Unaduki_Onsen_Ski_Area_001.jpg) |
+
+## Context notes
+
+- The Tateyama Snow Wall is the seasonal spring snow corridor on the Tateyama Kurobe Alpine Route; it is not an in-season ski-slope photograph.
+- The Fujiten image is dated 27 December 2006.
+- The Unazuki Snow Park image is an archive photograph dated 10 March 2008.
+- The Naeba image shows the ski-area base, lifts and slopes; the contributor dates the photograph to 3 March 2018.
+- The remaining image attributions are attached to the relevant hero, regional tile, homepage tool tile or resort photo in the website interface.
+- CSS cropping is used for layout; source files are not altered or redistributed from a project asset folder.
+
+The resort photo discovery code remains enabled for other directory destinations. It only accepts search results meeting the existing image-relevance and licence filter; if no matching photo is found, the site retains the clearly labelled illustrative visual rather than assigning an unrelated resort photograph.

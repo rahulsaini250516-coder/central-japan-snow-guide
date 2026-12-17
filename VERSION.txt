@@ -1,4 +1,4 @@
-Central Japan Snow Guide
-Release: Phase 33.0 — Transparent Resort Fit Rankings
-Includes Phases 18.2–32.0 plus preference-weighted resort rankings using recorded riding levels, terrain statistics, current-season adult ticket benchmarks and resort tags. Missing dimensions are excluded and a data-coverage percentage is shown.
-Rankings are preference-fit suggestions, not resort quality, safety or live operating ratings.
+Toyama Central Snow Guide
+Release: Phase 34.0 — Complete Website-wide Visual & Experience Polish
+Includes all existing Phase 18.2–33.0 features with a premium visual system, destination-specific credited photography, responsive component refinements, source-labelled resort-card observations, scroll-reveal motion, reduced-motion support and prefecture filtering for the interactive resort map.
+The existing 37-resort directory, data services, Leaflet maps, route identifiers and Cloudflare Pages deployment architecture are preserved. External Wikimedia image thumbnails require an internet connection and are not cached in the offline app shell.

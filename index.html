@@ -3,18 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071827">
+  <meta name="theme-color" content="#071b2b">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <meta name="description" content="Compare 37 ski resorts across nine prefectures in Central Japan. Explore snowfall forecasts, official trail maps, webcams, winter road cameras and transparent trip-cost estimates.">
-  <meta property="og:title" content="Central Japan Snow Guide | Ski & Snowboard">
-  <meta property="og:description" content="Discover and compare ski resorts across Hokuriku and Central Japan.">
+  <meta name="description" content="Explore ski resorts across Toyama and Central Japan with resort photography, snow outlooks, lift reports, webcams, winter road information and practical trip planners.">
+  <meta property="og:title" content="Toyama Central Snow Guide | Japan Winter Travel">
+  <meta property="og:description" content="Discover Toyama, Niigata, Nagano, Yamanashi, Gunma and Central Japan snow destinations.">
   <meta name="color-scheme" content="light">
-  <title>Central Japan Snow Guide | Ski & Snowboard</title>
+  <title>Toyama Central Snow Guide | Japan Winter Travel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://thumb.wikimedia.org" crossorigin>
+  <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="styles.css">
@@ -32,14 +34,15 @@
   <link rel="stylesheet" href="phase31.css">
   <link rel="stylesheet" href="phase32.css">
   <link rel="stylesheet" href="phase33.css">
+  <link rel="stylesheet" href="phase34.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <div class="announcement"><span class="pulse"></span> WINTER DESTINATIONS ACROSS CENTRAL JAPAN <span class="announcement-right">HOKURIKU · SHINETSU · CHUBU · KANTO</span></div>
+  <div class="announcement"><span class="pulse"></span> TOYAMA & CENTRAL JAPAN · WINTER DESTINATIONS <span class="announcement-right">HOKURIKU · SHINETSU · CHUBU · KANTO</span></div>
   <div class="app-status" id="connectionStatus" role="status" aria-live="polite"><span class="connection-dot"></span><span id="connectionText">Checking connection…</span><button id="installApp" type="button" hidden>Install guide ↥</button></div>
   <header class="site-header">
-    <a class="brand" href="./" aria-label="Central Japan Snow Guide home">
-      <span class="brand-mark">✳</span><span>CENTRAL JAPAN <b>SNOW GUIDE</b></span>
+    <a class="brand" href="./" aria-label="Toyama Central Snow Guide home">
+      <span class="brand-mark">✳</span><span>TOYAMA CENTRAL <b>SNOW GUIDE</b></span>
     </a>
     <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     <nav class="main-nav" id="mainNav" aria-label="Main navigation">
@@ -57,40 +60,40 @@
   </header>
 
   <main id="main-content" tabindex="-1">
-    <section class="hero hero-carousel" id="hero" aria-label="Central Japan Snow Guide winter destinations">
+    <section class="hero hero-carousel" id="hero" aria-label="Toyama Central Snow Guide winter destinations">
   <div class="hero-slides" id="heroSlides" aria-roledescription="carousel" aria-label="Winter scenes from Central Japan">
-    <figure class="hero-slide is-active" data-label="01 / POWDER DAYS IN CENTRAL JAPAN" role="group" aria-roledescription="slide" aria-label="1 of 4" aria-hidden="false">
-      <img src="assets/home-slideshow/slide-ski.webp" alt="Skier carving through deep powder snow in an alpine landscape" fetchpriority="high" decoding="async">
+    <figure class="hero-slide is-active" data-label="01 / IOX-AROSA · TOYAMA" data-photo-author="suri" data-photo-source="https://commons.wikimedia.org/wiki/File:IOX-AROSA_(6984536175).jpg" data-photo-license="CC BY-SA 2.0" data-photo-license-url="https://creativecommons.org/licenses/by-sa/2.0/" role="group" aria-roledescription="slide" aria-label="1 of 4" aria-hidden="false">
+      <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/IOX-AROSA_%286984536175%29.jpg/1280px-IOX-AROSA_%286984536175%29.jpg" data-fallback-src="assets/home-slideshow/slide-ski.webp" alt="Snow-covered ski slopes at IOX-AROSA in Nanto, Toyama" fetchpriority="high" decoding="async">
     </figure>
-    <figure class="hero-slide" data-label="02 / FIND YOUR LINE THROUGH THE TREES" role="group" aria-roledescription="slide" aria-label="2 of 4" aria-hidden="true">
-      <img src="assets/home-slideshow/slide-snowboard.webp" alt="Snowboarder riding a powder run through snowy trees" loading="eager" decoding="async">
+    <figure class="hero-slide" data-label="02 / MYOKO SUGINOHARA · NIIGATA" data-photo-author="Алексей Чикишев" data-photo-source="https://commons.wikimedia.org/wiki/File:Myoko,_Niigata_Prefecture,_Japan_-_panoramio.jpg" data-photo-license="CC BY 3.0" data-photo-license-url="https://creativecommons.org/licenses/by/3.0/" role="group" aria-roledescription="slide" aria-label="2 of 4" aria-hidden="true">
+      <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Myoko%2C_Niigata_Prefecture%2C_Japan_-_panoramio.jpg/1280px-Myoko%2C_Niigata_Prefecture%2C_Japan_-_panoramio.jpg" data-fallback-src="assets/home-slideshow/slide-snowboard.webp" alt="Panoramic snow-covered Myoko Suginohara ski resort and mountain landscape in Niigata" loading="lazy" decoding="async">
     </figure>
-    <figure class="hero-slide" data-label="03 / SCENIC RIDES ABOVE THE VALLEY" role="group" aria-roledescription="slide" aria-label="3 of 4" aria-hidden="true">
-      <img src="assets/home-slideshow/slide-chairlift.webp" alt="Ski lift travelling across a snow-covered mountain valley" loading="eager" decoding="async">
+    <figure class="hero-slide" data-label="03 / FUJITEN & MOUNT FUJI · YAMANASHI" data-photo-author="Derek Springer" data-photo-source="https://commons.wikimedia.org/wiki/File:Mt._Fuji_from_Fujiten_Snow_Resort_(1)_Dec_27,_2006.jpg" data-photo-license="CC BY-SA 2.0" data-photo-license-url="https://creativecommons.org/licenses/by-sa/2.0/" role="group" aria-roledescription="slide" aria-label="3 of 4" aria-hidden="true">
+      <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Mt._Fuji_from_Fujiten_Snow_Resort_%281%29_Dec_27%2C_2006.jpg/1280px-Mt._Fuji_from_Fujiten_Snow_Resort_%281%29_Dec_27%2C_2006.jpg" data-fallback-src="assets/home-slideshow/slide-chairlift.webp" alt="Mount Fuji viewed from Fujiten Snow Resort in Yamanashi" loading="lazy" decoding="async">
     </figure>
-    <figure class="hero-slide" data-label="04 / MOUNTAIN VILLAGES & WINTER ESCAPES" role="group" aria-roledescription="slide" aria-label="4 of 4" aria-hidden="true">
-      <img src="assets/home-slideshow/slide-resort.webp" alt="Winter ski resort village surrounded by snowy mountains" loading="eager" decoding="async">
+    <figure class="hero-slide" data-label="04 / TATEYAMA SNOW WALLS · TOYAMA · SPRING" data-photo-author="くろふね" data-photo-source="https://commons.wikimedia.org/wiki/File:立山雪の大谷20220507-IMG_2206.jpg" data-photo-license="CC BY 4.0" data-photo-license-url="https://creativecommons.org/licenses/by/4.0/" role="group" aria-roledescription="slide" aria-label="4 of 4" aria-hidden="true">
+      <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/%E7%AB%8B%E5%B1%B1%E9%9B%AA%E3%81%AE%E5%A4%A7%E8%B0%B720220507-IMG_2206.jpg/1280px-%E7%AB%8B%E5%B1%B1%E9%9B%AA%E3%81%AE%E5%A4%A7%E8%B0%B720220507-IMG_2206.jpg" data-fallback-src="assets/home-slideshow/slide-resort.webp" alt="Tateyama Kurobe Alpine Route seasonal snow corridor at the Snow Wall in Toyama" loading="lazy" decoding="async">
     </figure>
   </div>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-content">
-    <div class="eyebrow"><span></span> YOUR GUIDE TO JAPAN'S SNOW COUNTRY</div>
-    <p class="hero-scene-label" id="heroSceneLabel">01 / POWDER DAYS IN CENTRAL JAPAN</p>
+    <div class="eyebrow"><span></span> YOUR GUIDE TO TOYAMA & CENTRAL JAPAN</div>
+    <p class="hero-scene-label" id="heroSceneLabel">01 / IOX-AROSA · TOYAMA</p>
     <h1>Find your<br><em>mountain.</em><br>Chase the powder.</h1>
-    <p class="hero-copy">Discover 37 ski and snowboard destinations across nine prefectures — with resort guides, snowfall outlooks, cameras and trip-planning tools in one place.</p>
+    <p class="hero-copy">Explore 37 ski and snowboard destinations from Toyama across nine prefectures — with destination photography, snow outlooks, resort reports, cameras and trip-planning tools.</p>
     <div class="hero-actions">
       <a class="button button-light" href="?page=resorts">Explore ski resorts <span>↗</span></a>
       <a class="text-link" href="?page=map">Browse the map <span>↓</span></a>
     </div>
-    <div class="hero-note"><span class="hero-line"></span><span>9 PREFECTURES · ONE SNOW PLAYGROUND</span></div>
+    <div class="hero-note"><span class="hero-line"></span><span>9 PREFECTURES · ONE WINTER PLAYGROUND</span></div>
   </div>
-  <div class="hero-side-label">JAPAN / WINTER COLLECTION</div>
-  <div class="hero-image-disclaimer">Illustrative winter photography · check official resort reports before travelling</div>
+  <div class="hero-side-label">TOYAMA · HOKURIKU · CENTRAL JAPAN</div>
+  <div class="hero-image-disclaimer" id="heroPhotoCredit" aria-live="polite">Photo: <a href="https://commons.wikimedia.org/wiki/File:IOX-AROSA_(6984536175).jpg" target="_blank" rel="noopener noreferrer">suri</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a></div>
   <div class="hero-bottom">
     <div class="hero-stats">
       <div><strong id="heroCount">37</strong><span>DESTINATIONS</span></div>
       <div><strong>09</strong><span>PREFECTURES</span></div>
-      <div><strong>09</strong><span>TRIP & MOUNTAIN TOOLS</span></div>
+      <div><strong>20+</strong><span>WINTER PLANNING TOOLS</span></div>
     </div>
     <div class="hero-carousel-controls" aria-label="Hero slideshow controls">
       <button class="hero-arrow" type="button" id="heroPrev" aria-label="Previous slide">←</button>
@@ -130,14 +133,14 @@
         <p class="heading-aside">Explore mountain conditions, cameras, maps and trip tools without hunting through menus.</p>
       </div>
       <div class="home-tools-grid">
-        <a class="home-tool-card home-tool-featured" href="?page=snow-intelligence"><img class="home-tool-image" src="assets/resort-mini/hakuba-happo.webp" alt="Snowy mountain at Hakuba Happo" loading="lazy" decoding="async"><span class="home-tool-icon" aria-hidden="true">❄</span><span class="home-tool-kicker">SNOW & FORECASTS</span><strong>Snow outlook</strong><span>Compare recent and forecast snowfall across the region.</span><b>Explore snow intelligence ↗</b></a>
-        <a class="home-tool-card" href="?page=webcams"><img class="home-tool-image" src="assets/resort-mini/gala-yuzawa.webp" alt="Snowy mountain at GALA Yuzawa" loading="lazy" decoding="async"><span class="home-tool-icon" aria-hidden="true">◉</span><span class="home-tool-kicker">SEE THE MOUNTAIN</span><strong>Webcams</strong><span>Open resort camera previews and original feeds.</span><b>View cameras ↗</b></a>
+        <a class="home-tool-card home-tool-featured" href="?page=snow-intelligence"><img class="home-tool-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Myoko%2C_Niigata_Prefecture%2C_Japan_-_panoramio.jpg/1280px-Myoko%2C_Niigata_Prefecture%2C_Japan_-_panoramio.jpg" alt="Panorama of Myoko Suginohara Ski Resort in Niigata" loading="lazy" decoding="async"><span class="home-tool-icon" aria-hidden="true">❄</span><span class="home-tool-kicker">SNOW & FORECASTS</span><strong>Snow outlook</strong><span>Compare recent and forecast snowfall across the region.</span><b>Explore snow intelligence ↗</b></a>
+        <a class="home-tool-card" href="?page=webcams"><img class="home-tool-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Gala_Yuzawa_01.jpg/1280px-Gala_Yuzawa_01.jpg" alt="GALA Yuzawa Snow Resort in Niigata" loading="lazy" decoding="async"><span class="home-tool-icon" aria-hidden="true">◉</span><span class="home-tool-kicker">SEE THE MOUNTAIN</span><strong>Webcams</strong><span>Open resort camera previews and original feeds.</span><b>View cameras ↗</b></a>
         <a class="home-tool-card" href="?page=trail-maps"><img class="home-tool-image" src="assets/resort-mini/nozawa.webp" alt="Snowy mountain at Nozawa Onsen" loading="lazy" decoding="async"><span class="home-tool-icon" aria-hidden="true">⌁</span><span class="home-tool-kicker">PLAN YOUR RUNS</span><strong>Trail maps</strong><span>Browse resort trail maps and mountain layouts.</span><b>Explore maps ↗</b></a>
-        <a class="home-tool-card" href="?page=lift-status"><img class="home-tool-image" src="assets/resort-mini/iox-arosa.webp" alt="Snowy mountain at IOX-AROSA" loading="lazy" decoding="async"><span class="home-tool-icon" aria-hidden="true">↗</span><span class="home-tool-kicker">BEFORE YOU DRIVE</span><strong>Mountain conditions</strong><span>Find official lift, slope and snow-report sources.</span><b>Check conditions ↗</b></a>
+        <a class="home-tool-card" href="?page=lift-status"><img class="home-tool-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/IOX-AROSA_%286984536175%29.jpg/1280px-IOX-AROSA_%286984536175%29.jpg" alt="Snow-covered slopes at IOX-AROSA in Nanto, Toyama" loading="lazy" decoding="async"><span class="home-tool-icon" aria-hidden="true">↗</span><span class="home-tool-kicker">BEFORE YOU DRIVE</span><strong>Mountain conditions</strong><span>Find official lift, slope and snow-report sources.</span><b>Check conditions ↗</b></a>
         <a class="home-tool-card" href="?page=compare"><img class="home-tool-image" src="assets/resort-mini/shiga-kogen.webp" alt="Snow-covered slopes at Shiga Kogen" loading="lazy" decoding="async"><span class="home-tool-icon" aria-hidden="true">⇄</span><span class="home-tool-kicker">CHOOSE YOUR RESORT</span><strong>Compare resorts</strong><span>Compare destinations, terrain and facilities.</span><b>Compare mountains ↗</b></a>
-        <a class="home-tool-card" href="?page=nearby-guide"><img class="home-tool-image" src="assets/resort-mini/tateyama-sanroku.webp" alt="Snowy mountain at Tateyama Sanroku" loading="lazy" decoding="async"><span class="home-tool-icon" aria-hidden="true">♨</span><span class="home-tool-kicker">AROUND THE RESORT</span><strong>Nearby guide</strong><span>Find onsen, accommodation, food and rentals.</span><b>Explore nearby ↗</b></a>
+        <a class="home-tool-card" href="?page=nearby-guide"><img class="home-tool-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Unaduki_Onsen_Ski_Area_001.jpg/1280px-Unaduki_Onsen_Ski_Area_001.jpg" alt="Archived snow scene at Unazuki Onsen Ski Area, now Unazuki Snow Park, Toyama" loading="lazy" decoding="async"><span class="home-tool-icon" aria-hidden="true">♨</span><span class="home-tool-kicker">AROUND THE RESORT</span><strong>Nearby guide</strong><span>Find onsen, accommodation, food and rentals.</span><b>Explore nearby ↗</b></a>
         <a class="home-tool-card" href="?page=road-cameras"><img class="home-tool-image" src="assets/resort-mini/taira-ski.webp" alt="Winter mountain road and ski area scenery" loading="lazy" decoding="async"><span class="home-tool-icon" aria-hidden="true">⌖</span><span class="home-tool-kicker">WINTER ACCESS</span><strong>Road cameras</strong><span>Check regional road-camera and traffic sources.</span><b>Check roads ↗</b></a>
-        <a class="home-tool-card home-tool-budget" href="?page=trip-budget"><img class="home-tool-image" src="assets/resort-mini/myoko-akakura.webp" alt="Myoko Akakura winter mountain scenery" loading="lazy" decoding="async"><span class="home-tool-icon" aria-hidden="true">¥</span><span class="home-tool-kicker">PLAN YOUR SPEND</span><strong>Trip cost planner</strong><span>Estimate tickets, fuel, tolls, rentals and accommodation.</span><b>Build a trip budget ↗</b></a>
+        <a class="home-tool-card home-tool-budget" href="?page=trip-budget"><img class="home-tool-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Akakura_Onsen_Ski_Area.jpg/960px-Akakura_Onsen_Ski_Area.jpg" alt="Akakura Onsen Ski Area in Myoko, Niigata" loading="lazy" decoding="async"><span class="home-tool-icon" aria-hidden="true">¥</span><span class="home-tool-kicker">PLAN YOUR SPEND</span><strong>Trip cost planner</strong><span>Estimate tickets, fuel, tolls, rentals and accommodation.</span><b>Build a trip budget ↗</b></a>
         <a class="home-tool-card" href="?page=mountain-notes"><img class="home-tool-image" src="assets/resort-mini/tsugaike.webp" alt="Snowy mountain slopes at Tsugaike" loading="lazy" decoding="async"><span class="home-tool-icon" aria-hidden="true">✎</span><span class="home-tool-kicker">YOUR PERSONAL LOG</span><strong>Mountain journal</strong><span>Keep private notes about snow, crowds and queues.</span><b>Open journal ↗</b></a>
       </div>
     </section>
@@ -347,7 +350,7 @@
         <div class="eyebrow"><span></span> GET YOUR BEARINGS</div>
         <h2>All roads lead<br>to <em>the snow.</em></h2>
         <p>Explore the mountain landscape across nine prefectures. Select a pin to see a resort and open its guide.</p>
-        <div class="map-legend"><span><i class="legend-dot"></i> Ski resort</span><span>Map data © OpenStreetMap</span></div>
+        <div class="p34-map-filter"><label for="p34MapPrefecture">FILTER RESORTS BY PREFECTURE</label><select id="p34MapPrefecture"><option value="">All prefectures</option></select><span class="p34-map-count" id="p34MapCount" aria-live="polite">Loading resort pins…</span></div><div class="map-legend"><span><i class="legend-dot"></i> Ski resort</span><span>Map data © OpenStreetMap</span></div>
         <a href="?page=resorts" class="button button-light">Explore destinations <span>↗</span></a>
       </div>
       <div class="map-wrap"><div id="resortMap" role="application" aria-label="Map showing ski resorts across Central Japan"></div><div class="map-caption">HOKURIKU TO CENTRAL JAPAN <span>36°N — 138°E</span></div></div>
@@ -434,10 +437,11 @@
         <button class="region-card region-chubu" data-region="Chubu"><span class="region-number">03 / CHUBU</span><span class="region-title">Highland<br>escapes.</span><span class="region-link">Gifu · Yamanashi ↗</span></button>
         <button class="region-card region-kanto" data-region="Kanto"><span class="region-number">04 / KANTO</span><span class="region-title">Weekend<br>getaways.</span><span class="region-link">Gunma · Tochigi ↗</span></button>
       </div>
+      <div class="p34-photo-credits"><strong>Regional image credits</strong><span>Hokuriku · <a href="https://commons.wikimedia.org/wiki/File:IOX-AROSA_(6984536175).jpg" target="_blank" rel="noopener noreferrer">IOX-AROSA</a> · CC BY-SA 2.0</span><span>Shinetsu · <a href="https://commons.wikimedia.org/wiki/File:Myoko,_Niigata_Prefecture,_Japan_-_panoramio.jpg" target="_blank" rel="noopener noreferrer">Myoko Suginohara</a> · CC BY 3.0</span><span>Niigata resorts · <a href="https://commons.wikimedia.org/wiki/File:Gala_Yuzawa_01.jpg" target="_blank" rel="noopener noreferrer">GALA Yuzawa</a> · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Akakura_Onsen_Ski_Area.jpg" target="_blank" rel="noopener noreferrer">Akakura Onsen</a> · CC BY-SA 3.0</span><span>Niigata resorts · <a href="https://commons.wikimedia.org/wiki/File:Gala_Yuzawa_01.jpg" target="_blank" rel="noopener noreferrer">GALA Yuzawa</a> · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Akakura_Onsen_Ski_Area.jpg" target="_blank" rel="noopener noreferrer">Akakura Onsen</a> · CC BY-SA 3.0</span><span>Chubu · <a href="https://commons.wikimedia.org/wiki/File:Mt._Fuji_from_Fujiten_Snow_Resort_(1)_Dec_27,_2006.jpg" target="_blank" rel="noopener noreferrer">Fujiten / Mount Fuji</a> · CC BY-SA 2.0</span><span>Kanto · <a href="https://commons.wikimedia.org/wiki/File:Kawabaski.JPG" target="_blank" rel="noopener noreferrer">Kawaba Ski Resort</a> · Public domain</span><span>Seasonal feature · <a href="https://commons.wikimedia.org/wiki/File:Unaduki_Onsen_Ski_Area_001.jpg" target="_blank" rel="noopener noreferrer">Unazuki Snow Park (2008 archive photo)</a> · Public domain</span></div>
     </section>
 
-    <section class="feature-strip">
-      <div class="feature-image"></div>
+    <section class="feature-strip" id="unazuki-winter-escape">
+      <div class="feature-image" data-p34-credit data-p34-author="ネプチューン" data-p34-source="https://commons.wikimedia.org/wiki/File:Unaduki_Onsen_Ski_Area_001.jpg" data-p34-license="Public domain" data-p34-license-url="https://commons.wikimedia.org/wiki/File:Unaduki_Onsen_Ski_Area_001.jpg" role="img" aria-label="Archived March 2008 photograph of Unazuki Onsen Ski Area, now Unazuki Snow Park, Toyama"></div>
       <div class="feature-content"><div class="eyebrow"><span></span> MORE THAN A SKI DAY</div><h2>Make a whole<br><em>winter escape.</em></h2><p>Pair a day on the mountain with a steaming onsen, a cosy local stay and a bowl of something delicious. The best days don't end at the last lift.</p><div class="feature-tags"><span>ONSEN</span><span>LOCAL FOOD</span><span>STAYS</span><span>ROAD TRIPS</span></div></div>
     </section>
 
@@ -569,7 +573,7 @@
     </section>
 
     <section class="about-section section" id="about">
-      <div class="about-kicker">BUILT FOR THE LOVE OF SNOW</div><div class="about-main"><h2>Your next<br>snow day starts <em>here.</em></h2><p>Central Japan Snow Guide is an independent discovery guide for skiers and snowboarders. Find destinations, compare the basics and plan a winter adventure across the region.</p></div>
+      <div class="about-kicker">BUILT FOR THE LOVE OF SNOW</div><div class="about-main"><h2>Your next<br>snow day starts <em>here.</em></h2><p>Toyama Central Snow Guide is an independent winter discovery platform for skiers, snowboarders and travellers. Explore Toyama first, then compare mountain destinations across Hokuriku and Central Japan.</p></div>
       <div class="about-bottom"><span>INDEPENDENT · REGIONAL · RIDER-FOCUSED</span><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top ↑</a></div>
     </section>
   
@@ -738,7 +742,7 @@
 </section>
   </main>
 
-  <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-mark">✳</span><span>CENTRAL JAPAN <b>SNOW GUIDE</b></span></a><span>Snow outlook · Resort comparison · Official mountain links</span><span>© <span id="year"></span> CENTRAL JAPAN SNOW GUIDE</span></footer>
+  <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-mark">✳</span><span>TOYAMA CENTRAL <b>SNOW GUIDE</b></span></a><span>Toyama · Niigata · Nagano · Yamanashi · Gunma · Official mountain links</span><span>© <span id="year"></span> TOYAMA CENTRAL SNOW GUIDE</span></footer>
 
   <div class="modal-backdrop" id="resortModal" hidden>
     <article class="resort-modal" role="dialog" aria-modal="true" aria-labelledby="modalName">
@@ -766,10 +770,11 @@
   <script src="phase31.js" defer></script>
   <script src="phase32.js" defer></script>
   <script src="phase33.js" defer></script>
+  <script src="phase34.js" defer></script>
   <script>
 (() => {
   const pages = {
-    home: { ids: ['hero','search-band','home-snow-summary','home-tools','regions','about'], title: 'Central Japan Snow Guide' },
+    home: { ids: ['hero','search-band','home-snow-summary','home-tools','regions','unazuki-winter-escape','about'], title: 'Toyama Central Snow Guide' },
     activities: { ids: ['activities'], title: 'Winter Activities' },
     resorts: { ids: ['search-band','resorts'], title: 'Find Ski Resorts' },
     resort: { ids: ['resort-profile'], title: 'Resort Guide' },
@@ -818,7 +823,7 @@
     section.setAttribute('aria-hidden', isVisible ? 'false' : 'true');
   });
 
-  document.title = page.title + ' | Central Japan Snow Guide';
+  document.title = page.title + ' | Toyama Central Snow Guide';
   const brand = document.querySelector('.brand');
   if (brand) brand.href = './';
 

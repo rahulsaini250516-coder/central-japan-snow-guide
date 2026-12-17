@@ -531,3 +531,26 @@ Final cumulative release: all six user-requested priorities with snowfall intell
 - Missing scoring dimensions are excluded and reduce the displayed coverage percentage; missing prices are not scored as free.
 - Scores are preference-fit suggestions, not overall resort-quality or safety rankings.
 - Updated the Phase 28 route audit to recognise the Phase 29–33 pages.
+
+
+## Phase 34.0 — Toyama Central Snow Guide: Visual & Experience Polish
+
+- Refreshes the existing website rather than replacing the project: the same static HTML/CSS/JavaScript architecture, page routes, 37-resort directory, seasonal data, Open-Meteo feeds, Leaflet maps, browser-local tools and Cloudflare Pages deployment workflow remain in place.
+- Updates public-facing site and PWA branding to **Toyama Central Snow Guide**.
+- Adds phase34.css as the final visual layer. It refines typography, palette, navigation, buttons, cards, condition panels, map/popup presentation, resort profile layouts, dashboards, footer, mobile grids and form controls.
+- Replaces the homepage slideshow with four destination-matched, credited Wikimedia Commons images: IOX-AROSA, Myoko Suginohara, Fujiten/Mount Fuji and the Tateyama Kurobe seasonal Snow Wall. The Snow Wall is explicitly labelled as a spring attraction.
+- Adds attributed destination photos for GALA Yuzawa, Akakura Onsen, Kawaba, Naeba, Tanigawadake and Unazuki Snow Park. The Unazuki image is identified as an archived March 2008 photograph.
+- Fixes resort photo discovery so local illustrative fallback cards are eligible for the existing viewport-triggered Wikimedia Commons search. Curated destination-specific images remain available as fallbacks; remaining illustrations keep their illustrative label.
+- Adds source timestamp and snapshot labels to resort cards only for resorts with Phase 29 dated operator reports. Other resorts do not receive invented open/closed or snow-depth information.
+- Adds a prefecture selector to the existing Leaflet map. It filters existing resort markers without changing map provider, coordinates, or route behavior.
+- Adds restrained scroll-reveal transitions, optional skeleton shimmer and low-key snow detail, all disabled or neutralised when the visitor requests reduced motion.
+- Keeps external image author/source/licence attribution in the page UI and in PHOTO-CREDITS.md / data/phase34-photo-credits.json.
+- Bumps the service-worker cache and adds Phase 34 assets. External Commons thumbnails are not precached in the offline app shell; they require a network connection.
+
+### Phase 34 image sources and licensing
+
+See PHOTO-CREDITS.md and data/phase34-photo-credits.json for image-level source pages, contributors and licences. Images are linked from Wikimedia Commons and may be displayed via the Commons thumbnail CDN; no binary image assets are copied into this repository.
+
+### Phase 34 verification scope
+
+Static repository checks cover route registration, navigation links, asset references, service-worker entries, release metadata and JavaScript syntax. This task environment does not provide a live browser session for visual inspection at desktop/mobile breakpoints, actual image-load verification, third-party map interaction, or browser-console testing. Those live checks remain required after the updated GitHub main branch deploys through Cloudflare Pages.
