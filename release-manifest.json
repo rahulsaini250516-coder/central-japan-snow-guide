@@ -1,6 +1,6 @@
 {
   "product": "YUKITERRA JAPAN",
-  "release": "50.0",
+  "release": "51.1",
   "cumulativePhases": [
     "18.2",
     "18.3",
@@ -34,7 +34,8 @@
     "46.0",
     "48.0",
     "49.0",
-    "50.0"
+    "50.0",
+    "51.1"
   ],
   "base": "18.1",
   "resorts": 37,
@@ -1143,6 +1144,29 @@
       "indexWiring": "passed",
       "serviceWorkerAssets": "passed",
       "dashboardDataFallbacks": "source-validated",
+      "cloudflarePreview": "pending",
+      "mobileDesktopVisual": "pending"
+    }
+  },
+  "phase51_1": {
+    "branch": "phase-51-1-resort-profile-visual-completion",
+    "base": "phase-51-resort-intelligence-dashboard",
+    "scope": "Completes the resort profile visual presentation while retaining Phase 51 data and all existing destination records.",
+    "changes": [
+      "Hero image fallback to local resort visual when remote image fails",
+      "Topographic-style mountain summary based only on recorded resort statistics",
+      "Tighter terrain-section spacing and responsive layout",
+      "Improved webcam preview and unavailable-state presentation"
+    ],
+    "integrity": [
+      "Decorative contours are labelled illustrative and are not a navigation map",
+      "No missing resort statistics or camera feeds are invented",
+      "Phase 51 dashboard and existing 3D terrain explorer remain preserved"
+    ],
+    "qa": {
+      "javascriptSyntax": "pending",
+      "cssResponsiveReview": "pending",
+      "dataPreservation": "pending",
       "cloudflarePreview": "pending",
       "mobileDesktopVisual": "pending"
     }
