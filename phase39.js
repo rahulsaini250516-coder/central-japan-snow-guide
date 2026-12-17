@@ -152,9 +152,11 @@
   }
 
   function initCardLightTracking(){
+    const homeTools=document.getElementById("home-tools");
+    if(!homeTools || homeTools.style.display==="none" || homeTools.getAttribute("aria-hidden")==="true") return;
     if(window.matchMedia?.("(hover: none), (pointer: coarse)").matches ||
        window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    document.querySelectorAll("#home-tools .home-tool-card").forEach(card=>{
+    homeTools.querySelectorAll(".home-tool-card").forEach(card=>{
       card.addEventListener("pointermove",event=>{
         const rect=card.getBoundingClientRect();
         card.style.setProperty("--phase39-pointer-x",(event.clientX-rect.left)+"px");
