@@ -155,25 +155,81 @@ function translate(value,target=locale){
 }
 function originalText(n){if(Object.prototype.hasOwnProperty.call(n,"__cjsOriginal"))return n.__cjsOriginal;if(Object.prototype.hasOwnProperty.call(n,"__p42s8Original"))return n.__p42s8Original;n.__p42s8Original=n.nodeValue;return n.__p42s8Original;}
 function originalAttr(el,a){const old="__cjs_"+a,own="__p42s8_"+a;if(Object.prototype.hasOwnProperty.call(el,old))return el[old];if(Object.prototype.hasOwnProperty.call(el,own))return el[own];el[own]=el.getAttribute(a);return el[own];}
-function apply(){
+const ATTR_SELECTOR="[placeholder],[aria-label],[aria-description],[title],img[alt],[data-label]";
+const ATTR_NAMES=["placeholder","aria-label","aria-description","title","alt","data-label"];
+function translateTextNode(n){
+ if(!n||n.nodeType!==3||!n.nodeValue.trim())return;
+ const p=n.parentElement;
+ if(!p||p.closest("script,style,noscript,pre,code,textarea,[translate='no'],[data-translate-off]"))return;
+ const next=translate(originalText(n));
+ if(n.nodeValue!==next)n.nodeValue=next;
+}
+function translateElementAttributes(el){
+ if(!el||el.nodeType!==1||el.closest("script,style,noscript,[translate='no'],[data-translate-off]"))return;
+ ATTR_NAMES.forEach(a=>{
+  if(!el.hasAttribute(a))return;
+  const next=translate(originalAttr(el,a));
+  if(el.getAttribute(a)!==next)el.setAttribute(a,next);
+ });
+}
+function apply(roots=document.body,updatePageShell=false){
  if(busy||!document.body)return;busy=true;
  try{
-  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
-  while((n=w.nextNode())){if(!n.nodeValue.trim())continue;const p=n.parentElement;if(!p||p.closest("script,style,noscript,pre,code,textarea,[translate='no'],[data-translate-off]"))continue;const next=translate(originalText(n));if(n.nodeValue!==next)n.nodeValue=next;}
-  document.querySelectorAll("[placeholder],[aria-label],[aria-description],[title],img[alt],[data-label]").forEach(el=>["placeholder","aria-label","aria-description","title","alt","data-label"].forEach(a=>{if(el.hasAttribute(a)){const next=translate(originalAttr(el,a));if(el.getAttribute(a)!==next)el.setAttribute(a,next);}}));
-  const chooser=document.getElementById("languageSelect");if(chooser){chooser.value=locale;chooser.setAttribute("aria-label",labels[locale].select);}
-  const menu=document.getElementById("menuToggle");if(menu)menu.setAttribute("aria-label",labels[locale].menu);
-  document.documentElement.lang=locale;document.documentElement.dir="ltr";document.title=translate(originalTitle);
-  document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[property="og:title"]').forEach(m=>{if(!metaOriginals.has(m))metaOriginals.set(m,m.content);m.content=translate(metaOriginals.get(m));});
+  const list=Array.isArray(roots)?roots:[roots];
+  list.forEach(root=>{
+   if(!root)return;
+   if(root.nodeType===3){translateTextNode(root);return;}
+   if(root.nodeType!==1&&root.nodeType!==9&&root.nodeType!==11)return;
+   if(root.nodeType===1&&root.matches?.(ATTR_SELECTOR))translateElementAttributes(root);
+   root.querySelectorAll?.(ATTR_SELECTOR).forEach(translateElementAttributes);
+   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+   let node;while((node=walker.nextNode()))translateTextNode(node);
+  });
+  if(updatePageShell){
+   const chooser=document.getElementById("languageSelect");
+   if(chooser){
+    if(chooser.value!==locale)chooser.value=locale;
+    if(chooser.getAttribute("aria-label")!==labels[locale].select)chooser.setAttribute("aria-label",labels[locale].select);
+   }
+   const menu=document.getElementById("menuToggle");
+   if(menu&&menu.getAttribute("aria-label")!==labels[locale].menu)menu.setAttribute("aria-label",labels[locale].menu);
+   if(document.documentElement.lang!==locale)document.documentElement.lang=locale;
+   if(document.documentElement.dir!=="ltr")document.documentElement.dir="ltr";
+   const title=translate(originalTitle);if(document.title!==title)document.title=title;
+   document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[property="og:title"]').forEach(meta=>{
+    if(!metaOriginals.has(meta))metaOriginals.set(meta,meta.content);
+    const next=translate(metaOriginals.get(meta));if(meta.content!==next)meta.content=next;
+   });
+  }
  }finally{busy=false;}
 }
-function schedule(){if(queued)return;queued=true;window.queueMicrotask(()=>{queued=false;apply();});}
-function setLocale(v){locale=normalise(v);try{localStorage.setItem(STORE,locale);localStorage.setItem(LEGACY,locale==="ja"?"ja":"en");}catch(_){}apply();}
+const pendingRoots=new Set();
+function schedule(records){
+ records.forEach(record=>{
+  if(record.type==="childList")record.addedNodes.forEach(node=>{if(node.nodeType===1||node.nodeType===3)pendingRoots.add(node);});
+  else if(record.type==="attributes"||record.type==="characterData")pendingRoots.add(record.target);
+ });
+ if(queued)return;
+ queued=true;
+ window.queueMicrotask(()=>{
+  queued=false;
+  const roots=[...pendingRoots];pendingRoots.clear();
+  if(!roots.length)return;
+  // A large render batch is cheaper as one document pass; ordinary updates stay incremental.
+  if(roots.length>120)apply(document.body,false);else apply(roots,false);
+ });
+}
+function setLocale(v){locale=normalise(v);try{localStorage.setItem(STORE,locale);localStorage.setItem(LEGACY,locale==="ja"?"ja":"en");}catch(_){}apply(document.body,true);}
 function start(){
  try{locale=normalise(localStorage.getItem(STORE)||localStorage.getItem(LEGACY)||"en");}catch(_){locale="en";}
- const chooser=document.getElementById("languageSelect");if(chooser){chooser.value=locale;chooser.addEventListener("change",e=>setLocale(e.target.value));}
- apply();
- if("MutationObserver"in window&&document.body){const observer=new MutationObserver(schedule);observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label","aria-description","title","alt","data-label"]});window.addEventListener("pagehide",()=>observer.disconnect(),{once:true});}
+ const chooser=document.getElementById("languageSelect");
+ if(chooser){chooser.value=locale;chooser.addEventListener("change",e=>setLocale(e.target.value));}
+ apply(document.body,true);
+ if("MutationObserver"in window&&document.body){
+  const observer=new MutationObserver(schedule);
+  observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR_NAMES});
+  window.addEventListener("pagehide",()=>observer.disconnect(),{once:true});
+ }
  window.CJSnowLocale=Object.freeze({get current(){return locale;},set:setLocale,translate:v=>translate(v)});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
