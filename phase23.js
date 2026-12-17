@@ -70,7 +70,8 @@
     root.innerHTML=values.map(([label,value])=>'<article class="phase23-summary-card"><span>'+esc(label)+'</span><b>'+esc(value)+'</b></article>').join("");
   }
   function matchesFilter(record, query, prefecture, mode) {
-    const hay=[record.name,record.prefecture,record.id].join(" ").toLowerCase();
+    const base=resorts.find(item=>item.id===record.id);
+    const hay=[record.name,record.prefecture,record.id,base?.area,base?.region].join(" ").toLowerCase();
     if(query&&!hay.includes(query))return false;
     if(prefecture&&record.prefecture!==prefecture)return false;
     const datePassed=!!record.plannedOpeningDate&&record.plannedOpeningDate<=todayJst()&&!attentionStates.has(record.operatorState)&&record.openingDateKind!=="actual";
@@ -82,12 +83,14 @@
   }
   function renderSeasonCard(record) {
     const state=statePresentation(record);
+    const base=resorts.find(item=>item.id===record.id);
+    const areaLabel=[record.prefecture,base?.area].filter(Boolean).join(" · ");
     const opening=record.plannedOpeningDate?dateText(record.plannedOpeningDate):"Not captured";
     const closing=record.plannedClosingDate?dateText(record.plannedClosingDate):"Not captured";
     const price=priceText(record.ticketCounter);
     const sourceUrl=safeUrl(record.scheduleSourceUrl);
     const statusUrl=safeUrl(record.statusSourceUrl);
-    const officialUrl=safeUrl(resorts.find(r=>r.id===record.id)?.official);
+    const officialUrl=safeUrl(base?.official);
     const refs=[];
     if(sourceUrl)refs.push('<a href="'+esc(sourceUrl)+'" target="_blank" rel="noopener">Schedule source ↗</a>');
     if(statusUrl){const statusLabel=record.statusSourceType==="official"?"Official source notice ↗":record.statusSourceType==="secondary-snapshot"?"Dated status snapshot ↗":"Official resort site ↗";refs.push('<a href="'+esc(statusUrl)+'" target="_blank" rel="noopener">'+statusLabel+'</a>');}
@@ -99,7 +102,7 @@
       ? '<div class="phase23-price"><div><span class="phase23-price-label">ADULT 1-DAY · COUNTER COMPARISON</span><b class="phase23-price-value">'+esc(price.value)+'</b><small>'+esc(priceMeta)+'</small><small>'+esc(priceNote)+'</small>'+(priceSource?'<small><a href="'+esc(priceSource)+'" target="_blank" rel="noopener">Ticket reference source ↗</a></small>':"")+'</div><div><span class="phase23-price-label">CHILD / SENIOR</span><b class="phase23-price-value">'+esc(money(record.ticketCounter.child))+' / '+esc(money(record.ticketCounter.senior))+'</b><small>Half day: '+esc(money(record.ticketCounter.half))+'</small></div></div>'
       : '<div class="phase23-price"><div><span class="phase23-price-label">TICKET COMPARISON</span><b class="phase23-price-value">Not captured</b><small>Use the current resort pricing page.</small></div></div>';
     const summary=record.statusSummary||"No current operating update is recorded. Check the operator before travelling.";
-    return '<article class="phase23-season-card"><div class="phase23-card-top"><span class="phase23-location">'+esc(record.prefecture)+'</span><span class="phase23-badge '+esc(state.className)+'">'+esc(state.label)+'</span></div><h3>'+esc(record.name)+'</h3><div class="phase23-date-line"><div class="phase23-date-cell"><span>'+esc(scheduleDisplay(record))+'</span><b>'+esc(opening)+'</b></div><div class="phase23-date-cell"><span>Planned closing</span><b>'+esc(closing)+'</b></div></div><p class="phase23-note">'+esc(summary)+'</p><p class="phase23-source-date">'+(record.statusAsOf?esc((record.statusSourceLabel||"Status source")+" · as of "+dateText(record.statusAsOf)):esc("Operating status not independently captured"))+(record.scheduleCheckedAt?esc(" · "+(record.scheduleSourceLabel||"Schedule source")+" checked "+dateText(record.scheduleCheckedAt)):"")+'</p>'+priceMarkup+'<div class="phase23-card-links">'+refs.join("")+'</div></article>';
+    return '<article class="phase23-season-card"><div class="phase23-card-top"><span class="phase23-location">'+esc(areaLabel||record.prefecture)+'</span><span class="phase23-badge '+esc(state.className)+'">'+esc(state.label)+'</span></div><h3>'+esc(record.name)+'</h3><div class="phase23-date-line"><div class="phase23-date-cell"><span>'+esc(scheduleDisplay(record))+'</span><b>'+esc(opening)+'</b></div><div class="phase23-date-cell"><span>Planned closing</span><b>'+esc(closing)+'</b></div></div><p class="phase23-note">'+esc(summary)+'</p><p class="phase23-source-date">'+(record.statusAsOf?esc((record.statusSourceLabel||"Status source")+" · as of "+dateText(record.statusAsOf)):esc("Operating status not independently captured"))+(record.scheduleCheckedAt?esc(" · "+(record.scheduleSourceLabel||"Schedule source")+" checked "+dateText(record.scheduleCheckedAt)):"")+'</p>'+priceMarkup+'<div class="phase23-card-links">'+refs.join("")+'</div></article>';
   }
   function renderGrid() {
     const grid=$("#seasonStatusGrid");if(!grid||!dataset)return;
