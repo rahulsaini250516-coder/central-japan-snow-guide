@@ -1194,7 +1194,7 @@ document.addEventListener("DOMContentLoaded",init);
   "RESORT GUIDES": "スキー場ガイド",
   "PREFECTURES": "都道府県",
   "Toyama · Niigata · Nagano · Yamanashi · Gunma and neighbouring regions": "富山・新潟・長野・山梨・群馬と周辺地域",
-  "TOYAMA CENTRAL SNOW GUIDE": "TOYAMA CENTRAL SNOW GUIDE",
+  "YUKITERRA JAPAN": "YUKITERRA JAPAN",
   "WINTER / JAPAN": "冬 / 日本",
   "Find ways to enjoy the snow beyond the ski run, then discover the resorts that list each experience.": "スキー以外の雪の楽しみ方を見つけ、体験情報を掲載しているスキー場を探しましょう。",
   "Explore 37 resort guides across Central Japan. Filter the directory, compare mountain facts and follow each destination to its full profile.": "中部日本の37のスキー場ガイドを掲載。ディレクトリを絞り込み、山の情報を比較して、各スキー場の詳細プロフィールを確認できます。",
