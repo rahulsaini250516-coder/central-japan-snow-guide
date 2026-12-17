@@ -127,6 +127,20 @@
       </div>
     </section>
 
+    <section class="home-destinations section" id="home-destinations" aria-labelledby="homeDestinationsTitle">
+      <div class="home-editorial-heading">
+        <div><div class="eyebrow dark"><span></span> FOUR WAYS INTO WINTER</div><h2 id="homeDestinationsTitle">Find the mountain<br><em>that moves you.</em></h2></div>
+        <p>Every range has its own rhythm. Start close to Toyama, follow the powder north, or head for the high alpine country. Your next winter story starts here.</p>
+      </div>
+      <div class="home-destination-grid">
+        <a class="home-destination-card home-destination-large" href="?page=resorts" aria-label="Explore Toyama ski resorts"><img src="assets/resort-mini/iox-arosa.webp" alt="Snow-covered IOX-AROSA ski slopes in Toyama" loading="lazy" decoding="async"><span class="home-destination-index">01 / HOKURIKU</span><span class="home-destination-copy"><small>START CLOSE TO HOME</small><strong>Toyama &amp;<br>Hokuriku</strong><b>Explore local mountains ↗</b></span></a>
+        <a class="home-destination-card" href="?page=resorts" aria-label="Explore Niigata ski resorts"><img src="assets/resort-mini/myoko-suginohara.webp" alt="Myoko Suginohara mountain landscape in Niigata" loading="lazy" decoding="async"><span class="home-destination-index">02 / SHINETSU</span><span class="home-destination-copy"><small>FOLLOW THE POWDER</small><strong>Niigata</strong><b>Discover powder country ↗</b></span></a>
+        <a class="home-destination-card" href="?page=resorts" aria-label="Explore Nagano alpine ski resorts"><img src="assets/resort-mini/hakuba-goryu.webp" alt="Hakuba Goryu ski area in the Japanese Alps" loading="lazy" decoding="async"><span class="home-destination-index">03 / JAPANESE ALPS</span><span class="home-destination-copy"><small>GO HIGHER</small><strong>Nagano</strong><b>Explore alpine terrain ↗</b></span></a>
+        <a class="home-destination-card" href="?page=resorts" aria-label="Explore Fujiten and Yamanashi ski resorts"><img src="assets/resort-mini/fujiten.webp" alt="Fujiten Snow Resort with Mount Fuji in Yamanashi" loading="lazy" decoding="async"><span class="home-destination-index">04 / FUJI COUNTRY</span><span class="home-destination-copy"><small>WINTER WITH A VIEW</small><strong>Yamanashi</strong><b>Find your Fuji view ↗</b></span></a>
+      </div>
+      <div class="home-destinations-foot"><span>37 DESTINATIONS</span><span>09 PREFECTURES</span><span>ONE CENTRAL JAPAN WINTER GUIDE</span><a href="?page=resorts">View all resorts ↗</a></div>
+    </section>
+
     <section class="home-snow-summary section" id="home-snow-summary" aria-labelledby="homeSnowTitle">
   <div class="home-snow-head"><div><div class="eyebrow dark"><span></span> REGIONAL SNOW OUTLOOK · MODEL DATA</div><h2 id="homeSnowTitle">Fresh snow, <em>at a glance.</em></h2><p>Compare the strongest modelled snowfall outlook across the listed resorts. Forecasts are not resort snow-stake observations.</p></div><a class="text-button" href="?page=snow-intelligence">Explore all 37 resorts ↗</a></div>
   <div class="home-snow-status" id="homeSnowStatus" role="status" aria-live="polite">Loading regional snowfall forecast…</div>
@@ -135,9 +149,9 @@
 </section>
 
 <section class="home-tools section" id="home-tools" aria-labelledby="homeToolsTitle">
-      <div class="section-heading compact">
-        <div><div class="eyebrow dark"><span></span> PLAN WITH CONFIDENCE</div><h2 id="homeToolsTitle">Everything for your <em>snow day.</em></h2></div>
-        <p class="heading-aside">Nine mountain tools, one clear starting point. Explore conditions, cameras, trail layouts and practical trip planning across Central Japan.</p>
+      <div class="home-editorial-heading home-tools-heading">
+        <div><div class="eyebrow dark"><span></span> YOUR MOUNTAIN TOOLKIT</div><h2 id="homeToolsTitle">Know before you go.<br><em>Make every run count.</em></h2></div>
+        <p>From the first snowfall forecast to the road home, the essential information for a better day in the mountains — brought together in one place.</p>
       </div>
       <div class="home-tools-grid">
         <a class="home-tool-card home-tool-featured" href="?page=snow-intelligence" aria-label="Explore snow outlook and regional snowfall forecasts">
@@ -468,6 +482,12 @@
   <div class="nearby-detail-links" id="nearbyDetailLinks"></div>
 </section>
 
+
+    <section class="home-journey" id="home-journey" aria-labelledby="homeJourneyTitle">
+      <div class="home-journey-image" role="img" aria-label="Winter mountain landscape at a Japanese ski resort"></div>
+      <div class="home-journey-content"><div class="eyebrow"><span></span> THE DAY IS YOURS</div><h2 id="homeJourneyTitle">A little planning.<br><em>A lot more mountain.</em></h2><p>Choose your date, riding level and travel style. Compare matching resorts, check the forecast and map out the journey before you leave.</p><div class="home-journey-actions"><a class="button button-light" href="?page=smart-trip-planner">Find your ski day ↗</a><a class="home-journey-link" href="?page=trip-planner">Plan a route <span>↗</span></a></div></div>
+      <div class="home-journey-note"><span>01</span> FIND A MOUNTAIN <i></i><span>02</span> CHECK CONDITIONS <i></i><span>03</span> HIT THE SNOW</div>
+    </section>
 
     <section class="regions-section section" id="regions">
       <div class="section-heading compact">
@@ -800,7 +820,7 @@
   <script>
 (() => {
   const pages = {
-    home: { ids: ['hero','search-band','home-snow-summary','home-tools','regions','unazuki-winter-escape','about'], title: 'Toyama Central Snow Guide' },
+    home: { ids: ['hero','search-band','home-destinations','home-snow-summary','home-tools','home-journey','regions','unazuki-winter-escape','about'], title: 'Toyama Central Snow Guide' },
     activities: { ids: ['activities'], title: 'Winter Activities' },
     resorts: { ids: ['search-band','resorts'], title: 'Find Ski Resorts' },
     resort: { ids: ['resort-profile'], title: 'Resort Guide' },
