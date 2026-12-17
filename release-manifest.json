@@ -879,7 +879,31 @@
       "syntheticGeometryRemoval": "passed",
       "serviceWorkerCacheAndAssets": "passed",
       "manifestJson": "passed",
-      "liveBrowserVerification": "pending"
+      "liveBrowserVerification": "pending",
+      "stagedMapInitialisation": "passed",
+      "leafletFallbackWiring": "passed",
+      "fallbackOverlays": "passed",
+      "statusDiagnostics": "passed"
+    },
+    "recovery": {
+      "date": "2026-12-17",
+      "status": "committed-source-fix",
+      "startupStrategy": "Minimal raster basemap is loaded first; optional DEM, hillshade and contour sources attach after the base style loads.",
+      "fallback": "Leaflet 1.9.4 + OpenTopoMap raster fallback when MapLibre/WebGL2 initialisation fails.",
+      "fallbackCapabilities": [
+        "resort selection and marker",
+        "OSM downhill piste and lift overlays",
+        "difficulty filters",
+        "feature inspection",
+        "trail start and finish markers"
+      ],
+      "unavailableInFallback": [
+        "3D terrain",
+        "DEM-sampled elevation profile"
+      ],
+      "diagnostics": "Map status identifies the active 3D / 2D fallback mode and displays initialisation reason.",
+      "deployedBrowserVerification": "pending",
+      "note": "The screenshot showed a generic map initialisation failure but did not expose a readable browser-console exception; the exact device-specific cause remains unconfirmed."
     }
   }
 }
