@@ -7,6 +7,15 @@ A responsive, static winter travel and snow intelligence platform for discoverin
 - `.assetsignore` excludes repository documentation, Git metadata and the nested historical archive from the uploaded static asset bundle.
 - The existing Workers Builds deployment command is intentionally unchanged. No production routing, DNS, secrets or bindings were modified.
 
+## Phase 45.1 — iPhone screenshot corrections
+- Fixed mobile hero vertical composition by removing the crowded statistics row on narrow screens, resizing the action stack and compacting the carousel controls.
+- Replaced unrelated/low-quality toolkit and regional images with destination-appropriate photographs and documented their Commons licenses.
+- Added original topographic SVG artwork for the trail-map card, clearly labelled as illustrative.
+- Changed the road-camera photograph to a snow-packed Ainokura road reference image; it is explicitly not labelled live.
+- Changed trip-planning imagery to a Japanese winter rail journey, and improved the webcam/snow outlook images.
+- Updated the active hero carousel photo author and license metadata.
+- This patch is awaiting the latest Cloudflare preview build and iPhone review; production remains untouched.
+
 ## Phase 45 — Complete immersive visual rebirth
 - Added an image-first editorial homepage and mobile-first layout refinements in `phase45.css`.
 - Added the Phase 45 one-time reveal/fallback motion layer in `phase45.js`; reduced-motion users receive no reveal motion.
