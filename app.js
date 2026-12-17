@@ -273,7 +273,7 @@ function populatePrefectures(){
 function applyFilters(){
   const term=$("#searchInput").value.trim().toLowerCase(),pref=$("#prefectureFilter").value,level=$("#levelFilter").value;
   const rows=state.resorts.filter(r=>{
-    const matchesText=!term||[r.name,r.prefecture,r.area,r.region,...(r.tags||[]),...(r.activities||[])].join(" ").toLowerCase().includes(term);
+    const matchesText=!term||[r.name,r.prefecture,r.area,r.region,...(r.tags||[]),...(r.activities||[]),...(r.photoQueries||[])].join(" ").toLowerCase().includes(term);
     const matchesPref=!pref||r.prefecture===pref;
     const matchesLevel=!level||(r.levels||[]).includes(level);
     const matchesActivity=state.activityFilter==="all"||(r.activities||[]).includes(state.activityFilter);
@@ -291,6 +291,11 @@ function applyFilters(){
     return a.name.localeCompare(b.name);
   };
   if(sort==="name") rows.sort((a,b)=>a.name.localeCompare(b.name));
+  else if(sort==="completeness") rows.sort((a,b)=>{
+    const fields=["summitElevationM","baseElevationM","verticalDropM","longestRunM","courses","lifts","maxGradientDeg"];
+    const score=r=>fields.filter(k=>Number.isFinite(Number(r.mountainStats?.[k]))&&Number(r.mountainStats[k])>0).length+(r.official?1:0)+(r.trailMapUrl?1:0)+(r.profileSources?.length?1:0);
+    return score(b)-score(a)||a.name.localeCompare(b.name);
+  });
   else if(sort==="prefecture") rows.sort((a,b)=>a.prefecture.localeCompare(b.prefecture)||a.name.localeCompare(b.name));
   else if(sort==="summit") rows.sort(numericSort("summitElevationM"));
   else if(sort==="vertical") rows.sort(numericSort("verticalDropM"));
@@ -304,13 +309,16 @@ function renderCards(){
   const items=state.filtered.slice(0,state.visible);
   items.forEach((r,index)=>{
     const stats=r.mountainStats||{};
-    const facts=[["SUMMIT",stats.summitElevationM,"m"],["VERTICAL",stats.verticalDropM,"m"],["COURSES",stats.courses,""]]
-      .filter(([,value])=>value!==undefined&&value!==null&&value!=="").slice(0,3);
+    const facts=[["SUMMIT",stats.summitElevationM,"m"],["VERTICAL DROP",stats.verticalDropM,"m"],["COURSES",stats.courses,""]]
+      .filter(([,value])=>value!==undefined&&value!==null&&value!==""&&Number.isFinite(Number(value))).slice(0,3);
     const factMarkup=facts.length?facts.map(([label,value,unit])=>`<div class="discovery-card-fact"><span>${label}</span><b>${Number(value).toLocaleString("en-US")}${unit?" "+unit:""}</b></div>`).join(""):'<div class="discovery-card-fact discovery-card-fact-empty"><span>MOUNTAIN DATA</span><b>Not recorded</b></div>';
-    const levelMarkup=(r.levels||[]).map(l=>`<span class="level-tag">${escapeHTML(l)}</span>`).join("");
+    const levelMarkup=(r.levels||[]).slice(0,3).map(l=>`<span class="level-tag">${escapeHTML(l)}</span>`).join("");
     const tagMarkup=(r.tags||[]).slice(0,2).map(tag=>`<span class="discovery-tag">${escapeHTML(tag)}</span>`).join("");
+    const qualityLabel=r.dataQuality==="verified"?"SOURCE VERIFIED":r.dataQuality==="partial"?"PARTIAL DATA":"DATA NOT VERIFIED";
+    const qualityClass=r.dataQuality==="verified"?"is-verified":r.dataQuality==="partial"?"is-partial":"is-unverified";
+    const qualityMarkup=`<span class="discovery-data-quality ${qualityClass}" title="${escapeHTML(r.statsStatus||"Mountain statistics may be incomplete")}">${qualityLabel}</span>`;
     const card=document.createElement("article");card.className="resort-card";card.dataset.resortId=r.id;card.tabIndex=0;card.setAttribute("role","group");card.setAttribute("aria-label",`Resort card: ${r.name}. Press Enter or Space to open the quick view.`);
-    card.innerHTML=`<div class="card-image photo-frame" data-photo-mode="card">${photoMarkup(r)}<span class="card-region">${escapeHTML((r.region||"JAPAN").toUpperCase())}</span><span class="card-open" aria-hidden="true">↗</span></div><div class="card-body"><div class="discovery-card-overline"><span>${escapeHTML(r.area||"Area not listed")} · ${escapeHTML(r.prefecture||"Japan")}</span><span>${String(index+1).padStart(2,"0")}</span></div><h3>${escapeHTML(r.name)}</h3><p class="discovery-card-description">${escapeHTML(r.description||"Explore this mountain destination in the official resort guide.")}</p><div class="discovery-card-tags">${levelMarkup}${tagMarkup}</div><div class="discovery-card-facts">${factMarkup}</div><div class="card-actions discovery-card-actions"><a class="card-link card-profile-link discovery-primary-link" href="./?page=resort&amp;id=${encodeURIComponent(r.id)}" aria-label="Explore full resort profile for ${escapeHTML(r.name)}">Explore resort <span aria-hidden="true">↗</span></a><button class="compare-add" data-compare="${escapeHTML(r.id)}" type="button">${state.compareIds.includes(r.id)?"✓ Added":"＋ Compare"}</button><button class="favourite-toggle ${state.favourites.has(r.id)?"saved":""}" data-favourite="${escapeHTML(r.id)}" type="button" aria-label="${state.favourites.has(r.id)?"Remove":"Save"} ${escapeHTML(r.name)}" aria-pressed="${state.favourites.has(r.id)}">${state.favourites.has(r.id)?"★":"☆"}</button></div></div></div>`;
+    card.innerHTML=`<div class="card-image photo-frame" data-photo-mode="card">${photoMarkup(r)}<span class="card-region">${escapeHTML((r.region||"JAPAN").toUpperCase())}</span><span class="card-open" aria-hidden="true">↗</span></div><div class="card-body"><div class="discovery-card-overline"><span>${escapeHTML(r.area||"Area not listed")} · ${escapeHTML(r.prefecture||"Japan")}</span><span>${String(index+1).padStart(2,"0")}</span></div><h3>${escapeHTML(r.name)}</h3><p class="discovery-card-description">${escapeHTML(r.description||"Explore this mountain destination in the official resort guide.")}</p><div class="discovery-card-tags">${levelMarkup}${tagMarkup}</div><div class="discovery-card-quality-row">${qualityMarkup}<span class="discovery-card-location">${escapeHTML(r.prefecture||"Japan")}</span></div><div class="discovery-card-facts">${factMarkup}</div><div class="card-actions discovery-card-actions"><a class="card-link card-profile-link discovery-primary-link" href="./?page=resort&amp;id=${encodeURIComponent(r.id)}" aria-label="Explore full resort profile for ${escapeHTML(r.name)}">Explore resort <span aria-hidden="true">↗</span></a><button class="compare-add" data-compare="${escapeHTML(r.id)}" type="button">${state.compareIds.includes(r.id)?"✓ Added":"＋ Compare"}</button><button class="favourite-toggle ${state.favourites.has(r.id)?"saved":""}" data-favourite="${escapeHTML(r.id)}" type="button" aria-label="${state.favourites.has(r.id)?"Remove":"Save"} ${escapeHTML(r.name)}" aria-pressed="${state.favourites.has(r.id)}">${state.favourites.has(r.id)?"★":"☆"}</button></div></div></div>`;
     card.addEventListener("click",e=>{if(e.target.closest("[data-compare],[data-favourite],a"))return;openModal(r)});
     card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){if(e.target.closest("[data-compare],[data-favourite],a"))return;e.preventDefault();openModal(r)}});
     card.querySelector("[data-compare]")?.addEventListener("click",e=>{e.stopPropagation();toggleCompare(r.id)});
