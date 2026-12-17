@@ -1,5 +1,5 @@
 /* Toyama Central Snow Guide — Phase 42 Alpine Editorial design system app shell */
-const CACHE_NAME = "toyama-central-snow-guide-phase42-stage8-trilingual-responsive";
+const CACHE_NAME = "toyama-central-snow-guide-phase42-stage8.1-translation-observer-hotfix";
 const APP_SHELL = [
   "./",
   "./index.html",
