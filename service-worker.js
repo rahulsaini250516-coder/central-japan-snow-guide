@@ -1,5 +1,5 @@
 /* Central Japan Snow Guide — Phase 19.4 offline image and slideshow cache */
-const CACHE_NAME = "central-japan-snow-guide-phase32-itinerary";
+const CACHE_NAME = "central-japan-snow-guide-phase33-rankings";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -29,6 +29,8 @@ const APP_SHELL = [
   "./phase31.css",
   "./phase32.js",
   "./phase32.css",
+  "./phase33.js",
+  "./phase33.css",
   "./resort-profiles.css",
   "./app.js",
   "./data/resorts.json",
