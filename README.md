@@ -1,6 +1,13 @@
-# Toyama Central Snow Guide — Phase 39
+# Toyama Central Snow Guide — Phase 40
 
 A responsive, static website for discovering ski and snowboard destinations across nine prefectures in Central Japan.
+
+## Phase 40 — Resort discovery and profile experience
+- Refined the 37-resort directory cards with stronger photographic framing, clearer destination labels, more consistent terrain tags and responsive actions.
+- Improved focus states and resort-card semantics so the card group can contain separate compare, favourite and full-profile controls.
+- Individual resort profile galleries now read the same versioned browser photo cache as the directory (`cjsnow-resort-photos-v10`), keeping discovered, attributed photos consistent when opening a profile.
+- Added a dedicated responsive visual layer for the directory cards and resort-profile pages, including reduced-motion and touch-device rules.
+- Phase 40 CSS is included in the service-worker app shell.
 
 ## Phase 39 — Creative winter experience
 - Implemented the homepage hero carousel controls: auto-advance, pause/play, previous/next, selectable slide indicators, keyboard arrows and touch swipes.
