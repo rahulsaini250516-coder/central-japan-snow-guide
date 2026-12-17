@@ -109,9 +109,11 @@ That same screenshot exposed repeated static-data requests:
 - `data/resort-operations.json` appeared once from a direct Phase 34 fetch.
 - Pricing, seasonal and road-camera JSON requests appeared once through `shared-data.js`.
 
-**Correction:** Phase 34 now uses `CJSnowData.resorts()` and `CJSnowData.operations()` for those datasets, so it shares the in-document promise cache with the existing application modules. The service-worker cache has been bumped to `toyama-central-snow-guide-phase38-1-shared-data-dedupe` after this last JavaScript change, to ensure clients installing the new app shell receive the updated Phase 34 script.
+**Correction:** Phase 34 now uses `CJSnowData.resorts()` and `CJSnowData.operations()` for those datasets, so it shares the in-document promise cache with the existing application modules. The service-worker cache was bumped to `toyama-central-snow-guide-phase38-1-shared-data-dedupe` after this last JavaScript change.
 
-The screenshot reports 96 of 175 requests, 151 kB / 1,279 kB transferred and 3.63 s finish time. These are values from one DevTools session, not a controlled performance benchmark. The final Phase 38.1 assets still need to be observed after Cloudflare publishes the latest commit.
+**Follow-up user Network screenshot — PASS:** The next screenshot shows exactly one request each for all five shared JSON datasets, every response is HTTP 200, and every request initiator is `shared-data.js:13`. Reported request times are 35 ms (resorts), 34 ms (pricing), 32 ms (season), 31 ms (road cameras) and 26 ms (operations). No Phase 34 direct-fetch initiators or duplicate rows are visible. This is direct browser evidence that the shared static-data deduplication is working in the tested page session.
+
+These per-request times describe that screenshot only; they are not a complete performance audit or controlled benchmark. The screenshot does not show the service-worker version or the full page request waterfall.
 
 ## 7. Performance
 
@@ -156,13 +158,13 @@ The Phase 24 and Phase 25 fixes retain the Open-Meteo provider and all feature f
 
 ## 10. Remaining blockers and next checks
 
-1. After Cloudflare publishes the Phase 38 commits, hard-refresh the production page with DevTools open and confirm phase34.js, phase24.js, phase25.js and the service-worker files are the updated versions.
-2. Check Console for the missing forEach TypeError and check whether the two Open-Meteo 429 errors have stopped on the home page and unrelated routes.
-3. In Network, enable Preserve log, clear the request list, reload, and inspect Fetch/XHR and JS. Confirm page-specific weather requests occur only on their matching routes; capture status, timing, transfer size and cache headers.
+1. Confirm the service worker is active with cache name toyama-central-snow-guide-phase38-1-shared-data-dedupe in Application → Cache Storage/Service Workers; do not clear local storage.
+2. Check Console for the missing forEach TypeError and verify there are no Open-Meteo 429 responses when opening routes that do not require those forecasts.
+3. In Network, enable Preserve log and inspect Fetch/XHR while opening Snow Outlook, Smart Trip Planner and Live Resort Conditions. Verify forecast requests happen only for the active feature and return successful responses; record status, timing, transfer size and cache headers.
 4. Run all 30 route keys on desktop and mobile, including direct URL entry, browser back/forward, legacy alias, keyboard access, maps and local-storage tools.
 5. Capture Lighthouse reports for mobile and desktop and a real request waterfall. Do not treat lab scores as field Core Web Vitals.
 6. Add or verify robots.txt and sitemap.xml endpoints if search indexing is intended, then check their deployed responses.
 
 ## 11. Final status
 
-**Phase 38 is partially completed and remains NOT accepted as production-ready.** The user screenshots confirmed the initial JavaScript error and two Open-Meteo 429 responses; their source causes were corrected. A later screenshot showed one Open-Meteo request returning HTTP 200 and no visible 429 entries, and exposed duplicate static data fetches which were then corrected in Phase 34. The final Phase 38.1 source and service-worker cache changes are committed, but must still be deployed and verified in the browser. Complete route coverage, device rendering, end-to-end interactions, full network waterfall, service-worker activation and measured performance remain outstanding.
+**Phase 38.1 source fixes and shared-data behaviour are verified in the supplied browser screenshots, but Phase 38 is not yet accepted as fully production-ready.** The initial hero TypeError and two forecast 429 responses were identified and source-corrected. A later request capture showed a forecast returning HTTP 200 with no visible 429 rows. The latest screenshot confirms that all five shared static datasets are each requested exactly once, return HTTP 200 and are initiated by shared-data.js. Full 30-route coverage, desktop/mobile layout checks, end-to-end feature interactions, service-worker cache-version confirmation, a complete network waterfall, accessibility interaction tests and measured performance remain outstanding.
