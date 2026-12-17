@@ -840,7 +840,10 @@
       "featureSelection": true,
       "demSampledElevationProfile": true,
       "resortScopedLazyLoading": true,
-      "geometryCacheHours": 12
+      "geometryCacheHours": 12,
+      "touchPitchGesture": true,
+      "selectedPisteStartFinishMarkers": true,
+      "resetStaleFeatureSelection": true
     },
     "firstPilot": {
       "resortId": "iox-arosa",
