@@ -663,3 +663,5 @@ Implementation and verification boundaries are documented in `PHASE42-STAGE6-WEB
 - A WebGL2/GPU/context or other MapLibre initialisation failure now switches the map container to a Leaflet + OpenTopoMap 2D fallback instead of leaving a blank canvas.
 - Resort selection and community-mapped OSM piste/lift GeoJSON overlays continue to work in fallback mode, including trail difficulty filtering and selected-feature information. DEM profiles are unavailable in fallback mode.
 - Status text identifies the active rendering mode and reports the initialisation reason. Browser-console and Cloudflare production verification are still required.
+
+- The fallback status preserves the MapLibre startup error. A GPUInitializationError is reported as a WebGL2 graphics-context failure; tile/terrain/Overpass errors remain separate.
