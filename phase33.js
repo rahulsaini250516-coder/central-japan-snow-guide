@@ -12,7 +12,7 @@
  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const numeric=v=>v!==null&&v!==undefined&&v!==""&&Number.isFinite(Number(v))?Number(v):null;
  const fmt=n=>Number(n).toLocaleString("ja-JP");
- function currentPrice(id){const p=state.season.records?.[id]?.ticketCounter;return p&&p.season==="2026-27"&&p.status==="current-season-reference"&&Number.isFinite(Number(p.adult))?Number(p.adult):null;}
+ function currentPrice(id){const p=state.season.records?.[id]?.ticketCounter,adult=numeric(p?.adult);return p&&p.season==="2026-27"&&p.status==="current-season-reference"&&adult!==null?adult:null;}
  function ranges(key){const values=state.resorts.map(r=>numeric(r.mountainStats?.[key])).filter(v=>v!==null);return values.length?{min:Math.min(...values),max:Math.max(...values)}:null;}
  const terrainRanges={verticalDropM:ranges("verticalDropM"),courses:ranges("courses"),maxGradientDeg:ranges("maxGradientDeg")};
  function norm(value,range){if(!Number.isFinite(value)||!range)return null;if(range.max===range.min)return 50;return (value-range.min)/(range.max-range.min)*100;}

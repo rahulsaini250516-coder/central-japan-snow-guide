@@ -45,9 +45,11 @@
    const buckets=new Map();
    data.hourly.time.forEach((time,i)=>{
     const day=time.slice(0,10);if(!buckets.has(day))buckets.set(day,{date:day,snow:0,depth:null,hasSnow:false});
-    const row=buckets.get(day),snow=Number(data.hourly.snowfall?.[i]),depth=Number(data.hourly.snow_depth?.[i]);
-    if(Number.isFinite(snow)){row.snow+=snow;row.hasSnow=true;}
-    if(Number.isFinite(depth))row.depth=depth*100;
+    const row=buckets.get(day),snowRaw=data.hourly.snowfall?.[i],depthRaw=data.hourly.snow_depth?.[i];
+    const snow=snowRaw!==null&&snowRaw!==undefined&&Number.isFinite(Number(snowRaw))?Number(snowRaw):null;
+    const depth=depthRaw!==null&&depthRaw!==undefined&&Number.isFinite(Number(depthRaw))?Number(depthRaw):null;
+    if(snow!==null){row.snow+=snow;row.hasSnow=true;}
+    if(depth!==null)row.depth=depth*100;
    });
    const rows=[...buckets.values()].map(r=>({...r,snow:r.hasSnow?r.snow:null}));render(rows);
    $("p30Status").textContent="Loaded "+rows.length+" daily records for "+resort.name+" ("+(rows[0]?.date||"—")+" to "+(rows[rows.length-1]?.date||"—")+") using "+(data.generationtime_ms??"")+" ms API response time. The archive end date is held five days back to reduce incomplete recent records.";
