@@ -13,7 +13,7 @@
 
 The repository is reachable. The current main branch now contains Phase 38 fixes and release metadata (VERSION.txt and release-manifest.json both identify Phase 38.0). The Phase 37 duplication report remains present. The user-provided Chrome screenshots show the application JavaScript executing and displaying the Phase 34 error plus two Open-Meteo HTTP 429 responses. The browser screenshots are evidence from the user's browser; this audit environment still cannot independently resolve the production workers.dev hostname. That network restriction is not evidence that the public website is down.
 
-The console evidence allowed the Phase 34 hero selector TypeError and missing active-route guards in Phase 24 and Phase 25 to be identified and corrected. The mobile web-app capability metadata was also updated. The service-worker cache version was advanced so clients can install the corrected app shell. Production behaviour after these commits still requires a browser retest.
+The console evidence allowed the Phase 34 hero selector TypeError and missing active-route guards in Phase 24 and Phase 25 to be identified and corrected. The mobile web-app capability metadata was also updated. The service-worker cache version was advanced so clients can install the corrected app shell. After the initial fixes, the user supplied a Network screenshot showing one Open-Meteo forecast request returning HTTP 200 and no visible 429 rows. That screenshot also exposed duplicate direct requests from Phase 34 for resorts.json and resort-operations.json. Phase 34 was then updated to use the shared CJSnowData loader, and the service-worker cache was bumped again to Phase 38.1 so the final script change is not hidden by an already-installed Phase 38 cache. The final Phase 38.1 deployment and browser retest remain pending.
 
 ## 1. Repository and deployment verification
 
@@ -26,7 +26,7 @@ The console evidence allowed the Phase 34 hero selector TypeError and missing ac
 | Site loaded in user browser at screenshot time | PASS (user evidence) | Screenshots show application scripts executing and reporting runtime/network errors. URL bar is not visible, so the exact host is not independently confirmed by the image alone. |
 | Deployed build matches commit `7ad55b0…` | NOT TESTED | No live response headers/body available to compare. |
 | Cloudflare cache freshness | NOT TESTED | Requires successful live HTTP/browser requests or Cloudflare dashboard evidence. |
-| Browser service-worker activation/update after Phase 38 cache bump | NOT TESTED | Requires actual browser runtime after Cloudflare publishes the new service-worker file. |
+| Browser service-worker activation/update after Phase 38.1 cache bump | NOT TESTED | Requires actual browser runtime after Cloudflare publishes the final Phase 38.1 service-worker file. |
 | GitHub Actions deployment/CI status | NOT TESTED | GitHub returned zero Actions workflow runs for `main`; no workflow result available. |
 
 ## 2. Route coverage
@@ -102,7 +102,16 @@ Static router map contains **30 route keys** and maps each to one or more primar
 | Deprecated apple-mobile-web-app-capable meta warning | Browser recommends the standard mobile-web-app-capable declaration as well. | Added the standard meta declaration while retaining the Apple-specific declaration. |
 | Banner not shown: beforeinstallprompt.preventDefault() called | Consistent with the site suppressing Chrome's automatic install banner and presenting its own Install guide button; the existing click handler calls prompt() after user interaction. This is not the uncaught application error. | No code change required for this custom-prompt flow. |
 
-A subsequent user Network screenshot shows the production page rendering, with two requests still failing as HTTP 429. The request initiators are `phase24.js:66` and `phase25.js:44`, consistent with the Smart Trip Planner and Live Resort Conditions multi-resort forecast calls. The page shown is the homepage, where both calls should remain inactive after the Phase 38 visibility-guard fix. This means the expected reduction has not yet been verified in the browser; the most likely unresolved possibility is that the tab is still executing an older JavaScript/service-worker cache or the latest Cloudflare deployment has not become active. The screenshot shows multiple cached/service-worker-served assets, but does not expose each JavaScript response body, so this is a hypothesis rather than a confirmed cause. The screenshot also shows 96 of 175 requests, 151 kB / 1,279 kB transferred, and 3.63 s finish time; these are one DevTools session's counts/timing, not a controlled performance benchmark. The screenshot does not establish successful Open-Meteo responses or the entire request waterfall.
+A later user Network screenshot shows no visible 429 response. It shows one Open-Meteo forecast request returning HTTP 200 (initiator `app.js:561`). The Phase 24 and Phase 25 request rows that had produced 429 responses are not present in this capture, which is consistent with the active-route guards working; this is user-supplied screenshot evidence, not a controlled test of every route.
+
+That same screenshot exposed repeated static-data requests:
+- `data/resorts.json` appeared three times: once from `shared-data.js` and twice from direct Phase 34 fetches.
+- `data/resort-operations.json` appeared once from a direct Phase 34 fetch.
+- Pricing, seasonal and road-camera JSON requests appeared once through `shared-data.js`.
+
+**Correction:** Phase 34 now uses `CJSnowData.resorts()` and `CJSnowData.operations()` for those datasets, so it shares the in-document promise cache with the existing application modules. The service-worker cache has been bumped to `toyama-central-snow-guide-phase38-1-shared-data-dedupe` after this last JavaScript change, to ensure clients installing the new app shell receive the updated Phase 34 script.
+
+The screenshot reports 96 of 175 requests, 151 kB / 1,279 kB transferred and 3.63 s finish time. These are values from one DevTools session, not a controlled performance benchmark. The final Phase 38.1 assets still need to be observed after Cloudflare publishes the latest commit.
 
 ## 7. Performance
 
@@ -139,10 +148,11 @@ The following targeted source changes were committed to main based on the screen
 2. **Phase 24 unnecessary forecast calls:** Smart Trip Planner now initialises only when that route is visible (display is not none and aria-hidden is not true).
 3. **Phase 25 unnecessary forecast calls:** Live Resort Conditions now uses the same active-route guard.
 4. **PWA metadata warning:** added the standard mobile-web-app-capable meta declaration.
-5. **Stale app shell prevention:** advanced the service-worker cache to toyama-central-snow-guide-phase38-live-qa-fixes so a new install/update uses the corrected Phase 38 files.
-6. Updated VERSION.txt and release-manifest.json to Phase 38.0 and recorded the screenshot findings.
+5. **Stale app shell prevention:** advanced the service-worker cache first for Phase 38 fixes, then to toyama-central-snow-guide-phase38-1-shared-data-dedupe after the Phase 34 data-loader change, so the last source correction receives a new cache identity.
+6. **Duplicate static data requests:** changed Phase 34 to use CJSnowData.resorts() and CJSnowData.operations() instead of direct fetch() calls, allowing concurrent requests to share the existing document-scoped cache.
+7. Updated VERSION.txt and release-manifest.json to Phase 38.1 and recorded the screenshot findings.
 
-The Phase 24 and Phase 25 fixes retain the Open-Meteo provider and all feature functionality; they stop those two multi-resort forecasts from firing on routes where their dashboards are hidden. The two 429 responses have not yet been retested after deployment, so the source fix is confirmed but resolution at runtime is not yet proven.
+The Phase 24 and Phase 25 fixes retain the Open-Meteo provider and all feature functionality; they stop those two multi-resort forecasts from firing on routes where their dashboards are hidden. The later user screenshot shows one Open-Meteo request returning HTTP 200 and no visible 429 rows. The final Phase 34 duplicate-request fix has not yet been retested after the Phase 38.1 deployment.
 
 ## 10. Remaining blockers and next checks
 
@@ -155,4 +165,4 @@ The Phase 24 and Phase 25 fixes retain the Open-Meteo provider and all feature f
 
 ## 11. Final status
 
-**Phase 38 is partially completed and remains NOT accepted as production-ready.** The user screenshots confirmed at least one runtime JavaScript error and two rate-limited weather responses; the corresponding source causes have been corrected and committed. Repository/source evidence passes where stated. The homepage is rendering in the user's browser, but the subsequent Network screenshot still contains two Open-Meteo HTTP 429 responses. The corrected source is present on `main`, yet deployed JavaScript/service-worker freshness and API recovery remain unconfirmed. Route interactions, device rendering, full network waterfall, service-worker activation and measured performance still require further verification.
+**Phase 38 is partially completed and remains NOT accepted as production-ready.** The user screenshots confirmed the initial JavaScript error and two Open-Meteo 429 responses; their source causes were corrected. A later screenshot showed one Open-Meteo request returning HTTP 200 and no visible 429 entries, and exposed duplicate static data fetches which were then corrected in Phase 34. The final Phase 38.1 source and service-worker cache changes are committed, but must still be deployed and verified in the browser. Complete route coverage, device rendering, end-to-end interactions, full network waterfall, service-worker activation and measured performance remain outstanding.
