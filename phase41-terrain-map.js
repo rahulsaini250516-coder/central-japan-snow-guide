@@ -213,7 +213,7 @@
     applyControls();
   }
 
-  function resetCamera(){if(state.map&&state.current)state.map.easeTo({center:[Number(state.current.lng),Number(state.current.lat)],zoom:13.2,pitch:58,bearing:-18,duration:1000,essential:true});}
+  function resetCamera(){if(!state.current)return;if(state.map)state.map.easeTo({center:[Number(state.current.lng),Number(state.current.lat)],zoom:13.2,pitch:58,bearing:-18,duration:1000,essential:true});else if(state.leafletMap)state.leafletMap.setView([Number(state.current.lat),Number(state.current.lng)],13,{animate:true});}
 
   function mountLeafletFallback(reason){
     if(!window.L)return false;
@@ -373,7 +373,10 @@
     if(c.trails||c.lifts){
       const time=savedAt?new Date(savedAt).toLocaleTimeString("en-JP",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Tokyo"}):"";
       setStatus(parts.join(" · ")+(cached?" · cached OSM data":" · live OSM query")+(time?" · retrieved "+time+" JST":"")+". Community mapping, not operator-verified; opening status is not supplied.","success");
-    }else setStatus("No mapped downhill piste or lift geometry was returned for "+(state.current?.name||"this resort")+". This does not mean the resort has no runs. DEM terrain remains available; check the official map.","warning");
+    }else{
+      const surface=state.leafletMap?"The 2D topographic fallback remains available.":(state.terrainAvailable?"3D DEM terrain remains available.":"The basemap remains available without DEM relief.");
+      setStatus("No mapped downhill piste or lift geometry was returned for "+(state.current?.name||"this resort")+". This does not mean the resort has no runs. "+surface+" Check the official resort map.","warning");
+    }
   }
   async function loadResortNetwork(resort,force){
     const requestId=state.requestId,cached=!force?readCache(resort.id):null;
@@ -385,7 +388,7 @@
     }catch(error){
       if(requestId!==state.requestId)return;
       applyNetwork(empty());setLoading(false);
-      setStatus("OpenStreetMap geometry is unavailable: "+(error.message||"network error")+". DEM terrain remains interactive; retry or use the official resort map.","warning");
+      setStatus("OpenStreetMap geometry is unavailable: "+(error.message||"network error")+". "+(state.leafletMap?"The 2D topographic map remains available.":(state.terrainAvailable?"3D terrain remains interactive.":"The base map remains available."))+" Retry or use the official resort map.","warning");
     }
   }
   function haversine(a,b){
