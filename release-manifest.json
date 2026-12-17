@@ -1,6 +1,6 @@
 {
   "product": "Central Japan Snow Guide",
-  "release": "29.0",
+  "release": "30.0",
   "cumulativePhases": [
     "18.2",
     "18.3",
@@ -18,7 +18,8 @@
     "26.0",
     "27.0",
     "28.0",
-    "29.0"
+    "29.0",
+    "30.0"
   ],
   "base": "18.1",
   "resorts": 37,
@@ -55,7 +56,9 @@
     "The in-browser QA panel reports the viewport and DOM of the device running the audit; it does not emulate other devices or browsers.",
     "Real-device, cross-browser, offline and third-party embed testing remains a manual deployment QA task.",
     "Phase 29 lift and snow observations are dated public-page snapshots for participating Hakuba Valley destinations; they are not a continuous feed, and snapshot age must be checked.",
-    "Resorts without a dated verified operations record remain Unknown; an official website link is not proof of operation."
+    "Resorts without a dated verified operations record remain Unknown; an official website link is not proof of operation.",
+    "Phase 30 uses Open-Meteo ERA5 / ERA5-Land historical reanalysis at mapped resort coordinates; it is not measured resort snow depth or snowfall.",
+    "Historical archive availability can lag recent dates; the page limits its requested end date and displays the actual returned period."
   ],
   "features": [
     "Premium full-width homepage hero slideshow with four local winter photographs",
@@ -110,7 +113,8 @@
     "Current-viewport QA panel for horizontal overflow, viewport meta, duplicate IDs, image alternatives/load failures, control labels, link names, touch-target size, page routes and primary heading count",
     "Browser-local manual mobile/desktop testing checklist",
     "Phase 29 operations dashboard for all 37 directory resorts, with timestamped public lift-state and reported snow-depth snapshots for supported Hakuba Valley areas and official source links for the remainder.",
-    "Individual lift names and OPEN / STAND BY / CLOSED states are shown only when captured from a dated source record; freshness is calculated from the source timestamp."
+    "Individual lift names and OPEN / STAND BY / CLOSED states are shown only when captured from a dated source record; freshness is calculated from the source timestamp.",
+    "Phase 30 historical snowfall and model snow-depth charts for any of the 37 resorts, with 7/30/90-day range selection, daily table and CSV export."
   ],
   "imageLibrary": {
     "resortThumbnails": 37,
