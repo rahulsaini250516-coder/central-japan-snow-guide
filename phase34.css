@@ -159,7 +159,7 @@ label{color:#58717e}
 .region-hokuriku{background-image:url("https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/IOX-AROSA_%286984536175%29.jpg/1280px-IOX-AROSA_%286984536175%29.jpg")}
 .region-shinetsu{background-image:url("https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Myoko%2C_Niigata_Prefecture%2C_Japan_-_panoramio.jpg/1280px-Myoko%2C_Niigata_Prefecture%2C_Japan_-_panoramio.jpg")}
 .region-chubu{background-image:url("https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Mt._Fuji_from_Fujiten_Snow_Resort_%281%29_Dec_27%2C_2006.jpg/1280px-Mt._Fuji_from_Fujiten_Snow_Resort_%281%29_Dec_27%2C_2006.jpg")}
-.region-kanto{background-image:url("https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Tenjin03.jpg/960px-Tenjin03.jpg")}
+.region-kanto{background-image:url("https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Kawabaski.JPG/960px-Kawabaski.JPG")}
 .region-number{color:#e0edf1;font-size:7px;letter-spacing:1.5px}
 .region-title{font:800 25px/1.06 var(--display);letter-spacing:-.7px}
 .region-link{font-size:8px;color:#d8e7ed}
@@ -354,4 +354,18 @@ label{color:#58717e}
  .p34-snow-speckle:after{animation:none!important}
  .p34-skeleton:after{animation:none!important}
  .hero-slide,.hero-slide img,.resort-card,.home-tool-card,.home-tool-image,.region-card{transition:none!important}
+}
+
+/* Attribution and media-specific refinements */
+.feature-image:after{content:none}
+.feature-image>.p34-image-credit{position:absolute;left:18px;right:18px;bottom:14px;z-index:2;width:max-content;max-width:calc(100% - 36px);border:1px solid rgba(255,255,255,.15);border-radius:3px;background:rgba(5,22,34,.8);color:#edf4f7;padding:6px 9px;backdrop-filter:blur(5px)}
+.feature-image>.p34-image-credit a{color:#fff;text-decoration:underline}
+.home-tool-card>.p34-image-credit{display:block;margin:0;padding:4px 9px;background:#edf3f5;color:#71858f;font-size:7px;line-height:1.45}
+.home-tool-card>.p34-image-credit a{color:#315e75;text-decoration:underline}
+.p34-photo-credits{align-items:center}
+.p34-photo-credits span{padding:4px 7px;border-left:1px solid #dce6ea}
+@media(max-width:700px){
+ .feature-image>.p34-image-credit{left:10px;right:10px;bottom:10px;font-size:6px}
+ .home-tool-card>.p34-image-credit{font-size:6px}
+ .p34-photo-credits span{padding-left:0;border-left:0}
 }
