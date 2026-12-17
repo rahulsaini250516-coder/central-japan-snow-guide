@@ -1,5 +1,5 @@
 /* Central Japan Snow Guide — Phase 19.4 offline image and slideshow cache */
-const CACHE_NAME = "toyama-central-snow-guide-phase36-home-features";
+const CACHE_NAME = "toyama-central-snow-guide-phase37-content-audit";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -38,6 +38,7 @@ const APP_SHELL = [
   "./data/phase34-photo-credits.json",
   "./PHOTO-CREDITS.md",
   "./resort-profiles.css",
+  "./shared-data.js",
   "./app.js",
   "./data/resorts.json",
   "./data/resort-season.json",
