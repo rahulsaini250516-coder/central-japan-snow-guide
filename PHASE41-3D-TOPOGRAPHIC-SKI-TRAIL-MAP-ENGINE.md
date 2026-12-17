@@ -89,3 +89,18 @@ Changes:
 The screenshot itself shows a 2D topographic basemap (Leaflet zoom buttons and flat OpenTopoMap-style tiles), not a 3D terrain surface. The actual reason MapLibre failed on the user's system still needs the runtime error/status message or browser console.
 
 - The Retry 3D control is also shown when MapLibre loads a 2D basemap but its DEM source cannot provide 3D terrain. The WebGL/DEM failure reason remains visible even when an Overpass query returns no piste geometry.
+
+
+## Resort directory — individual miniature 3D terrain previews
+
+Every resort card in the Trail Maps directory now mounts its own location-specific terrain preview rather than the former static placeholder.
+
+Implementation:
+- MapLibre GL JS mini-maps use the same Terrarium DEM source as the full terrain engine, a hillshade layer and a tilted/pitched camera. Each preview is centred on that resort's own latitude/longitude.
+- OpenStreetMap community-mapped downhill pistes are drawn in difficulty colours; mapped lift lines use a separate amber dashed style. The preview reuses the existing per-resort OSM browser cache when available.
+- If a resort has no mapped piste geometry, the card says **3D TERRAIN · NO PISTE DATA** instead of fabricating routes. When DEM is unavailable, piste overlays remain available on the 2D topographic basemap.
+- The map previews are lazy-mounted with IntersectionObserver, limited to three active preview maps and two concurrent initialisations. Off-screen maps are removed to limit GPU/WebGL memory use. Filtered-out cards are cleaned up.
+- A Leaflet/OpenTopoMap fallback is used when WebGL2/MapLibre is unavailable. This fallback is explicitly labelled 2D and does not claim to show 3D terrain.
+- Each card opens the existing full-size 3D terrain explorer for the same resort. Tile and data attribution is displayed in the preview.
+
+Source validation passed for JavaScript syntax and CSS structure. Actual tile delivery, per-resort OSM coverage, visual accuracy and browser GPU performance still require live browser verification after deployment.
