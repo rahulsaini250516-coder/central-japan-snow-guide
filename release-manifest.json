@@ -1,6 +1,6 @@
 {
   "product": "YUKITERRA JAPAN",
-  "release": "46.0",
+  "release": "49.0",
   "cumulativePhases": [
     "18.2",
     "18.3",
@@ -32,7 +32,8 @@
     "45.2",
     "45.3",
     "46.0",
-    "48.0"
+    "48.0",
+    "49.0"
   ],
   "base": "18.1",
   "resorts": 37,
@@ -178,7 +179,9 @@
     "Phase 46.0: destination-specific resort photography search across all 37 resorts, Japanese alias coverage, relevance scoring, image resolution/aspect-ratio gates, explicit CC BY/CC BY-SA/CC0/public-domain licence filtering, removal of six source-page-only fallbacks, accessible attribution and responsive image presentation.",
     "Phase 48 photo-first discovery cards with explicit mountain-data quality labels.",
     "Resort directory search includes destination-specific Japanese and English aliases.",
-    "Added resort data-completeness sorting while preserving the dedicated terrain explorer."
+    "Added resort data-completeness sorting while preserving the dedicated terrain explorer.",
+    "Phase 49 makes resort cards, resort-map pins, saved-resort shortcuts and resort status detail actions open the full shareable individual resort profile directly, bypassing the quick-view modal.",
+    "Phase 49 updates individual resort page titles to YUKITERRA JAPAN and versions the offline app-shell cache."
   ],
   "imageLibrary": {
     "resortThumbnails": 37,

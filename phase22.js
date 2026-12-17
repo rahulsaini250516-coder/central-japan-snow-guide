@@ -215,7 +215,7 @@
       ).join("") + '</div>'
       : "";
 
-    document.title = resort.name + " Ski Resort Guide | Toyama Central Snow Guide";
+    document.title = resort.name + " Ski Resort Guide | YUKITERRA JAPAN";
     const metaDescription = ((resort.description || "Ski resort guide") +
       " Explore " + (resort.area || resort.prefecture || "Japan") + " mountain information, source-linked seasonal details, model weather, maps and trip planning.").slice(0,300);
     const descriptionMeta = document.querySelector('meta[name="description"]');
@@ -393,7 +393,7 @@
       const resort = resorts.find(item => item.id === requestedId);
       if (!resort) {
         mount.innerHTML = '<div class="profile-not-found"><h1>Resort profile not found</h1><p>The resort ID in this link is missing or does not match the current directory.</p><a class="button button-dark" href="./?page=resorts">Browse all resorts ↗</a></div>';
-        document.title = "Resort not found | Central Japan Snow Guide";
+        document.title = "Resort not found | YUKITERRA JAPAN";
         return;
       }
       renderProfile(resort,resorts);
