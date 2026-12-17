@@ -7,6 +7,14 @@ A responsive, static winter travel and snow intelligence platform for discoverin
 - `.assetsignore` excludes repository documentation, Git metadata and the nested historical archive from the uploaded static asset bundle.
 - The existing Workers Builds deployment command is intentionally unchanged. No production routing, DNS, secrets or bindings were modified.
 
+## Phase 45 — Complete immersive visual rebirth
+- Added an image-first editorial homepage and mobile-first layout refinements in `phase45.css`.
+- Added the Phase 45 one-time reveal/fallback motion layer in `phase45.js`; reduced-motion users receive no reveal motion.
+- Replaced the homepage hero with distinct Toyama, Myoko, Hakuba and Fujiten destination photographs hosted on Wikimedia Commons, with author and license details recorded in `PHOTO-CREDITS.md`.
+- Rebuilt the mountain toolkit as separate image and information panels, refined the regional destination layout, snowfall summary, 3D terrain introduction, winter-experience cards and final homepage close.
+- Preserved existing app logic, the 37 resort records, route links, map and trail-map engines, forecasts and Cloudflare Workers deployment configuration.
+- Full resort-by-resort visual review and live browser regression testing remain open for preview review; see `PHASE45-IMPLEMENTATION-AND-AUDIT.md`.
+
 ## Phase 44 — YUKITERRA JAPAN brand migration
 - Official brand: **YUKITERRA JAPAN**; tagline: **Explore Japan's Snow Country**.
 - Updated active-site header/footer, homepage brand copy, route titles, SEO metadata, PWA identity and service-worker cache revision.
