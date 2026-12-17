@@ -16,7 +16,7 @@
  }
  const observer="IntersectionObserver" in window?new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("p34-visible");observer.unobserve(e.target);}}),{rootMargin:"0px 0px -7% 0px",threshold:.07}):null;
  function heroCredit(slide){
-  const root=$(" #heroPhotoCredit".trim()),figure=slide||$(".hero-slide.is-active");if(!root||!figure)return;
+  const root=$("#heroPhotoCredit"),figure=slide||$(".hero-slide.is-active");if(!root||!figure)return;
   const failed=figure.dataset.photoFailed==="true";
   if(failed){root.textContent="Illustrative local backup image · original photograph did not load";return;}
   const author=figure.dataset.photoAuthor||"Photo contributor",source=figure.dataset.photoSource||"#",license=figure.dataset.photoLicense||"Image source",licenseUrl=figure.dataset.photoLicenseUrl||source;
@@ -24,12 +24,16 @@
  }
  function setupHero(){
   const hero=$("#hero");if(!hero)return;
-  $$(".hero-slide img[data-fallback-src]",hero).forEach(img=>img.addEventListener("error",()=>{
-   if(img.dataset.p34Failed)return;img.dataset.p34Failed="1";
-   const slide=img.closest(".hero-slide");if(slide)slide.dataset.photoFailed="true";
-   img.src=img.dataset.fallbackSrc;img.alt="Illustrative winter scene; destination photograph unavailable.";
-   heroCredit(slide);
-  },{once:true}));
+  $(".hero-slide img[data-fallback-src]",hero).forEach(img=>{
+   const fallback=()=>{
+    if(img.dataset.p34Failed)return;img.dataset.p34Failed="1";
+    const slide=img.closest(".hero-slide");if(slide)slide.dataset.photoFailed="true";
+    img.src=img.dataset.fallbackSrc;img.alt="Illustrative winter scene; destination photograph unavailable.";
+    heroCredit(slide);
+   };
+   img.addEventListener("error",fallback,{once:true});
+   if(img.complete&&img.naturalWidth===0)fallback();
+  });
   const update=()=>heroCredit($(".hero-slide.is-active",hero));
   update();
   const slides=$("#heroSlides",hero);if(slides&&"MutationObserver" in window)new MutationObserver(update).observe(slides,{subtree:true,attributes:true,attributeFilter:["class","aria-hidden"]});
