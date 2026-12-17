@@ -20,7 +20,7 @@
     setText("p41MapScaleNote",mode==="3d"?"Real DEM elevation surface · approximate model · not a navigation-grade survey":
       mode==="fallback"?"Flat topographic map · no 3D terrain or DEM elevation profile":
       mode==="2d-dem-unavailable"?"2D basemap · DEM relief could not be enabled":"Map loading");
-    const retry=$("p41Retry3D");if(retry)retry.hidden=mode!=="fallback";
+    const retry=$("p41Retry3D");if(retry)retry.hidden=mode==="3d"||mode==="loading";
     if(detail&&mode==="fallback")setText("p41LoadingMessage",detail);
   }
   function setTerrainControls(terrainAvailable,contoursAvailable){
