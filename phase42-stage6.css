@@ -1,0 +1,60 @@
+/* Phase 42 — Stage 6: website-wide editorial destination page system */
+.stage6-page-intro{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(285px,31vw,390px);overflow:hidden;background:#071b2b;color:#fff}
+.stage6-page-intro-media,.stage6-page-intro-shade{position:absolute;inset:0;z-index:-2}
+.stage6-page-intro-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%;filter:saturate(.78) contrast(1.05)}
+.stage6-page-intro-shade{z-index:-1;background:linear-gradient(90deg,rgba(3,16,27,.92) 0%,rgba(3,16,27,.76) 42%,rgba(3,16,27,.22) 100%),linear-gradient(0deg,rgba(3,16,27,.72),rgba(3,16,27,.05) 74%)}
+.stage6-page-intro-inner{display:grid;grid-template-columns:minmax(0,1fr) 230px;align-items:end;gap:40px;width:min(1360px,calc(100% - clamp(40px,10vw,150px)));margin:0 auto;padding:26px 0 35px;flex:1}
+.stage6-breadcrumb{display:flex;align-items:center;gap:10px;margin:0 0 27px;color:rgba(231,241,245,.72);font-size:8px;font-weight:700;letter-spacing:1.25px;text-transform:uppercase}
+.stage6-breadcrumb a{color:#fff;text-decoration:none}.stage6-breadcrumb a:hover{text-decoration:underline;text-underline-offset:4px}.stage6-breadcrumb span[aria-current]{color:#d7e5ea}
+.stage6-intro-copy{max-width:830px}.stage6-kicker{display:block;color:#b9d0da;font-size:8px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.stage6-ordinal{display:flex;align-items:center;gap:9px;margin-top:13px;color:#9ab5c2;font-size:7px;font-weight:800;letter-spacing:1.5px}.stage6-ordinal b{font:800 8px var(--font)}
+.stage6-intro-copy h1{margin:8px 0 11px;color:#fff;font:800 clamp(39px,5.5vw,72px)/.97 var(--display);letter-spacing:-.065em;text-wrap:balance}
+.stage6-intro-copy>p{max-width:650px;margin:0;color:#d6e2e7;font-size:12px;line-height:1.85}
+.stage6-intro-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:22px}
+.stage6-intro-actions a{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:39px;padding:0 13px;border:1px solid rgba(231,241,245,.38);color:#fff;font-size:8px;font-weight:900;letter-spacing:.7px;text-decoration:none;text-transform:uppercase;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.stage6-intro-actions a:hover{transform:translateY(-2px);background:rgba(255,255,255,.12);border-color:#fff}
+.stage6-intro-actions .stage6-action-primary{background:#fff;border-color:#fff;color:#102b3c}.stage6-intro-actions .stage6-action-primary:hover{background:#dceaf0;border-color:#dceaf0}
+.stage6-intro-aside{display:flex;flex-direction:column;align-items:flex-start;gap:4px;max-width:230px;padding:19px 20px;border:1px solid rgba(224,239,245,.28);background:rgba(4,20,31,.33);backdrop-filter:blur(12px)}
+.stage6-intro-aside>span{margin-bottom:11px;color:#bed0d8;font-size:7px;font-weight:900;letter-spacing:1.45px}
+.stage6-intro-aside>strong,.stage6-intro-aside div strong{color:#fff;font:800 35px/.95 var(--display);letter-spacing:-1.5px}
+.stage6-intro-aside>b,.stage6-intro-aside div b{color:#c3d5dc;font-size:7px;font-weight:900;letter-spacing:1.15px}
+.stage6-intro-aside i{width:100%;height:1px;margin:13px 0;background:rgba(226,239,244,.22)}
+.stage6-intro-aside div{display:grid;gap:5px}.stage6-intro-aside div strong{font-size:24px}
+.stage6-intro-aside small{margin-top:10px;color:#c0d1d8;font-size:8px;line-height:1.7}
+.stage6-intro-foot{display:flex;justify-content:space-between;gap:15px;align-items:center;width:min(1360px,calc(100% - clamp(40px,10vw,150px)));margin:0 auto;padding:12px 0;border-top:1px solid rgba(225,239,244,.27);color:#bfd0d8;font-size:7px;font-weight:800;letter-spacing:1.65px}
+body.stage6-enabled main{min-width:0}body.stage6-enabled .page-current{scroll-margin-top:108px}
+body.stage6-enabled .page-current .section-heading{align-items:end;gap:clamp(18px,3vw,42px);margin-bottom:clamp(25px,3vw,42px)}
+body.stage6-enabled .page-current .section-heading h2{font-size:clamp(30px,4.2vw,54px);line-height:1.02;letter-spacing:-.055em;text-wrap:balance}
+body.stage6-enabled .page-current .section-heading.compact h2{font-size:clamp(29px,3.8vw,48px)}
+body.stage6-enabled .page-current .section-heading .eyebrow,body.stage6-enabled .page-current .section-heading .mini-label{letter-spacing:1.55px;font-weight:900}
+body.stage6-enabled .page-current :is(input:not([type=checkbox]):not([type=radio]),select,textarea){border-radius:2px;transition:border-color .18s ease,box-shadow .18s ease}
+body.stage6-enabled .page-current :is(input,select,textarea):focus-visible{outline:2px solid #85adbf;outline-offset:2px;border-color:#6d9aaf}
+body.stage6-enabled .page-current :is(button,.button,a.button):focus-visible{outline:2px solid #85adbf;outline-offset:3px}
+body.stage6-enabled .page-current :is(.phase23-summary-card,.phase25-summary>div,.p25-card,.phase26-form,.phase26-aside,.phase27-controls,.phase27-summary>div,.phase28-toolbar,.phase28-summary>div,.p28-check,.p29-card,.p30-chart-card,.p31-form-card,.p31-history-card,.p32-builder,.p32-day,.p33-controls,.p33-card,.profile-panel,.profile-link-card,.profile-location-card,.webcam-card,.cost-card){border-radius:3px;border-color:#dce6ea}
+body.stage6-enabled .page-current :is(.phase23-trust-note,.phase25-trust,.phase26-trust,.phase27-trust,.phase28-trust,.p29-trust,.p30-trust,.p31-trust,.p32-trust,.p33-trust){border-left-width:3px;border-radius:2px;line-height:1.8}
+body.stage6-enabled .page-current :is(.phase23-data-status,.phase25-status,.phase26-status,.phase27-status,.p29-status,.p30-status,.p31-footnote,.p32-footnote,.p33-footnote){line-height:1.75}
+body.stage6-enabled .page-current :is(table,.compare-table){font-variant-numeric:tabular-nums}
+body.stage6-enabled .page-current :is(.table-wrap,.compare-table-wrap,.p30-chart-wrap){max-width:100%;overscroll-behavior-x:contain}
+body.stage6-enabled .page-current :is(img,video,iframe){max-width:100%}
+body.stage6-enabled .page-current :is(.phase23-summary,.phase25-summary,.phase27-summary,.phase28-summary,.p29-summary,.p30-summary,.p31-summary,.p33-summary){gap:10px}
+body.stage6-enabled .page-current :is(.phase23-summary-card,.phase25-summary>div,.phase27-summary>div,.phase28-summary>div,.p29-summary>div,.p30-summary>div,.p31-summary>div,.p33-summary>div){min-width:0;overflow-wrap:anywhere}
+body.stage6-enabled .page-current :is(.phase23-card-grid,.phase25-grid,.phase27-watchlist,.phase29-grid,.p33-results){align-items:stretch}
+body.stage6-enabled .page-current :is(.phase23-section,.phase24-section,.phase25-section,.phase26-section,.phase27-section,.phase28-section,.phase29-section,.phase30-section,.phase31-section,.phase32-section,.phase33-section){scroll-margin-top:110px}
+@media(max-width:900px){.stage6-page-intro-inner{grid-template-columns:minmax(0,1fr) 185px;gap:20px}.stage6-intro-aside{padding:15px;max-width:185px}.stage6-intro-copy h1{font-size:clamp(37px,6vw,58px)}}
+@media(max-width:700px){
+.stage6-page-intro{min-height:0}.stage6-page-intro-media img{object-position:center}
+.stage6-page-intro-shade{background:linear-gradient(90deg,rgba(3,16,27,.87),rgba(3,16,27,.53)),linear-gradient(0deg,rgba(3,16,27,.85),rgba(3,16,27,.12))}
+.stage6-page-intro-inner{display:block;width:calc(100% - 40px);padding:21px 0 23px}
+.stage6-breadcrumb{margin-bottom:22px;font-size:7px}.stage6-kicker{font-size:7px;letter-spacing:1.45px}
+.stage6-ordinal{margin-top:11px}.stage6-intro-copy h1{margin:8px 0 10px;font-size:clamp(36px,10.5vw,50px);letter-spacing:-.06em}
+.stage6-intro-copy>p{font-size:10px;line-height:1.8}.stage6-intro-actions{gap:7px;margin-top:17px}
+.stage6-intro-actions a{min-height:37px;padding:0 10px;font-size:7px}.stage6-intro-aside{display:none}
+.stage6-intro-foot{width:calc(100% - 40px);padding:10px 0;font-size:6px;letter-spacing:1.05px}
+body.stage6-enabled .page-current .section-heading{display:block}
+body.stage6-enabled .page-current .section-heading .heading-aside{margin-top:14px}
+body.stage6-enabled .page-current .section-heading h2{font-size:clamp(29px,9vw,42px)}
+body.stage6-enabled .page-current .section-heading.compact h2{font-size:clamp(28px,8.5vw,39px)}
+body.stage6-enabled .page-current :is(.phase23-summary,.phase25-summary,.phase27-summary,.phase28-summary,.p29-summary,.p30-summary,.p31-summary,.p33-summary){grid-template-columns:repeat(2,minmax(0,1fr))}
+body.stage6-enabled .page-current :is(.phase23-card-grid,.phase25-grid,.phase29-grid,.p33-results){grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.stage6-intro-actions a{transition:none}.stage6-intro-actions a:hover{transform:none}}
