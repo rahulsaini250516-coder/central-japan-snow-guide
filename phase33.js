@@ -61,7 +61,7 @@
  async function init(){
   const section=$("phase33-rankings");if(!section||section.style.display==="none"||section.getAttribute("aria-hidden")==="true")return;
   try{
-   const [r,s]=await Promise.all([fetch("data/resorts.json"),fetch("data/resort-season.json")]);if(!r.ok||!s.ok)throw new Error("Resort or ticket data could not be loaded.");state.resorts=await r.json();state.season=await s.json();
+   const [resorts,season]=await Promise.all([CJSnowData.resorts(),CJSnowData.season()]);state.resorts=resorts;state.season=season;
    [...new Set(state.resorts.map(x=>x.prefecture))].sort().forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;$("p33Prefecture").append(o);});
    $("p33Rank").addEventListener("click",render);["p33Skill","p33Budget","p33Prefecture","p33Style","p33Priority"].forEach(id=>$(id).addEventListener("change",render));
    render();
