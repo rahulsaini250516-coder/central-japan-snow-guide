@@ -159,7 +159,11 @@
     "Stage 7 reduced-motion overrides preserve accessibility and retain the existing Phase 34 reveal system and Phase 39 hero carousel.",
     "Phase 42 Stage 8 adds a persistent English / Japanese / Simplified Chinese selector with browser-local preference storage and compatibility with the prior English/Japanese preference.",
     "Stage 8 extends the Japanese dictionary and adds a local Simplified Chinese interface dictionary for navigation, page introductions, planner controls, status terminology, nine prefectures and 37 resort names.",
-    "Stage 8 adds responsive tablet navigation, CJK typography, mobile form/card layouts, larger touch controls, safe-area spacing and horizontal data-table scrolling."
+    "Stage 8 adds responsive tablet navigation, CJK typography, mobile form/card layouts, larger touch controls, safe-area spacing and horizontal data-table scrolling.",
+    "Phase 41 replaces the schematic Trail Maps pilot with a lazy-loaded MapLibre GL JS raster-DEM 3D terrain engine.",
+    "Phase 41 adds DEM hillshade, OpenTopoMap contour/relief overlay, terrain exaggeration, three map styles, camera controls and mobile navigation.",
+    "Phase 41 queries OpenStreetMap piste and aerialway geometry on demand for the selected resort and separates community mapping from operator information.",
+    "Phase 41 adds clickable mapped features and approximate elevation profiles sampled from the active DEM where sufficient elevation samples exist."
   ],
   "imageLibrary": {
     "resortThumbnails": 37,
@@ -791,6 +795,88 @@
           "liveBrowserVerification": "pending"
         }
       }
+    }
+  },
+  "phase41": {
+    "status": "source-implementation-committed",
+    "date": "2026-12-17",
+    "report": "PHASE41-3D-TOPOGRAPHIC-SKI-TRAIL-MAP-ENGINE.md",
+    "implementation": {
+      "mapEngine": "MapLibre GL JS 6.22.0",
+      "terrain": "AWS Open Data Registry Terrain Tiles · Terrarium raster DEM",
+      "hillshade": "MapLibre hillshade derived from DEM",
+      "topographicOverlay": "OpenTopoMap contour/relief raster overlay",
+      "mapStyles": [
+        "Winter Topographic",
+        "Dark Alpine",
+        "Classic Outdoor"
+      ],
+      "cameraControls": [
+        "zoom",
+        "bearing",
+        "pitch",
+        "compass",
+        "reset",
+        "fullscreen",
+        "metric scale"
+      ],
+      "terrainExaggeration": true,
+      "touchGestures": true,
+      "selectedResortOSMQueries": [
+        "downhill piste ways",
+        "aerialway ways",
+        "lift-station nodes",
+        "mountain peaks",
+        "winter-sports polygons",
+        "mapped facilities"
+      ],
+      "difficultyLayers": [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "expert",
+        "unclassified"
+      ],
+      "featureSelection": true,
+      "demSampledElevationProfile": true,
+      "resortScopedLazyLoading": true,
+      "geometryCacheHours": 12
+    },
+    "firstPilot": {
+      "resortId": "iox-arosa",
+      "directoryCoordinate": [
+        36.533,
+        136.827
+      ],
+      "officialTrailReference": "https://iox-arosa.jp/gelande",
+      "communityMapReference": "https://xionia.com/snow-atlas/resorts/iox-arosa/",
+      "note": "Operator trail inventory and community OSM line geometry are kept separate. Community geometry is not operator verified or a live opening-status feed."
+    },
+    "preserved": [
+      "existing routes and query-string routing",
+      "Leaflet regional, resort and activity maps outside Trail Maps",
+      "37 resort directory records",
+      "weather, webcam, road, pricing, seasonal, history and trip-planning integrations",
+      "English/Japanese/Simplified Chinese locale and Stage 8.1 mutation-observer fix",
+      "Cloudflare Pages static deployment structure"
+    ],
+    "pending": [
+      "live DEM tile delivery and WebGL rendering",
+      "live Overpass response and CORS verification",
+      "feature click and selection verification",
+      "DEM elevation-profile sample verification",
+      "desktop and mobile gesture/performance testing",
+      "full route and layer-control testing",
+      "Cloudflare production deployment confirmation"
+    ],
+    "sourceValidation": {
+      "javascriptSyntax": "passed",
+      "cssBraceBalance": "passed",
+      "indexWiring": "passed",
+      "syntheticGeometryRemoval": "passed",
+      "serviceWorkerCacheAndAssets": "passed",
+      "manifestJson": "passed",
+      "liveBrowserVerification": "pending"
     }
   }
 }
