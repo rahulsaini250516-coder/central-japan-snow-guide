@@ -1,4 +1,5 @@
 Toyama Central Snow Guide
-Release: Phase 37.0 — Website-wide Duplication Audit & Content Optimisation
-Audited 30 declared query routes (29 distinct content views with the legacy Mountain Notes alias), consolidated the duplicate private observation experience into the Crowd & Snow Journal, migrated old browser-local notes with the original key retained as backup, grouped navigation by task, centralised shared static JSON requests across 14 existing modules, and added route-specific SEO metadata and canonical URLs.
-The existing 37-resort directory, data files, external APIs, Leaflet maps, page routes, static HTML/CSS/JavaScript architecture, service-worker offline shell and existing Cloudflare deployment configuration are retained.
+Release: Phase 38.0 — Live Website QA and Error Correction
+Corrected the homepage hero-image selector TypeError, restricted Smart Trip Planner and Live Resort Conditions forecast requests to their active routes to prevent background multi-resort requests, added the modern mobile-web-app-capable metadata declaration, and advanced the service-worker cache version.
+Production browser re-test remains required after the Cloudflare deployment publishes these commits. The supplied browser screenshots confirmed the prior TypeError and two HTTP 429 forecast responses; their corrected behaviour has not yet been observed after deployment.
+The existing 37-resort directory, route keys, HTML/CSS/JavaScript architecture, Open-Meteo provider, Leaflet maps, data sets and Cloudflare deployment configuration are retained.
