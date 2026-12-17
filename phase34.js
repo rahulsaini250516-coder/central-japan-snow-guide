@@ -24,7 +24,7 @@
  }
  function setupHero(){
   const hero=$("#hero");if(!hero)return;
-  $(".hero-slide img[data-fallback-src]",hero).forEach(img=>{
+  $$(".hero-slide img[data-fallback-src]",hero).forEach(img=>{
    const fallback=()=>{
     if(img.dataset.p34Failed)return;img.dataset.p34Failed="1";
     const slide=img.closest(".hero-slide");if(slide)slide.dataset.photoFailed="true";
