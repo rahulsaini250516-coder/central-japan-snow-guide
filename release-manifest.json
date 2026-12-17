@@ -1,6 +1,6 @@
 {
   "product": "Central Japan Snow Guide",
-  "release": "31.0",
+  "release": "32.0",
   "cumulativePhases": [
     "18.2",
     "18.3",
@@ -20,7 +20,8 @@
     "28.0",
     "29.0",
     "30.0",
-    "31.0"
+    "31.0",
+    "32.0"
   ],
   "base": "18.1",
   "resorts": 37,
@@ -61,7 +62,9 @@
     "Phase 30 uses Open-Meteo ERA5 / ERA5-Land historical reanalysis at mapped resort coordinates; it is not measured resort snow depth or snowfall.",
     "Historical archive availability can lag recent dates; the page limits its requested end date and displays the actual returned period.",
     "Phase 31 crowd and queue records are visitor-submitted observations stored in browser-local storage; imported reports are unverified and are not a live or representative resort-wide feed.",
-    "Crowd categories are subjective labels and queue minutes are point observations, not measured continuous wait times."
+    "Crowd categories are subjective labels and queue minutes are point observations, not measured continuous wait times.",
+    "Phase 32 itinerary plans are stored locally in the visitor's browser unless exported. Ticket estimates include only current-season published counter benchmarks; missing prices stay unknown.",
+    "Google Maps links are external directions links; the guide does not estimate route distance, travel time, traffic, road closure or lodging price."
   ],
   "features": [
     "Premium full-width homepage hero slideshow with four local winter photographs",
@@ -118,7 +121,8 @@
     "Phase 29 operations dashboard for all 37 directory resorts, with timestamped public lift-state and reported snow-depth snapshots for supported Hakuba Valley areas and official source links for the remainder.",
     "Individual lift names and OPEN / STAND BY / CLOSED states are shown only when captured from a dated source record; freshness is calculated from the source timestamp.",
     "Phase 30 historical snowfall and model snow-depth charts for any of the 37 resorts, with 7/30/90-day range selection, daily table and CSV export.",
-    "Phase 31 local crowd and lift-queue observation log with resort filters, recent trend chart, browser-local storage, JSON import/export and contributor-source labelling."
+    "Phase 31 local crowd and lift-queue observation log with resort filters, recent trend chart, browser-local storage, JSON import/export and contributor-source labelling.",
+    "Phase 32 multi-day itinerary builder for up to 14 ski days and all 37 resorts, with day-by-day destination, overnight and note fields, Google Maps directions, local save, JSON export, print view and current-season ticket benchmark subtotals."
   ],
   "imageLibrary": {
     "resortThumbnails": 37,
