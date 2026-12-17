@@ -1,5 +1,5 @@
-/* Toyama Central Snow Guide — Phase 38 live QA fixes and offline app shell */
-const CACHE_NAME = "toyama-central-snow-guide-phase38-live-qa-fixes";
+/* Toyama Central Snow Guide — Phase 38.1 shared-data deduplication and offline app shell */
+const CACHE_NAME = "toyama-central-snow-guide-phase38-1-shared-data-dedupe";
 const APP_SHELL = [
   "./",
   "./index.html",
