@@ -473,3 +473,9 @@ img{backface-visibility:hidden}
   .home-terrain-art{min-height:270px}
   .home-experience-card{min-height:220px}
 }
+
+/* Phase 45.3 — keep a deliberate gap between the mobile atlas CTA and artwork */
+@media(max-width:760px){
+  .home-terrain-copy .button-dark{margin-bottom:22px}
+  .home-terrain-art{margin-top:0}
+}
