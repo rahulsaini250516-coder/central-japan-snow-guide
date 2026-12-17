@@ -1,6 +1,6 @@
 {
   "product": "Toyama Central Snow Guide",
-  "release": "36.0",
+  "release": "37.0",
   "cumulativePhases": [
     "18.2",
     "18.3",
@@ -24,7 +24,8 @@
     "32.0",
     "33.0",
     "34.0",
-    "36.0"
+    "36.0",
+    "37.0"
   ],
   "base": "18.1",
   "resorts": 37,
@@ -73,7 +74,9 @@
     "Phase 34 curated destination images are externally hosted on Wikimedia Commons. Each image links to its source file page and applicable licence; images may require an internet connection and are not precached in the offline app shell.",
     "The homepage Tateyama Snow Wall image shows the seasonal spring corridor, and the Unazuki Snow Park feature image is an archive photograph dated March 2008; neither is presented as a current ski condition image.",
     "Resort card lift/snow details are labelled dated operator-source snapshots with their source timestamps, not continuously live status.",
-    "Phase 36 feature-card photographs link to their source and licence pages; when a remote photograph fails, the matching local resort visual is shown and explicitly labelled illustrative."
+    "Phase 36 feature-card photographs link to their source and licence pages; when a remote photograph fails, the matching local resort visual is shown and explicitly labelled illustrative.",
+    "Shared browser-side data loading reuses one in-document request for each static resort, season, pricing, road-camera and operations dataset; this does not merge or replace live external forecast requests.",
+    "Crowd and snow-surface observations are visitor-entered local/imported records, not live resort-wide conditions; imported and migrated legacy entries remain unverified."
   ],
   "features": [
     "Premium full-width homepage hero slideshow with four local winter photographs",
@@ -145,7 +148,12 @@
     "Photo-source and Creative Commons licence attributions displayed directly on relevant homepage cards and recorded in PHOTO-CREDITS.md.",
     "Responsive three-column desktop, two-column tablet and single-column narrow-mobile feature-card layout with consistent image framing, rounded surfaces, refined typography and aligned actions.",
     "Keyboard-visible focus treatments, restrained hover motion, image zoom transitions and reduced-motion support for homepage feature cards.",
-    "Graceful image-load handling with matching local visual fallbacks that are explicitly labelled illustrative."
+    "Graceful image-load handling with matching local visual fallbacks that are explicitly labelled illustrative.",
+    "Phase 37 groups the navigation by discovery, snow/conditions, trip planning and personal tools while retaining all declared routes.",
+    "A shared-data.js request cache is used by 14 existing page/application scripts for the common resort, season, pricing, road-camera and operations JSON files.",
+    "Consolidates the overlapping private Mountain Notes view into the crowd and queue journal; adds a snow-surface field and migrates legacy local notes without deleting the original local-storage backup.",
+    "Keeps the historic ?page=mountain-notes route as an alias to the combined crowd and snow journal.",
+    "Adds route-specific client-side page descriptions, canonical query URLs and Open Graph metadata, with resort-profile titles and descriptions personalised to the selected resort."
   ],
   "imageLibrary": {
     "resortThumbnails": 37,
@@ -186,5 +194,43 @@
     ],
     "report": "PHASE36.1-QA.md",
     "productionUrl": "https://central-japan-snow-guide.rahulsaini-250516.workers.dev/"
+  },
+  "phase37Audit": {
+    "checkedAt": "2026-12-17",
+    "scope": "repository source and route audit; production browser not tested",
+    "routesDeclared": 30,
+    "uniqueContentViews": 29,
+    "legacyRouteAlias": {
+      "from": "mountain-notes",
+      "to": "crowd-reports"
+    },
+    "primarySections": 38,
+    "overlappingExperiencesConsolidated": 1,
+    "sharedDataConsumers": 14,
+    "sharedStaticDatasets": [
+      "data/resorts.json",
+      "data/resort-season.json",
+      "data/resort-pricing.json",
+      "data/road-cameras.json",
+      "data/resort-operations.json"
+    ],
+    "sourceChecks": {
+      "missingRouteSections": 0,
+      "duplicateSectionIds": 0,
+      "duplicateHtmlIds": 0,
+      "invalidInternalQueryRoutes": 0,
+      "routeSpecificDescriptions": 30,
+      "uniqueRouteDescriptions": 30,
+      "serviceWorkerCachesSharedData": true,
+      "allExistingRouteKeysPreserved": true,
+      "legacyNoteStoragePreservedAsBackup": true
+    },
+    "productionBrowserQa": "not-tested",
+    "notes": [
+      "Weather, seasonal, operator and historical information views remain separate where their data window, source or decision task differs.",
+      "Open-Meteo forecast and archive API requests remain feature-specific; only shared static JSON requests were deduplicated.",
+      "All declared routes map to an existing primary content section in the static source. Real browser routing, console and mobile interaction still need deployed-browser testing."
+    ],
+    "report": "PHASE37-DUPLICATION-AUDIT.md"
   }
 }
