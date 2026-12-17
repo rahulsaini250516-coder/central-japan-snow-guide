@@ -1,0 +1,377 @@
+/* Phase 40 — resort discovery and profile presentation */
+#resortGrid.resort-grid{
+  align-items:stretch;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px 18px;
+}
+#resortGrid .resort-card{
+  position:relative;
+  display:flex;
+  min-width:0;
+  min-height:100%;
+  flex-direction:column;
+  overflow:hidden;
+  border:1px solid #dce6ea;
+  border-radius:11px;
+  background:#fff;
+  box-shadow:0 5px 18px rgba(7,27,43,.045);
+  cursor:pointer;
+  transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s ease,border-color .28s ease;
+}
+#resortGrid .resort-card:hover{
+  transform:translateY(-5px);
+  border-color:#b2cbd6;
+  box-shadow:0 20px 42px rgba(7,27,43,.13);
+}
+#resortGrid .resort-card:focus-visible{
+  outline:3px solid #78a9bf!important;
+  outline-offset:4px!important;
+  border-color:#78a9bf;
+}
+#resortGrid .card-image{
+  position:relative;
+  isolation:isolate;
+  height:clamp(190px,18vw,250px);
+  min-height:190px;
+  overflow:hidden;
+  background:linear-gradient(135deg,#dbe8ed,#8eacbb);
+}
+#resortGrid .card-image::after{
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:42% 0 0;
+  pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(5,20,31,.14));
+}
+#resortGrid .card-image .photo-carousel,
+#resortGrid .card-image .photo-not-found{
+  position:absolute;
+  inset:0;
+}
+#resortGrid .card-image .photo-carousel .resort-photo{
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:100%;
+  object-fit:cover;
+  transition:transform .85s cubic-bezier(.2,.7,.2,1),filter .45s ease;
+}
+#resortGrid .resort-card:hover .card-image .resort-photo{
+  transform:scale(1.055);
+  filter:saturate(1.07) contrast(1.025);
+}
+#resortGrid .card-region{
+  z-index:4;
+  top:13px;
+  left:13px;
+  padding:7px 10px;
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:3px;
+  background:rgba(5,22,34,.76);
+  color:#f4f8fa;
+  font-size:8px;
+  font-weight:900;
+  letter-spacing:1.15px;
+  -webkit-backdrop-filter:blur(7px);
+  backdrop-filter:blur(7px);
+}
+#resortGrid .card-open{
+  z-index:4;
+  right:13px;
+  bottom:13px;
+  width:36px;
+  height:36px;
+  border:1px solid rgba(255,255,255,.75);
+  background:rgba(255,255,255,.94);
+  color:#173b50;
+  box-shadow:0 5px 15px rgba(5,20,31,.18);
+  transition:transform .25s ease,background .25s ease,color .25s ease;
+}
+#resortGrid .resort-card:hover .card-open{
+  transform:translate(2px,-2px);
+  background:#173b50;
+  color:#fff;
+}
+#resortGrid .card-body{
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  padding:18px 18px 15px;
+}
+#resortGrid .card-location{
+  color:#82949d;
+  font-size:8px;
+  font-weight:900;
+  letter-spacing:1.05px;
+}
+#resortGrid .card-body h3{
+  min-height:44px;
+  margin:9px 0 7px;
+  color:#17384b;
+  font:800 clamp(16px,1.35vw,19px)/1.28 var(--display);
+  letter-spacing:-.45px;
+}
+#resortGrid .card-body p{
+  min-height:49px;
+  color:#70828c;
+  font-size:10px;
+  line-height:1.75;
+}
+#resortGrid .card-bottom{
+  display:grid;
+  gap:12px;
+  align-items:stretch;
+  margin-top:auto;
+  padding-top:14px;
+  border-top:1px solid #e8eef1;
+}
+#resortGrid .level-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+}
+#resortGrid .level-tag{
+  padding:5px 7px;
+  border:1px solid #e1eaee;
+  border-radius:3px;
+  background:#f3f7f8;
+  color:#56717e;
+  font-size:7px;
+  font-weight:800;
+  letter-spacing:.25px;
+}
+#resortGrid .card-actions{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:7px;
+}
+#resortGrid .compare-add,
+#resortGrid .favourite-toggle,
+#resortGrid .card-profile-link{
+  min-height:34px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #dce6ea;
+  border-radius:4px;
+  background:#fff;
+  color:#355d70;
+  font-size:8px;
+  font-weight:900;
+  transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease;
+}
+#resortGrid .compare-add{padding:0 10px}
+#resortGrid .favourite-toggle{width:36px;font-size:17px}
+#resortGrid .card-profile-link{margin-left:auto;padding:0 10px;letter-spacing:.25px;text-decoration:none}
+#resortGrid .compare-add:hover,
+#resortGrid .favourite-toggle:hover,
+#resortGrid .card-profile-link:hover{
+  border-color:#9dbbc8;
+  background:#edf4f7;
+  color:#153b50;
+}
+#resortGrid .favourite-toggle.saved{
+  border-color:#e5c5b8;
+  background:#fbf1ed;
+  color:#a75d43;
+}
+#resortGrid .p34-card-report{
+  margin-top:11px;
+  border-radius:4px;
+}
+#resortGrid .photo-credit{
+  z-index:5;
+  max-width:calc(100% - 16px);
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:3px;
+  background:rgba(5,20,31,.8);
+  color:#f3f7f9;
+  font-size:7px;
+  line-height:1.35;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px);
+}
+#resortGrid .photo-credit a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+#resortGrid .photo-arrow{
+  z-index:6;
+  width:34px;
+  height:34px;
+  border:1px solid rgba(255,255,255,.4);
+  background:rgba(5,22,34,.72);
+  color:#fff;
+}
+#resortGrid .photo-counter{z-index:6}
+#resortGrid .photo-dots{z-index:6}
+
+/* Individual resort profile pages */
+.resort-profile-page .profile-shell{width:min(1360px,calc(100% - 72px))}
+.resort-profile-page .profile-breadcrumbs{
+  padding:22px 0;
+  font-size:9px;
+}
+.resort-profile-page .profile-hero{
+  min-height:clamp(440px,44vw,570px);
+  border:1px solid rgba(222,234,239,.8);
+  border-radius:12px;
+  box-shadow:0 20px 48px rgba(7,27,43,.15);
+}
+.resort-profile-page .profile-hero-media img{
+  object-position:center 48%;
+  transform:scale(1.005);
+  transition:transform 1.1s cubic-bezier(.2,.7,.2,1),filter .6s ease;
+}
+.resort-profile-page .profile-hero:hover .profile-hero-media img{
+  transform:scale(1.025);
+  filter:saturate(1.05) contrast(1.02);
+}
+.resort-profile-page .profile-hero:after{
+  background:
+    linear-gradient(90deg,rgba(4,17,27,.9),rgba(4,17,27,.53) 52%,rgba(4,17,27,.12)),
+    linear-gradient(0deg,rgba(4,17,27,.8),transparent 68%);
+}
+.resort-profile-page .profile-hero-content{
+  padding:clamp(28px,5vw,70px);
+}
+.resort-profile-page .profile-hero h1{
+  max-width:850px;
+  text-wrap:balance;
+  text-shadow:0 3px 22px rgba(0,0,0,.2);
+}
+.resort-profile-page .profile-photo-credit{
+  z-index:4;
+  max-width:min(440px,58%);
+  border:1px solid rgba(255,255,255,.17);
+  border-radius:4px;
+  background:rgba(4,18,29,.72);
+  -webkit-backdrop-filter:blur(7px);
+  backdrop-filter:blur(7px);
+  line-height:1.5;
+}
+.resort-profile-page .profile-photo-thumbs{
+  z-index:5;
+  gap:8px;
+  padding:7px;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:6px;
+  background:rgba(4,18,29,.34);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+.resort-profile-page .profile-photo-thumb{
+  width:68px;
+  height:48px;
+  border:2px solid rgba(255,255,255,.45);
+  border-radius:4px;
+  transition:opacity .2s ease,border-color .2s ease,transform .2s ease;
+}
+.resort-profile-page .profile-photo-thumb:hover{transform:translateY(-2px);opacity:1}
+.resort-profile-page .profile-photo-thumb:focus-visible{
+  outline:3px solid #d5edf6!important;
+  outline-offset:3px!important;
+}
+.resort-profile-page .profile-anchor-nav{
+  top:80px;
+  border-radius:6px;
+  scrollbar-width:none;
+}
+.resort-profile-page .profile-anchor-nav::-webkit-scrollbar{display:none}
+.resort-profile-page .profile-anchor-nav a{
+  padding:10px 13px;
+  transition:background .2s ease,color .2s ease;
+}
+.resort-profile-page .profile-panel,
+.resort-profile-page .profile-stat-card,
+.resort-profile-page .profile-weather-panel,
+.resort-profile-page .profile-link-card,
+.resort-profile-page .profile-camera-card,
+.resort-profile-page .profile-location-card{
+  box-shadow:0 6px 22px rgba(7,27,43,.045);
+}
+.resort-profile-page .profile-stat-card{
+  border-radius:6px;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.resort-profile-page .profile-stat-card:hover{
+  transform:translateY(-2px);
+  border-color:#b8cdd6;
+  box-shadow:0 12px 25px rgba(7,27,43,.08);
+}
+.resort-profile-page .profile-section-heading h2{
+  text-wrap:balance;
+}
+.resort-profile-page .profile-camera-card{
+  border-radius:8px;
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+.resort-profile-page .profile-camera-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 13px 27px rgba(7,27,43,.1);
+}
+.resort-profile-page .profile-camera-preview{
+  transition:transform .55s ease;
+}
+.resort-profile-page .profile-camera-card:hover .profile-camera-preview{transform:scale(1.025)}
+.resort-profile-page .profile-source-list{overflow:hidden}
+.resort-profile-page .profile-source-row a{
+  text-decoration:none;
+  padding:6px 8px;
+  border:1px solid #e1e9ed;
+  border-radius:3px;
+  transition:background .2s ease,border-color .2s ease;
+}
+.resort-profile-page .profile-source-row a:hover{
+  background:#edf4f7;
+  border-color:#bdd0d9;
+}
+@media(max-width:1000px){
+  #resortGrid.resort-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+  #resortGrid .card-image{height:clamp(190px,26vw,235px)}
+  .resort-profile-page .profile-shell{width:calc(100% - 44px)}
+  .resort-profile-page .profile-hero{min-height:470px}
+}
+@media(max-width:700px){
+  #resortGrid.resort-grid{grid-template-columns:minmax(0,1fr);gap:15px}
+  #resortGrid .card-image{height:clamp(205px,62vw,270px)}
+  #resortGrid .card-body{padding:16px}
+  #resortGrid .card-body h3{min-height:0;font-size:18px}
+  #resortGrid .card-body p{min-height:0}
+  #resortGrid .card-bottom{gap:11px}
+  #resortGrid .card-actions{gap:6px}
+  #resortGrid .card-profile-link{margin-left:auto}
+  .resort-profile-page .profile-shell{width:calc(100% - 30px)}
+  .resort-profile-page .profile-breadcrumbs{padding:14px 0}
+  .resort-profile-page .profile-hero{min-height:500px;border-radius:8px}
+  .resort-profile-page .profile-hero-content{padding:25px 20px 72px}
+  .resort-profile-page .profile-hero h1{font-size:clamp(36px,10.5vw,55px)}
+  .resort-profile-page .profile-photo-thumbs{left:9px;right:auto;top:9px;max-width:calc(100% - 18px);overflow-x:auto}
+  .resort-profile-page .profile-photo-thumb{width:51px;height:38px;flex:0 0 auto}
+  .resort-profile-page .profile-photo-credit{left:10px;right:10px;bottom:9px;max-width:calc(100% - 20px);text-align:left}
+  .resort-profile-page .profile-anchor-nav{top:66px}
+}
+@media(hover:none){
+  #resortGrid .resort-card:hover{transform:none;box-shadow:0 5px 18px rgba(7,27,43,.045)}
+  #resortGrid .resort-card:hover .card-image .resort-photo{transform:none;filter:none}
+  .resort-profile-page .profile-hero:hover .profile-hero-media img,
+  .resort-profile-page .profile-camera-card:hover .profile-camera-preview{transform:none;filter:none}
+}
+@media(prefers-reduced-motion:reduce){
+  #resortGrid .resort-card,
+  #resortGrid .card-image .resort-photo,
+  #resortGrid .card-open,
+  .resort-profile-page .profile-hero-media img,
+  .resort-profile-page .profile-photo-thumb,
+  .resort-profile-page .profile-stat-card,
+  .resort-profile-page .profile-camera-card,
+  .resort-profile-page .profile-camera-preview,
+  .resort-profile-page .profile-source-row a{
+    transition:none!important;
+  }
+  #resortGrid .resort-card:hover,
+  .resort-profile-page .profile-stat-card:hover,
+  .resort-profile-page .profile-camera-card:hover{transform:none}
+}
