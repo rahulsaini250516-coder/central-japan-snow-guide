@@ -31,3 +31,14 @@ Date: 2026-12-17
 - Clarified that guaranteed resort fallback visuals are illustrative, not verified documentary photographs.
 - Added consistent image-frame and responsive crop safeguards.
 - Full binary-image identity and deployed browser QA remain pending.
+
+
+Phase: 42 — Stage 5
+Status: Resort discovery and profile redesign implemented in source
+Date: 2026-12-17
+- Added sorting by name, prefecture and recorded mountain metrics.
+- Added a saved-resort filter and accessible filter states.
+- Reworked resort cards to surface recorded statistics, levels and tags.
+- Added profile at-a-glance metrics and related resort discovery links.
+- Preserved existing resort data, routes, maps, forecasts and integrations.
+- Live production browser QA and Cloudflare publication remain to be confirmed.
