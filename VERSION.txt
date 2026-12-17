@@ -113,3 +113,13 @@ Date: 2026-12-17
 - Live browser/device validation is still required to identify why MapLibre selects fallback on the user's current browser.
 
 - Final follow-up: Retry 3D remains available whenever true 3D DEM terrain is not active; WebGL/DEM errors persist in the map status even when OSM returns no piste geometry.
+
+
+Phase 41 — Resort card miniature 3D terrain previews
+Date: 2026-12-17
+- Replaced the Trail Maps resort-card placeholder with a unique MapLibre terrain preview at each resort's actual coordinates.
+- Added real Terrarium DEM terrain, hillshade, topographic raster overlay, community-mapped downhill pistes and mapped lift geometry.
+- Added lazy viewport mounting, maximum three active mini-map instances and two concurrent initialisations; off-screen and filtered-out cards release map resources.
+- Added clearly labelled Leaflet/OpenTopoMap fallback for devices without usable WebGL2; terrain-only resorts are not given fabricated pistes.
+- Added per-card attribution and retained click-through to the matching full-size resort terrain map.
+- Source-level validation passed; live browser and production tile verification pending.
