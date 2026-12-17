@@ -5,15 +5,15 @@
 **Branch:** `main`  
 **Audit date:** 17 December 2026  
 **Production URL:** https://central-japan-snow-guide.rahulsaini-250516.workers.dev/  
-**Latest source commit observed before this report:** `7ad55b046ccc30a0a0148244ca2578c29ab6d09e`
+**Phase 38 source fixes:** committed directly to main; the release metadata and report reflect the current audit state.
 
 ## Executive result
 
 **Production readiness: NOT VERIFIED — deployment/browser checks blocked by execution-environment DNS resolution.**
 
-The repository is reachable and the current `main` branch contains the Phase 37 release marker, Phase 37 audit report, shared data loader and updated service-worker cache name. Source-level structure checks passed for the examined files. The production `workers.dev` hostname could not be resolved by the network available to this audit environment (`Temporary failure in name resolution`); the web retrieval service also could not open it. This is not evidence that the public website is down. It means the deployed build and runtime cannot be certified from this session.
+The repository is reachable. The current main branch now contains Phase 38 fixes and release metadata (VERSION.txt and release-manifest.json both identify Phase 38.0). The Phase 37 duplication report remains present. The user-provided Chrome screenshots show the application JavaScript executing and displaying the Phase 34 error plus two Open-Meteo HTTP 429 responses. The browser screenshots are evidence from the user's browser; this audit environment still cannot independently resolve the production workers.dev hostname. That network restriction is not evidence that the public website is down.
 
-No application source changes were made in Phase 38 because no reproducible runtime defect was observable. A report-only commit was added to document evidence and test limitations.
+The console evidence allowed the Phase 34 hero selector TypeError and missing active-route guards in Phase 24 and Phase 25 to be identified and corrected. The mobile web-app capability metadata was also updated. The service-worker cache version was advanced so clients can install the corrected app shell. Production behaviour after these commits still requires a browser retest.
 
 ## 1. Repository and deployment verification
 
@@ -21,12 +21,12 @@ No application source changes were made in Phase 38 because no reproducible runt
 |---|---|---|
 | GitHub repository accessible | PASS | Repository metadata retrieved; default branch is `main`; repository is public. |
 | Phase 37 latest source commit | PASS | Latest commit returned is `7ad55b046ccc30a0a0148244ca2578c29ab6d09e`. |
-| Phase 37 release marker present | PASS | `VERSION.txt` says Phase 37.0; `release-manifest.json` says `37.0`. |
+| Phase 38 release marker present | PASS | VERSION.txt and release-manifest.json now identify Phase 38.0. |
 | Phase 37 audit report present | PASS | `PHASE37-DUPLICATION-AUDIT.md` exists on `main`. |
-| Published site accessible from this environment | NOT TESTED | DNS resolution failed before HTTP request; browser retrieval tool could not open the URL. Does not establish public outage. |
+| Site loaded in user browser at screenshot time | PASS (user evidence) | Screenshots show application scripts executing and reporting runtime/network errors. URL bar is not visible, so the exact host is not independently confirmed by the image alone. |
 | Deployed build matches commit `7ad55b0…` | NOT TESTED | No live response headers/body available to compare. |
 | Cloudflare cache freshness | NOT TESTED | Requires successful live HTTP/browser requests or Cloudflare dashboard evidence. |
-| Browser service-worker activation/update | NOT TESTED | Requires actual browser runtime on the deployed host. |
+| Browser service-worker activation/update after Phase 38 cache bump | NOT TESTED | Requires actual browser runtime after Cloudflare publishes the new service-worker file. |
 | GitHub Actions deployment/CI status | NOT TESTED | GitHub returned zero Actions workflow runs for `main`; no workflow result available. |
 
 ## 2. Route coverage
@@ -90,7 +90,19 @@ Static router map contains **30 route keys** and maps each to one or more primar
 
 ## 6. Console and network
 
-**Status: NOT TESTED.** No production browser console or network panel was available. No claim is made that the deployed site has zero JavaScript errors or HTTP failures.
+**Status: PARTIAL — user-provided console screenshots reviewed; network waterfall still NOT TESTED.**
+
+### Errors and warnings visible in the screenshots
+
+| Observation | Interpretation | Action |
+|---|---|---|
+| Uncaught TypeError: $(...).forEach is not a function at phase34.js:27:48, called by setupHero() | Confirmed code defect. The single-element querySelector helper does not return a collection with forEach(). | Fixed by using the existing $ querySelectorAll helper. |
+| Open-Meteo HTTP 429 with daily forecast fields including temperature_2m_max | Rate-limited multi-resort forecast signature matches Smart Trip Planner (phase24.js). Its initializer previously checked only that the section existed, so it ran while hidden. | Added an active-route visibility guard before the request. |
+| Open-Meteo HTTP 429 with hourly=snowfall,snow_depth | Rate-limited multi-resort forecast signature matches Live Resort Conditions (phase25.js). Its initializer also ran on unrelated routes. | Added an active-route visibility guard before the request. |
+| Deprecated apple-mobile-web-app-capable meta warning | Browser recommends the standard mobile-web-app-capable declaration as well. | Added the standard meta declaration while retaining the Apple-specific declaration. |
+| Banner not shown: beforeinstallprompt.preventDefault() called | Consistent with the site suppressing Chrome's automatic install banner and presenting its own Install guide button; the existing click handler calls prompt() after user interaction. This is not the uncaught application error. | No code change required for this custom-prompt flow. |
+
+The Network screenshot shows the Network panel recording but no request rows yet; it prompts the user to reload the page. Therefore it does not establish asset status codes, request duration, cache headers or the full Open-Meteo request waterfall. The two 429 responses are evidenced only by the Console screenshot.
 
 ## 7. Performance
 
@@ -121,17 +133,26 @@ The absence of these two files is recorded as an SEO follow-up, not proof that C
 
 ## 9. Defects corrected
 
-No production defect could be reproduced because the production hostname could not be resolved in this audit environment. Therefore **no application code was changed**. The only repository change in Phase 38 is this QA evidence report.
+The following targeted source changes were committed to main based on the screenshots and source trace:
+
+1. **Phase 34 hero crash:** changed the collection iteration in setupHero() from the single-element query helper to the existing querySelectorAll helper.
+2. **Phase 24 unnecessary forecast calls:** Smart Trip Planner now initialises only when that route is visible (display is not none and aria-hidden is not true).
+3. **Phase 25 unnecessary forecast calls:** Live Resort Conditions now uses the same active-route guard.
+4. **PWA metadata warning:** added the standard mobile-web-app-capable meta declaration.
+5. **Stale app shell prevention:** advanced the service-worker cache to toyama-central-snow-guide-phase38-live-qa-fixes so a new install/update uses the corrected Phase 38 files.
+6. Updated VERSION.txt and release-manifest.json to Phase 38.0 and recorded the screenshot findings.
+
+The Phase 24 and Phase 25 fixes retain the Open-Meteo provider and all feature functionality; they stop those two multi-resort forecasts from firing on routes where their dashboards are hidden. The two 429 responses have not yet been retested after deployment, so the source fix is confirmed but resolution at runtime is not yet proven.
 
 ## 10. Remaining blockers and next checks
 
-1. Open the production URL from a normal browser in Japan and confirm it loads. If it loads, capture the browser DevTools Console and Network output after a hard refresh.
-2. Confirm the deployed HTML contains the Phase 37 route metadata code and references `shared-data.js`; compare with the `main` source revision above.
-3. Run the route inventory across all 30 keys on desktop and mobile, including direct URL entry and browser back/forward.
-4. Exercise the feature groups listed in Section 4, paying particular attention to storage migration, maps, forecasts and import/export.
-5. Capture a Lighthouse report for mobile and desktop plus a real request waterfall. Do not use lab estimates as substitutes for field Core Web Vitals.
-6. Add or verify sitemap/robots endpoints if search indexing is intended, and check their deployed HTTP responses.
+1. After Cloudflare publishes the Phase 38 commits, hard-refresh the production page with DevTools open and confirm phase34.js, phase24.js, phase25.js and the service-worker files are the updated versions.
+2. Check Console for the missing forEach TypeError and check whether the two Open-Meteo 429 errors have stopped on the home page and unrelated routes.
+3. In Network, enable Preserve log, clear the request list, reload, and inspect Fetch/XHR and JS. Confirm page-specific weather requests occur only on their matching routes; capture status, timing, transfer size and cache headers.
+4. Run all 30 route keys on desktop and mobile, including direct URL entry, browser back/forward, legacy alias, keyboard access, maps and local-storage tools.
+5. Capture Lighthouse reports for mobile and desktop and a real request waterfall. Do not treat lab scores as field Core Web Vitals.
+6. Add or verify robots.txt and sitemap.xml endpoints if search indexing is intended, then check their deployed responses.
 
 ## 11. Final status
 
-**Phase 38 is partially completed at source/repository level, but NOT accepted as production-ready.** Repository and static checks passed where stated. Production accessibility, deployment commit verification, live routes, device rendering, functional interactions, network errors, service-worker runtime, API results and measured performance remain unverified due DNS/network restrictions in the audit environment.
+**Phase 38 is partially completed and remains NOT accepted as production-ready.** The user screenshots confirmed at least one runtime JavaScript error and two rate-limited weather responses; the corresponding source causes have been corrected and committed. Repository/source evidence passes where stated. The fixes have not yet been observed in the deployed browser, and route interactions, device rendering, network waterfall, service-worker activation, API recovery and measured performance still require post-deployment verification.
