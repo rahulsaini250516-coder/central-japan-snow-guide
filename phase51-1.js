@@ -9,7 +9,12 @@
     const hero=$(".profile-hero"),img=$("#profileHeroImage");
     if(!hero||!img||img.dataset.p511Bound)return;
     img.dataset.p511Bound="1";
-    img.addEventListener("load",()=>hero.classList.add("p511-hero-photo-ready"),{once:true});
+    let heroResolved=false;
+    const revealHero=()=>{if(heroResolved)return;heroResolved=true;hero.classList.add("p511-hero-photo-ready");};
+    const failHero=()=>{if(heroResolved)return;heroResolved=true;hero.classList.add("p511-hero-no-photo");img.hidden=true;const credit=$("#profileHeroCredit");if(credit)credit.textContent="Illustrative winter mountain photograph";};
+    img.addEventListener("load",revealHero,{once:true});
+    const heroFallbackTimer=window.setTimeout(()=>{if(!img.complete||img.naturalWidth===0)failHero();},4500);
+    img.addEventListener("load",()=>window.clearTimeout(heroFallbackTimer),{once:true});
     const resortId=params.get("id")||params.get("resort")||"";
     img.addEventListener("error",()=>{
       if(!img.dataset.p511FallbackTried&&resortId){
@@ -17,13 +22,10 @@
         img.src="./assets/resort-mini/"+encodeURIComponent(resortId)+".webp";
         return;
       }
-      hero.classList.add("p511-hero-no-photo");
-      img.hidden=true;
-      const credit=$("#profileHeroCredit");
-      if(credit)credit.textContent="Resort photograph unavailable";
+      failHero();
     });
     if(img.complete&&img.naturalWidth===0)img.dispatchEvent(new Event("error"));
-    else if(img.complete&&img.naturalWidth>0)hero.classList.add("p511-hero-photo-ready");
+    else if(img.complete&&img.naturalWidth>0)revealHero();
   }
   function enhanceTerrain(){
     const section=$("#profile-mountain");
