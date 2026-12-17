@@ -56,3 +56,9 @@ No forecast values, resort facts, webcam feed status, lift status, trail geometr
 - Corrected the Fujiten hero slide's photographer and license metadata to ProfMoyen / CC BY 2.0.
 - Hid the three hero statistics on narrow screens and rebalanced bottom controls/credit spacing to prevent overlap with the calls to action.
 - Actual preview browser QA and external image load verification are still required after Cloudflare builds this revision.
+
+## Attribution correction
+- Hero slide 2 is credited to uka0310 under CC BY 2.0.
+- Hero slide 3 is credited to Raita Futo under CC BY 2.0.
+- Hero slide 4 is credited to ProfMoyen under CC BY 2.0.
+- The visible carousel attribution now matches the exact current image source and license for each slide.
