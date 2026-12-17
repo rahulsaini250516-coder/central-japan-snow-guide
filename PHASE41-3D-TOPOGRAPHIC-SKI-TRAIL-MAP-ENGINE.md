@@ -87,3 +87,5 @@ Changes:
 - The map canvas is explicitly sized to 640px on desktop and 510px / 455px on mobile breakpoints. The desktop layer panel can scroll independently.
 
 The screenshot itself shows a 2D topographic basemap (Leaflet zoom buttons and flat OpenTopoMap-style tiles), not a 3D terrain surface. The actual reason MapLibre failed on the user's system still needs the runtime error/status message or browser console.
+
+- The Retry 3D control is also shown when MapLibre loads a 2D basemap but its DEM source cannot provide 3D terrain. The WebGL/DEM failure reason remains visible even when an Overpass query returns no piste geometry.
