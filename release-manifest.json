@@ -154,5 +154,34 @@
     "slideshowDirectory": "assets/home-slideshow",
     "homepageFeatureCards": 9,
     "homepageFeaturePhotoSources": 9
+  },
+  "phase36Qa": {
+    "checkedAt": "2026-12-17",
+    "status": "source-level-pass-production-browser-pending",
+    "sourceChecks": {
+      "homepageFeatureCards": 9,
+      "distinctRemotePhotoUrls": 9,
+      "registeredRoutesPreserved": 9,
+      "localFallbackAssetsPresent": 9,
+      "phase36CssAndJsLinked": true,
+      "responsiveGridRules": [
+        "3-column desktop",
+        "2-column tablet",
+        "1-column narrow mobile"
+      ],
+      "reducedMotionAndKeyboardFocusRules": true,
+      "serviceWorkerCacheVersion": "toyama-central-snow-guide-phase36-home-features",
+      "phase36AssetsInAppShell": true,
+      "phase36JavaScriptSyntax": "passed-node-check",
+      "phase36CssParsing": "passed-zero-errors"
+    },
+    "externalPhotoEndpointSpotCheck": "All nine configured remote thumbnail URLs returned image content during the 2026-12-17 inspection; browser-specific production loading remains unverified.",
+    "productionBrowserQa": "pending-exact-cloudflare-pages-url",
+    "productionLimitations": [
+      "The exact deployed Cloudflare Pages URL is not recorded in the repository README or inspected source.",
+      "GitHub Actions reports zero workflow runs and the latest commit has no status checks.",
+      "No production viewport, console, touch or service-worker update test is claimed."
+    ],
+    "report": "PHASE36.1-QA.md"
   }
 }
