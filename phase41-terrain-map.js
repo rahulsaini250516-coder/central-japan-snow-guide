@@ -151,7 +151,7 @@
             resolve(state.map);
           }catch(error){reject(error);}
         });
-        state.map.once("error",event=>{if(!state.ready&&event?.error){clearTimeout(timeout);reject(event.error);}});
+        // Tile failures are reported by the map error handler after style initialisation; do not abort the whole map on a single unavailable tile.
       });
     }).catch(error=>{
       if(state.map){try{state.map.remove();}catch(_){}state.map=null;}
