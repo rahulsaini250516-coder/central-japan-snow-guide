@@ -405,9 +405,12 @@
       ]};
   }
   function cardNetworkLayers(map){
-    map.addSource("card-dem",{type:"raster-dem",tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:15,attribution:'Mapzen / AWS Terrain Tiles'});
-    map.addLayer({id:"card-hillshade",type:"hillshade",source:"card-dem",paint:{"hillshade-exaggeration":0.38,"hillshade-shadow-color":"#334b4f","hillshade-highlight-color":"#f5f7ef","hillshade-accent-color":"#81938b","hillshade-illumination-direction":315}});
-    map.setTerrain({source:"card-dem",exaggeration:1.35});
+    let terrain=false;
+    try{
+      map.addSource("card-dem",{type:"raster-dem",tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:15,attribution:'Mapzen / AWS Terrain Tiles'});
+      map.addLayer({id:"card-hillshade",type:"hillshade",source:"card-dem",paint:{"hillshade-exaggeration":0.38,"hillshade-shadow-color":"#334b4f","hillshade-highlight-color":"#f5f7ef","hillshade-accent-color":"#81938b","hillshade-illumination-direction":315}});
+      map.setTerrain({source:"card-dem",exaggeration:1.35});terrain=true;
+    }catch(error){console.warn("[Phase 41] Card DEM terrain unavailable:",error);}
     map.addSource("card-network",{type:"geojson",data:empty()});
     const colors={beginner:"#36a66b",intermediate:"#347fd1",advanced:"#df574e",expert:"#171b20",unclassified:"#7e8990"};
     Object.entries(colors).forEach(([difficulty,color])=>{
@@ -415,6 +418,7 @@
       map.addLayer({id:"card-run-"+difficulty,type:"line",source:"card-network",filter:["all",["==",["get","kind"],"trail"],["==",["get","difficulty"],difficulty]],layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":color,"line-width":2.4,"line-opacity":0.98}});
     });
     map.addLayer({id:"card-lifts",type:"line",source:"card-network",filter:["==",["get","kind"],"lift"],layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#d89b3e","line-width":1.8,"line-dasharray":[2,1],"line-opacity":0.95}});
+    return terrain;
   }
   async function cardPreviewNetwork(resort){
     const cached=readCache(resort.id);
@@ -479,8 +483,8 @@
         map.once("error",event=>{if(!map.loaded()&&event?.error){clearTimeout(timeout);reject(event.error);}});
       });
       if(token!==record.token||!record.visible||!record.element.isConnected)return;
-      try{cardNetworkLayers(map);record.terrain=true;cardMapBadge(record,"3D TERRAIN · PISTES LOADING","3d");}
-      catch(error){record.terrain=false;console.warn("[Phase 41] Card DEM terrain unavailable:",resort.name,error);cardMapBadge(record,"2D TOPOGRAPHIC · DEM UNAVAILABLE","2d");}
+      record.terrain=cardNetworkLayers(map);
+      cardMapBadge(record,record.terrain?"3D TERRAIN · PISTES LOADING":"2D TOPOGRAPHIC · DEM UNAVAILABLE",record.terrain?"3d":"2d");
       const collection=await cardPreviewNetwork(resort);
       if(token!==record.token||!record.visible||!record.map)return;
       if(map.getSource("card-network"))map.getSource("card-network").setData(collection);
@@ -533,9 +537,11 @@
     cardPreview.observer.observe(element);
   }
   function observeAllCardPreviews(root){
+    cardPreview.records.forEach(record=>{if(!record.element.isConnected){if(cardPreview.observer)cardPreview.observer.unobserve(record.element);if(cardPreview.active.has(record.id))disposeCardMap(record);cardPreview.records.delete(record.id);}});
     (root||document).querySelectorAll("[data-p41-card-map]").forEach(observeCardPreview);
   }
   function initCardPreviewObserver(){
+    if(!("IntersectionObserver"in window)){observeAllCardPreviews();cardPreview.records.forEach(record=>{record.visible=true;record.status="queued";cardPreview.queue.push(record);});pumpCardPreviewQueue();return;}
     observeAllCardPreviews();
     const grid=$("trailLibraryGrid");if(!grid||!window.MutationObserver)return;
     const mutation=new MutationObserver(()=>observeAllCardPreviews(grid));
