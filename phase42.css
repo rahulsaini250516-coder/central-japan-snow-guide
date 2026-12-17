@@ -1,0 +1,151 @@
+/* Phase 42 — Alpine Editorial design system
+   A global visual language for the existing static application.
+   No route, data, API or interaction selectors are removed. */
+:root{
+  --ink:#101f2b;
+  --navy:#071725;
+  --blue:#17394c;
+  --ice:#eaf2f5;
+  --muted:#697c87;
+  --line:#d9e3e8;
+  --white:#fff;
+  --orange:#c97851;
+  --accent:#8fb5c5;
+  --surface:#f3f6f7;
+  --surface-blue:#e8f0f3;
+  --forest:#263f3a;
+  --silver:#d7e0e4;
+  --shadow-soft:0 18px 48px rgba(7,23,37,.08);
+  --shadow-card:0 10px 30px rgba(7,23,37,.07);
+  --font:'DM Sans',sans-serif;
+  --display:'Manrope',sans-serif;
+  --editorial-gutter:clamp(22px,7.2vw,116px);
+}
+html{background:#f8fafb;scroll-padding-top:108px}
+body{background:#f8fafb;color:var(--ink);font-size:14px}
+::selection{background:#c7dce5;color:#0b2030}
+a{color:#315c70}
+a:hover{color:#a85f40}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #a4c6d4;outline-offset:4px}
+.announcement{height:27px;background:var(--navy);letter-spacing:1.9px}
+.app-status{background:#edf3f5;border-color:#dce6ea}
+.site-header{
+  height:76px;padding-inline:var(--editorial-gutter);
+  background:rgba(249,251,252,.96);border-bottom:1px solid rgba(16,40,55,.12);
+  box-shadow:none;backdrop-filter:blur(16px)
+}
+.brand{font-size:9px;letter-spacing:1.7px}
+.brand-mark{width:34px;height:34px;border:1px solid #b6c8d0;background:#eef3f5;color:#1b4358}
+.main-nav{gap:clamp(12px,1.7vw,27px);font-size:10px}
+.main-nav>a:not(.nav-cta),.nav-more>summary{color:#4d626d}
+.main-nav>a:not(.nav-cta):hover,.nav-more>summary:hover{color:#b56c4a}
+.main-nav .nav-cta{border-radius:2px;background:#102b3c;box-shadow:none;padding:13px 18px}
+.nav-more-menu{border-radius:2px!important;box-shadow:0 20px 55px rgba(7,23,37,.16)!important}
+.language-toggle{border-radius:2px!important}
+.button{border-radius:2px;min-height:46px;letter-spacing:.35px;text-transform:uppercase;font-size:9px}
+.button-dark{background:#102b3c;border-color:#102b3c}
+.button-dark:hover{background:#244c61;border-color:#244c61}
+.button-outline{border-radius:2px}
+.section{padding:clamp(72px,8vw,122px) var(--editorial-gutter)}
+.section-heading{align-items:end;margin-bottom:44px}
+.section-heading h2,.map-copy h2,.feature-content h2,.about-main h2{
+  font-family:var(--display);font-weight:800;letter-spacing:-.055em;
+  line-height:.99;color:#102737
+}
+.section-heading h2 em,.map-copy h2 em,.feature-content h2 em,.about-main h2 em{color:#779dad}
+.eyebrow{letter-spacing:2.1px;font-size:8px}
+.eyebrow>span{background:#bf7958}
+.heading-aside{max-width:370px;font-size:11px;line-height:1.9;color:#71818a}
+.search-band{
+  background:#eaf0f2;border-top:1px solid #dbe5e9;border-bottom:1px solid #dbe5e9;
+  padding:25px var(--editorial-gutter)
+}
+.search-box,.select-wrap{border-radius:2px;background:#fff}
+.search-controls .button{border-radius:2px}
+.hero.hero-carousel{
+  position:relative;height:min(840px,calc(100svh - 103px));min-height:630px;max-height:900px;
+  background:#061522;isolation:isolate
+}
+.hero-slide img{object-position:center 48%;filter:saturate(.82) contrast(1.07)}
+.hero-shade{
+  background:linear-gradient(90deg,rgba(3,15,25,.88) 0%,rgba(3,15,25,.62) 35%,rgba(3,15,25,.08) 78%),
+             linear-gradient(0deg,rgba(3,15,25,.76),rgba(3,15,25,.02) 56%)
+}
+.hero-content{max-width:1060px;padding:clamp(92px,12vh,150px) var(--editorial-gutter) 160px}
+.hero h1{
+  max-width:960px;font-family:var(--display);font-size:clamp(58px,8.4vw,116px);
+  line-height:.88;letter-spacing:-.075em;font-weight:800;text-wrap:balance
+}
+.hero h1 em{color:#c2dbe5}
+.hero-copy{max-width:480px;font-size:13px;line-height:1.9;color:#e0e9ed}
+.hero-actions{gap:12px;margin-top:32px}
+.hero-actions .button{min-width:176px}
+.hero-note{margin-top:52px}
+.hero-scene-label{letter-spacing:2px}
+.hero-bottom{border-top-color:rgba(235,244,247,.3)}
+.hero-arrow,.hero-pause{border-radius:2px}
+.hero-dot{border-radius:0}
+.hero-image-disclaimer{max-width:390px;font-size:8px;letter-spacing:.2px}
+.home-snow-summary{
+  background:#eaf0f2;border-top:1px solid #dce5e9;border-bottom:1px solid #dce5e9
+}
+.home-snow-head{align-items:end}
+.home-snow-head h2{font-size:clamp(34px,4.7vw,58px);letter-spacing:-.06em}
+.home-snow-grid{gap:10px}
+.home-snow-average,.home-snow-resort,.home-snow-placeholder{
+  border:1px solid #d4e0e5;border-radius:2px;box-shadow:none;background:rgba(255,255,255,.8)
+}
+.home-snow-footnote{font-size:9px;color:#71818a}
+.home-tools{background:#f8fafb}
+.home-tools-grid{gap:12px}
+.home-tool-card{
+  min-height:286px;border:1px solid #dbe4e8;border-radius:2px;
+  box-shadow:none;background:#fff;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease
+}
+.home-tool-card:hover{transform:translateY(-5px);border-color:#a9c0cb;box-shadow:0 20px 42px rgba(7,23,37,.1)}
+.home-tool-image{height:166px;filter:saturate(.88);transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .7s ease}
+.home-tool-card:hover .home-tool-image{transform:scale(1.045);filter:saturate(1.04)}
+.home-tool-photo-credit{font-size:7px}
+.home-tool-featured,.home-tool-budget{background:#0d2738;border-color:#0d2738}
+.home-tool-featured .home-tool-image,.home-tool-budget .home-tool-image{filter:saturate(.82)}
+.home-tool-card strong{font-size:19px;letter-spacing:-.04em}
+.home-tool-card>b{font-size:8px;letter-spacing:.8px;text-transform:uppercase}
+.resort-grid{gap:22px 18px}
+.resort-card{border-radius:2px;box-shadow:none}
+.resort-card:hover{box-shadow:var(--shadow-soft)}
+.resort-profile-page .profile-hero{border-radius:2px}
+.resort-profile-page .profile-stat-card,.resort-profile-page .profile-panel,
+.resort-profile-page .profile-weather-panel,.resort-profile-page .profile-link-card,
+.resort-profile-page .profile-camera-card,.resort-profile-page .profile-location-card{border-radius:2px;box-shadow:none}
+.regions-section{background:#edf2f4}
+.region-card{border-radius:2px}
+footer,.site-footer{background:#071725}
+@media(max-width:1000px){
+ .site-header{padding-inline:24px}
+ .hero.hero-carousel{height:clamp(610px,78svh,780px);min-height:570px}
+ .hero h1{font-size:clamp(54px,9vw,88px)}
+}
+@media(max-width:700px){
+ :root{--editorial-gutter:19px}
+ .announcement{font-size:7px;letter-spacing:1.2px}
+ .site-header{height:68px;padding-inline:17px}
+ .hero.hero-carousel{height:calc(88svh - 90px);min-height:610px;max-height:760px}
+ .hero-content{padding:100px 22px 145px}
+ .hero h1{font-size:clamp(48px,13.5vw,68px);letter-spacing:-.07em;line-height:.91}
+ .hero-copy{max-width:330px;font-size:12px}
+ .hero-actions{align-items:stretch;flex-direction:column;max-width:250px;gap:9px}
+ .hero-actions .button{width:100%;min-width:0}
+ .hero-note{margin-top:30px}
+ .hero-image-disclaimer{left:20px;right:20px;bottom:76px;max-width:none}
+ .home-snow-head{align-items:start;gap:16px}
+ .home-tools-grid{gap:11px}
+ .home-tool-card{min-height:265px}
+ .home-tool-image{height:155px}
+ .section-heading{gap:16px}
+ .section-heading h2{letter-spacing:-.05em}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .home-tool-card,.home-tool-image,.resort-card,.resort-profile-page *{transition:none!important;animation:none!important}
+ .home-tool-card:hover,.resort-card:hover{transform:none!important}
+}
