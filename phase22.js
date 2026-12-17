@@ -190,8 +190,12 @@
       .filter(camera => camera && https(camera.url));
     const cameraMarkup = webcams.map((camera,index) => {
       const url = https(camera.url);
-      const videoMatch = url.match(/(?:youtube\\.com\\/(?:watch\\?(?:.*&)?v=|embed\\/|live\\/)|youtu\\.be\\/)([A-Za-z0-9_-]{6,})/i);
-      const videoId = videoMatch ? videoMatch[1] : "";
+      let videoId = "";
+      try {
+        const cameraUrl = new URL(url);
+        if (cameraUrl.hostname.includes("youtube.com")) videoId = cameraUrl.searchParams.get("v") || cameraUrl.pathname.split("/").filter(Boolean).pop() || "";
+        else if (cameraUrl.hostname === "youtu.be") videoId = cameraUrl.pathname.split("/").filter(Boolean).pop() || "";
+      } catch (_) {}
       const preview = https(camera.previewUrl);
       const previewUrl = preview || (videoId ? "https://i.ytimg.com/vi/" + videoId + "/hqdefault_live.jpg" : "");
       const refresh = Math.max(30,Number(camera.previewRefreshSeconds) || (videoId ? 120 : 60));
