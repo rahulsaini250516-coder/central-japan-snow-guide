@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="phase23.css">
   <link rel="stylesheet" href="phase24.css">
   <link rel="stylesheet" href="phase25.css">
+  <link rel="stylesheet" href="phase26.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -42,7 +43,7 @@
       <a href="?page=lift-status">Conditions</a>
       <a href="?page=trip-planner">Trip planner</a>
       <details class="nav-more"><summary>Explore more</summary><div class="nav-more-menu">
-        <a href="?page=activities">Activities</a><a href="?page=trail-maps">Trail maps</a><a href="?page=map">Resort map</a><a href="?page=compare">Compare</a><a href="?page=webcams">Webcams</a><a href="?page=road-cameras">Road cams</a><a href="?page=nearby-guide">Nearby guide</a><a href="?page=costs">Ticket costs</a><a href="?page=trip-budget">Trip budget</a><a href="?page=mountain-notes">Mountain notes</a><a href="?page=checklist">Winter checklist</a><a href="?page=favourites">Saved resorts</a><a href="?page=smart-trip-planner">Smart ski trip planner</a><a href="?page=live-resort-conditions">Live resort conditions</a>
+        <a href="?page=activities">Activities</a><a href="?page=trail-maps">Trail maps</a><a href="?page=map">Resort map</a><a href="?page=compare">Compare</a><a href="?page=webcams">Webcams</a><a href="?page=road-cameras">Road cams</a><a href="?page=nearby-guide">Nearby guide</a><a href="?page=costs">Ticket costs</a><a href="?page=trip-budget">Trip budget</a><a href="?page=mountain-notes">Mountain notes</a><a href="?page=checklist">Winter checklist</a><a href="?page=favourites">Saved resorts</a><a href="?page=smart-trip-planner">Smart ski trip planner</a><a href="?page=live-resort-conditions">Live resort conditions</a><a href="?page=winter-road-planner">Winter road planner</a>
       </div></details>
       <a class="nav-cta" href="?page=trip-budget">Estimate trip cost <span>↗</span></a>
     </nav>
@@ -598,6 +599,30 @@
   <p class="phase25-footnote">Weather provider: Open-Meteo Forecast API. Operating snapshots and source labels: Phase 23 seasonal records. Snapshot dates are shown in Japan Standard Time; old snapshots may no longer reflect current operation. Always check the resort’s own report and official warnings on the day of travel.</p>
 </section>
 
+  
+
+<section class="phase26-section section" id="winter-road-planner" aria-labelledby="p26Title">
+  <div class="section-heading compact"><div><div class="eyebrow dark"><span></span> PHASE 26 · WINTER ROUTE PREPARATION</div><h2>Plan the <em>winter drive.</em></h2></div><p class="heading-aside">Choose your destination, open the route and check official road-information portals for both ends of the journey before setting off.</p></div>
+  <div class="phase26-trust"><strong>Route and road-data policy:</strong> Google Maps supplies directions when opened. This guide does not calculate road closures, live travel times or route distances. Fuel cost uses the return distance and vehicle assumptions you enter. Road-camera links are official external portals, not a live road-safety guarantee.</div>
+  <div class="phase26-layout">
+    <div class="phase26-form"><h3>Your route</h3>
+      <label>STARTING POINT<input id="p26Origin" type="text" placeholder="e.g. Takaoka Station, Toyama"></label>
+      <label>ORIGIN PREFECTURE<select id="p26OriginPrefecture"><option value="">Select origin prefecture</option></select></label>
+      <label>DESTINATION RESORT<select id="p26Resort"></select></label>
+      <label>TRAVEL MODE<select id="p26Mode"><option value="driving">Driving · car</option><option value="transit">Public transport · train &amp; bus</option></select></label>
+      <a class="button button-dark" id="p26Route" href="#" target="_blank" rel="noopener noreferrer">Open route in Google Maps ↗</a>
+      <h3 class="p26-subhead">Optional return-trip cost estimate</h3>
+      <div class="p26-cost-grid"><label>RETURN DISTANCE (KM)<input id="p26Km" type="number" min="0" max="3000" step="1" placeholder="Enter after checking route"></label><label>VEHICLE EFFICIENCY (KM/L)<input id="p26Efficiency" type="number" min="1" max="60" step="0.1" value="12"></label><label>FUEL PRICE (¥/L)<input id="p26FuelPrice" type="number" min="0" max="1000" step="1" value="170"></label><label>RETURN TOLLS (¥)<input id="p26Tolls" type="number" min="0" step="100" value="0"></label><label>PARKING (¥)<input id="p26Parking" type="number" min="0" step="100" value="0"></label></div>
+      <button class="button button-outline" id="p26Calculate" type="button">Calculate entered-cost estimate</button><div id="p26Estimate" class="p26-estimate" role="status" aria-live="polite">Enter a return distance and costs to calculate your estimate.</div>
+    </div>
+    <aside class="phase26-aside"><span class="mini-label">BEFORE THE FIRST SNOWY HILL</span><h3>Check the complete route.</h3><p>Road portals cover specific camera points and managed roads. Check more than one point, look for restrictions and weather warnings, and confirm local access with the resort.</p><div class="p26-quick-links"><a href="https://www.jartic.or.jp/" target="_blank" rel="noopener noreferrer">JARTIC traffic information ↗</a><a href="https://www.mlit.go.jp/road/fuyumichi/fuyumichi.html" target="_blank" rel="noopener noreferrer">MLIT winter-road directory ↗</a><a href="https://www.jma.go.jp/bosai/" target="_blank" rel="noopener noreferrer">Japan Meteorological Agency ↗</a><a href="?page=road-cameras">All regional road-camera portals ↗</a></div></aside>
+  </div>
+  <div class="p26-sources-heading"><div><span class="mini-label">OFFICIAL ROUTE SOURCES</span><h3>Road portals for your journey</h3></div><span id="p26SourceCount" class="status-count">Select an origin and resort</span></div>
+  <div id="p26RoadSources" class="p26-road-grid" aria-live="polite"><div class="phase26-empty">Choose an origin prefecture and destination to list relevant road portals.</div></div>
+  <div class="p26-checklist"><div class="p26-checklist-head"><div><span class="mini-label">PERSONAL PRE-DEPARTURE CHECK</span><h3>Winter drive checklist</h3><p>Your ticked items are saved in this browser.</p></div><button class="text-button" id="p26Reset" type="button">Reset checklist</button></div><div class="p26-check-grid"><label><input type="checkbox" data-p26-check="tyres"> Winter tyres fitted and in good condition</label><label><input type="checkbox" data-p26-check="chains"> Compatible chains carried and fitting understood</label><label><input type="checkbox" data-p26-check="jartic"> JARTIC traffic and closure information checked</label><label><input type="checkbox" data-p26-check="cameras"> Road cameras checked along the route</label><label><input type="checkbox" data-p26-check="weather"> JMA warnings and heavy-snow forecast checked</label><label><input type="checkbox" data-p26-check="resort"> Resort opening and access confirmed</label><label><input type="checkbox" data-p26-check="fuel"> Fuel, battery and washer fluid checked</label><label><input type="checkbox" data-p26-check="emergency"> Phone charged; emergency supplies packed</label></div><div id="p26ChecklistProgress" class="p26-progress" role="status" aria-live="polite">0 of 8 completed</div></div>
+  <p class="phase26-footnote">Sources link to prefectural and national road portals. A camera image is one location at one time; it cannot confirm the entire route is clear. Follow road authority instructions and local restrictions.</p>
+</section>
+
   </main>
 
   <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-mark">✳</span><span>CENTRAL JAPAN <b>SNOW GUIDE</b></span></a><span>Snow outlook · Resort comparison · Official mountain links</span><span>© <span id="year"></span> CENTRAL JAPAN SNOW GUIDE</span></footer>
@@ -620,6 +645,7 @@
   <script src="phase23.js" defer></script>
   <script src="phase24.js" defer></script>
   <script src="phase25.js" defer></script>
+  <script src="phase26.js" defer></script>
   <script>
 (() => {
   const pages = {
@@ -643,6 +669,7 @@
     'trip-planner': { ids: ['trip-planner'], title: 'Trip Planner' },
     'smart-trip-planner': { ids: ['smart-trip-planner'], title: 'Smart Ski Trip Planner' },
     'live-resort-conditions': { ids: ['live-resort-conditions'], title: 'Live Resort Conditions Monitor' },
+    'winter-road-planner': { ids: ['winter-road-planner'], title: 'Winter Road & Travel Planner' },
     checklist: { ids: ['trip-checklist'], title: 'Winter Checklist' },
     favourites: { ids: ['favourites'], title: 'Saved Resorts' }
   };
@@ -678,7 +705,7 @@
     activities:'activities', resorts:'resorts', 'snow-report':'snow-report', 'operator-sources':'snow-report', 'snow-intelligence':'snow-intelligence', 'nearby-guide':'nearby-guide', 'multi-trip':'trip-budget', 'mountain-notes':'mountain-notes',
     'lift-status':'lift-status', 'trail-maps':'trail-maps',
     'map-section':'map', compare:'compare', 'trip-planner':'trip-planner',
-    'trip-checklist':'checklist', favourites:'favourites', 'smart-trip-planner':'smart-trip-planner', 'live-resort-conditions':'live-resort-conditions', webcams:'webcams', 'road-cameras':'road-cameras', costs:'costs'
+    'trip-checklist':'checklist', favourites:'favourites', 'smart-trip-planner':'smart-trip-planner', 'live-resort-conditions':'live-resort-conditions', 'winter-road-planner':'winter-road-planner', webcams:'webcams', 'road-cameras':'road-cameras', costs:'costs'
   };
   document.querySelectorAll('a[href^="#"]').forEach(link => {
     const route = sectionRoutes[link.getAttribute('href').slice(1)];

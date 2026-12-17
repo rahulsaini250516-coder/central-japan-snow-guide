@@ -1,4 +1,4 @@
 Central Japan Snow Guide
-Release: Phase 25.0 — Live Resort Conditions Monitor
-Includes Phases 18.2–24.0 plus refreshed model weather for all mapped resorts and a source-aware operator status board.
-Operating-state records retain their source type and as-of date. General operator homepage links are not treated as live feeds; dated snapshots may be stale and must be rechecked before travel.
+Release: Phase 26.0 — Winter Road & Travel Planner
+Includes Phases 18.2–25.0 plus route-aware prefectural road portals, Google Maps route links, visitor-entered fuel/toll/parking estimates and a browser-saved winter driving checklist.
+The guide does not provide live closure status or calculate route time/distance. Road portals are external sources; estimates use only user-entered assumptions.
