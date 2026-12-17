@@ -93,22 +93,14 @@
       const hero = img.closest(".profile-hero");
       if (hero) applyLocalFallback(img, currentId(), {hero:true});
       else {
-        const card = img.closest(".profile-related-card");
-        let id = "";
-        try { id = new URL(card?.href || "", location.href).searchParams.get("id") || ""; } catch (_) {}
-        if (id) applyLocalFallback(img, id);
-        else markUnavailable(img);
+        markUnavailable(img);
       }
     });
     img.addEventListener("error", () => {
       if (img.dataset.p521PhotoReady === "true" || img.classList.contains("p521-image-loading")) return;
       if (img.closest(".profile-hero")) applyLocalFallback(img, currentId(), {hero:true});
       else if (img.closest(".profile-related-media")) {
-        const card = img.closest(".profile-related-card");
-        let id = "";
-        try { id = new URL(card?.href || "", location.href).searchParams.get("id") || ""; } catch (_) {}
-        if (id) applyLocalFallback(img, id);
-        else markUnavailable(img);
+        markUnavailable(img);
       } else if (img.closest(".profile-webcam-preview")) {
         const preview = img.closest(".profile-webcam-preview");
         const videoButton = $("[data-profile-webcam-play]", preview);
