@@ -1,4 +1,4 @@
-# Central Japan Snow Guide — Phase 10
+# Toyama Central Snow Guide — Phase 37
 
 A responsive, static website for discovering ski and snowboard destinations across nine prefectures in Central Japan.
 
@@ -25,13 +25,10 @@ Then open: http://localhost:8000
 
 Or use the VS Code Live Server extension.
 
-## Update the existing GitHub / Cloudflare site
-1. Download and extract the Phase 7 ZIP.
-2. Open the extracted `central-japan-snow-guide` folder.
-3. Upload and replace the project files in the existing GitHub repository (do not create a new repository). Keep `data/resorts.json` inside the `data` folder and `assets/icon.svg` inside `assets`.
-4. Commit the changes. Cloudflare will deploy from the existing GitHub connection.
+## Existing GitHub / Cloudflare deployment
+This is the existing static HTML, CSS and JavaScript project. The site files remain in the repository root, with shared data in `data/` and artwork in `assets/`. Make changes in this repository and commit them to its already-connected deployment branch. The existing Cloudflare deployment configuration and publishing connection are retained; this phase does not create a new project, add a build system or change deployment settings.
 
-This is a plain static site: no build command is required and the output directory is the project root.
+The application has no package-build step; the published static files are served from the existing project root.
 
 ## Important data notes
 - This is an independent resort discovery directory, not an official resort operator or a guaranteed live snow report. Trail-map buttons search for operator-published maps; trail lines are not fabricated. Confirm course names, layouts and seasonal operation with each resort.
@@ -568,3 +565,16 @@ Static repository checks cover route registration, navigation links, asset refer
 - `phase36.js` passed `node --check`; `phase36.css` parsed with zero CSS syntax errors.
 - All nine external image URLs returned image content during source inspection. This is an endpoint spot-check, not a guarantee of future availability on every visitor network.
 - The owner supplied the live Workers URL, but the current test environment could not retrieve that host (web retrieval inaccessible; separate network request failed at DNS resolution). This does not prove the site is down. No real-browser/console production test is claimed. A nested-anchor markup issue in the homepage photo credits was corrected. See `PHASE36.1-QA.md` for the full results and limitations.
+
+
+## Phase 37.0 — Website-wide duplication audit & content optimisation
+
+- Audited all 30 declared query routes and their section mappings. The historic `?page=mountain-notes` URL remains available as an alias to the consolidated journal, giving 29 distinct content views.
+- Consolidated the overlapping private Mountain Notes and Crowd & Queue observations experiences into one Crowd & Snow Journal. The unified form records crowd level, snow surface, queue length, time and notes.
+- Existing private Mountain Notes data is migrated from the visitor's legacy browser-local key into the combined journal on first use. The original key is intentionally retained as a backup; migration does not delete the old data.
+- Reorganised the navigation into Discover, Snow & Conditions, Trip Planning and My Guide groups. Related routes remain available; redundant top-level navigation entries were removed.
+- Added `shared-data.js`, which reuses a single in-document request for each shared static dataset. The existing resort, season, pricing, road-camera and operations JSON files remain the source of truth; their contents and file paths are unchanged.
+- Updated the existing app and feature modules to use the shared loader. Distinct Open-Meteo forecast/history requests remain separate because they use different data windows, variables and page interactions.
+- Added route-specific descriptions, dynamic canonical URLs and Open Graph metadata in the existing query-route controller. Resort profile titles and descriptions include the selected resort.
+- Updated the service-worker cache name and app shell to include the shared loader. Existing static deployment architecture, APIs, data files and declared routes are retained.
+- Source checks recorded in `PHASE37-DUPLICATION-AUDIT.md`. Browser-based desktop/mobile QA, live console inspection and deployed route clicks remain outstanding because this environment has no interactive browser access.
