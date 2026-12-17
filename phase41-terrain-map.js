@@ -8,7 +8,7 @@
   const CACHE_PREFIX="p41-osm-v1:",CACHE_TTL=12*60*60*1000,DEFAULT_ID="iox-arosa";
   const $=id=>document.getElementById(id);
   const empty=()=>({type:"FeatureCollection",features:[]});
-  const state={resorts:[],current:null,map:null,mapPromise:null,libraryPromise:null,dataPromise:null,ready:false,started:false,initialised:false,requestId:0,featureToken:0,network:empty()};
+  const state={resorts:[],current:null,map:null,mapPromise:null,libraryPromise:null,dataPromise:null,ready:false,terrainAvailable:false,started:false,initialised:false,requestId:0,featureToken:0,network:empty(),leafletMap:null,leafletMarker:null,leafletBase:null,leafletNetwork:null,leafletSelection:null};
 
   function setText(id,value){const node=$(id);if(node)node.textContent=String(value==null?"":value);}
   function setStatus(value,tone){const node=$("p41DataStatus");if(node){node.textContent=value;node.dataset.tone=tone||"normal";}}
@@ -59,27 +59,54 @@
   function makeStyle(){
     const osm='<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>';
     const carto=osm+' · <a href="https://carto.com/attributions" target="_blank" rel="noopener">© CARTO</a>';
-    const topo=osm+' · <a href="https://opentopomap.org/" target="_blank" rel="noopener">OpenTopoMap (CC-BY-SA)</a>';
-    const dem='<a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Mapzen / AWS Terrain Tiles</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">terrain data credits</a>';
     return {
       version:8,
       glyphs:"https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",
       sources:{
-        "p41-winter":{type:"raster",tiles:["https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png"],tileSize:256,maxzoom:20,attribution:carto},
-        "p41-dark":{type:"raster",tiles:["https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png"],tileSize:256,maxzoom:20,attribution:carto},
-        "p41-classic":{type:"raster",tiles:["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],tileSize:256,maxzoom:19,attribution:osm},
-        "p41-topo":{type:"raster",tiles:["https://a.tile.opentopomap.org/{z}/{x}/{y}.png","https://b.tile.opentopomap.org/{z}/{x}/{y}.png","https://c.tile.opentopomap.org/{z}/{x}/{y}.png"],tileSize:256,maxzoom:17,attribution:topo},
-        "p41-dem":{type:"raster-dem",tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:15,attribution:dem}
+        "p41-winter":{type:"raster",tiles:["https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png"],tileSize:256,maxzoom:20,attribution:carto}
       },
       layers:[
         {id:"p41-background",type:"background",paint:{"background-color":"#d9e3e8"}},
-        {id:"p41-base-winter",type:"raster",source:"p41-winter",layout:{visibility:"visible"}},
-        {id:"p41-base-dark",type:"raster",source:"p41-dark",layout:{visibility:"none"}},
-        {id:"p41-base-classic",type:"raster",source:"p41-classic",layout:{visibility:"none"}},
-        {id:"p41-hillshade",type:"hillshade",source:"p41-dem",layout:{visibility:"visible"},paint:{"hillshade-exaggeration":0.42,"hillshade-shadow-color":"#354451","hillshade-highlight-color":"#f8fbfc","hillshade-accent-color":"#81929a","hillshade-illumination-direction":315}},
-        {id:"p41-topo-overlay",type:"raster",source:"p41-topo",layout:{visibility:"visible"},paint:{"raster-opacity":0.42}}
+        {id:"p41-base-winter",type:"raster",source:"p41-winter",layout:{visibility:"visible"}}
       ]
     };
+  }
+
+  // Add optional map sources only after the basic raster map is running.
+  // A DEM, hillshade or contour service failure must never prevent the basemap from opening.
+  function addOptionalMapSources(){
+    const map=state.map;
+    const osm='<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>';
+    const carto=osm+' · <a href="https://carto.com/attributions" target="_blank" rel="noopener">© CARTO</a>';
+    const topo=osm+' · <a href="https://opentopomap.org/" target="_blank" rel="noopener">OpenTopoMap (CC-BY-SA)</a>';
+    const dem='<a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Mapzen / AWS Terrain Tiles</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">terrain data credits</a>';
+
+    try{
+      map.addSource("p41-dark",{type:"raster",tiles:["https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png"],tileSize:256,maxzoom:20,attribution:carto});
+      map.addLayer({id:"p41-base-dark",type:"raster",source:"p41-dark",layout:{visibility:"none"}});
+    }catch(error){console.warn("[Phase 41] Dark basemap unavailable:",error);}
+
+    try{
+      map.addSource("p41-classic",{type:"raster",tiles:["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],tileSize:256,maxzoom:19,attribution:osm});
+      map.addLayer({id:"p41-base-classic",type:"raster",source:"p41-classic",layout:{visibility:"none"}});
+    }catch(error){console.warn("[Phase 41] Classic basemap unavailable:",error);}
+
+    try{
+      map.addSource("p41-topo",{type:"raster",tiles:["https://a.tile.opentopomap.org/{z}/{x}/{y}.png","https://b.tile.opentopomap.org/{z}/{x}/{y}.png","https://c.tile.opentopomap.org/{z}/{x}/{y}.png"],tileSize:256,maxzoom:17,attribution:topo});
+      map.addLayer({id:"p41-topo-overlay",type:"raster",source:"p41-topo",layout:{visibility:"visible"},paint:{"raster-opacity":0.42}});
+    }catch(error){console.warn("[Phase 41] Topographic overlay unavailable:",error);}
+
+    state.terrainAvailable=false;
+    try{
+      map.addSource("p41-dem",{type:"raster-dem",tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:15,attribution:dem});
+      map.addLayer({id:"p41-hillshade",type:"hillshade",source:"p41-dem",layout:{visibility:"visible"},paint:{"hillshade-exaggeration":0.42,"hillshade-shadow-color":"#354451","hillshade-highlight-color":"#f8fbfc","hillshade-accent-color":"#81929a","hillshade-illumination-direction":315}});
+      map.setTerrain({source:"p41-dem",exaggeration:Number($("p41Exaggeration")?.value||1.3)});
+      state.terrainAvailable=true;
+    }catch(error){
+      state.terrainAvailable=false;
+      console.warn("[Phase 41] 3D DEM terrain unavailable; keeping the topographic basemap:",error);
+      setStatus("Topographic map loaded, but 3D elevation could not be enabled: "+(error.message||"DEM terrain error")+".","warning");
+    }
   }
 
   function addGeoLayers(){
@@ -110,57 +137,160 @@
   }
 
   function showLayer(id,visible){if(state.map&&state.map.getLayer(id))state.map.setLayoutProperty(id,"visibility",visible?"visible":"none");}
-  function applyControls(){
-    if(!state.ready||!state.map)return;
+  function renderLeafletNetwork(){
+    if(!state.leafletMap||!window.L)return;
+    if(state.leafletNetwork){state.leafletMap.removeLayer(state.leafletNetwork);state.leafletNetwork=null;}
     const check=id=>!!($(id)&&$(id).checked);
-    if(check("p41TerrainToggle"))state.map.setTerrain({source:"p41-dem",exaggeration:Number($("p41Exaggeration")?.value||1.3)});else state.map.setTerrain(null);
-    showLayer("p41-hillshade",check("p41HillshadeToggle"));showLayer("p41-topo-overlay",check("p41ContoursToggle"));
+    const features=(state.network.features||[]).filter(feature=>{
+      const kind=feature.properties.kind;
+      if(kind==="trail"){
+        if(!check("p41TrailsToggle"))return false;
+        const toggle="p41"+String(feature.properties.difficulty||"unclassified").charAt(0).toUpperCase()+String(feature.properties.difficulty||"unclassified").slice(1)+"Toggle";
+        return check(toggle);
+      }
+      if(kind==="lift")return check("p41LiftsToggle");
+      if(kind==="station")return check("p41StationsToggle");
+      if(kind==="peak")return check("p41PeaksToggle");
+      if(kind==="facility")return check("p41FacilitiesToggle");
+      if(kind==="boundary")return check("p41BoundariesToggle");
+      return false;
+    });
+    const collection={type:"FeatureCollection",features:features};
+    state.leafletNetwork=window.L.geoJSON(collection,{
+      style:feature=>{
+        const p=feature.properties||{};
+        if(p.kind==="trail"){
+          const colors={beginner:"#32a66c",intermediate:"#347fd1",advanced:"#dc5148",expert:"#161a20",unclassified:"#7d8991"};
+          return {color:colors[p.difficulty]||colors.unclassified,weight:5,opacity:.96,lineCap:"round",lineJoin:"round"};
+        }
+        if(p.kind==="lift")return {color:"#e2a94a",weight:3,dashArray:"7 6",opacity:.96};
+        if(p.kind==="boundary")return {color:"#73938d",weight:2,dashArray:"4 4",fillColor:"#b6c9bf",fillOpacity:.12};
+        return {color:"#496b78",weight:2};
+      },
+      pointToLayer:(feature,latlng)=>{
+        const kind=feature.properties?.kind;
+        const color=kind==="peak"?"#d5e4e6":kind==="station"?"#f7f8f6":"#f0d2a0";
+        return window.L.circleMarker(latlng,{radius:kind==="peak"?5:6,color:"#344f5e",weight:2,fillColor:color,fillOpacity:.95});
+      },
+      onEachFeature:(feature,layer)=>layer.on("click",()=>selectFeature(feature))
+    }).addTo(state.leafletMap);
+  }
+  function applyControls(){
+    const check=id=>!!($(id)&&$(id).checked);
+    if(state.leafletMap&&!state.map){renderLeafletNetwork();return;}
+    if(!state.ready||!state.map)return;
+    if(state.terrainAvailable){
+      if(check("p41TerrainToggle"))state.map.setTerrain({source:"p41-dem",exaggeration:Number($("p41Exaggeration")?.value||1.3)});
+      else state.map.setTerrain(null);
+    }
+    showLayer("p41-hillshade",state.terrainAvailable&&check("p41HillshadeToggle"));
+    showLayer("p41-topo-overlay",check("p41ContoursToggle"));
     const trails=check("p41TrailsToggle");
     ["beginner","intermediate","advanced","expert","unclassified"].forEach(kind=>{
       const toggle="p41"+kind.charAt(0).toUpperCase()+kind.slice(1)+"Toggle",on=trails&&check(toggle);
       showLayer("p41-piste-"+kind,on);showLayer("p41-casing-"+kind,on);
     });
-    showLayer("p41-selected",trails);showLayer("p41-trail-start",trails);showLayer("p41-trail-finish",trails);showLayer("p41-lifts",check("p41LiftsToggle"));showLayer("p41-stations",check("p41StationsToggle"));
+    showLayer("p41-selected",trails);showLayer("p41-trail-start",trails);showLayer("p41-trail-finish",trails);
+    showLayer("p41-lifts",check("p41LiftsToggle"));showLayer("p41-stations",check("p41StationsToggle"));
     showLayer("p41-peaks",check("p41PeaksToggle"));showLayer("p41-peak-labels",check("p41PeaksToggle"));
     showLayer("p41-facilities",check("p41FacilitiesToggle"));showLayer("p41-boundary-fill",check("p41BoundariesToggle"));showLayer("p41-boundary-line",check("p41BoundariesToggle"));
   }
   function applyStyle(name){
+    if(state.leafletMap&&!state.map&&window.L){
+      if(state.leafletBase)state.leafletMap.removeLayer(state.leafletBase);
+      const urls={
+        winter:"https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
+        dark:"https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png",
+        classic:"https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+      };
+      state.leafletBase=window.L.tileLayer(urls[name]||urls.winter,{maxZoom:name==="classic"?19:20,attribution:name==="classic"?"© OpenStreetMap contributors":"© CARTO"}).addTo(state.leafletMap);
+      return;
+    }
     if(!state.ready)return;
     showLayer("p41-base-winter",name==="winter");showLayer("p41-base-dark",name==="dark");showLayer("p41-base-classic",name==="classic");
     if(name==="winter"&&$("p41ContoursToggle"))$("p41ContoursToggle").checked=true;
     if(name==="dark"&&$("p41ContoursToggle"))$("p41ContoursToggle").checked=false;
     applyControls();
   }
+
   function resetCamera(){if(state.map&&state.current)state.map.easeTo({center:[Number(state.current.lng),Number(state.current.lat)],zoom:13.2,pitch:58,bearing:-18,duration:1000,essential:true});}
+
+  function mountLeafletFallback(reason){
+    if(!window.L)return false;
+    const container=$("p41Map");if(!container)return false;
+    try{
+      if(state.map){try{state.map.remove();}catch(_){}state.map=null;}
+      container.innerHTML="";
+      const resort=state.current||state.resorts.find(row=>row.id===DEFAULT_ID)||state.resorts[0];
+      const center=resort?[Number(resort.lat),Number(resort.lng)]:[36.533,136.827];
+      state.leafletMap=window.L.map(container,{scrollWheelZoom:true,zoomControl:true}).setView(center,13);
+      state.leafletBase=window.L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{
+        maxZoom:17,
+        attribution:'© OpenStreetMap contributors · OpenTopoMap'
+      }).addTo(state.leafletMap);
+      if(resort)state.leafletMarker=window.L.marker(center).addTo(state.leafletMap).bindPopup(resort.name);
+      state.leafletSelection=window.L.layerGroup().addTo(state.leafletMap);
+      state.ready=false;state.terrainAvailable=false;
+      setLoading(false);
+      setStatus("3D rendering is unavailable on this browser/device. Showing the 2D topographic fallback instead. "+(reason||"MapLibre could not initialise.")+" If this is a WebGL2 issue, update the browser or graphics driver and enable hardware acceleration.","warning");
+      setTimeout(()=>state.leafletMap&&state.leafletMap.invalidateSize(),180);
+      return true;
+    }catch(error){
+      console.error("[Phase 41] Topographic fallback also failed:",error);
+      state.leafletMap=null;return false;
+    }
+  }
 
   function loadMap(){
     if(state.map)return Promise.resolve(state.map);
+    if(state.leafletMap)return Promise.resolve(null);
     if(state.mapPromise)return state.mapPromise;
     state.mapPromise=loadMapLibre().then(lib=>{
-      if(state.map){try{state.map.remove();}catch(_){}state.map=null;}
-      state.map=new lib.Map({container:$("p41Map"),style:makeStyle(),center:[136.827,36.533],zoom:13.2,pitch:58,bearing:-18,minZoom:5,maxZoom:18,maxPitch:85,renderWorldCopies:false,dragRotate:true,touchZoomRotate:true,touchPitch:true,cooperativeGestures:false,attributionControl:{compact:false},canvasContextAttributes:{antialias:true}});
-      state.map.addControl(new lib.NavigationControl({showCompass:true,showZoom:true,visualizePitch:true}),"top-right");
-      state.map.addControl(new lib.FullscreenControl(),"top-right");
-      state.map.addControl(new lib.ScaleControl({maxWidth:120,unit:"metric"}),"bottom-left");
+      state.map=new lib.Map({
+        container:$("p41Map"),style:makeStyle(),center:[136.827,36.533],zoom:13.2,pitch:58,bearing:-18,
+        minZoom:5,maxZoom:18,maxPitch:85,renderWorldCopies:false,dragRotate:true,
+        touchZoomRotate:true,touchPitch:true,cooperativeGestures:false,attributionControl:{compact:false},
+        canvasContextAttributes:{antialias:true}
+      });
+      state.map.on("error",event=>{
+        const message=event?.error?.message||event?.message||"Unknown MapLibre tile/style error";
+        console.warn("[Phase 41] MapLibre runtime error:",message,event);
+        if(/terrain|dem|tile|glyph|source/i.test(message))setStatus("Map is running with a map-data warning: "+message,"warning");
+      });
+      try{state.map.addControl(new lib.NavigationControl({showCompass:true,showZoom:true,visualizePitch:true}),"top-right");}catch(error){console.warn("[Phase 41] Navigation control unavailable:",error);}
+      try{state.map.addControl(new lib.FullscreenControl(),"top-right");}catch(error){console.warn("[Phase 41] Fullscreen control unavailable:",error);}
+      try{state.map.addControl(new lib.ScaleControl({maxWidth:120,unit:"metric"}),"bottom-left");}catch(error){console.warn("[Phase 41] Scale control unavailable:",error);}
       return new Promise((resolve,reject)=>{
-        const timeout=setTimeout(()=>reject(new Error("3D terrain did not finish loading. Check map tile access and retry.")),45000);
+        const timeout=setTimeout(()=>reject(new Error("The basic map style did not finish loading. Check basemap connectivity and WebGL2 support.")),30000);
         state.map.once("load",()=>{
           clearTimeout(timeout);
           try{
             state.ready=true;
-            state.map.setTerrain({source:"p41-dem",exaggeration:Number($("p41Exaggeration")?.value||1.3)});
-            addGeoLayers();applyControls();setLoading(false);
-            state.map.on("error",event=>{if(event?.error&&/terrain|dem|tile/i.test(event.error.message||""))setStatus("Some terrain or basemap tiles could not be loaded. Zoom out or retry the map layer.","warning");});
+            addOptionalMapSources();
+            addGeoLayers();
+            applyControls();
+            if(!state.terrainAvailable)setStatus("Topographic map loaded. 3D elevation tiles are temporarily unavailable, so the map is shown without 3D relief.","warning");
+            else setStatus("3D terrain is ready. Loading resort piste and lift geometry…","loading");
+            setLoading(false);
             resolve(state.map);
-          }catch(error){reject(error);}
+          }catch(error){
+            console.error("[Phase 41] Optional 3D/map layers failed; preserving basemap:",error);
+            setStatus("Basemap loaded, but one or more optional terrain/map layers could not be added: "+(error.message||"layer error"),"warning");
+            setLoading(false);
+            resolve(state.map);
+          }
         });
-        // Tile failures are reported by the map error handler after style initialisation; do not abort the whole map on a single unavailable tile.
       });
     }).catch(error=>{
-      if(state.map){try{state.map.remove();}catch(_){}state.map=null;}
+      const reason=error?.message||String(error||"Unknown map initialisation error");
+      console.error("[Phase 41] MapLibre initialisation failed:",error);
+      if(mountLeafletFallback(reason)){
+        state.mapPromise=Promise.resolve(null);
+        return null;
+      }
       state.mapPromise=null;state.ready=false;
-      setLoading(true,"3D map unavailable",error.message||"Map initialisation failed.");
-      setStatus(error.message||"Map unavailable","error");
+      setLoading(true,"Map could not initialise",reason);
+      setStatus("Both the 3D map and 2D topographic fallback failed: "+reason,"error");
       throw error;
     });
     return state.mapPromise;
@@ -228,7 +358,14 @@
     }
     throw lastError||new Error("OpenStreetMap data services are unavailable.");
   }
-  function applyNetwork(collection){state.network=collection||empty();if(state.ready&&state.map.getSource("p41-network"))state.map.getSource("p41-network").setData(state.network);}
+  function applyNetwork(collection){
+    state.network=collection||empty();
+    if(state.ready&&state.map&&state.map.getSource("p41-network")){
+      state.map.getSource("p41-network").setData(state.network);
+    }else if(state.leafletMap){
+      renderLeafletNetwork();
+    }
+  }
   function counts(collection){const count=kind=>(collection.features||[]).filter(f=>f.properties.kind===kind).length;return{trails:count("trail"),lifts:count("lift"),stations:count("station"),peaks:count("peak"),facilities:count("facility")};}
   function reportNetwork(collection,cached,savedAt){
     const c=counts(collection),parts=[c.trails+" mapped downhill pistes",c.lifts+" mapped lifts"];
@@ -267,8 +404,9 @@
   function closeFeature(){
     const panel=$("p41FeaturePanel"),profile=$("p41ElevationProfile");
     if(panel)panel.hidden=true;if(profile)profile.hidden=true;
-    if(state.ready&&state.map.getLayer("p41-selected"))state.map.setFilter("p41-selected",["==",["get","osmId"],""]);
-    if(state.ready&&state.map.getSource("p41-trail-endpoints"))state.map.getSource("p41-trail-endpoints").setData(empty());
+    if(state.ready&&state.map&&state.map.getLayer("p41-selected"))state.map.setFilter("p41-selected",["==",["get","osmId"],""]);
+    if(state.ready&&state.map&&state.map.getSource("p41-trail-endpoints"))state.map.getSource("p41-trail-endpoints").setData(empty());
+    if(state.leafletSelection)state.leafletSelection.clearLayers();
   }
   function featureKind(kind){return({trail:"Mapped downhill piste",lift:"Mapped cableway / lift",station:"Lift station",peak:"Mountain peak",facility:"Mountain facility",boundary:"Mapped winter-sports area"})[kind]||"Map feature";}
   function selectFeature(feature){
@@ -276,11 +414,10 @@
     const props=feature.properties,geometry=feature.geometry||{},token=++state.featureToken;
     const panel=$("p41FeaturePanel"),facts=$("p41FeatureFacts");if(!panel||!facts)return;
     panel.hidden=false;facts.innerHTML="";
-    if(state.ready&&state.map.getLayer("p41-selected"))state.map.setFilter("p41-selected",["==",["get","osmId"],""]);
-    if(state.ready&&state.map.getSource("p41-trail-endpoints"))state.map.getSource("p41-trail-endpoints").setData(empty());
+    if(state.ready&&state.map&&state.map.getLayer("p41-selected"))state.map.setFilter("p41-selected",["==",["get","osmId"],""]);
+    if(state.ready&&state.map&&state.map.getSource("p41-trail-endpoints"))state.map.getSource("p41-trail-endpoints").setData(empty());
+    if(state.leafletSelection)state.leafletSelection.clearLayers();
     const profilePanel=$("p41ElevationProfile");if(profilePanel)profilePanel.hidden=true;
-    if(state.ready&&state.map.getLayer("p41-selected"))state.map.setFilter("p41-selected",["==",["get","osmId"],""]);
-    if(state.ready&&state.map.getSource("p41-trail-endpoints"))state.map.getSource("p41-trail-endpoints").setData(empty());
     setText("p41FeatureName",props.name||props.ref||featureKind(props.kind));
     setText("p41FeatureType",featureKind(props.kind));
     if(props.kind==="trail"){
@@ -291,15 +428,22 @@
       if(coords.length>=2){
         addFact(facts,"Trail start",coords[0][1].toFixed(5)+", "+coords[0][0].toFixed(5));
         addFact(facts,"Trail end",coords[coords.length-1][1].toFixed(5)+", "+coords[coords.length-1][0].toFixed(5));
-        state.map.getSource("p41-trail-endpoints").setData({type:"FeatureCollection",features:[
-          {type:"Feature",properties:{role:"start"},geometry:{type:"Point",coordinates:coords[0]}},
-          {type:"Feature",properties:{role:"finish"},geometry:{type:"Point",coordinates:coords[coords.length-1]}}
-        ]});
+        if(state.ready&&state.map&&state.map.getSource("p41-trail-endpoints")){
+          state.map.getSource("p41-trail-endpoints").setData({type:"FeatureCollection",features:[
+            {type:"Feature",properties:{role:"start"},geometry:{type:"Point",coordinates:coords[0]}},
+            {type:"Feature",properties:{role:"finish"},geometry:{type:"Point",coordinates:coords[coords.length-1]}}
+          ]});
+        }
+        if(state.leafletSelection&&window.L){
+          window.L.geoJSON(feature,{style:{color:"#ffd36c",weight:7,opacity:1}}).addTo(state.leafletSelection);
+          window.L.circleMarker([coords[0][1],coords[0][0]],{radius:7,color:"#fff",weight:2,fillColor:"#28a36b",fillOpacity:1}).addTo(state.leafletSelection);
+          window.L.circleMarker([coords[coords.length-1][1],coords[coords.length-1][0]],{radius:7,color:"#fff",weight:2,fillColor:"#d94e48",fillOpacity:1}).addTo(state.leafletSelection);
+        }
       }
       setText("p41FeatureCaveat","Community-mapped OpenStreetMap line. It has not been matched to the operator's current piste drawing. Calculated line length is not a published resort distance. Operating status is unknown.");
       $("p41ElevationProfile").hidden=false;setText("p41ProfileChart","Sampling terrain elevations from the DEM…");setText("p41ProfileStats","");
       sampleElevationProfile(coords,token);
-      state.map.setFilter("p41-selected",["==",["get","osmId"],String(props.osmId)]);
+      if(state.ready&&state.map)state.map.setFilter("p41-selected",["==",["get","osmId"],String(props.osmId)]);
     }else if(props.kind==="lift"){
       addFact(facts,"Mapped cableway type",props.aerialway||"Not tagged");
       addFact(facts,"Mapped geometry length",(lineLength(geometry.coordinates||[])/1000).toFixed(2)+" km");
@@ -315,7 +459,10 @@
     const source=$("p41FeatureSource");
     if(source){source.href="https://www.openstreetmap.org/"+encodeURIComponent(props.osmType||"way")+"/"+encodeURIComponent(props.osmId);source.textContent="Open original OpenStreetMap feature ↗";}
     const center=geometry.type==="Point"?geometry.coordinates:(geometry.type==="LineString"&&geometry.coordinates.length?geometry.coordinates[Math.floor(geometry.coordinates.length/2)]:null);
-    if(center)state.map.easeTo({center:center,zoom:Math.max(state.map.getZoom(),14.5),duration:650});
+    if(center){
+      if(state.ready&&state.map)state.map.easeTo({center:center,zoom:Math.max(state.map.getZoom(),14.5),duration:650});
+      else if(state.leafletMap)state.leafletMap.setView([center[1],center[0]],Math.max(state.leafletMap.getZoom(),14),{animate:true});
+    }
   }
   async function sampleElevationProfile(coords,token){
     if(!state.ready||!state.map.queryTerrainElevation||coords.length<2){setText("p41ProfileChart","DEM elevation samples are unavailable.");return;}
@@ -370,13 +517,26 @@
       if($("p41RegionSelect")?.value&&$("p41RegionSelect").value!==resort.prefecture)$("p41RegionSelect").value="";
       populateResorts(resort.id);state.current=resort;state.requestId++;closeFeature();renderResortFacts(resort);
       if(scrollToMap)$("p41Engine")?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
-      setStatus("Selected "+resort.name+". Loading real terrain and available community-mapped piste data…","loading");
-      setLoading(true,"Loading 3D terrain","Fetching elevation tiles and resort-specific map data.");
+      setStatus("Selected "+resort.name+". Loading terrain and available community-mapped piste data…","loading");
+      setLoading(true,"Loading mountain map","Opening the topographic map and resort-specific map data.");
       await loadMap();
-      state.map.flyTo({center:[Number(resort.lng),Number(resort.lat)],zoom:13.2,pitch:58,bearing:-18,duration:1100,essential:true});
-      state.map.getSource("p41-resort-point").setData({type:"FeatureCollection",features:[{type:"Feature",properties:{name:resort.name},geometry:{type:"Point",coordinates:[Number(resort.lng),Number(resort.lat)]}}]});
+      if(state.map){
+        state.map.flyTo({center:[Number(resort.lng),Number(resort.lat)],zoom:13.2,pitch:58,bearing:-18,duration:1100,essential:true});
+        state.map.getSource("p41-resort-point").setData({type:"FeatureCollection",features:[{type:"Feature",properties:{name:resort.name},geometry:{type:"Point",coordinates:[Number(resort.lng),Number(resort.lat)]}}]});
+      }else if(state.leafletMap){
+        state.leafletMap.setView([Number(resort.lat),Number(resort.lng)],13,{animate:true});
+        if(state.leafletMarker)state.leafletMarker.setLatLng([Number(resort.lat),Number(resort.lng)]).setPopupContent(resort.name);
+        else state.leafletMarker=window.L.marker([Number(resort.lat),Number(resort.lng)]).addTo(state.leafletMap).bindPopup(resort.name);
+        setTimeout(()=>state.leafletMap&&state.leafletMap.invalidateSize(),150);
+      }else{
+        throw new Error("Neither the 3D map nor the 2D topographic fallback is available.");
+      }
       await loadResortNetwork(resort,false);return true;
-    }catch(error){setLoading(true,"Map initialisation failed",error.message||"Try again when the map service is available.");setStatus(error.message||"The resort could not be loaded.","error");return false;}
+    }catch(error){
+      setLoading(false,"Map initialisation failed",error.message||"Try again when the map service is available.");
+      setStatus("Map could not be opened: "+(error.message||"unknown error"),"error");
+      return false;
+    }
   }
   function wireControls(){
     $("p41RegionSelect")?.addEventListener("change",()=>{populateResorts();if($("p41ResortSelect")?.value)selectResort($("p41ResortSelect").value,false);});
@@ -388,7 +548,7 @@
     ["p41TerrainToggle","p41HillshadeToggle","p41ContoursToggle","p41TrailsToggle","p41BeginnerToggle","p41IntermediateToggle","p41AdvancedToggle","p41ExpertToggle","p41UnclassifiedToggle","p41LiftsToggle","p41StationsToggle","p41PeaksToggle","p41FacilitiesToggle","p41BoundariesToggle"].forEach(id=>$(id)?.addEventListener("change",applyControls));
     $("p41Exaggeration")?.addEventListener("input",event=>{
       setText("p41ExaggerationValue",Number(event.target.value).toFixed(1)+"×");
-      if(state.ready&&$("p41TerrainToggle")?.checked)state.map.setTerrain({source:"p41-dem",exaggeration:Number(event.target.value)});
+      if(state.ready&&state.map&&state.terrainAvailable&&$("p41TerrainToggle")?.checked)state.map.setTerrain({source:"p41-dem",exaggeration:Number(event.target.value)});
     });
   }
   function startEngine(){
