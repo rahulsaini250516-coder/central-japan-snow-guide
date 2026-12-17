@@ -85,3 +85,14 @@
   .p52-resort-dashboard .profile-webcam-preview{min-height:170px}
   .p52-resort-dashboard .profile-webcam-preview img{min-height:170px}
 }
+
+.p52-resort-dashboard .profile-related-media .p521-photo-credit{
+  position:absolute;right:10px;bottom:10px;z-index:3;
+  max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  padding:5px 7px;border-radius:3px;
+  color:rgba(255,255,255,.9);background:rgba(5,25,38,.68);
+  font-size:8px;text-decoration:none;
+}
+.p52-resort-dashboard .profile-related-media .p521-photo-credit:hover{
+  background:rgba(5,25,38,.9);text-decoration:underline;
+}
