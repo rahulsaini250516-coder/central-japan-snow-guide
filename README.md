@@ -617,3 +617,10 @@ Static repository checks cover route registration, navigation links, asset refer
 ## Phase 42 — Stage 4: Photography audit
 
 Stage 4 audits the active image inventory and improves image presentation without changing the static HTML/CSS/JavaScript architecture, route data, maps, forecasts or deployment approach. The audit report is `PHASE42-STAGE4-PHOTOGRAPHY-AUDIT.md`. It records the 37 resort assets, four slideshow assets, known rights-verification items and browser QA limitations. Do not interpret the presence of a local image file as proof of resort identity.
+
+
+## Phase 42 — Stage 5: Resort discovery and resort profile redesign
+
+Stage 5 adds sort modes for name, prefecture, summit elevation, vertical drop, recorded course count and recorded lift count. A saved-resort filter and richer directory cards expose the available mountain facts without inventing missing values. Individual resort profiles gain a mountain-at-a-glance summary and related destinations from the same prefecture or region. Existing search, filters, favourites, compare controls, official links, maps, seasonal data and Open-Meteo integrations remain in place.
+
+See `PHASE42-STAGE5-RESORT-REDESIGN.md` for implementation scope and verification boundaries.
