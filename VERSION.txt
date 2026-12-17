@@ -111,3 +111,5 @@ Date: 2026-12-17
 - Disabled 3D terrain, hillshade, exaggeration and unsupported contour toggles when in fallback mode; added Retry 3D mode after WebGL2/browser configuration changes.
 - Increased the explicit map viewport to 640px on desktop, 510px on mobile and 455px on compact mobile, with a scrollable desktop layer panel.
 - Live browser/device validation is still required to identify why MapLibre selects fallback on the user's current browser.
+
+- Final follow-up: Retry 3D remains available whenever true 3D DEM terrain is not active; WebGL/DEM errors persist in the map status even when OSM returns no piste geometry.
