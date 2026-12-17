@@ -1199,6 +1199,7 @@ document.addEventListener("DOMContentLoaded",init);
   });
   Object.assign(DICT, {
   "HOME": "ホーム",
+  "FIELD GUIDE": "フィールドガイド",
   "WINTER EXPERIENCES": "冬のアクティビティ",
   "DESTINATION DISCOVERY": "目的地を探す",
   "WEATHER & SNOW": "天気・積雪",
