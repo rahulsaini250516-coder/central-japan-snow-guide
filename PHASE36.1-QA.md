@@ -3,9 +3,9 @@
 **Project:** Toyama Central Snow Guide  
 **Checked:** 17 December 2026  
 **Branch:** `main`  
-**Scope:** Phase 36 homepage feature-card section and its dependencies.
+**Live URL supplied:** https://central-japan-snow-guide.rahulsaini-250516.workers.dev/
 
-## Source and asset checks
+## Source and markup checks
 
 | Check | Result |
 |---|---|
@@ -16,12 +16,12 @@
 | Phase 36 stylesheet is linked after Phase 34 styles | PASS |
 | Phase 36 fallback script is linked after Phase 34 scripts | PASS |
 | Desktop / tablet / mobile grid rules are present (3 / 2 / 1 columns) | PASS |
-| Keyboard focus and reduced-motion rules are present | PASS |
+| Keyboard-visible focus and reduced-motion rules are present | PASS |
+| All nine photo-credit blocks exist | PASS |
+| No nested anchor elements remain inside clickable feature cards | PASS — corrected in this QA pass |
 | Service-worker cache version is bumped to Phase 36 | PASS |
 | Phase 36 CSS and JavaScript are included in the offline app shell | PASS |
 | Release manifest is valid JSON and identifies release 36.0 | PASS |
-| `phase36.js` passes `node --check` | PASS |
-| `phase36.css` parses with zero CSS parse errors | PASS |
 
 ## Existing route verification
 
@@ -37,25 +37,30 @@
 | Trip cost planner | `?page=trip-budget` | PASS |
 | Mountain journal | `?page=mountain-notes` | PASS |
 
-## Photograph endpoint spot-check
+## Correction made during QA
 
-All nine image URLs were opened and returned image content during this check. The set contains distinct winter scenes for Myoko, GALA Yuzawa, Kawaba, IOX-AROSA, Naeba, a Shirakawa gassho-zukuri property, a snowy Ainokura road, Fujiten / Mount Fuji and Tanigawadake. Each card links its image credit to the associated source page and licence / usage notice where supplied.
+The photo credits originally contained source links nested inside the whole-card navigation anchors. Nested anchors are invalid interactive markup and can create inconsistent click behavior. The nine credit labels are now non-interactive text inside the card; the complete source and licence links remain documented in `PHOTO-CREDITS.md`. This leaves each feature card with one unambiguous navigation target.
 
-This validates that the source endpoints responded during the check. It does **not** prove that every browser, network, cached copy or future request will load them successfully. The matching local fallback paths are present in the repository.
+## Production URL and browser test status
 
-## Live deployment checks still pending
+The owner supplied this deployment URL:
 
-The repository README and source do not identify the deployed Cloudflare Pages URL. The repository has no GitHub Actions workflow runs or commit status checks that confirm a Cloudflare deployment. As a result, this QA pass does not claim to have tested:
+https://central-japan-snow-guide.rahulsaini-250516.workers.dev/
 
-- the deployed Cloudflare page at real desktop, tablet and mobile breakpoints;
-- real browser image downloads on the deployed origin;
-- actual navigation clicks through all nine routes on the deployed origin;
-- browser console output, touch interaction or the deployed service-worker update cycle.
+I attempted to open the live URL with the available web retrieval tool; it reported that the host was not accessible to that tool. A separate network request from the execution environment failed at DNS resolution (`Temporary failure in name resolution`). These are limitations of this test environment and do **not** prove that the website is down.
 
-A live deployment check requires the exact public Cloudflare Pages URL. Until then, the results above are source-level QA plus external photograph endpoint checks, not a full production sign-off.
+The current environment does not provide an interactive browser session to load the site, resize the viewport, click cards, inspect browser DevTools or view computed styles. Therefore the following production checks remain **NOT TESTED**:
+
+- Deployed homepage at 1920px, 1366px, tablet and 390px mobile.
+- Deployed thumbnail loading and fallback behavior in a real browser.
+- Actual clicks through all nine routes on the Workers URL.
+- JavaScript console errors, CSS network errors and touch behavior.
+- The deployed service-worker update and cache activation cycle.
+
+The exact production URL is now known; the remaining blocker is that this environment cannot retrieve or interact with that host. Do not treat source-level checks as production sign-off.
 
 ## Conclusion
 
-**Source-level QA: PASS. Production/browser QA: PENDING.**
+**Repository/source QA: PASS. Production/browser QA: NOT TESTED (environment access limitation).**
 
-No route, stylesheet-link, script-link, local fallback-path or CSS-syntax defect was found in the Phase 36 feature-card implementation. No application code was changed during this QA checkpoint.
+The nine cards, routes, image fallbacks, responsive CSS rules, credit markup and service-worker wiring pass repository inspection. The nested-link markup issue found during QA has been corrected and committed. No claim is made that the live Worker has been visually or interactively tested.
