@@ -901,9 +901,10 @@
         "3D terrain",
         "DEM-sampled elevation profile"
       ],
-      "diagnostics": "Map status identifies the active 3D / 2D fallback mode and displays initialisation reason.",
+      "diagnostics": "The UI reports the active rendering mode and retains the MapLibre initialisation exception. GPUInitializationError is labelled as a WebGL2 graphics-context failure; tile/terrain and Overpass issues are identified separately.",
       "deployedBrowserVerification": "pending",
-      "note": "The screenshot showed a generic map initialisation failure but did not expose a readable browser-console exception; the exact device-specific cause remains unconfirmed."
+      "note": "The screenshot showed a generic map initialisation failure but did not expose a readable browser-console exception; the exact device-specific cause remains unconfirmed.",
+      "cacheRevision": "toyama-central-snow-guide-phase41-3d-topographic-map-engine-r4"
     }
   }
 }
