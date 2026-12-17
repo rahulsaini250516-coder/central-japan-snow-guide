@@ -1,4 +1,4 @@
 Toyama Central Snow Guide
-Release: Phase 36.0 — Premium Homepage Feature Cards, Photography & Interactions
-Includes all previous Phase 18.2–34.0 features plus a redesigned nine-card homepage feature section, distinct credited winter photographs, retained feature routes, responsive desktop/tablet/mobile layouts, refined keyboard and hover interactions, reduced-motion support, labelled local image fallbacks and an updated PWA cache shell.
-The existing 37-resort directory, data services, Leaflet maps, route identifiers, static HTML/CSS/JavaScript architecture and Cloudflare Pages deployment structure are preserved.
+Release: Phase 37.0 — Website-wide Duplication Audit & Content Optimisation
+Audited 30 declared query routes (29 distinct content views with the legacy Mountain Notes alias), consolidated the duplicate private observation experience into the Crowd & Snow Journal, migrated old browser-local notes with the original key retained as backup, grouped navigation by task, centralised shared static JSON requests across 14 existing modules, and added route-specific SEO metadata and canonical URLs.
+The existing 37-resort directory, data files, external APIs, Leaflet maps, page routes, static HTML/CSS/JavaScript architecture, service-worker offline shell and existing Cloudflare deployment configuration are retained.
