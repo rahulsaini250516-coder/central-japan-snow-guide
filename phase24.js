@@ -147,9 +147,8 @@
     $("p24Date").min=jstDate(new Date());
     const future=new Date();future.setDate(future.getDate()+1);$("p24Date").value=jstDate(future);
     try{
-      const responses=await Promise.all([fetch("data/resorts.json"),fetch("data/resort-season.json"),fetch("data/resort-pricing.json")]);
-      if(responses.some(r=>!r.ok))throw new Error("A required resort dataset could not be loaded.");
-      state.resorts=await responses[0].json();state.seasons=await responses[1].json();state.pricing=await responses[2].json();
+      const [resorts,seasons,pricing]=await Promise.all([CJSnowData.resorts(),CJSnowData.season(),CJSnowData.pricing()]);
+      state.resorts=resorts;state.seasons=seasons;state.pricing=pricing;
       [...new Set(state.resorts.map(r=>r.prefecture).filter(Boolean))].sort().forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;$("p24Prefecture").append(o);});
       await run();
     }catch(error){setStatus("Planner could not load: "+error.message);}
