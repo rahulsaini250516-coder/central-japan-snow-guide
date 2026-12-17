@@ -46,3 +46,21 @@ The homepage hero and feature cards now use refreshed Commons images: a second I
 The Stage 4 audit retains the Phase 41 attribution records above. The resort photo carousel has destination-keyed Wikimedia Commons searches and several older curated fallback references. Three fallbacks point to source pages (Trip.com, Tabi Tabi Nanto and Gokayama Official Travel Guide) without a machine-readable reuse licence in the repository. A source-page link alone does not establish permission to reproduce the image; these references are flagged for rights verification and were not copied into local assets.
 
 The 37 files in `assets/resort-mini/` and four files in `assets/home-slideshow/` are tracked repository assets. Their existence and naming were audited; the binary contents were not all visually authenticated in this source-only pass. Do not treat illustrative resort fallback artwork as a documentary photograph or live mountain condition.
+
+
+## Phase 45 — homepage and editorial image additions
+
+The following photographs are hosted by Wikimedia Commons. Their source pages state the license; retain the visible hero-photo credit behaviour and this attribution record.
+
+| Website placement | Photographer / author | Commons source | License |
+|---|---|---|---|
+| Hero 01 — Toyama / Tateyama range | タチヤマカムイ | https://commons.wikimedia.org/wiki/File:Toyamaken-top.JPG | CC BY-SA 4.0 |
+| Hero 02 — Myoko / Niigata | Алексей Чикишев | https://commons.wikimedia.org/wiki/File:Myoko,_Niigata_Prefecture,_Japan_-_panoramio.jpg | CC BY 3.0 |
+| Hero 03 — Hakuba Happo-One / Nagano | Ski Mania | https://commons.wikimedia.org/wiki/File:Hakuba_Happo-one_Winter_Resort.JPG | Public domain (author dedication) |
+| Hero 04 — Mount Fuji from Fujiten / Yamanashi | Derek Springer | https://commons.wikimedia.org/wiki/File:Mt._Fuji_from_Fujiten_Snow_Resort_(3)_Dec_27,_2006.jpg | CC BY-SA 2.0 |
+| Mountain toolkit — Tateyama Snow Wall | タチヤマカムイ | https://commons.wikimedia.org/wiki/File:国立公園立山_雪の大谷.jpg | CC BY-SA 4.0 |
+| Mountain toolkit — Hakuba Iwatake reference view | Ski Mania | https://commons.wikimedia.org/wiki/File:Hakuba_Iwatake_Snow_Field_2.JPG | Public domain (author dedication) |
+| Niigata regional tile — Myoko Suginohara | uka0310 | https://commons.wikimedia.org/wiki/File:Myoko_Suginohara_Ski_Resort_-_Jan_13,_2014_(1).jpg | CC BY 2.0 |
+| Mountain conditions — Fujiten Snow Resort reference image | Derek Springer | https://commons.wikimedia.org/wiki/File:Fujiten_Snow_Resort_(2)_Dec_27,_2006.jpg | CC BY-SA 2.0 |
+
+Images are used as destination photographs, not as live webcam frames or real-time condition evidence. The website's separate live-condition and forecast data labels remain authoritative.
