@@ -1,4 +1,15 @@
 YUKITERRA JAPAN
+Release: Phase 45.1 — iPhone Screenshot Corrections & Photo Relevance
+
+Phase 45.1 changes:
+- Corrected iPhone hero layout so statistics no longer overlap the primary and secondary actions.
+- Replaced unsuitable feature photos with geographically and functionally relevant Commons imagery for forecasts, webcams, road references, journey planning and winter experiences.
+- Added an original SVG topographic illustration for the trail-map feature; it is explicitly decorative and is not presented as verified piste geometry.
+- Replaced regional Toyama, Nagano and Gunma images and refreshed the Yamanashi Mount Fuji image.
+- Corrected active hero photo author/license metadata and photo-credit records.
+- Updated service-worker cache revision and app shell for the new card illustration.
+- Awaiting Cloudflare preview and final iPhone visual QA.
+
 Release: Phase 45 — Complete Immersive Visual Rebirth
 
 Phase 45 implementation:
