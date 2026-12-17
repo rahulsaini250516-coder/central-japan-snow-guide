@@ -4,7 +4,7 @@ The following destination-matched photographs are served from Wikimedia Commons.
 
 | Destination / image | Author | Licence | Source |
 |---|---|---|---|
-| IOX-AROSA, Toyama | suri | CC BY-SA 2.0 | [File page](https://commons.wikimedia.org/wiki/File:IOX-AROSA_(8360433999).jpg) · [Licence](https://creativecommons.org/licenses/by-sa/2.0/) |
+| IOX-AROSA, Toyama | suri | CC BY-SA 2.0 | [File page](https://commons.wikimedia.org/wiki/File:IOX-AROSA_(6984536175).jpg) · [Licence](https://creativecommons.org/licenses/by-sa/2.0/) |
 | Myoko Suginohara, Niigata | Алексей Чикишев | CC BY 3.0 | [File page](https://commons.wikimedia.org/wiki/File:Myoko,_Niigata_Prefecture,_Japan_-_panoramio.jpg) · [Licence](https://creativecommons.org/licenses/by/3.0/) |
 | Fujiten / Mount Fuji, Yamanashi | ProfMoyen | CC BY 2.0 | [File page](https://commons.wikimedia.org/wiki/File:View_of_Mount_Fuji_from_Fujiten_Snow_Resort_-_Mar_30,_2009.jpg) · [Licence](https://creativecommons.org/licenses/by-sa/2.0/) |
 | Tateyama Kurobe Snow Wall, Toyama | タチヤマカムイ | CC BY-SA 4.0 | [File page](https://commons.wikimedia.org/wiki/File:国立公園立山_雪の大谷.jpg) · [Licence](https://creativecommons.org/licenses/by/4.0/) |

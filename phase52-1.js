@@ -26,11 +26,12 @@
       license: "Official resort photography"
     }],
     "iox-arosa": [{
-      title: "IOX-AROSA ski slope in winter",
-      thumb: "https://visit-toyama-japan.com/en/image-gallery/image/1537",
-      source: "https://visit-toyama-japan.com/en/image-gallery/1537",
-      author: "Visit Toyama",
-      license: "Tourism image · source page"
+      title: "IOX-AROSA ski resort, Toyama",
+      thumb: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/IOX-AROSA_%286984536175%29.jpg/1280px-IOX-AROSA_%286984536175%29.jpg",
+      source: "https://commons.wikimedia.org/wiki/File:IOX-AROSA_(6984536175).jpg",
+      author: "suri",
+      license: "CC BY-SA 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/"
     }],
     "ushidake-onsen": [{
       title: "Ushidake Onsen ski slope",
@@ -194,6 +195,7 @@
     const valid = photos.filter(photo => safeUrl(photo.thumb));
     if (!valid.length) return false;
     let index = 0;
+    img.hidden = false;
     const tryNext = () => {
       if (index >= valid.length) {
         img.classList.add("p521-image-failed");
@@ -241,6 +243,20 @@
     });
   }
 
+  function showRelatedPlaceholder(media, resort) {
+    if (!media || media.querySelector('.p526-photo-placeholder')) return;
+    media.classList.add('p526-photo-empty');
+    const placeholder = document.createElement('div');
+    placeholder.className = 'p526-photo-placeholder';
+    const eyebrow = document.createElement('span');
+    eyebrow.textContent = 'DESTINATION PHOTOGRAPH';
+    const title = document.createElement('strong');
+    title.textContent = resort?.name || 'Resort photograph unavailable';
+    const note = document.createElement('small');
+    note.textContent = 'No verified image loaded · open the resort guide for details';
+    placeholder.append(eyebrow, title, note);
+    media.append(placeholder);
+  }
   function hydrateRelated(resorts, photoMap) {
     $$(".profile-related-card").forEach(card => {
       let id = "";
@@ -270,10 +286,12 @@
         img.addEventListener("p521:photo-failed", () => {
           img.hidden = true;
           media?.classList.add("p521-photo-unavailable");
+          showRelatedPlaceholder(media, resort);
         }, { once: true });
       } else {
         img.hidden = true;
         media?.classList.add("p521-photo-unavailable");
+        showRelatedPlaceholder(media, resort);
       }
     });
   }
