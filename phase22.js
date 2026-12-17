@@ -7,7 +7,7 @@
   const mount = document.getElementById("profileMount");
   if (!mount) return;
   const requestedId = params.get("id") || params.get("resort") || "";
-  const PHOTO_KEY = "cjsnow-resort-photos-v10";
+  const PHOTO_KEYS = ["yukiterra-resort-photos-v11", "cjsnow-resort-photos-v10"];
   const $ = selector => document.querySelector(selector);
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
@@ -47,14 +47,18 @@
     return "☀";
   }
   function cachedPhotos(id) {
-    try {
-      const entries = JSON.parse(localStorage.getItem(PHOTO_KEY) || "[]");
-      if (!Array.isArray(entries)) return [];
-      const row = entries.find(item => Array.isArray(item) && item[0] === id);
-      return Array.isArray(row && row[1])
-        ? row[1].filter(photo => https(photo.thumb) && https(photo.source))
-        : [];
-    } catch (_) { return []; }
+    for (const key of PHOTO_KEYS) {
+      try {
+        const entries = JSON.parse(localStorage.getItem(key) || "[]");
+        if (!Array.isArray(entries)) continue;
+        const row = entries.find(item => Array.isArray(item) && item[0] === id);
+        const photos = Array.isArray(row && row[1])
+          ? row[1].filter(photo => https(photo.thumb) && https(photo.source))
+          : [];
+        if (photos.length) return photos;
+      } catch (_) {}
+    }
+    return [];
   }
   function heroPhoto(resort) {
     const photos = cachedPhotos(resort.id);
@@ -136,14 +140,18 @@
       const scope = item.prefecture === resort.prefecture ? "SAME PREFECTURE" :
         item.region === resort.region ? "SAME REGION" : "MORE IN CENTRAL JAPAN";
       const itemStats = item.mountainStats || {};
+      const relatedPhoto = cachedPhotos(item.id)[0];
+      const relatedImage = relatedPhoto ? https(relatedPhoto.thumb) : "assets/resort-mini/" + encodeURIComponent(item.id) + ".webp";
+      const relatedAlt = relatedPhoto
+        ? (relatedPhoto.title || item.name + " ski-area photograph")
+        : "Illustrative directory visual for " + item.name + "; verify destination photography with the official operator";
       const meta = [
         item.area || item.prefecture || "Japan",
         itemStats.verticalDropM ? number(itemStats.verticalDropM) + " m vertical" : ""
       ].filter(Boolean).join(" · ");
       return '<a class="profile-related-card" href="./?page=resort&id=' + encodeURIComponent(item.id) +
-        '"><div class="profile-related-media"><img src="assets/resort-mini/' + esc(encodeURIComponent(item.id)) +
-        '.webp" alt="Illustrative directory visual for ' + esc(item.name) +
-        '; verify destination photography with the official operator" loading="lazy" decoding="async"><span>' +
+        '"><div class="profile-related-media"><img src="' + esc(relatedImage) +
+        '" alt="' + esc(relatedAlt) + '" loading="lazy" decoding="async"><span>' +
         esc(scope) + '</span><i>' + String(index+1).padStart(2,"0") +
         '</i></div><div class="profile-related-body"><small>' + esc(item.prefecture || "Japan") +
         ' · ' + esc(item.area || "") + '</small><b>' + esc(item.name) +
