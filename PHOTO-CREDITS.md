@@ -64,3 +64,23 @@ The following photographs are hosted by Wikimedia Commons. Their source pages st
 | Mountain conditions — Fujiten Snow Resort reference image | Derek Springer | https://commons.wikimedia.org/wiki/File:Fujiten_Snow_Resort_(2)_Dec_27,_2006.jpg | CC BY-SA 2.0 |
 
 Images are used as destination photographs, not as live webcam frames or real-time condition evidence. The website's separate live-condition and forecast data labels remain authoritative.
+
+
+## Phase 45.1 — photo corrections after iPhone visual review
+
+The following Commons images are now used in the homepage regional and toolkit cards. The road and webcam photos are explicitly labelled as reference images, never as live camera feeds.
+
+| Placement | Photographer / author | Commons source | License |
+|---|---|---|---|
+| Hero + Toyama skyline | タチヤマカムイ | https://commons.wikimedia.org/wiki/File:Toyamaken-top.JPG | CC BY-SA 4.0 |
+| Hero + Niigata / Myoko resort | uka0310 | https://commons.wikimedia.org/wiki/File:Myoko_Suginohara_Ski_Resort_-_Jan_13,_2014_(1).jpg | CC BY 2.0 |
+| Hero + Hakuba | Raita Futo | https://commons.wikimedia.org/wiki/File:Hakuba_Happo-One_Snow_Resort_(51846678465).jpg | CC BY 2.0 |
+| Hero + Yamanashi / Mount Fuji | ProfMoyen | https://commons.wikimedia.org/wiki/File:View_of_Mount_Fuji_from_Fujiten_Snow_Resort_-_Mar_30,_2009.jpg | CC BY 2.0 |
+| Snow outlook | Алексей Чикишев | https://commons.wikimedia.org/wiki/File:Myoko,_Niigata_Prefecture,_Japan_-_panoramio.jpg | CC BY 3.0 |
+| Regional / Gunma and conditions | alala_p | https://commons.wikimedia.org/wiki/File:Kawaba_ski_area_-_panoramio.jpg | CC BY-SA 3.0 |
+| Regional / Toyama and nearby guide | そらみみ | https://commons.wikimedia.org/wiki/File:Ainokura,_Gokayama,_Nanto,_Toyama_in_a_snowy_day_9.JPG | CC BY-SA 4.0 |
+| Road-cameras reference image | そらみみ | https://commons.wikimedia.org/wiki/File:Road_with_thick_snow_in_Ainokura,_Gokayama,_Nanto,_Toyama_20150121.JPG | CC BY-SA 4.0 |
+| Winter journey / trip planner | MaedaAkihiko | https://commons.wikimedia.org/wiki/File:Tadami-Line-First-Bridge-Winter.jpg | CC BY-SA 4.0 |
+| Mountain journal / winter onsen | Syuzo Tsushima | https://commons.wikimedia.org/wiki/File:Winter_open-air_bath_(10722386613).jpg | CC BY 2.0 |
+
+The new trail-map card art is original YUKITERRA vector artwork. It is explicitly labelled as illustrative topographic artwork and does not claim to show real piste geometry. The interactive trail map remains the source for actual mapped terrain.
