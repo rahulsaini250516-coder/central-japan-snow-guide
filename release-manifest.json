@@ -340,10 +340,15 @@
     ],
     "serviceWorkerCache": "toyama-central-snow-guide-phase39-winter-experience",
     "validation": {
-      "javascriptSyntax": "pending",
-      "routeInventory": "preserved by targeted source edits; full 30-route live QA remains pending",
+      "javascriptSyntax": "passed-new-Function-check-for-phase39.js-and-service-worker.js",
+      "cssBraceBalance": "passed-39-opening-and-39-closing-braces",
+      "indexWiring": "passed-phase39-css-and-js-loaded-after-phase36",
+      "serviceWorkerAppShell": "passed-phase39-css-and-js-in-app-shell",
+      "declaredRoutes": "30-route-keys-preserved",
+      "duplicateHtmlIds": "0-found",
       "desktopMobileRendering": "not-tested",
-      "liveBrowserInteraction": "not-tested"
+      "liveBrowserInteraction": "not-tested",
+      "cloudflareDeployment": "not-verified-from-this-session"
     }
   }
 }
