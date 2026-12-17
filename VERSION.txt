@@ -123,3 +123,5 @@ Date: 2026-12-17
 - Added clearly labelled Leaflet/OpenTopoMap fallback for devices without usable WebGL2; terrain-only resorts are not given fabricated pistes.
 - Added per-card attribution and retained click-through to the matching full-size resort terrain map.
 - Source-level validation passed; live browser and production tile verification pending.
+
+- Reliability refinement: separate raster tile / WebGL errors from OSM piste-query failures; preserve a working 3D terrain thumbnail when the piste endpoint is unavailable.
