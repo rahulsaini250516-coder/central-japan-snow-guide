@@ -125,3 +125,5 @@ Date: 2026-12-17
 - Source-level validation passed; live browser and production tile verification pending.
 
 - Reliability refinement: separate raster tile / WebGL errors from OSM piste-query failures; preserve a working 3D terrain thumbnail when the piste endpoint is unavailable.
+
+- Added fallback handling for browsers without IntersectionObserver and explicit preview-ready lifecycle state.
