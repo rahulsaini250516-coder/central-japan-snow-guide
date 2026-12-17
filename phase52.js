@@ -66,6 +66,119 @@
     });
   }
 
+  function photoLicenseAllowed(value) {
+    const license = String(value || "").toLowerCase().replace(/_/g, "-").trim();
+    if (/^(cc0|cc0 1\\.0|public domain|pd|pdm)(\\b|$)/.test(license)) return true;
+    const attribution = /\\bcc\\s*by(?:-sa)?(?:\\s|$|-)/.test(license) ||
+      /\\bcc-by(?:-sa)?(?:-|\\s|$)/.test(license);
+    return attribution && !/\\b(nc|nd)\\b/.test(license);
+  }
+
+  function photoText(value) {
+    return String(value || "").toLowerCase().normalize("NFKC")
+      .replace(/[^\\p{L}\\p{N}]+/gu, " ").trim();
+  }
+
+  async function searchDestinationPhotos(resort) {
+    const phrases = [...new Set([
+      ...(Array.isArray(resort.photoQueries) ? resort.photoQueries.slice(0, 2) : []),
+      resort.photoQuery || (resort.name + " ski resort " + (resort.prefecture || "Japan")),
+      resort.name + " ski resort Japan"
+    ].filter(Boolean))].slice(0, 3);
+    const results = await Promise.allSettled(phrases.map(async phrase => {
+      const query = new URLSearchParams({
+        action: "query", generator: "search", gsrsearch: phrase,
+        gsrnamespace: "6", gsrlimit: "35", prop: "imageinfo",
+        inprop: "url", iiprop: "url|extmetadata", iiurlwidth: "1600",
+        format: "json", origin: "*"
+      });
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), 9000);
+      try {
+        const response = await fetch("https://commons.wikimedia.org/w/api.php?" + query.toString(), {
+          signal: controller.signal, headers: { Accept: "application/json" }
+        });
+        if (!response.ok) throw new Error("Wikimedia Commons returned HTTP " + response.status);
+        const payload = await response.json();
+        return Object.values(payload.query?.pages || {}).map(page => {
+          const info = page.imageinfo?.[0] || {};
+          const meta = info.extmetadata || {};
+          const plain = value => {
+            const node = document.createElement("div");
+            node.innerHTML = String(value || "");
+            return (node.textContent || "").replace(/\\s+/g, " ").trim();
+          };
+          const title = page.title || "";
+          const description = plain(meta.ImageDescription?.value || "");
+          const license = plain(meta.LicenseShortName?.value || "");
+          const author = plain(meta.Artist?.value || meta.Credit?.value || "Wikimedia Commons contributor");
+          const width = Number(info.width || 0), height = Number(info.height || 0);
+          const ratio = height ? width / height : 0;
+          const corpus = photoText(title + " " + description);
+          const aliases = [resort.name, resort.photoQuery, ...(resort.photoQueries || [])].filter(Boolean);
+          let relevance = 0;
+          aliases.forEach(alias => {
+            const target = photoText(alias);
+            if (target && corpus.includes(target)) relevance = Math.max(relevance, 120);
+            const tokens = target.split(" ").filter(token => token.length >= 3 && !["ski","skiing","resort","snow","winter","japan","area"].includes(token));
+            const hits = tokens.filter(token => corpus.includes(token));
+            if (tokens.length && hits.length >= Math.min(2, tokens.length)) relevance = Math.max(relevance, 55 + hits.length * 15);
+          });
+          return {
+            title, thumb: info.thumburl || "",
+            source: page.fullurl || "",
+            license, licenseUrl: plain(meta.LicenseUrl?.value || ""),
+            author, score: relevance + Math.min(24, Math.round(Math.sqrt(width * height) / 120)),
+            width, height
+          };
+        }).filter(photo =>
+          /^https:\/\//i.test(photo.thumb) && /^https:\/\//i.test(photo.source) &&
+          photoLicenseAllowed(photo.license) && photo.width >= 900 && photo.height >= 550 &&
+          photo.width / photo.height >= 1.12 && photo.width / photo.height <= 2.45 && photo.score >= 55
+        );
+      } finally { window.clearTimeout(timer); }
+    }));
+    const unique = new Map();
+    results.forEach(result => {
+      if (result.status !== "fulfilled") return;
+      result.value.forEach(photo => {
+        if (!unique.has(photo.thumb)) unique.set(photo.thumb, photo);
+      });
+    });
+    return [...unique.values()].sort((a,b) => b.score - a.score || (b.width*b.height) - (a.width*a.height)).slice(0,5);
+  }
+
+  async function loadDestinationPhotos() {
+    if (window.__yukiterraPhase52PhotoLoad) return;
+    window.__yukiterraPhase52PhotoLoad = true;
+    try {
+      const resorts = await (window.CJSnowData?.resorts?.() || Promise.resolve([]));
+      const ids = new Set([params.get("id") || params.get("resort") || ""]);
+      document.querySelectorAll("#profileMount .profile-related-card").forEach(card => {
+        try { ids.add(new URL(card.href, window.location.href).searchParams.get("id") || ""); } catch (_) {}
+      });
+      ids.delete("");
+      const targets = [...ids].map(id => resorts.find(item => item.id === id)).filter(Boolean);
+      await Promise.all(targets.map(async resort => {
+        if (cachedPhotoFor(resort.id)) return;
+        const photos = await searchDestinationPhotos(resort);
+        if (!photos.length) return;
+        let entries = [];
+        try {
+          const saved = JSON.parse(localStorage.getItem("yukiterra-resort-photos-v11") || "[]");
+          if (Array.isArray(saved)) entries = saved;
+        } catch (_) {}
+        const next = entries.filter(item => !Array.isArray(item) || item[0] !== resort.id);
+        next.push([resort.id, photos]);
+        try { localStorage.setItem("yukiterra-resort-photos-v11", JSON.stringify(next)); } catch (_) {}
+        const shell = document.querySelector("#profileMount .profile-shell");
+        if (shell) hydratePhotos(shell);
+      }));
+    } catch (error) {
+      console.warn("Phase 52 destination photography could not be refreshed:", error);
+    }
+  }
+
   function buildDashboard() {
     const mount = document.getElementById("profileMount");
     const shell = mount?.querySelector(".profile-shell");
@@ -131,6 +244,10 @@
       briefing.appendChild(intelligence);
     }
     hydratePhotos(shell);
+    if (shell.dataset.p52PhotoLoadStarted !== "true") {
+      shell.dataset.p52PhotoLoadStarted = "true";
+      loadDestinationPhotos();
+    }
     return Boolean(briefing && intelligence);
   }
 
