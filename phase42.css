@@ -80,6 +80,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .hero-copy{max-width:480px;font-size:13px;line-height:1.9;color:#e0e9ed}
 .hero-actions{gap:12px;margin-top:32px}
 .hero-actions .button{min-width:176px}
+.hero-actions .button-outline{border-color:rgba(244,249,251,.72);background:rgba(8,26,39,.28);color:#fff;backdrop-filter:blur(8px)}
+.hero-actions .button-outline:hover{border-color:#fff;background:rgba(255,255,255,.12);color:#fff}
 .hero-note{margin-top:52px}
 .hero-scene-label{letter-spacing:2px}
 .hero-bottom{border-top-color:rgba(235,244,247,.3)}
