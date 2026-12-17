@@ -138,6 +138,35 @@ const zh={
  "Fujiten Snow Resort":"富士天滑雪场","Kamui Misaka Snow Resort":"神威御坂滑雪场","Hunter Mountain Shiobara":"猎人山盐原滑雪场",
  "Mountain Resort Mount Jeans Nasu":"那须 Mount Jeans 山地度假区"
 };
+Object.assign(ja,{
+ "3D mountain explorer":"3Dマウンテンエクスプローラー","Surface controls":"地形コントロール","3D terrain":"3D地形",
+ "Hillshade":"陰影起伏","Topographic contours":"地形等高線","Terrain exaggeration":"地形の強調倍率",
+ "Trail visibility":"コース表示","Ski pistes":"スキーコース","Unclassified":"難易度未分類",
+ "Gondolas & chairlifts":"ゴンドラ・チェアリフト","Lift stations":"リフト乗降場","Mountain peaks":"山頂・峰",
+ "Facilities & restaurants":"施設・レストラン","Ski-area polygons":"スキーエリアのポリゴン",
+ "Reset camera":"カメラをリセット","Winter Topographic":"冬山地形図","Dark Alpine":"ダークアルパイン","Classic Outdoor":"クラシックアウトドア",
+ "Ski resort":"スキー場","ELEVATION-BASED TERRAIN":"標高データに基づく地形","Refresh map data":"地図データを更新",
+ "SELECTED MOUNTAIN":"選択中の山","SELECTED MAP FEATURE":"選択中の地図要素",
+ "Mapped downhill piste":"地図に記録されたダウンヒルコース","Mapped cableway / lift":"地図に記録された索道・リフト",
+ "Lift station":"リフト乗降場","Mountain peak":"山頂","Mountain facility":"山岳施設",
+ "Terrain elevation profile":"地形標高プロファイル","Open original OpenStreetMap feature":"元のOpenStreetMap要素を開く",
+ "Official resort map & trail information":"スキー場公式マップ・コース情報","Open resort area in OpenStreetMap":"OpenStreetMapでエリアを開く"
+});
+Object.assign(zh,{
+ "3D mountain explorer":"3D雪山探索器","Surface controls":"地形控制","3D terrain":"3D地形",
+ "Hillshade":"山体阴影","Topographic contours":"地形等高线","Terrain exaggeration":"地形夸张倍率",
+ "Trail visibility":"雪道显示","Ski pistes":"滑雪道","Unclassified":"未分类",
+ "Gondolas & chairlifts":"缆车与吊椅索道","Lift stations":"缆车站点","Mountain peaks":"山峰",
+ "Facilities & restaurants":"设施与餐厅","Ski-area polygons":"滑雪区域面","Reset camera":"重置视角",
+ "Winter Topographic":"冬季地形图","Dark Alpine":"暗色阿尔卑斯","Classic Outdoor":"经典户外",
+ "Ski resort":"滑雪场","ELEVATION-BASED TERRAIN":"基于高程数据的真实地形","Refresh map data":"刷新地图数据",
+ "SELECTED MOUNTAIN":"当前雪山","SELECTED MAP FEATURE":"当前地图要素",
+ "Mapped downhill piste":"地图记录的下坡雪道","Mapped cableway / lift":"地图记录的缆车线路",
+ "Lift station":"缆车站点","Mountain peak":"山峰","Mountain facility":"山地设施",
+ "Terrain elevation profile":"地形高程剖面","Open original OpenStreetMap feature":"打开原始OpenStreetMap要素",
+ "Official resort map & trail information":"滑雪场官方地图与雪道信息","Open resort area in OpenStreetMap":"在OpenStreetMap中打开雪场区域"
+});
+
 const labels={en:{select:"Choose language",menu:"Toggle navigation"},ja:{select:"言語を選択",menu:"ナビゲーションを切り替え"},"zh-CN":{select:"选择语言",menu:"切换导航"}};
 let locale="en",busy=false,queued=false;
 const originalTitle=document.title,metaOriginals=new Map();
