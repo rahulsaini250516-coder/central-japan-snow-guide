@@ -1,0 +1,42 @@
+/* Phase 29 — operations status cards */
+.phase29-section{padding:72px clamp(20px,4vw,64px) 82px;background:#f2f6f7}
+.p29-trust{margin:-8px 0 18px;padding:14px 17px;background:#eaf1f4;border-left:3px solid #df8054;color:#58717e;font-size:10px;line-height:1.75}
+.p29-trust strong{color:#183f52}
+.p29-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}
+.p29-summary>div{padding:14px;background:#fff;border:1px solid #dfe8eb;border-radius:6px}
+.p29-summary span,.p29-metrics span{display:block;color:#82939b;font-size:7px;font-weight:900;letter-spacing:.6px}
+.p29-summary b{display:block;margin-top:5px;color:#1d4558;font:800 22px var(--display)}
+.p29-toolbar{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;align-items:end;gap:10px;padding:15px;background:#fff;border:1px solid #dfe8eb;border-radius:7px}
+.p29-toolbar label{display:grid;gap:6px;color:#59717c;font-size:9px;font-weight:800}
+.p29-toolbar input,.p29-toolbar select{width:100%;min-height:42px;padding:9px;border:1px solid #d7e2e6;border-radius:4px;background:#fff;color:#23495b}
+.p29-toolbar button{min-height:42px}
+.p29-status{margin:12px 0;color:#718690;font-size:9px}
+.p29-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.p29-card{min-width:0;padding:17px;background:#fff;border:1px solid #dfe8eb;border-radius:7px}
+.p29-card-top{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.p29-card-top>span{color:#81919a;font-size:7px;font-weight:900;letter-spacing:.6px}
+.p29-state{padding:6px 8px;border-radius:3px;background:#edf1f2;color:#647984;font-size:8px}
+.p29-partially-open{background:#eaf3ec;color:#386b4a}.p29-temporarily-closed,.p29-closed{background:#f7e9e7;color:#9b4b43}.p29-open{background:#eaf3ec;color:#386b4a}
+.p29-card h3{margin:12px 0;color:#21485a;font:800 17px var(--display)}
+.p29-metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.p29-metrics>div{padding:11px;background:#f4f8f9;border-radius:4px}
+.p29-metrics b{display:block;margin-top:6px;color:#31596a;font-size:12px}
+.p29-fresh{margin-top:9px;font-size:8px;font-weight:900}
+.p29-fresh-fresh{color:#34764f}.p29-fresh-today{color:#98713b}.p29-fresh-stale{color:#b05249}.p29-fresh-unknown{color:#73848d}
+.p29-lift-summary{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.p29-lift-summary b,.p29-lift-summary span{padding:6px 8px;background:#f3f7f8;border-radius:3px;color:#5c7480;font-size:8px}
+.p29-lift-details{margin-top:10px;border-top:1px solid #e7edef;padding-top:10px;color:#31586b;font-size:9px}
+.p29-lift-details summary{cursor:pointer;font-weight:800}
+.p29-lift-details ul{list-style:none;padding:0;margin:9px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.p29-lift-details li{display:flex;justify-content:space-between;gap:8px;padding:7px;background:#f5f8f9;border-radius:3px;color:#637985;font-size:8px}
+.p29-lift-details li b{flex:none}
+.p29-lift-open{color:#32774c}.p29-lift-stand-by{color:#98713b}.p29-lift-closed{color:#a45149}
+.p29-unknown{padding:12px;background:#f7f9fa;color:#71838b;font-size:9px;line-height:1.6}
+.p29-source{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:13px;padding-top:10px;border-top:1px solid #e7edef;color:#809099;font-size:8px}
+.p29-source a,.p29-sources a{color:#2e647a;font-weight:800}
+.p29-empty{grid-column:1/-1;padding:24px;text-align:center;background:#fff;border:1px dashed #cfdce1;color:#71848d}
+.p29-sources{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:20px;padding:17px;background:#fff;border:1px solid #dfe8eb;border-radius:6px}
+.p29-sources h3{width:100%;margin:0;color:#274e60;font:800 15px var(--display)}
+.p29-footnote{margin-top:14px;color:#84939a;font-size:8px;line-height:1.7}
+@media(max-width:900px){.p29-toolbar{grid-template-columns:1fr 1fr}.p29-toolbar button{width:100%}}
+@media(max-width:700px){.phase29-section{padding:56px 18px 64px}.p29-summary{grid-template-columns:1fr 1fr}.p29-grid{grid-template-columns:1fr}.p29-toolbar{grid-template-columns:1fr}.p29-lift-details ul{grid-template-columns:1fr}.p29-source{display:grid}}

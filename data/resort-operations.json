@@ -1,0 +1,999 @@
+{
+  "schemaVersion": 1,
+  "season": "2026-27",
+  "reviewedAt": "2026-12-17",
+  "policy": "Only dated status snapshots reviewed on the source page are shown as observations. They are not a continuous feed and may become stale. The operator source remains authoritative for travel decisions. Other directory resorts show official source links only; missing status is Unknown, never Open.",
+  "sources": [
+    {
+      "name": "Hakuba Valley · Weather & Lift Status",
+      "url": "https://www.hakubavalley.com/en/weather_en/",
+      "type": "official-regional-operator-association",
+      "checkedAt": "2026-12-17",
+      "note": "Publishes snow reports and individual lift status for participating Hakuba-area destinations."
+    },
+    {
+      "name": "SNOLIO · Japan resort operations directory",
+      "url": "https://snolio.ski/en/conditions/",
+      "type": "independent-secondary-directory",
+      "checkedAt": "2026-12-17",
+      "note": "Secondary nationwide status directory; use as a cross-check, not as the resort operator."
+    }
+  ],
+  "resorts": [
+    {
+      "id": "iox-arosa",
+      "name": "IOX-AROSA",
+      "prefecture": "Toyama",
+      "officialUrl": "https://iox-arosa.jp/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://iox-arosa.jp/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "tateyama-sanroku",
+      "name": "Tateyama Sanroku Ski Area",
+      "prefecture": "Toyama",
+      "officialUrl": "https://www.tateyama36.co.jp/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://www.tateyama36.co.jp/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "ushidake-onsen",
+      "name": "Ushidake Onsen Ski Resort",
+      "prefecture": "Toyama",
+      "officialUrl": "https://ushidake.com/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://ushidake.com/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "taira-ski",
+      "name": "Taira Ski Area",
+      "prefecture": "Toyama",
+      "officialUrl": "https://www.city.nanto.toyama.jp/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://www.city.nanto.toyama.jp/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "gokayama-io",
+      "name": "Gokayama Ski Area",
+      "prefecture": "Toyama",
+      "officialUrl": "https://www.city.nanto.toyama.jp/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://www.city.nanto.toyama.jp/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "ichirino",
+      "name": "Hakusan Ichirino Onsen Ski Resort",
+      "prefecture": "Ishikawa",
+      "officialUrl": "https://www.sam-hakusan.com/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://www.sam-hakusan.com/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "senjagaoka",
+      "name": "Hakusan Seymour Ski Resort",
+      "prefecture": "Ishikawa",
+      "officialUrl": "https://www.sam-hakusan.com/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://www.sam-hakusan.com/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "ski-jam-katsuyama",
+      "name": "Ski Jam Katsuyama",
+      "prefecture": "Fukui",
+      "officialUrl": "https://www.skijam.jp/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://www.skijam.jp/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "fukui-washigatake",
+      "name": "福井和泉スキー場 (Fukui Izumi)",
+      "prefecture": "Fukui",
+      "officialUrl": "https://www.fukuiizumi.com/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://www.fukuiizumi.com/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "lotte-arai",
+      "name": "Lotte Arai Resort",
+      "prefecture": "Niigata",
+      "officialUrl": "https://www.lottehotel.com/arai-resort/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://www.lottehotel.com/arai-resort/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "naeba",
+      "name": "Naeba Ski Resort",
+      "prefecture": "Niigata",
+      "officialUrl": "https://www.princehotels.co.jp/ski/naeba/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://www.princehotels.co.jp/ski/naeba/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "gala-yuzawa",
+      "name": "GALA Yuzawa Snow Resort",
+      "prefecture": "Niigata",
+      "officialUrl": "https://gala.co.jp/winter/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://gala.co.jp/winter/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "kagura",
+      "name": "Kagura Ski Resort",
+      "prefecture": "Niigata",
+      "officialUrl": "https://www.princehotels.co.jp/ski/kagura/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://www.princehotels.co.jp/ski/kagura/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "ishuchi-maruyama",
+      "name": "Ishiuchi Maruyama Ski Resort",
+      "prefecture": "Niigata",
+      "officialUrl": "https://ishiuchi.or.jp/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://ishiuchi.or.jp/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "myoko-akakura",
+      "name": "Akakura Onsen Ski Resort",
+      "prefecture": "Niigata",
+      "officialUrl": "https://akakura-ski.com/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://akakura-ski.com/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "myoko-suginohara",
+      "name": "Myoko Suginohara Ski Resort",
+      "prefecture": "Niigata",
+      "officialUrl": "https://www.princehotels.co.jp/ski/myoko/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://www.princehotels.co.jp/ski/myoko/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "maiko",
+      "name": "Maiko Snow Resort",
+      "prefecture": "Niigata",
+      "officialUrl": "https://www.maiko-resort.com/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://www.maiko-resort.com/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "hakuba-happo",
+      "name": "Hakuba Happo-One",
+      "prefecture": "Nagano",
+      "officialUrl": "https://www.happo-one.jp/",
+      "feedStatus": "dated-public-snapshot",
+      "sourceName": "Hakuba Valley · official weather & lift status",
+      "sourceUrl": "https://www.hakubavalley.com/en/weather_en/",
+      "operationState": "temporarily-closed",
+      "snowDepthCm": 60,
+      "asOf": "2026-12-16T08:57:00+09:00",
+      "lifts": [
+        [
+          "Shirakaba 2",
+          "CLOSED"
+        ],
+        [
+          "Kitaone 3",
+          "CLOSED"
+        ],
+        [
+          "Sakka Kitaone Quad",
+          "CLOSED"
+        ],
+        [
+          "Sakka 3",
+          "CLOSED"
+        ],
+        [
+          "Sakka 2",
+          "CLOSED"
+        ],
+        [
+          "Skyline 2",
+          "CLOSED"
+        ],
+        [
+          "Kurobishi 3",
+          "CLOSED"
+        ],
+        [
+          "Kurobishi Quad",
+          "CLOSED"
+        ],
+        [
+          "Kokusai 3",
+          "CLOSED"
+        ],
+        [
+          "Kokusai 1",
+          "CLOSED"
+        ],
+        [
+          "Panorama",
+          "CLOSED"
+        ],
+        [
+          "Grat Quad",
+          "CLOSED"
+        ],
+        [
+          "Shirakaba 1",
+          "CLOSED"
+        ],
+        [
+          "Adam Gondola",
+          "OPEN"
+        ],
+        [
+          "Nakiyama 3",
+          "CLOSED"
+        ],
+        [
+          "Nakiyama 2",
+          "CLOSED"
+        ],
+        [
+          "Happo Riesen Quad",
+          "CLOSED"
+        ],
+        [
+          "Usagidaira",
+          "CLOSED"
+        ],
+        [
+          "Alpen Quad",
+          "STAND BY"
+        ]
+      ]
+    },
+    {
+      "id": "hakuba-goryu",
+      "name": "Hakuba Goryu",
+      "prefecture": "Nagano",
+      "officialUrl": "https://www.hakubaescal.com/winter/",
+      "feedStatus": "dated-public-snapshot",
+      "sourceName": "Hakuba Valley · official weather & lift status",
+      "sourceUrl": "https://www.hakubavalley.com/en/weather_en/",
+      "operationState": "partially-open",
+      "snowDepthCm": 50,
+      "asOf": "2026-12-17T06:45:00+09:00",
+      "lifts": [
+        [
+          "Goryu Express",
+          "OPEN"
+        ],
+        [
+          "Alps 1st Chair Lift",
+          "STAND BY"
+        ],
+        [
+          "Alps 3rd Chair Lift",
+          "STAND BY"
+        ],
+        [
+          "Alps 2nd・4th Chair Lift",
+          "CLOSED"
+        ],
+        [
+          "Toomi Sky Four Lift",
+          "CLOSED"
+        ],
+        [
+          "Toomi Sky Four Lift (Sunrise Ski)",
+          "CLOSED"
+        ],
+        [
+          "Toomi Sky Four Lift (Night Ski)",
+          "CLOSED"
+        ],
+        [
+          "Toomi 1st Chair Lift",
+          "OPEN"
+        ],
+        [
+          "Tomi 2nd Chair Lift",
+          "CLOSED"
+        ],
+        [
+          "Tomi 2nd Chair Lift (Night Ski)",
+          "CLOSED"
+        ],
+        [
+          "Milky Four Lift",
+          "CLOSED"
+        ],
+        [
+          "Iimori No.1 High-speed Pair Lift",
+          "CLOSED"
+        ],
+        [
+          "Iimori No.6 Pair Lift",
+          "CLOSED"
+        ],
+        [
+          "LAND ROVER Cosmo Four Lift",
+          "CLOSED"
+        ]
+      ]
+    },
+    {
+      "id": "hakuba-47",
+      "name": "Hakuba 47 Winter Sports Park",
+      "prefecture": "Nagano",
+      "officialUrl": "https://www.hakuba47.co.jp/winter/",
+      "feedStatus": "dated-public-snapshot",
+      "sourceName": "Hakuba Valley · official weather & lift status",
+      "sourceUrl": "https://www.hakubavalley.com/en/weather_en/",
+      "operationState": "partially-open",
+      "snowDepthCm": 53,
+      "asOf": "2026-12-16T08:04:00+09:00",
+      "lifts": [
+        [
+          "Gondola Line-8",
+          "CLOSED"
+        ],
+        [
+          "Pair Line-A・B",
+          "CLOSED"
+        ],
+        [
+          "Quad Lift Line-C",
+          "CLOSED"
+        ],
+        [
+          "Pair Lift Line-D",
+          "CLOSED"
+        ],
+        [
+          "Pair Lift Line-E (High-speed)",
+          "STAND BY"
+        ]
+      ]
+    },
+    {
+      "id": "tsugaike",
+      "name": "Tsugaike Mountain Resort",
+      "prefecture": "Nagano",
+      "officialUrl": "https://www.tsugaike.gr.jp/",
+      "feedStatus": "dated-public-snapshot",
+      "sourceName": "Hakuba Valley · official weather & lift status",
+      "sourceUrl": "https://www.hakubavalley.com/en/weather_en/",
+      "operationState": "partially-open",
+      "snowDepthCm": 121,
+      "asOf": "2026-12-17T08:08:00+09:00",
+      "lifts": [
+        [
+          "Tsugaike Ropeway",
+          "CLOSED"
+        ],
+        [
+          "EVE Gondola",
+          "OPEN"
+        ],
+        [
+          "EVE Gondola (Shirakaba–Tsuga-no-mori section)",
+          "OPEN"
+        ],
+        [
+          "Tsuga No.2 Pair",
+          "STAND BY"
+        ],
+        [
+          "Tsuga No.1 Pair",
+          "CLOSED"
+        ],
+        [
+          "Han-no-ki High Speed Pair",
+          "STAND BY"
+        ],
+        [
+          "T3",
+          "CLOSED"
+        ],
+        [
+          "Han-no-ki No.1 Quad",
+          "CLOSED"
+        ],
+        [
+          "Shirakaba Quad",
+          "CLOSED"
+        ],
+        [
+          "Maruyama No.1 Quad",
+          "CLOSED"
+        ],
+        [
+          "Karamatsu High Speed Pair",
+          "CLOSED"
+        ],
+        [
+          "Champion Quad",
+          "CLOSED"
+        ],
+        [
+          "Tsugaike No.1 Pair",
+          "CLOSED"
+        ],
+        [
+          "Tsugaike Central Triple",
+          "CLOSED"
+        ],
+        [
+          "Kane-no-naru-oka Skyliner II",
+          "CLOSED"
+        ],
+        [
+          "Kane-no-naru-oka Skyliner III",
+          "CLOSED"
+        ],
+        [
+          "Kane-no-naru-oka Romance Lift",
+          "CLOSED"
+        ]
+      ]
+    },
+    {
+      "id": "iwatake",
+      "name": "Hakuba Iwatake Mountain Resort",
+      "prefecture": "Nagano",
+      "officialUrl": "https://iwatake-mountain-resort.com/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://iwatake-mountain-resort.com/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "nozawa",
+      "name": "Nozawa Onsen Snow Resort",
+      "prefecture": "Nagano",
+      "officialUrl": "https://www.nozawaski.com/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://www.nozawaski.com/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "shiga-kogen",
+      "name": "Shiga Kogen Mountain Resort",
+      "prefecture": "Nagano",
+      "officialUrl": "https://www.shigakogen-ski.com/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://www.shigakogen-ski.com/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "madarao",
+      "name": "Madarao Mountain Resort",
+      "prefecture": "Nagano",
+      "officialUrl": "https://www.madarao.jp/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://www.madarao.jp/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "ryuo",
+      "name": "Ryuoo Ski Park",
+      "prefecture": "Nagano",
+      "officialUrl": "https://www.ryuoo.com/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://www.ryuoo.com/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "takasu",
+      "name": "Takasu Snow Park",
+      "prefecture": "Gifu",
+      "officialUrl": "https://www.takasu.gr.jp/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://www.takasu.gr.jp/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "dynaland",
+      "name": "Dynaland",
+      "prefecture": "Gifu",
+      "officialUrl": "https://www.dynaland.co.jp/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://www.dynaland.co.jp/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "winghills",
+      "name": "Winghills Shirotori Resort",
+      "prefecture": "Gifu",
+      "officialUrl": "https://winghills.net/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://winghills.net/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "hirugano",
+      "name": "Hirugano Kogen Ski Resort",
+      "prefecture": "Gifu",
+      "officialUrl": "https://www.hiruganokogen.com/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://www.hiruganokogen.com/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "marunuma",
+      "name": "Marunuma Kogen Ski Resort",
+      "prefecture": "Gunma",
+      "officialUrl": "https://www.marunuma.jp/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://www.marunuma.jp/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "kawaba",
+      "name": "Kawaba Ski Resort",
+      "prefecture": "Gunma",
+      "officialUrl": "https://www.kawaba.co.jp/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://www.kawaba.co.jp/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "tanigawadake",
+      "name": "Tanigawadake Tenjindaira",
+      "prefecture": "Gunma",
+      "officialUrl": "https://www.tanigawadake-joch.com/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://www.tanigawadake-joch.com/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "fujiten",
+      "name": "Fujiten Snow Resort",
+      "prefecture": "Yamanashi",
+      "officialUrl": "https://www.fujiten.net/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://www.fujiten.net/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "kamui-misaka",
+      "name": "Kamui Misaka Snow Resort",
+      "prefecture": "Yamanashi",
+      "officialUrl": "https://misaka.sakura.ne.jp/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://misaka.sakura.ne.jp/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "hunter-mountain",
+      "name": "Hunter Mountain Shiobara",
+      "prefecture": "Tochigi",
+      "officialUrl": "https://www.hunter.co.jp/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://www.hunter.co.jp/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    },
+    {
+      "id": "mt-jeans",
+      "name": "Mountain Resort Mount Jeans Nasu",
+      "prefecture": "Tochigi",
+      "officialUrl": "https://www.mtjeans.com/",
+      "feedStatus": "operator-link-only",
+      "sourceName": "Official resort website",
+      "sourceUrl": "https://www.mtjeans.com/",
+      "operationState": null,
+      "snowDepthCm": null,
+      "asOf": null,
+      "lifts": []
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "hakuba-goryu",
+      "name": "Hakuba Goryu",
+      "state": "partially-open",
+      "snowDepthCm": 50,
+      "asOf": "2026-12-17T06:45:00+09:00",
+      "lifts": [
+        [
+          "Goryu Express",
+          "OPEN"
+        ],
+        [
+          "Alps 1st Chair Lift",
+          "STAND BY"
+        ],
+        [
+          "Alps 3rd Chair Lift",
+          "STAND BY"
+        ],
+        [
+          "Alps 2nd・4th Chair Lift",
+          "CLOSED"
+        ],
+        [
+          "Toomi Sky Four Lift",
+          "CLOSED"
+        ],
+        [
+          "Toomi Sky Four Lift (Sunrise Ski)",
+          "CLOSED"
+        ],
+        [
+          "Toomi Sky Four Lift (Night Ski)",
+          "CLOSED"
+        ],
+        [
+          "Toomi 1st Chair Lift",
+          "OPEN"
+        ],
+        [
+          "Tomi 2nd Chair Lift",
+          "CLOSED"
+        ],
+        [
+          "Tomi 2nd Chair Lift (Night Ski)",
+          "CLOSED"
+        ],
+        [
+          "Milky Four Lift",
+          "CLOSED"
+        ],
+        [
+          "Iimori No.1 High-speed Pair Lift",
+          "CLOSED"
+        ],
+        [
+          "Iimori No.6 Pair Lift",
+          "CLOSED"
+        ],
+        [
+          "LAND ROVER Cosmo Four Lift",
+          "CLOSED"
+        ]
+      ],
+      "sourceName": "Hakuba Valley · official weather & lift status",
+      "sourceUrl": "https://www.hakubavalley.com/en/weather_en/",
+      "sourceType": "official-regional-operator-association"
+    },
+    {
+      "id": "hakuba-47",
+      "name": "Hakuba47 Mountain Resort",
+      "state": "partially-open",
+      "snowDepthCm": 53,
+      "asOf": "2026-12-16T08:04:00+09:00",
+      "lifts": [
+        [
+          "Gondola Line-8",
+          "CLOSED"
+        ],
+        [
+          "Pair Line-A・B",
+          "CLOSED"
+        ],
+        [
+          "Quad Lift Line-C",
+          "CLOSED"
+        ],
+        [
+          "Pair Lift Line-D",
+          "CLOSED"
+        ],
+        [
+          "Pair Lift Line-E (High-speed)",
+          "STAND BY"
+        ]
+      ],
+      "sourceName": "Hakuba Valley · official weather & lift status",
+      "sourceUrl": "https://www.hakubavalley.com/en/weather_en/",
+      "sourceType": "official-regional-operator-association"
+    },
+    {
+      "id": "hakuba-happo",
+      "name": "Hakuba Happo-One Snow Resort",
+      "state": "temporarily-closed",
+      "snowDepthCm": 60,
+      "asOf": "2026-12-16T08:57:00+09:00",
+      "lifts": [
+        [
+          "Shirakaba 2",
+          "CLOSED"
+        ],
+        [
+          "Kitaone 3",
+          "CLOSED"
+        ],
+        [
+          "Sakka Kitaone Quad",
+          "CLOSED"
+        ],
+        [
+          "Sakka 3",
+          "CLOSED"
+        ],
+        [
+          "Sakka 2",
+          "CLOSED"
+        ],
+        [
+          "Skyline 2",
+          "CLOSED"
+        ],
+        [
+          "Kurobishi 3",
+          "CLOSED"
+        ],
+        [
+          "Kurobishi Quad",
+          "CLOSED"
+        ],
+        [
+          "Kokusai 3",
+          "CLOSED"
+        ],
+        [
+          "Kokusai 1",
+          "CLOSED"
+        ],
+        [
+          "Panorama",
+          "CLOSED"
+        ],
+        [
+          "Grat Quad",
+          "CLOSED"
+        ],
+        [
+          "Shirakaba 1",
+          "CLOSED"
+        ],
+        [
+          "Adam Gondola",
+          "OPEN"
+        ],
+        [
+          "Nakiyama 3",
+          "CLOSED"
+        ],
+        [
+          "Nakiyama 2",
+          "CLOSED"
+        ],
+        [
+          "Happo Riesen Quad",
+          "CLOSED"
+        ],
+        [
+          "Usagidaira",
+          "CLOSED"
+        ],
+        [
+          "Alpen Quad",
+          "STAND BY"
+        ]
+      ],
+      "sourceName": "Hakuba Valley · official weather & lift status",
+      "sourceUrl": "https://www.hakubavalley.com/en/weather_en/",
+      "sourceType": "official-regional-operator-association"
+    },
+    {
+      "id": "tsugaike",
+      "name": "Tsugaike Mountain Resort",
+      "state": "partially-open",
+      "snowDepthCm": 121,
+      "asOf": "2026-12-17T08:08:00+09:00",
+      "lifts": [
+        [
+          "Tsugaike Ropeway",
+          "CLOSED"
+        ],
+        [
+          "EVE Gondola",
+          "OPEN"
+        ],
+        [
+          "EVE Gondola (Shirakaba–Tsuga-no-mori section)",
+          "OPEN"
+        ],
+        [
+          "Tsuga No.2 Pair",
+          "STAND BY"
+        ],
+        [
+          "Tsuga No.1 Pair",
+          "CLOSED"
+        ],
+        [
+          "Han-no-ki High Speed Pair",
+          "STAND BY"
+        ],
+        [
+          "T3",
+          "CLOSED"
+        ],
+        [
+          "Han-no-ki No.1 Quad",
+          "CLOSED"
+        ],
+        [
+          "Shirakaba Quad",
+          "CLOSED"
+        ],
+        [
+          "Maruyama No.1 Quad",
+          "CLOSED"
+        ],
+        [
+          "Karamatsu High Speed Pair",
+          "CLOSED"
+        ],
+        [
+          "Champion Quad",
+          "CLOSED"
+        ],
+        [
+          "Tsugaike No.1 Pair",
+          "CLOSED"
+        ],
+        [
+          "Tsugaike Central Triple",
+          "CLOSED"
+        ],
+        [
+          "Kane-no-naru-oka Skyliner II",
+          "CLOSED"
+        ],
+        [
+          "Kane-no-naru-oka Skyliner III",
+          "CLOSED"
+        ],
+        [
+          "Kane-no-naru-oka Romance Lift",
+          "CLOSED"
+        ]
+      ],
+      "sourceName": "Hakuba Valley · official weather & lift status",
+      "sourceUrl": "https://www.hakubavalley.com/en/weather_en/",
+      "sourceType": "official-regional-operator-association"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
 Central Japan Snow Guide
-Release: Phase 28.0 — Mobile Optimisation & Quality Assurance
-Includes Phases 18.2–27.0 plus small-screen navigation refinements, mobile input sizing, overflow/table handling, reduced-motion rules and an in-browser current-viewport quality audit.
-The audit checks the active browser viewport and current DOM; it does not replace real-device testing, cross-browser testing or verification of third-party network services.
+Release: Phase 29.0 — Lift Operations & Official Snow Reports
+Includes Phases 18.2–28.0 plus a dated, source-attributed operations dashboard for lift states and reported snow depth where publicly available. Records show their source timestamp; all other resorts remain Unknown with an official link.
+This dashboard is a point-in-time snapshot and not a continuous operator feed. Confirm current operation on the linked resort source before travel.

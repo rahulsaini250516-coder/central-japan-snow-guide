@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="phase26.css">
   <link rel="stylesheet" href="phase27.css">
   <link rel="stylesheet" href="phase28.css">
+  <link rel="stylesheet" href="phase29.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -45,7 +46,7 @@
       <a href="?page=lift-status">Conditions</a>
       <a href="?page=trip-planner">Trip planner</a>
       <details class="nav-more"><summary>Explore more</summary><div class="nav-more-menu">
-        <a href="?page=activities">Activities</a><a href="?page=trail-maps">Trail maps</a><a href="?page=map">Resort map</a><a href="?page=compare">Compare</a><a href="?page=webcams">Webcams</a><a href="?page=road-cameras">Road cams</a><a href="?page=nearby-guide">Nearby guide</a><a href="?page=costs">Ticket costs</a><a href="?page=trip-budget">Trip budget</a><a href="?page=mountain-notes">Mountain notes</a><a href="?page=checklist">Winter checklist</a><a href="?page=favourites">Saved resorts</a><a href="?page=smart-trip-planner">Smart ski trip planner</a><a href="?page=live-resort-conditions">Live resort conditions</a><a href="?page=winter-road-planner">Winter road planner</a><a href="?page=snow-alerts">Snow alerts</a><a href="?page=mobile-quality-audit">Mobile & QA</a>
+        <a href="?page=activities">Activities</a><a href="?page=trail-maps">Trail maps</a><a href="?page=map">Resort map</a><a href="?page=compare">Compare</a><a href="?page=webcams">Webcams</a><a href="?page=road-cameras">Road cams</a><a href="?page=nearby-guide">Nearby guide</a><a href="?page=costs">Ticket costs</a><a href="?page=trip-budget">Trip budget</a><a href="?page=mountain-notes">Mountain notes</a><a href="?page=checklist">Winter checklist</a><a href="?page=favourites">Saved resorts</a><a href="?page=smart-trip-planner">Smart ski trip planner</a><a href="?page=live-resort-conditions">Live resort conditions</a><a href="?page=winter-road-planner">Winter road planner</a><a href="?page=snow-alerts">Snow alerts</a><a href="?page=live-operations">Lift operations & snow reports</a><a href="?page=mobile-quality-audit">Mobile & QA</a>
       </div></details>
       <a class="nav-cta" href="?page=trip-budget">Estimate trip cost <span>↗</span></a>
     </nav>
@@ -660,6 +661,17 @@
   <p class="phase28-footnote">The browser audit results are calculated at run time and may change with viewport size, content loading, browser permissions and network conditions. Manual device testing remains necessary before treating this release as fully production-verified.</p>
 </section>
 
+  
+<section class="phase29-section section" id="phase29-operations" aria-labelledby="p29Title">
+ <div class="section-heading compact"><div><div class="eyebrow dark"><span></span> PHASE 29 · LIFT & SNOW REPORTS</div><h2>Operations, <em>with a source.</em></h2></div><p class="heading-aside">Review dated lift states and snow-depth reports where a public operator source is available. Open the source for the latest operating decision.</p></div>
+ <div class="p29-trust"><strong>Data policy:</strong> This dashboard shows a dated public-page snapshot, not continuous monitoring. Status can change after the recorded time. Resorts without a verified dated record are marked <b>Unknown</b>; an official website link is not proof of operation. Snow depth is an operator-reported figure, not a forecast-model estimate.</div>
+ <div class="p29-summary" id="p29Summary" aria-live="polite"></div>
+ <div class="p29-toolbar"><label>Find resort <input id="p29Search" type="search" placeholder="Resort or area"></label><label>Prefecture <select id="p29Prefecture"><option value="">All prefectures</option></select></label><label>Data view <select id="p29Filter"><option value="all">All 37 resorts</option><option value="snapshot">Dated status snapshot</option><option value="source">Official source link only</option></select></label><button class="button button-dark" id="p29Refresh" type="button">Reload source records ↻</button></div>
+ <p class="p29-status" id="p29Status" role="status" aria-live="polite">Loading operations records…</p>
+ <div class="p29-grid" id="p29Grid" aria-live="polite"></div>
+ <div class="p29-sources"><h3>Operations sources</h3><a href="https://www.hakubavalley.com/en/weather_en/" target="_blank" rel="noopener noreferrer">Hakuba Valley official weather & lift status ↗</a><a href="https://snolio.ski/en/conditions/" target="_blank" rel="noopener noreferrer">SNOLIO nationwide status directory ↗</a></div>
+ <p class="p29-footnote">Snapshot review date: 17 December 2026. The four Hakuba Valley records are point-in-time page observations with their own reported timestamps. This guide does not scrape resort sites, infer lift operation, or guarantee that the displayed values remain current.</p>
+</section>
   </main>
 
   <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-mark">✳</span><span>CENTRAL JAPAN <b>SNOW GUIDE</b></span></a><span>Snow outlook · Resort comparison · Official mountain links</span><span>© <span id="year"></span> CENTRAL JAPAN SNOW GUIDE</span></footer>
@@ -685,6 +697,7 @@
   <script src="phase26.js" defer></script>
   <script src="phase27.js" defer></script>
   <script src="phase28.js" defer></script>
+  <script src="phase29.js" defer></script>
   <script>
 (() => {
   const pages = {
@@ -711,6 +724,7 @@
     'winter-road-planner': { ids: ['winter-road-planner'], title: 'Winter Road & Travel Planner' },
     'snow-alerts': { ids: ['snow-alerts'], title: 'Snow Alerts & Resort Watchlist' },
     'mobile-quality-audit': { ids: ['mobile-quality-audit'], title: 'Mobile Optimisation & Quality Assurance' },
+    'live-operations': { ids: ['phase29-operations'], title: 'Lift Operations & Official Snow Reports' },
     checklist: { ids: ['trip-checklist'], title: 'Winter Checklist' },
     favourites: { ids: ['favourites'], title: 'Saved Resorts' }
   };
@@ -746,7 +760,7 @@
     activities:'activities', resorts:'resorts', 'snow-report':'snow-report', 'operator-sources':'snow-report', 'snow-intelligence':'snow-intelligence', 'nearby-guide':'nearby-guide', 'multi-trip':'trip-budget', 'mountain-notes':'mountain-notes',
     'lift-status':'lift-status', 'trail-maps':'trail-maps',
     'map-section':'map', compare:'compare', 'trip-planner':'trip-planner',
-    'trip-checklist':'checklist', favourites:'favourites', 'smart-trip-planner':'smart-trip-planner', 'live-resort-conditions':'live-resort-conditions', 'winter-road-planner':'winter-road-planner', 'snow-alerts':'snow-alerts', 'mobile-quality-audit':'mobile-quality-audit', webcams:'webcams', 'road-cameras':'road-cameras', costs:'costs'
+    'trip-checklist':'checklist', favourites:'favourites', 'smart-trip-planner':'smart-trip-planner', 'live-resort-conditions':'live-resort-conditions', 'winter-road-planner':'winter-road-planner', 'snow-alerts':'snow-alerts', 'mobile-quality-audit':'mobile-quality-audit', 'phase29-operations':'live-operations', webcams:'webcams', 'road-cameras':'road-cameras', costs:'costs'
   };
   document.querySelectorAll('a[href^="#"]').forEach(link => {
     const route = sectionRoutes[link.getAttribute('href').slice(1)];

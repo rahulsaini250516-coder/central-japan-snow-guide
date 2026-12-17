@@ -492,3 +492,11 @@ Final cumulative release: all six user-requested priorities with snowfall intell
 - Refines mobile navigation submenu layout, touch-target sizing, input font size, narrow 380 px layouts, horizontally scrolling comparison tables, map dialog sizing and reduced-motion behaviour.
 - Adds Phase 28 CSS/JS to the service-worker app shell and advances the release manifest and version marker to 28.0.
 - The QA panel measures the browser currently running it; physical device/browser testing and validation of third-party API, map, webcam and operator pages remain necessary.
+
+
+## Phase 29.0 — Lift Operations & Official Snow Reports
+
+- Added `?page=live-operations` with a source-attributed operations dashboard for all 37 directory resorts.
+- Captured dated Hakuba Valley public lift-state and operator-reported snow-depth snapshots for Hakuba Goryu, Hakuba47, Happo-One and Tsugaike; each record displays its own source time and lift list.
+- Other resorts remain explicitly `Unknown` until a dated report can be verified; official source links are provided instead of guessed states.
+- The dashboard is a static point-in-time record, not continuous polling. Visitors must open the linked operator page before travel.
