@@ -470,3 +470,15 @@ Final cumulative release: all six user-requested priorities with snowfall intell
 - Adds a browser-local winter driving preparation checklist.
 - Includes JARTIC, MLIT and JMA official information links. Camera links are not a road-closure feed and cannot confirm the whole route is safe.
 - Updates Phase 26 service-worker assets, release manifest, README and version marker.
+
+
+## Phase 27 — Browser Snow Alerts
+
+- Adds a dedicated `?page=snow-alerts` view where visitors can watch up to ten resorts.
+- Each watch stores its own next-24/48-hour snowfall threshold and next-24-hour peak wind-gust threshold.
+- Fetches hourly Open-Meteo snowfall and wind-gust forecasts for the selected resort coordinates and displays threshold triggers in the page.
+- Browser notifications are optional and requested only after the visitor presses the permission button. Repeated alerts are deduplicated by resort, alert type and Japan date.
+- The page refreshes every 30 minutes only while it remains open and visible. It does not send background push notifications while the browser or page is closed.
+- Watchlist and notification deduplication state are stored in local browser storage; no account or server-side watchlist is created.
+- Forecast thresholds are planning prompts, not resort measurements, operation status or safety warnings.
+- Updates Phase 27 assets, service-worker cache, README, release manifest and version marker.
