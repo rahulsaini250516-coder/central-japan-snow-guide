@@ -157,7 +157,7 @@
   },
   "phase36Qa": {
     "checkedAt": "2026-12-17",
-    "status": "source-level-pass-production-browser-pending",
+    "status": "source-level-pass-production-browser-not-tested",
     "sourceChecks": {
       "homepageFeatureCards": 9,
       "distinctRemotePhotoUrls": 9,
@@ -173,15 +173,18 @@
       "serviceWorkerCacheVersion": "toyama-central-snow-guide-phase36-home-features",
       "phase36AssetsInAppShell": true,
       "phase36JavaScriptSyntax": "passed-node-check",
-      "phase36CssParsing": "passed-zero-errors"
+      "phase36CssParsing": "passed-zero-errors",
+      "noNestedAnchorElementsInFeatureCards": true,
+      "photoCreditBlocks": 9
     },
     "externalPhotoEndpointSpotCheck": "All nine configured remote thumbnail URLs returned image content during the 2026-12-17 inspection; browser-specific production loading remains unverified.",
-    "productionBrowserQa": "pending-exact-cloudflare-pages-url",
+    "productionBrowserQa": "not-tested-environment-cannot-resolve-or-open-workers-host",
     "productionLimitations": [
-      "The exact deployed Cloudflare Pages URL is not recorded in the repository README or inspected source.",
-      "GitHub Actions reports zero workflow runs and the latest commit has no status checks.",
-      "No production viewport, console, touch or service-worker update test is claimed."
+      "The supplied Workers URL could not be opened by the web retrieval tool.",
+      "A separate request from the execution environment failed at DNS resolution; this does not establish that the public website is down.",
+      "No interactive browser session is available to test real viewport rendering, clicks, console errors, touch behavior or service-worker activation."
     ],
-    "report": "PHASE36.1-QA.md"
+    "report": "PHASE36.1-QA.md",
+    "productionUrl": "https://central-japan-snow-guide.rahulsaini-250516.workers.dev/"
   }
 }
