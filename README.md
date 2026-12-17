@@ -34,7 +34,7 @@ The application has no package-build step; the published static files are served
 - This is an independent resort discovery directory, not an official resort operator or a guaranteed live snow report. Trail-map buttons search for operator-published maps; trail lines are not fabricated. Confirm course names, layouts and seasonal operation with each resort.
 - Resort descriptions and coordinates are approximate editorial directory data. Confirm location, operating status, lift operations, prices, road access and seasonal schedules with each resort before travelling.
 - Some resort websites may change their URLs. Review official links before launch.
-- Images and map tiles are loaded from third-party services and require an internet connection. Unsplash image URLs are used as visual placeholders; replace them with licensed or owned imagery before commercial use.
+- Destination photography is sourced and attributed through the project photo-credit records. Third-party image services and map tiles require an internet connection; review each file licence and attribution before reuse outside this guide.
 - OpenStreetMap map data is provided under the Open Database License; visible attribution is included.
 
 ## Main files
@@ -532,7 +532,7 @@ Final cumulative release: all six user-requested priorities with snowfall intell
 
 ## Phase 34.0 — Toyama Central Snow Guide: Visual & Experience Polish
 
-- Refreshes the existing website rather than replacing the project: the same static HTML/CSS/JavaScript architecture, page routes, 37-resort directory, seasonal data, Open-Meteo feeds, Leaflet maps, browser-local tools and Cloudflare Pages deployment workflow remain in place.
+- Refreshes the existing website rather than replacing the project: the same static HTML/CSS/JavaScript architecture, page routes, 37-resort directory, seasonal data, Open-Meteo feeds, Leaflet maps, browser-local tools and existing configured Cloudflare deployment remains in place.
 - Updates public-facing site and PWA branding to **Toyama Central Snow Guide**.
 - Adds phase34.css as the final visual layer. It refines typography, palette, navigation, buttons, cards, condition panels, map/popup presentation, resort profile layouts, dashboards, footer, mobile grids and form controls.
 - Replaces the homepage slideshow with four destination-matched, credited Wikimedia Commons images: IOX-AROSA, Myoko Suginohara, Fujiten/Mount Fuji and the Tateyama Kurobe seasonal Snow Wall. The Snow Wall is explicitly labelled as a spring attraction.
@@ -550,7 +550,7 @@ See PHOTO-CREDITS.md and data/phase34-photo-credits.json for image-level source 
 
 ### Phase 34 verification scope
 
-Static repository checks cover route registration, navigation links, asset references, service-worker entries, release metadata and JavaScript syntax. This task environment does not provide a live browser session for visual inspection at desktop/mobile breakpoints, actual image-load verification, third-party map interaction, or browser-console testing. Those live checks remain required after the updated GitHub main branch deploys through Cloudflare Pages.
+Static repository checks cover route registration, navigation links, asset references, service-worker entries, release metadata and JavaScript syntax. This task environment does not provide a live browser session for visual inspection at desktop/mobile breakpoints, actual image-load verification, third-party map interaction, or browser-console testing. Those live checks remain required after the updated GitHub main branch deploys through the existing Cloudflare configuration.
 
 ## Phase 36.0 — Premium Homepage Feature Cards
 
