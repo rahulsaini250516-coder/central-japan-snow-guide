@@ -1,0 +1,57 @@
+# Phase 41 — Immersive 3D Topographic Ski Trail Map Engine
+
+**Project:** Toyama Central Snow Guide  
+**Repository:** \`rahulsaini250516-coder/central-japan-snow-guide\`  
+**Branch:** \`main\`  
+**Date:** 17 December 2026
+
+## Existing system audit
+
+- Existing regional and resort maps use Leaflet 1.9.4.
+- The former Trail Maps panel contained a five-resort animated prototype with synthetic piste/lift offsets; its own disclaimer said that geometry was schematic and not surveyed.
+- The 37 resort records include individual directory coordinates and partially sourced mountain statistics, but no stored GeoJSON piste/lift lines, individual trail geometries or verified lift-station coordinates.
+- The new engine replaces the schematic prototype in the Trail Maps route. Other Leaflet maps remain.
+
+## Implemented in source
+
+- Lazy-loaded MapLibre GL JS 6.22.0.
+- Real elevation mesh using Terrarium-encoded AWS/Mapzen raster DEM tiles, MapLibre \`setTerrain\`, and a hillshade layer derived from the DEM.
+- OpenTopoMap topographic contour/relief raster overlay; Winter Topographic, Dark Alpine and Classic Outdoor styles.
+- Terrain exaggeration, camera reset, zoom, compass, bearing, pitch, fullscreen and metric scale controls.
+- On-demand Overpass queries for one selected resort at a time: downhill piste ways, aerialway lines, station nodes, mountain peaks, mapped winter-sports areas and mapped facilities.
+- Local 12-hour geometry cache. The app does not request detailed geometry for all 37 resorts at startup.
+- Difficulty-colored community-mapped piste layers, lift lines, stations, peaks, facilities, mapped boundary polygons, feature selection and an approximate DEM-sampled profile when enough terrain samples are available.
+- Missing geometry is reported as unavailable. No piste or lift lines are invented.
+- Responsive controls support mouse and touch navigation. The existing English/Japanese/Simplified Chinese locale controller is retained.
+
+## First pilot: IOX-AROSA
+
+- Directory locator: 36.533, 136.827; this coordinate is not asserted to be a lift entrance or trailhead.
+- The operator's published slope page lists seven named courses and lengths. That operator list is not converted into route geometry because the public page does not expose machine-readable trail coordinates.
+- A separately reviewed OpenStreetMap/OpenSkiMap community snapshot reported nine mapped downhill lines and six mapped lifts. These community counts are distinct from the operator's published totals and do not represent today's open runs.
+- OSM geometry is loaded live for the selected resort and is not matched one-to-one with operator-named courses.
+
+## Data sources and licensing
+
+- Elevation: AWS Open Data Registry Terrain Tiles (Mapzen/Terrarium encoding). Underlying terrain-source attribution is linked in the map.
+- Basemap: CARTO raster basemaps and OpenStreetMap raster tiles, with attribution.
+- Topographic overlay: OpenTopoMap with its attribution/licensing notice.
+- Pistes, aerialways, stations, peaks, facilities and winter-sports polygons: OpenStreetMap community data, with ODbL attribution.
+- MapLibre GL JS is pinned to 6.22.0.
+- Public tile and Overpass services are best-effort public endpoints and have no production SLA. The map uses selected-resort requests and local geometry caching; it does not bulk-download map tiles.
+
+## Files changed
+
+- \`index.html\` — replaces the schematic Trail Maps panel and loads the new map assets.
+- \`app.js\` — removes synthetic route generation and directs resort cards to the 3D viewer.
+- \`phase41-terrain-map.js\`, \`phase41-terrain-map.css\` — DEM terrain engine, OSM data, feature layers, controls, responsive UI and profiles.
+- \`phase42-stage8.js\` — Japanese and Simplified Chinese labels.
+- \`service-worker.js\`, \`VERSION.txt\`, \`README.md\`, \`release-manifest.json\` — offline shell and release metadata.
+
+## Verification boundary
+
+JavaScript syntax, CSS structure, route wiring, schematic-code removal, service-worker declarations and manifest JSON are checked before the source release. Live DEM tile delivery, Overpass CORS/feature response, 3D rendering quality, feature selection, DEM profile sampling, mobile gestures, route/layer tests and Cloudflare production compatibility still require deployed-browser verification.
+
+## Status
+
+**Source implementation committed to \`main\`; live browser and production verification remain outstanding.**
