@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="phase28.css">
   <link rel="stylesheet" href="phase29.css">
   <link rel="stylesheet" href="phase30.css">
+  <link rel="stylesheet" href="phase31.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -47,7 +48,7 @@
       <a href="?page=lift-status">Conditions</a>
       <a href="?page=trip-planner">Trip planner</a>
       <details class="nav-more"><summary>Explore more</summary><div class="nav-more-menu">
-        <a href="?page=activities">Activities</a><a href="?page=trail-maps">Trail maps</a><a href="?page=map">Resort map</a><a href="?page=compare">Compare</a><a href="?page=webcams">Webcams</a><a href="?page=road-cameras">Road cams</a><a href="?page=nearby-guide">Nearby guide</a><a href="?page=costs">Ticket costs</a><a href="?page=trip-budget">Trip budget</a><a href="?page=mountain-notes">Mountain notes</a><a href="?page=checklist">Winter checklist</a><a href="?page=favourites">Saved resorts</a><a href="?page=smart-trip-planner">Smart ski trip planner</a><a href="?page=live-resort-conditions">Live resort conditions</a><a href="?page=winter-road-planner">Winter road planner</a><a href="?page=snow-alerts">Snow alerts</a><a href="?page=live-operations">Lift operations & snow reports</a><a href="?page=snow-history">Historical snow charts</a><a href="?page=mobile-quality-audit">Mobile & QA</a>
+        <a href="?page=activities">Activities</a><a href="?page=trail-maps">Trail maps</a><a href="?page=map">Resort map</a><a href="?page=compare">Compare</a><a href="?page=webcams">Webcams</a><a href="?page=road-cameras">Road cams</a><a href="?page=nearby-guide">Nearby guide</a><a href="?page=costs">Ticket costs</a><a href="?page=trip-budget">Trip budget</a><a href="?page=mountain-notes">Mountain notes</a><a href="?page=checklist">Winter checklist</a><a href="?page=favourites">Saved resorts</a><a href="?page=smart-trip-planner">Smart ski trip planner</a><a href="?page=live-resort-conditions">Live resort conditions</a><a href="?page=winter-road-planner">Winter road planner</a><a href="?page=snow-alerts">Snow alerts</a><a href="?page=live-operations">Lift operations & snow reports</a><a href="?page=snow-history">Historical snow charts</a><a href="?page=crowd-reports">Crowd & queue observations</a><a href="?page=mobile-quality-audit">Mobile & QA</a>
       </div></details>
       <a class="nav-cta" href="?page=trip-budget">Estimate trip cost <span>↗</span></a>
     </nav>
@@ -684,6 +685,22 @@
  <div class="p30-table-wrap"><table class="p30-table"><thead><tr><th>Date (JST)</th><th>Daily snowfall (cm)</th><th>Model snow depth (cm)</th></tr></thead><tbody id="p30Rows"><tr><td colspan="3">No data loaded.</td></tr></tbody></table></div>
  <p class="p30-footnote">Source: <a href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noopener noreferrer">Open-Meteo Historical Weather API</a>. Daily snowfall is the sum of hourly model output. Daily snow depth uses the last available hourly reanalysis value for that JST date. Values are not calibrated as on-slope conditions or safety guidance.</p>
 </section>
+  
+<section class="phase31-section section" id="phase31-crowd-log" aria-labelledby="p31Title">
+ <div class="section-heading compact"><div><div class="eyebrow dark"><span></span> PHASE 31 · CROWD & QUEUE OBSERVATIONS</div><h2>What was the mountain <em>really like?</em></h2></div><p class="heading-aside">Record your own crowd and lift-queue observations, review local history, and exchange JSON reports with other visitors.</p></div>
+ <div class="p31-trust"><strong>Privacy & accuracy:</strong> Reports are stored only in this browser unless you export them. Imported reports are visitor-submitted and unverified; timestamps and notes are supplied by contributors. This page does not provide a live or representative resort-wide crowd measurement.</div>
+ <div class="p31-form-card"><div class="p31-form-head"><h3>Add an observation</h3><span>LOCAL ENTRY · NO ACCOUNT</span></div><div class="p31-form">
+  <label>Resort <select id="p31Resort"><option value="">Loading resorts…</option></select></label>
+  <label>How busy was it? <select id="p31Crowd"><option value="quiet">Quiet</option><option value="moderate" selected>Moderate</option><option value="busy">Busy</option><option value="very-busy">Very busy</option></select></label>
+  <label>Longest lift queue (minutes) <input id="p31Queue" type="number" min="0" max="240" step="1" placeholder="e.g. 8"></label>
+  <label>Observation time (Japan) <input id="p31Time" type="datetime-local"></label>
+  <label class="p31-wide">Notes (optional) <textarea id="p31Note" rows="2" maxlength="500" placeholder="Example: busy at the main gondola, quiet on the beginner lift"></textarea></label>
+  <div class="p31-wide p31-actions"><button class="button button-dark" id="p31Save" type="button">Save observation</button><button class="button button-outline" id="p31Export" type="button">Export reports JSON ↓</button><label class="p31-import">Import shared JSON <input id="p31Import" type="file" accept="application/json,.json"></label></div>
+ </div><p id="p31Status" role="status" aria-live="polite">Your observations remain in this browser.</p></div>
+ <div class="p31-summary" id="p31Summary" aria-live="polite"></div>
+ <div class="p31-history-card"><div class="p31-history-head"><div><span class="mini-label">LOCAL + IMPORTED REPORTS</span><h3>Observation history</h3></div><label>Filter resort <select id="p31Filter"><option value="">All resorts</option></select></label></div><div id="p31Chart" class="p31-chart"><div class="p31-empty">Save or import an observation to see the trend.</div></div><div id="p31Records" class="p31-records" aria-live="polite"></div></div>
+ <p class="p31-footnote">Crowd levels are contributor labels, not measured density. Queue minutes are self-reported point observations and may not represent the current wait. Do not include names, contact details or other personal information in notes.</p>
+</section>
   </main>
 
   <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-mark">✳</span><span>CENTRAL JAPAN <b>SNOW GUIDE</b></span></a><span>Snow outlook · Resort comparison · Official mountain links</span><span>© <span id="year"></span> CENTRAL JAPAN SNOW GUIDE</span></footer>
@@ -711,6 +728,7 @@
   <script src="phase28.js" defer></script>
   <script src="phase29.js" defer></script>
   <script src="phase30.js" defer></script>
+  <script src="phase31.js" defer></script>
   <script>
 (() => {
   const pages = {
@@ -739,6 +757,7 @@
     'mobile-quality-audit': { ids: ['mobile-quality-audit'], title: 'Mobile Optimisation & Quality Assurance' },
     'live-operations': { ids: ['phase29-operations'], title: 'Lift Operations & Official Snow Reports' },
     'snow-history': { ids: ['phase30-snow-history'], title: 'Historical Snowfall & Snow Depth Charts' },
+    'crowd-reports': { ids: ['phase31-crowd-log'], title: 'Crowd & Queue Observations' },
     checklist: { ids: ['trip-checklist'], title: 'Winter Checklist' },
     favourites: { ids: ['favourites'], title: 'Saved Resorts' }
   };
@@ -774,7 +793,7 @@
     activities:'activities', resorts:'resorts', 'snow-report':'snow-report', 'operator-sources':'snow-report', 'snow-intelligence':'snow-intelligence', 'nearby-guide':'nearby-guide', 'multi-trip':'trip-budget', 'mountain-notes':'mountain-notes',
     'lift-status':'lift-status', 'trail-maps':'trail-maps',
     'map-section':'map', compare:'compare', 'trip-planner':'trip-planner',
-    'trip-checklist':'checklist', favourites:'favourites', 'smart-trip-planner':'smart-trip-planner', 'live-resort-conditions':'live-resort-conditions', 'winter-road-planner':'winter-road-planner', 'snow-alerts':'snow-alerts', 'mobile-quality-audit':'mobile-quality-audit', 'phase29-operations':'live-operations', 'phase30-snow-history':'snow-history', webcams:'webcams', 'road-cameras':'road-cameras', costs:'costs'
+    'trip-checklist':'checklist', favourites:'favourites', 'smart-trip-planner':'smart-trip-planner', 'live-resort-conditions':'live-resort-conditions', 'winter-road-planner':'winter-road-planner', 'snow-alerts':'snow-alerts', 'mobile-quality-audit':'mobile-quality-audit', 'phase29-operations':'live-operations', 'phase30-snow-history':'snow-history', 'phase31-crowd-log':'crowd-reports', webcams:'webcams', 'road-cameras':'road-cameras', costs:'costs'
   };
   document.querySelectorAll('a[href^="#"]').forEach(link => {
     const route = sectionRoutes[link.getAttribute('href').slice(1)];
