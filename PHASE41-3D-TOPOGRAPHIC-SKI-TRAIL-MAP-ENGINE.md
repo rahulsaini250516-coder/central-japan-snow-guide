@@ -71,3 +71,5 @@ A user screenshot showed the 3D map frame reporting "Map initialisation failed".
 The screenshot did not include a readable browser-console exception, so the exact cause on the user's device cannot be confirmed from the image alone. This change is designed to handle the likely WebGL2/GPU failure and the separate optional-terrain failure modes without leaving the page blank.
 
 **Still pending:** open the deployed page on the same browser/device and verify the actual rendering mode, check the displayed diagnostic message if it falls back, and inspect browser-console/network errors if the 3D path still fails.
+
+- When MapLibre v6 throws a \`GPUInitializationError\`, the fallback status explicitly identifies a WebGL2 graphics-context failure. The detected error is retained in the status line after the selected-resort OSM request finishes, so the failure reason is not overwritten by a later data response.
