@@ -1,5 +1,5 @@
-/* Toyama Central Snow Guide — Phase 38.1 shared-data deduplication and offline app shell */
-const CACHE_NAME = "toyama-central-snow-guide-phase38-1-shared-data-dedupe";
+/* Toyama Central Snow Guide — Phase 39 winter experience and hero motion app shell */
+const CACHE_NAME = "toyama-central-snow-guide-phase39-winter-experience";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -34,7 +34,9 @@ const APP_SHELL = [
   "./phase34.css",
   "./phase34.js",
   "./phase36.css",
+  "./phase39.css",
   "./phase36.js",
+  "./phase39.js",
   "./data/phase34-photo-credits.json",
   "./PHOTO-CREDITS.md",
   "./resort-profiles.css",
