@@ -69,8 +69,8 @@
  async function init(){
   const section=$("phase32-itinerary");if(!section||section.style.display==="none"||section.getAttribute("aria-hidden")==="true")return;
   try{
-   const [r,s]=await Promise.all([fetch("data/resorts.json"),fetch("data/resort-season.json")]);if(!r.ok||!s.ok)throw new Error("Resort or seasonal ticket data could not be loaded.");
-   state.resorts=await r.json();state.season=await s.json();$("p32StartDate").value=jstDate(new Date());
+   const [resorts,season]=await Promise.all([CJSnowData.resorts(),CJSnowData.season()]);
+    state.resorts=resorts;state.season=season;$("p32StartDate").value=jstDate(new Date());
    $("p32Build").addEventListener("click",()=>{const c=snapshotFromControls();if(!validateConfig(c)){setStatus("Enter a valid start date, 1–14 days and at least one traveller.");return;}makeDays(c);setStatus("Day plan created. Choose a resort for each day.");});
    $("p32Load").addEventListener("click",loadPlan);$("p32Save").addEventListener("click",savePlan);$("p32Export").addEventListener("click",exportPlan);$("p32Print").addEventListener("click",()=>window.print());
    ["p32Adults","p32Children","p32Seniors"].forEach(id=>$(id).addEventListener("input",calculate));
