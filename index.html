@@ -54,7 +54,7 @@
       <a href="?page=trip-planner">Plan a trip</a>
       <details class="nav-more"><summary>Explore</summary><div class="nav-more-menu">
         <div class="nav-menu-group"><span>DISCOVER</span><a href="?page=activities">Winter activities</a><a href="?page=trail-maps">Trail maps</a><a href="?page=map">Resort map</a><a href="?page=compare">Compare resorts</a><a href="?page=webcams">Webcams</a><a href="?page=nearby-guide">Nearby places</a></div>
-        <div class="nav-menu-group"><span>SNOW & CONDITIONS</span><a href="?page=snow-report">Mountain forecast</a><a href="?page=live-conditions">Regional weather</a><a href="?page=lift-status">Operator links</a><a href="?page=live-resort-conditions">Resort condition monitor</a><a href="?page=live-operations">Lift & snow reports</a><a href="?page=snow-history">Historical snow</a><a href="?page=snow-alerts">Snow alerts</a><a href="?page=road-cameras">Road cameras</a><a href="?page=winter-road-planner">Winter road planner</a></div>
+        <div class="nav-menu-group"><span>SNOW & CONDITIONS</span><a href="?page=snow-report">Mountain forecast</a><a href="?page=live-conditions">Regional weather</a><a href="?page=lift-status">Operator links</a><a href="?page=live-resort-conditions">Resort condition monitor</a><a href="?page=snow-history">Historical snow</a><a href="?page=snow-alerts">Snow alerts</a><a href="?page=road-cameras">Road cameras</a><a href="?page=winter-road-planner">Winter road planner</a></div>
         <div class="nav-menu-group"><span>TRIP PLANNING</span><a href="?page=smart-trip-planner">Find a ski day</a><a href="?page=costs">Ticket costs</a><a href="?page=trip-budget">Trip budget</a><a href="?page=itinerary-builder">Multi-day itinerary</a><a href="?page=checklist">Winter checklist</a></div>
         <div class="nav-menu-group"><span>MY GUIDE</span><a href="?page=favourites">Saved resorts</a><a href="?page=crowd-reports">Crowd & snow journal</a><a href="?page=mobile-quality-audit">Site quality check</a></div>
       </div></details>
@@ -711,11 +711,12 @@
 </section>
   
 <section class="phase31-section section" id="phase31-crowd-log" aria-labelledby="p31Title">
- <div class="section-heading compact"><div><div class="eyebrow dark"><span></span> PHASE 31 · CROWD & QUEUE OBSERVATIONS</div><h2>What was the mountain <em>really like?</em></h2></div><p class="heading-aside">Record your own crowd and lift-queue observations, review local history, and exchange JSON reports with other visitors.</p></div>
+ <div class="section-heading compact"><div><div class="eyebrow dark"><span></span> CROWD · SNOW SURFACE · LIFT QUEUE JOURNAL</div><h2>What was the mountain <em>really like?</em></h2></div><p class="heading-aside">Record crowd level, snow surface and lift-queue observations, review local history, and exchange JSON reports with other visitors.</p></div>
  <div class="p31-trust"><strong>Privacy & accuracy:</strong> Reports are stored only in this browser unless you export them. Imported reports are visitor-submitted and unverified; timestamps and notes are supplied by contributors. This page does not provide a live or representative resort-wide crowd measurement.</div>
  <div class="p31-form-card"><div class="p31-form-head"><h3>Add an observation</h3><span>LOCAL ENTRY · NO ACCOUNT</span></div><div class="p31-form">
   <label>Resort <select id="p31Resort"><option value="">Loading resorts…</option></select></label>
   <label>How busy was it? <select id="p31Crowd"><option value="quiet">Quiet</option><option value="moderate" selected>Moderate</option><option value="busy">Busy</option><option value="very-busy">Very busy</option></select></label>
+  <label>Snow surface <select id="p31SnowFeel"><option value="">Not recorded</option><option>Fresh powder</option><option>Packed</option><option>Mixed</option><option>Icy</option><option>Unknown</option></select></label>
   <label>Longest lift queue (minutes) <input id="p31Queue" type="number" min="0" max="240" step="1" placeholder="e.g. 8"></label>
   <label>Observation time (Japan) <input id="p31Time" type="datetime-local"></label>
   <label class="p31-wide">Notes (optional) <textarea id="p31Note" rows="2" maxlength="500" placeholder="Example: busy at the main gondola, quiet on the beginner lift"></textarea></label>
