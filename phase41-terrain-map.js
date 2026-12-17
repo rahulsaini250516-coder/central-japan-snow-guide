@@ -8,7 +8,7 @@
   const CACHE_PREFIX="p41-osm-v1:",CACHE_TTL=12*60*60*1000,DEFAULT_ID="iox-arosa";
   const $=id=>document.getElementById(id);
   const empty=()=>({type:"FeatureCollection",features:[]});
-  const state={resorts:[],current:null,map:null,mapPromise:null,libraryPromise:null,dataPromise:null,ready:false,terrainAvailable:false,started:false,initialised:false,requestId:0,featureToken:0,network:empty(),leafletMap:null,leafletMarker:null,leafletBase:null,leafletNetwork:null,leafletSelection:null};
+  const state={resorts:[],current:null,map:null,mapPromise:null,libraryPromise:null,dataPromise:null,ready:false,terrainAvailable:false,started:false,initialised:false,requestId:0,featureToken:0,network:empty(),leafletMap:null,leafletMarker:null,leafletBase:null,leafletNetwork:null,leafletSelection:null,renderFailureReason:null};
 
   function setText(id,value){const node=$(id);if(node)node.textContent=String(value==null?"":value);}
   function setStatus(value,tone){const node=$("p41DataStatus");if(node){node.textContent=value;node.dataset.tone=tone||"normal";}}
@@ -230,9 +230,10 @@
       }).addTo(state.leafletMap);
       if(resort)state.leafletMarker=window.L.marker(center).addTo(state.leafletMap).bindPopup(resort.name);
       state.leafletSelection=window.L.layerGroup().addTo(state.leafletMap);
-      state.ready=false;state.terrainAvailable=false;
+      state.ready=false;state.terrainAvailable=false;state.renderFailureReason=reason||"MapLibre could not initialise.";
       setLoading(false);
-      setStatus("3D rendering is unavailable on this browser/device. Showing the 2D topographic fallback instead. "+(reason||"MapLibre could not initialise.")+" If this is a WebGL2 issue, update the browser or graphics driver and enable hardware acceleration.","warning");
+      const webglFailure=/webgl|gpu|graphics context/i.test(state.renderFailureReason);
+      setStatus((webglFailure?"3D WebGL2 initialisation failed: ":"3D map initialisation failed: ")+state.renderFailureReason+". Showing the 2D topographic fallback. Update the browser or graphics driver and enable hardware acceleration to retry 3D rendering.","warning");
       setTimeout(()=>state.leafletMap&&state.leafletMap.invalidateSize(),180);
       return true;
     }catch(error){
@@ -282,7 +283,7 @@
         });
       });
     }).catch(error=>{
-      const reason=error?.message||String(error||"Unknown map initialisation error");
+      const reason=(error?.name==="GPUInitializationError"?"WebGL2 graphics context could not be created: ":"")+(error?.message||String(error||"Unknown map initialisation error"));
       console.error("[Phase 41] MapLibre initialisation failed:",error);
       if(mountLeafletFallback(reason)){
         state.mapPromise=Promise.resolve(null);
@@ -370,7 +371,7 @@
   function reportNetwork(collection,cached,savedAt){
     const c=counts(collection),parts=[c.trails+" mapped downhill pistes",c.lifts+" mapped lifts"];
     if(c.stations)parts.push(c.stations+" stations");if(c.peaks)parts.push(c.peaks+" peaks");if(c.facilities)parts.push(c.facilities+" facilities");
-    const renderMode=state.leafletMap?" · 2D topographic fallback":(state.terrainAvailable?" · 3D DEM terrain":" · basemap without DEM relief");
+    const renderMode=state.leafletMap?" · 2D topographic fallback"+(state.renderFailureReason?" · "+state.renderFailureReason:""):(state.terrainAvailable?" · 3D DEM terrain":" · basemap without DEM relief");
     if(c.trails||c.lifts){
       const time=savedAt?new Date(savedAt).toLocaleTimeString("en-JP",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Tokyo"}):"";
       setStatus(parts.join(" · ")+(cached?" · cached OSM data":" · live OSM query")+renderMode+(time?" · retrieved "+time+" JST":"")+". Community mapping, not operator-verified; opening status is not supplied.","success");
