@@ -324,7 +324,7 @@
     $("#mountainNoteExport")?.addEventListener("click",()=>{const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),scope:"personal-local-only",reports:readNotes()},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="my-mountain-observations.json";a.click();URL.revokeObjectURL(url)});renderNotes();}
 
   function initialise(){
-    Promise.all([fetch("data/resorts.json").then(r=>{if(!r.ok)throw new Error("Resort data could not be loaded");return r.json()}),fetch("data/resort-pricing.json").then(r=>r.ok?r.json():{})]).then(([resorts,pricing])=>{
+    Promise.all([CJSnowData.resorts(),CJSnowData.pricing().catch(()=>({}))]).then(([resorts,pricing])=>{
       app.resorts=resorts;app.pricing=pricing;initSnowIntelligence();initNearbyGuide();initMultiTrip();initMountainNotes();
     }).catch(err=>{console.warn("Phase 18.2–19.0 enhancements unavailable:",err);["#snowIntelStatus"].forEach(s=>{if($(s))$(s).textContent="The additional data could not be loaded. Please refresh when online."})});
   }
