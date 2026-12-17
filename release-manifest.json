@@ -1089,9 +1089,9 @@
     "removedUnlicensedFallbacks": 6,
     "qaStatus": "Source-level checks implemented; live per-resort photo rendering and Cloudflare preview QA pending."
   },
-  "version": "48.0.0",
-  "phase": "Phase 48 — Resort Discovery Refinement",
-  "description": "Photo-first resort discovery cards with data-quality labels, destination-alias search and completeness sorting; dedicated terrain explorer remains available.",
+  "version": "51.0.0",
+  "phase": "Phase 51 — Resort Intelligence Dashboard",
+  "description": "Source-aware resort conditions dashboard with model weather, snowfall outlook, clearly separated model and reported snow depth, dated operating status, seasonal schedule and webcam counts.",
   "updatedAt": "2026-12-17",
   "phase48": {
     "branch": "phase-48-resort-discovery-refinement",
@@ -1110,5 +1110,40 @@
       "Responsive card sizing and mobile layout"
     ],
     "qa": "Source validation pending"
+  },
+  "phase51": {
+    "branch": "phase-51-resort-intelligence-dashboard",
+    "base": "phase-50-resort-profile-webcam-integration",
+    "scope": "Adds a compact conditions dashboard to individual resort profiles without replacing existing detailed sections.",
+    "dashboardFields": [
+      "Open-Meteo current weather",
+      "Next 24-hour modelled snowfall",
+      "Modelled snow depth, clearly labelled",
+      "Resort-reported snow depth when available",
+      "Explicit resort/lift operating status when recorded",
+      "Planned opening date and season status context",
+      "Resort webcam link count"
+    ],
+    "integrity": [
+      "Unknown when no explicit operating state exists",
+      "No model estimate is presented as a measured slope observation",
+      "Forecast weather is not lift, avalanche or road-safety confirmation",
+      "Existing 37 resort records and source datasets remain unchanged"
+    ],
+    "preserved": [
+      "Phase 50 resort-profile webcam integration",
+      "Dedicated Webcams page",
+      "Detailed profile weather section",
+      "37 resort records",
+      "Full-size 3D terrain explorer and trail-map library"
+    ],
+    "qa": {
+      "javascriptSyntax": "pending",
+      "jsonParse": "passed",
+      "indexWiring": "pending",
+      "serviceWorkerAssets": "pending",
+      "cloudflarePreview": "pending",
+      "mobileDesktopVisual": "pending"
+    }
   }
 }
