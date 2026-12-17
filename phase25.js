@@ -7,7 +7,7 @@
   const esc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const fmt = value => value ? new Date(value).toLocaleString("en-GB",{timeZone:"Asia/Tokyo",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" JST" : "Time not available";
   const fmtDate = value => value ? new Date(value+"T12:00:00+09:00").toLocaleDateString("en-GB",{timeZone:"Asia/Tokyo",day:"numeric",month:"short",year:"numeric"}) : "No date recorded";
-  const n = (value,d=0) => Number.isFinite(Number(value)) ? Number(value).toFixed(d) : "—";
+  const n = (value,d=0) => value!==null && value!==undefined && value!=="" && Number.isFinite(Number(value)) ? Number(value).toFixed(d) : "—";
   function snapshot(r){return state.seasonal.records?.[r.id]||{};}
   function statusInfo(r){
     const s=snapshot(r),v=String(s.operatorState||"not-verified").toLowerCase();
@@ -48,7 +48,7 @@
         const c=d.current||{},h=d.hourly||{},times=h.time||[],snow=h.snowfall||[],pivot=Math.max(0,times.findIndex(t=>t>=String(c.time||"")));
         let recent=0;for(let k=Math.max(0,pivot-24);k<pivot;k++)recent+=Number(snow[k])||0;
         const depth=Array.isArray(h.snow_depth)?h.snow_depth[pivot]:null;
-        weather[r.id]={temperature:c.temperature_2m,feels:c.apparent_temperature,wind:c.wind_speed_10m,gust:c.wind_gusts_10m,humidity:c.relative_humidity_2m,precip:c.precipitation,code:c.weather_code,recentSnow:recent,depth:Number.isFinite(Number(depth))?Number(depth)*100:null,updated:c.time||null};
+        weather[r.id]={temperature:c.temperature_2m,feels:c.apparent_temperature,wind:c.wind_speed_10m,gust:c.wind_gusts_10m,humidity:c.relative_humidity_2m,precip:c.precipitation,code:c.weather_code,recentSnow:recent,depth:depth!==null&&depth!==undefined&&depth!==""&&Number.isFinite(Number(depth))?Number(depth)*100:null,updated:c.time||null};
       });
       state.weather=weather;state.updated=new Date().toISOString();render();
       $("p25Status").textContent="Model refreshed "+fmt(state.updated)+" · "+Object.keys(weather).length+" resort coordinates. This does not refresh operator lift reports.";
