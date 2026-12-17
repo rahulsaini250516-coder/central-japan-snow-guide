@@ -6,7 +6,6 @@
   const yen = (n) => `¥${Math.round(Number(n)||0).toLocaleString("ja-JP")}`;
   const cacheKey = "cjsnow-phase23-forecast-v2";
   const ensembleCacheKey = "cjsnow-phase23-ensemble-v1";
-  const notesKey = "cjsnow-personal-mountain-notes-v1";
   const app = { resorts: [], pricing: {}, forecasts: new Map(), forecastLoadedAt: null, forecastPromise: null, ensemble: new Map(), ensembleLoadedAt: null, ensemblePromise: null, ensembleState: "pending" };
 
   function localISODate(date=new Date()) {
@@ -315,17 +314,9 @@
     form.addEventListener("submit",estimateMultiTrip);
   }
 
-  // Phase 18.5 — personal observations. This deliberately does not pretend to be a public report feed.
-  function readNotes(){try{const n=JSON.parse(localStorage.getItem(notesKey)||"[]");return Array.isArray(n)?n:[]}catch(_){return[]}}
-  function writeNotes(rows){try{localStorage.setItem(notesKey,JSON.stringify(rows));return true}catch(_){return false}}
-  function renderNotes(){const root=$("#mountainNotesList");if(!root)return;const rows=readNotes().sort((a,b)=>b.timestamp-a.timestamp);root.innerHTML=rows.length?rows.map(n=>`<article class="mountain-note-card"><div><span>${esc(n.resortName)} · ${esc(n.prefecture)}</span><small>${new Date(n.timestamp).toLocaleString("en-JP",{timeZone:"Asia/Tokyo"})} JST</small></div><div class="mountain-note-tags"><b>${esc(n.crowd)}</b><b>${esc(n.snow)}</b>${n.queue!==null?`<b>Queue ${n.queue} min</b>`:""}</div><p>${esc(n.note||"No extra note.")}</p><button class="text-button" type="button" data-delete-note="${esc(n.id)}">Delete</button></article>`).join(""):'<div class="phase19-empty">No personal observations saved yet.</div>';root.querySelectorAll("[data-delete-note]").forEach(b=>b.addEventListener("click",()=>{writeNotes(readNotes().filter(x=>x.id!==b.dataset.deleteNote));renderNotes()}));}
-  function initMountainNotes(){const form=$("#mountainNoteForm");if(!form)return;fillResortSelect("#mountainNoteResort");form.addEventListener("submit",e=>{e.preventDefault();const id=$("#mountainNoteResort").value,r=app.resorts.find(x=>x.id===id);if(!r)return;const raw=$("#mountainNoteQueue").value,queue=raw===""?null:Math.max(0,Math.min(240,Number(raw)));const item={id:`${Date.now()}-${Math.random().toString(36).slice(2,8)}`,timestamp:Date.now(),resortId:r.id,resortName:r.name,prefecture:r.prefecture,crowd:$("#mountainNoteCrowd").value,snow:$("#mountainNoteSnow").value,queue,note:$("#mountainNoteText").value.trim()};const rows=readNotes();rows.push(item);if(writeNotes(rows)){form.reset();renderNotes()}else alert("Browser storage is unavailable. Your observation could not be saved.");});
-    $("#mountainNoteClear")?.addEventListener("click",()=>{if(confirm("Delete all personal mountain notes saved in this browser?")){writeNotes([]);renderNotes()}});
-    $("#mountainNoteExport")?.addEventListener("click",()=>{const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),scope:"personal-local-only",reports:readNotes()},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="my-mountain-observations.json";a.click();URL.revokeObjectURL(url)});renderNotes();}
-
   function initialise(){
     Promise.all([CJSnowData.resorts(),CJSnowData.pricing().catch(()=>({}))]).then(([resorts,pricing])=>{
-      app.resorts=resorts;app.pricing=pricing;initSnowIntelligence();initNearbyGuide();initMultiTrip();initMountainNotes();
+      app.resorts=resorts;app.pricing=pricing;initSnowIntelligence();initNearbyGuide();initMultiTrip();
     }).catch(err=>{console.warn("Phase 18.2–19.0 enhancements unavailable:",err);["#snowIntelStatus"].forEach(s=>{if($(s))$(s).textContent="The additional data could not be loaded. Please refresh when online."})});
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initialise,{once:true});else initialise();
