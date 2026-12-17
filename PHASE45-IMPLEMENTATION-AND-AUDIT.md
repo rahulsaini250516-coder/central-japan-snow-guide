@@ -62,3 +62,14 @@ No forecast values, resort facts, webcam feed status, lift status, trail geometr
 - Hero slide 3 is credited to Raita Futo under CC BY 2.0.
 - Hero slide 4 is credited to ProfMoyen under CC BY 2.0.
 - The visible carousel attribution now matches the exact current image source and license for each slide.
+
+## Phase 45.3 — screenshot-led refinements
+- Widened the iPhone/mobile breakpoint to 760px because the supplied screenshots are 706px wide. The narrow hero-stat row and compact hero control layout now activate at that actual viewport.
+- Added a 760px single-column resort search layout and normalized the input/select styles to remove the nested grey field appearance seen in Safari.
+- Corrected the Toyama regional card image to a verified winter Ainokura file and replaced the Nagano regional image with a verified Hakuba Iwatake file.
+- Replaced all four winter-experience images with distinct, higher-resolution destination photographs for Ainokura, Naeba, Hakuba Iwatake and Tenjindaira.
+- Replaced the mountain-journal onsen image with original YUKITERRA field-notes artwork.
+- Replaced the concentric-circle terrain illustration with a richer original abstract contour-atlas visual, and labelled it explicitly as illustrative rather than real terrain.
+- Added breathing room between the 3D explorer CTA and the map artwork on mobile.
+- Updated Commons attribution/license credits and service-worker assets.
+- Live Cloudflare preview and iPhone browser QA are still required.
