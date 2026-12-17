@@ -59,12 +59,10 @@
  }
  async function setupOperationsCards(){
   try{
-   const [response,resortResponse]=await Promise.all([
-    fetch("data/resort-operations.json",{cache:"no-store"}),
-    fetch("data/resorts.json")
+   const [data,resortList]=await Promise.all([
+    CJSnowData.operations(),
+    CJSnowData.resorts()
    ]);
-   if(!response.ok||!resortResponse.ok)return;
-   const [data,resortList]=await Promise.all([response.json(),resortResponse.json()]);
    const rows=new Map((data.resorts||[]).map(r=>[r.id,r]));
    const resorts=new Map((resortList||[]).map(r=>[r.id,r]));
    const decorate=card=>{
@@ -102,7 +100,7 @@
  function init(){
   setupHero();revealNodes();setupMediaCredits();
   const map=document.querySelector("#resortMap");
-  fetch("data/resorts.json").then(r=>r.ok?r.json():[]).then(resorts=>{if(Array.isArray(resorts)&&resorts.length)setupMapFilter(resorts);}).catch(()=>{});
+  CJSnowData.resorts().then(resorts=>{if(Array.isArray(resorts)&&resorts.length)setupMapFilter(resorts);}).catch(()=>{});
   setupOperationsCards();
   if("MutationObserver" in window){
    const mo=new MutationObserver(records=>records.forEach(rec=>rec.addedNodes.forEach(node=>{if(node.nodeType!==1)return;revealNodes(node);setupMediaCredits();})));
