@@ -1,0 +1,33 @@
+/* Phase 32 — multi-day itinerary builder */
+.phase32-section{padding:72px clamp(20px,4vw,64px) 82px;background:#f2f6f7}
+.p32-trust{margin:-8px 0 18px;padding:14px 17px;background:#eaf1f4;border-left:3px solid #df8054;color:#58717e;font-size:10px;line-height:1.75}
+.p32-trust strong{color:#183f52}
+.p32-builder,.p32-day{padding:18px;background:#fff;border:1px solid #dfe8eb;border-radius:7px}
+.p32-builder h3{margin:0 0 12px;color:#244a5b;font:800 17px var(--display)}
+.p32-settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.p32-settings label,.p32-day-fields label{display:grid;gap:6px;color:#59717c;font-size:9px;font-weight:800}
+.p32-settings input,.p32-settings select,.p32-day-fields input,.p32-day-fields select,.p32-day-fields textarea{width:100%;min-height:41px;padding:9px;border:1px solid #d7e2e6;border-radius:4px;background:#fff;color:#23495b}
+.p32-day-fields textarea{resize:vertical}
+.p32-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
+.p32-actions button{min-height:42px}
+.p32-days{display:grid;gap:10px;margin-top:13px}
+.p32-day{padding:16px}
+.p32-day-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.p32-day-head span{color:#7d9099;font-size:8px;font-weight:900;letter-spacing:.7px}
+.p32-day-head b{color:#244d60;font-size:12px}
+.p32-day-fields{display:grid;grid-template-columns:1.2fr 1fr;gap:10px}
+.p32-day-fields .p32-note{grid-column:1/-1}
+.p32-day-actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:11px;padding-top:10px;border-top:1px solid #e8eef0;color:#758891;font-size:8px}
+.p32-day-actions a{color:#2e667d;font-weight:900}
+.p32-results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:13px}
+.p32-results>div{padding:14px;background:#fff;border:1px solid #dfe8eb;border-radius:6px}
+.p32-results span{display:block;color:#82939b;font-size:7px;font-weight:900;letter-spacing:.6px}
+.p32-results b{display:block;margin-top:5px;color:#1d4558;font:800 19px var(--display)}
+.p32-results p{grid-column:1/-1;margin:0;padding:12px 15px;background:#eaf1f4;color:#687f8a;font-size:8px;line-height:1.6}
+.p32-final-actions{padding:14px;background:#fff;border:1px solid #dfe8eb;border-radius:6px}
+.p32-status{margin:12px 0;color:#718690;font-size:9px}
+.p32-empty{padding:24px;text-align:center;color:#81929a;background:#fff;border:1px dashed #cfdce1}
+.p32-footnote{margin-top:14px;color:#84939a;font-size:8px;line-height:1.7}
+@media(max-width:850px){.p32-settings{grid-template-columns:1fr 1fr}.p32-results{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.phase32-section{padding:56px 18px 64px}.p32-settings,.p32-day-fields{grid-template-columns:1fr}.p32-day-fields .p32-note{grid-column:1}.p32-builder,.p32-day{padding:14px}.p32-day-actions{display:grid}.p32-actions button{width:100%}}
+@media print{.p32-actions,.p32-trust{display:none!important}.phase32-section{background:#fff;padding:0}.p32-day,.p32-builder{break-inside:avoid}}
