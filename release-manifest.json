@@ -1,6 +1,6 @@
 {
   "product": "Toyama Central Snow Guide",
-  "release": "38.0",
+  "release": "38.1",
   "cumulativePhases": [
     "18.2",
     "18.3",
@@ -236,7 +236,7 @@
   "phase38Qa": {
     "checkedAt": "2026-12-17",
     "scope": "user-supplied production browser console evidence plus repository source diagnosis and fixes",
-    "status": "source-fixes-committed-live-429-retest-pending",
+    "status": "user-network-screenshot-forecast-200-duplicate-static-fetches-fixed-live-retest-pending",
     "browserEvidence": {
       "phase34HeroSelectorTypeError": "Observed in user screenshot at phase34.js:27:48 during setupHero().",
       "openMeteoRateLimitResponses": 2,
@@ -248,27 +248,33 @@
       "phase24SmartTripPlanner": "Added active-route visibility guard before multi-resort forecast request.",
       "phase25LiveResortConditions": "Added active-route visibility guard before multi-resort forecast request.",
       "mobileWebAppCapabilityMeta": true,
-      "serviceWorkerCacheVersion": "toyama-central-snow-guide-phase38-live-qa-fixes"
+      "serviceWorkerCacheVersion": "toyama-central-snow-guide-phase38-live-qa-fixes",
+      "phase34SharedDataDeduplication": "Replaced direct fetches of data/resorts.json and data/resort-operations.json with CJSnowData.resorts() and CJSnowData.operations() so concurrent modules share the same in-document requests."
     },
     "forecastRequestPolicy": "The existing Open-Meteo provider and feature behaviour are retained. Hidden pages no longer initiate their respective multi-resort forecast requests.",
-    "productionVerificationAfterFixes": "homepage-still-shows-2x-429; confirm Cloudflare release and bypass/unregister stale service worker without clearing localStorage",
+    "productionVerificationAfterFixes": "User screenshot shows one Open-Meteo request returning 200 and no visible 429; Phase 34 duplicate static JSON requests then identified and fixed in source; verify after Phase 38.1 deploy.",
     "report": "PHASE38-LIVE-QA-REPORT.md",
     "latestUserNetworkEvidence": {
       "observedAt": "2026-12-17",
-      "pageShown": "homepage",
-      "openMeteo429Requests": 2,
-      "initiators": [
-        "phase24.js:66",
-        "phase25.js:44"
-      ],
-      "interpretation": "These are consistent with the two multi-resort forecast modules. Their latest source versions now have active-route guards, so the requests should not run on the homepage. Browser delivery of the updated files has not yet been confirmed; a stale service-worker/asset cache or pending deployment is possible but not proven.",
-      "observedNetworkSession": {
-        "requestCount": 175,
-        "requestsShownAfterLoad": 96,
+      "pageView": "User screenshot shows live mountain conditions page; exact query route not readable.",
+      "openMeteo": {
+        "visibleForecastRequests": 1,
+        "status": 200,
+        "initiator": "app.js:561",
+        "prior429Errors": "not visible in this screenshot"
+      },
+      "duplicateStaticRequests": {
+        "resortsJson": "Three visible requests: one shared-data.js request and two direct Phase 34 requests.",
+        "operationsJson": "One visible direct request initiated by phase34.js.",
+        "pricingSeasonRoadCameras": "One shared-data request each; status 200."
+      },
+      "networkSession": {
+        "requestCount": "96 of 175",
         "transferred": "151 kB / 1,279 kB",
         "finish": "3.63 s",
-        "note": "Single user session, not a controlled performance benchmark."
+        "note": "Single DevTools session measurement; not a controlled benchmark."
       }
-    }
+    },
+    "serviceWorkerCacheVersion": "toyama-central-snow-guide-phase38-1-shared-data-dedupe"
   }
 }
