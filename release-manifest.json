@@ -888,7 +888,8 @@
       "mapModeBadge": "passed",
       "fallbackControlState": "passed",
       "retry3DAction": "passed",
-      "viewportSizing": "passed"
+      "viewportSizing": "passed",
+      "failureReasonPersistence": "passed"
     },
     "recovery": {
       "date": "2026-12-17",
@@ -909,7 +910,7 @@
       "diagnostics": "The UI reports the active rendering mode and retains the MapLibre initialisation exception. GPUInitializationError is labelled as a WebGL2 graphics-context failure; tile/terrain and Overpass issues are identified separately.",
       "deployedBrowserVerification": "pending",
       "note": "The screenshot showed a generic map initialisation failure but did not expose a readable browser-console exception; the exact device-specific cause remains unconfirmed.",
-      "cacheRevision": "toyama-central-snow-guide-phase41-3d-topographic-map-engine-r6",
+      "cacheRevision": "toyama-central-snow-guide-phase41-3d-topographic-map-engine-r7",
       "partialMapLibreDomCleanup": true
     },
     "screenshotFollowUp": {
@@ -921,14 +922,15 @@
         "2D TOPOGRAPHIC FALLBACK"
       ],
       "fallbackControls": "3D terrain, hillshade, terrain exaggeration and unsupported separate contour overlay are disabled",
-      "retry3DModeButton": true,
+      "retry3DModeButton": "available whenever 3D DEM mode is not active",
       "viewport": {
         "desktop": "640px",
         "mobile": "510px",
         "compactMobile": "455px"
       },
       "desktopLayerPanel": "independently scrollable",
-      "deployedBrowserVerification": "pending"
+      "deployedBrowserVerification": "pending",
+      "failureReasonPersistsWhenNoOSMGeometry": true
     }
   }
 }
