@@ -1,5 +1,5 @@
 /* Central Japan Snow Guide — Phase 19.4 offline image and slideshow cache */
-const CACHE_NAME = "central-japan-snow-guide-phase28-mobile-qa";
+const CACHE_NAME = "central-japan-snow-guide-phase29-operations";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -20,6 +20,9 @@ const APP_SHELL = [
   "./phase27.css",
   "./phase28.js",
   "./phase28.css",
+  "./phase29.js",
+  "./phase29.css",
+  "./data/resort-operations.json",
   "./resort-profiles.css",
   "./app.js",
   "./data/resorts.json",
