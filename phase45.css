@@ -412,3 +412,64 @@ img{backface-visibility:hidden}
 .home-tool-card .home-tool-icon{box-shadow:0 5px 16px rgba(4,20,31,.18)}
 .home-tool-card[data-photo-kind="reference"] .home-tool-kicker{color:#6d8591}
 @media(prefers-reduced-motion:reduce){.home-tool-card:hover{transform:none!important}}
+
+
+/* Phase 45.3 — screenshot-led viewport, atlas and search refinements */
+.home-terrain-art{
+  position:relative;
+  background:url("assets/phase45-atlas-feature.svg") center/cover no-repeat,#0c2a3a;
+}
+.home-terrain-art:before{display:none}
+.home-terrain-art .terrain-contour{display:none}
+.home-terrain-art .terrain-pin{
+  right:22px;left:auto;top:22px;bottom:auto;
+  display:flex;align-items:center;gap:9px;
+  padding:9px 12px;border:1px solid rgba(219,238,237,.4);
+  background:rgba(7,27,41,.58);font-size:14px;
+}
+.home-terrain-art .terrain-pin small{font-size:8px;letter-spacing:1.35px}
+.home-terrain-art .terrain-art-caption{
+  left:22px;right:22px;bottom:18px;padding:10px 12px;
+  background:rgba(7,27,41,.7);border:1px solid rgba(219,238,237,.25);
+  font-size:8px;letter-spacing:1.3px;
+}
+.home-terrain-copy .button-dark{margin-bottom:24px}
+.home-terrain-art{margin-top:10px}
+.home-tool-card img[src$="phase45-journal-card.svg"]{object-position:center;background:#dce8eb}
+
+/* The supplied iPhone screenshots render at 706px wide. Engage phone layout above that width. */
+@media(max-width:760px){
+  .hero.hero-carousel{height:clamp(640px,calc(100svh - 88px),760px);min-height:640px;max-height:760px}
+  .hero-content{padding:58px 21px 124px}
+  .hero-actions{margin-top:20px;gap:8px}
+  .hero-actions .button{min-height:46px}
+  .hero-stats{display:none!important}
+  .hero-bottom{left:21px;right:21px;bottom:0;display:block;padding:8px 0 10px}
+  .hero-carousel-controls{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px}
+  .hero-carousel-controls .hero-dot{width:8px!important;height:8px!important;border-radius:50%!important;padding:0!important}
+  .hero-carousel-controls .hero-dot.is-active{width:22px!important;border-radius:99px!important}
+  .hero-image-disclaimer{left:21px;right:21px;bottom:58px;text-align:left;font-size:7px}
+  .search-band{display:block;padding:34px 22px}
+  .search-intro{margin-bottom:18px}
+  .search-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:100%;max-width:none}
+  .search-box,.select-wrap{box-sizing:border-box;width:100%;min-width:0;height:56px;background:#fff;border:1px solid #d7e1e5;overflow:hidden}
+  .search-box{display:flex;align-items:center;gap:10px;padding:0 14px}
+  .search-box input{display:block;width:100%;min-width:0;height:100%;padding:0;border:0!important;border-radius:0!important;outline:0;background:transparent!important;box-shadow:none!important;color:#203948;font-size:14px;-webkit-appearance:none}
+  .search-box input::placeholder{color:#8998a0;opacity:1}
+  .select-wrap select{width:100%;min-width:0;height:100%;box-sizing:border-box;font-size:14px;padding:0 38px 0 14px}
+  .search-controls .button{width:100%;height:52px;min-height:52px}
+  .home-terrain-showcase{gap:30px}
+  .home-terrain-copy .button-dark{margin-bottom:6px}
+  .home-terrain-art{margin-top:0;min-height:300px}
+  .home-experience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home-experience-card{min-height:250px}
+  .home-destination-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}
+  .home-destination-card{grid-column:span 1;grid-row:auto;min-height:220px}
+  .home-destination-large{grid-column:1/-1;grid-row:auto;min-height:300px}
+}
+@media(max-width:390px){
+  .hero-content{padding-left:18px;padding-right:18px}
+  .search-band{padding-left:18px;padding-right:18px}
+  .home-terrain-art{min-height:270px}
+  .home-experience-card{min-height:220px}
+}
