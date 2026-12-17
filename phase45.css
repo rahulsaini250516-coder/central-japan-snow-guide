@@ -387,3 +387,28 @@ img{backface-visibility:hidden}
   .hero-slide.is-active img{transform:none!important}
   .p45-motion-ready [data-p45-reveal]{opacity:1;transform:none;transition:none}
 }
+
+/* Phase 45.1 — iPhone hero collision and image-card quality corrections */
+@media(max-width:700px){
+  .hero.hero-carousel{height:clamp(640px,calc(100svh - 88px),760px);min-height:640px;max-height:760px}
+  .hero-content{padding:58px 21px 124px}
+  .hero-actions{margin-top:20px;gap:8px}
+  .hero-actions .button{min-height:46px}
+  .hero-stats{display:none!important}
+  .hero-bottom{left:21px;right:21px;bottom:0;display:block;padding:8px 0 10px}
+  .hero-carousel-controls{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px}
+  .hero-carousel-controls .hero-dot{width:8px!important;height:8px!important;border-radius:50%!important;padding:0!important}
+  .hero-carousel-controls .hero-dot.is-active{width:22px!important;border-radius:99px!important}
+  .hero-image-disclaimer{left:21px;right:21px;bottom:58px;text-align:left;font-size:7px}
+}
+@media(max-width:390px){
+  .hero.hero-carousel{min-height:630px}
+  .hero-content{padding:52px 18px 118px}
+  .hero-image-disclaimer{left:18px;right:18px}
+}
+/* Feature photographs stay crisp and are never blurred for decorative effect. */
+.home-tool-image{filter:none!important;image-rendering:auto}
+.home-tool-card .home-tool-image{background:#dce7eb}
+.home-tool-card .home-tool-icon{box-shadow:0 5px 16px rgba(4,20,31,.18)}
+.home-tool-card[data-photo-kind="reference"] .home-tool-kicker{color:#6d8591}
+@media(prefers-reduced-motion:reduce){.home-tool-card:hover{transform:none!important}}
