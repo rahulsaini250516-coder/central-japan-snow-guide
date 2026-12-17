@@ -1,6 +1,6 @@
 {
   "product": "Toyama Central Snow Guide",
-  "release": "41.0",
+  "release": "42.0",
   "cumulativePhases": [
     "18.2",
     "18.3",
@@ -510,5 +510,57 @@
       "routeCountPreserved": 30
     },
     "report": "PHASE41-HOMEPAGE-PHOTOGRAPHY-REFRESH.md"
+  },
+  "phase42CreativeReimagination": {
+    "briefReceived": "Phase 40 Complete Digital Experience Reimagination",
+    "phaseNumberingNote": "Repository had already advanced to Phase 41; the supplied Phase 40 brief is being executed as Phase 42 to preserve release history.",
+    "status": "stage-1-audit-and-stage-2-design-system-implemented",
+    "audit": {
+      "architecture": "existing-static-html-css-javascript-single-document-route-sections",
+      "routeKeys": 30,
+      "resortRecords": 37,
+      "duplicateHtmlIds": 0,
+      "multilingualControls": "existing English/Japanese toggle retained; no additional language infrastructure added in this stage",
+      "mapping": "existing Leaflet integration retained",
+      "weather": "existing Open-Meteo integrations retained",
+      "deployment": "existing Cloudflare static deployment and repository branch retained",
+      "serviceWorker": "existing service worker retained and versioned"
+    },
+    "designSystem": {
+      "file": "phase42.css",
+      "direction": "Alpine Editorial + Modern Ski Culture + Japanese Winter",
+      "palette": [
+        "Midnight Alpine Navy",
+        "Glacier Blue",
+        "Snow White",
+        "Icy Silver",
+        "Deep Forest Green",
+        "restrained Copper"
+      ],
+      "typography": "existing DM Sans and Manrope font stack retained with more editorial scale and hierarchy",
+      "mobile": "responsive composition rules added",
+      "reducedMotion": "prefers-reduced-motion rules included"
+    },
+    "roadmap": {
+      "stage1": "complete",
+      "stage2": "initial implementation complete",
+      "stage3": "pending — homepage composition reimagining",
+      "stage4": "pending — full photography audit and image coverage",
+      "stage5": "pending — resort discovery experience",
+      "stage6": "pending — page-by-page redesign",
+      "stage7": "pending — motion and interaction system",
+      "stage8": "pending — responsive and multilingual optimisation",
+      "stage9": "pending — performance and accessibility",
+      "stage10": "pending — functional and production testing"
+    },
+    "files": [
+      "phase42.css",
+      "index.html",
+      "service-worker.js",
+      "VERSION.txt",
+      "README.md",
+      "release-manifest.json"
+    ],
+    "serviceWorkerCache": "toyama-central-snow-guide-phase42-alpine-editorial"
   }
 }
