@@ -459,6 +459,7 @@
     map.setView([Number(resort.lat),Number(resort.lng)],12,{animate:false});
     cardMapBadge(record,"2D TOPOGRAPHIC FALLBACK","2d");
     setTimeout(()=>{if(record.leafletMap)record.leafletMap.invalidateSize({pan:false});},80);
+    record.status="ready";
     cardPreviewNetwork(resort).then(collection=>{if(record.leafletMap)renderCardLeafletNetwork(record,collection);}).catch(()=>{if(record.leafletMap)cardMapBadge(record,"TERRAIN · PISTES UNAVAILABLE","2d");});
   }
   async function mountCardMap(record){
@@ -493,6 +494,7 @@
       const counts=collection.features||[],pistes=counts.filter(f=>f.properties?.kind==="trail").length,lifts=counts.filter(f=>f.properties?.kind==="lift").length;
       if(record.terrain)cardMapBadge(record,pistes?pistes+" MAPPED PISTES"+(lifts?" · "+lifts+" LIFTS":""):"3D TERRAIN · NO PISTE DATA","3d");
       else cardMapBadge(record,pistes?pistes+" PISTES · 2D MAP":"2D TERRAIN · NO PISTE DATA","2d");
+      record.status="ready";
     }catch(error){
       if(token!==record.token)return;
       console.warn("[Phase 41] Resort card 3D preview fallback:",resort.name,error);
@@ -521,6 +523,7 @@
     const record={id,element,canvas:element.querySelector(".p41-card-map-canvas"),visible:false,status:"idle",token:0,map:null,leafletMap:null,leafletNetwork:null,terrain:false};
     if(!record.canvas)return;
     cardPreview.records.set(id,record);
+    if(!("IntersectionObserver"in window)){record.visible=true;record.status="queued";cardPreview.queue.push(record);pumpCardPreviewQueue();return;}
     if(!cardPreview.observer){
       cardPreview.observer=new IntersectionObserver(entries=>{
         entries.forEach(entry=>{
@@ -543,7 +546,6 @@
     (root||document).querySelectorAll("[data-p41-card-map]").forEach(observeCardPreview);
   }
   function initCardPreviewObserver(){
-    if(!("IntersectionObserver"in window)){observeAllCardPreviews();cardPreview.records.forEach(record=>{record.visible=true;record.status="queued";cardPreview.queue.push(record);});pumpCardPreviewQueue();return;}
     observeAllCardPreviews();
     const grid=$("trailLibraryGrid");if(!grid||!window.MutationObserver)return;
     const mutation=new MutationObserver(()=>observeAllCardPreviews(grid));
