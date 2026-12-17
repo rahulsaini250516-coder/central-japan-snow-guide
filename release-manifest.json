@@ -592,7 +592,8 @@
         "hakuba-happo.webp"
       ],
       "bilingualContent": "English/Japanese dictionary entries added to existing language layer",
-      "preservation": "existing homepage tools and route sections retained"
+      "preservation": "existing homepage tools and route sections retained",
+      "report": "PHASE42-STAGE3-HOMEPAGE-REPORT.md"
     }
   }
 }
