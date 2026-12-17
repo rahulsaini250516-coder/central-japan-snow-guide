@@ -7,7 +7,7 @@
   const mount = document.getElementById("profileMount");
   if (!mount) return;
   const requestedId = params.get("id") || params.get("resort") || "";
-  const PHOTO_KEY = "cjsnow-resort-photos-v9";
+  const PHOTO_KEY = "cjsnow-resort-photos-v10";
   const $ = selector => document.querySelector(selector);
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
