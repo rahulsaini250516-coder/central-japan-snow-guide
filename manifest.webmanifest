@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Central Japan Snow Guide",
-  "short_name": "Snow Guide",
-  "description": "Discover ski and snowboard destinations across Hokuriku and Central Japan.",
+  "name": "Toyama Central Snow Guide",
+  "short_name": "Toyama Snow",
+  "description": "Explore ski resorts, snow information and winter trips across Toyama and Central Japan.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
