@@ -1010,6 +1010,16 @@
     "tagline": "Explore Japan's Snow Country",
     "branch": "phase-44-yukiterra-brand-migration",
     "scope": "Active root static website; historical phase records and nested archived project snapshots remain unchanged.",
-    "validation": "Source updates committed; local production build and deployed browser regression checks not run in this connector session."
+    "validation": "Source updates committed; local production build and deployed browser regression checks not run in this connector session.",
+    "cloudflarePreviewConfig": {
+      "file": "wrangler.jsonc",
+      "workerName": "central-japan-snow-guide",
+      "compatibilityDate": "2026-12-17",
+      "assetsDirectory": "./",
+      "previewUrls": true,
+      "previews": {},
+      "assetsIgnore": ".assetsignore",
+      "note": "Static-site root is served as Worker static assets. Repository documentation and the nested archived project snapshot are excluded from the asset bundle."
+    }
   }
 }
