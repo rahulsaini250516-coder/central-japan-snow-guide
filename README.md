@@ -448,3 +448,14 @@ Final cumulative release: all six user-requested priorities with snowfall intell
 - Match scores are explainable preference matches, not ratings or safety scores. Postponement and suspension notices reduce a match; planned opening dates are not represented as proof of operation.
 - Does not invent driving times or distances; Google Maps supplies route guidance when opened.
 - Adds Phase 24 CSS/JavaScript to the service-worker app shell and advances the release manifest and version marker to 24.0.
+
+
+## Phase 25 — Live Resort Conditions Monitor
+
+- Adds a dedicated `?page=live-resort-conditions` board for all 37 resorts.
+- Refreshes Open-Meteo current model conditions at the mapped resort coordinates, including temperature, wind/gust, previous-24-hour modelled snowfall and modelled snow depth.
+- Shows the Phase 23 operator-status record beside the weather, including state, publisher/source type, status-as-of date and age of the snapshot.
+- Filters by resort/area, prefecture, attention notice and dated/undated status record.
+- Links to the operator status source, official website, recorded webcam source and individual resort profile when available.
+- Does not scrape resort sites or imply that a general homepage is a verified live lift feed. Dated source snapshots can be stale; confirm on the travel date.
+- Updates Phase 25 service-worker assets, README, release manifest and version marker.

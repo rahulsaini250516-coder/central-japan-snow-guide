@@ -1,0 +1,38 @@
+/* Phase 25 — live model weather plus dated resort status snapshots */
+.phase25-section{padding:72px clamp(20px,4vw,64px) 82px;background:#f2f6f7}
+.phase25-trust{margin:-8px 0 18px;padding:14px 17px;background:#eaf1f4;border-left:3px solid #e27c51;color:#5b727d;font-size:10px;line-height:1.75}
+.phase25-trust strong{color:#173d50}
+.phase25-toolbar{display:grid;grid-template-columns:1.3fr .8fr 1fr auto;gap:10px;align-items:end;margin-bottom:10px}
+.phase25-toolbar label{display:grid;gap:6px;min-width:0;color:#758891;font-size:8px;font-weight:900;letter-spacing:.6px}
+.phase25-toolbar input,.phase25-toolbar select{height:43px;width:100%;min-width:0;padding:0 11px;border:1px solid #d6e1e5;border-radius:4px;background:#fff;color:#234454;font:500 11px var(--font)}
+.phase25-toolbar button{min-height:43px;white-space:nowrap}
+.phase25-status{padding:12px 0;color:#667d87;font-size:9px;line-height:1.6}
+.phase25-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:16px}
+.phase25-summary>div{padding:14px 15px;background:#fff;border:1px solid #dfe8eb;border-radius:6px}
+.phase25-summary span{display:block;color:#86959c;font-size:7px;font-weight:900;letter-spacing:.65px}
+.phase25-summary b{display:block;margin-top:5px;color:#1b4255;font:800 22px var(--display)}
+.phase25-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.p25-card{display:flex;flex-direction:column;min-width:0;padding:16px;background:#fff;border:1px solid #dfe8eb;border-radius:8px}
+.p25-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;color:#84939a;font-size:8px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.p25-badge{display:inline-flex;max-width:56%;padding:5px 7px;border-radius:3px;background:#edf2f4;color:#52707d;font-size:7px;font-weight:900;letter-spacing:.4px;text-transform:uppercase}
+.p25-badge.p25-attention{background:#fff0e9;color:#9b5638}
+.p25-badge.p25-reported{background:#eaf4ef;color:#3b775c}
+.p25-card h3{margin:11px 0;color:#1a4053;font:800 17px/1.25 var(--display)}
+.p25-metrics{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.p25-metrics>div{padding:8px 9px;background:#f3f7f8;border-radius:4px}
+.p25-metrics span{display:block;color:#87969d;font-size:7px;font-weight:900;letter-spacing:.5px}
+.p25-metrics b{display:block;margin-top:4px;color:#325a6d;font-size:14px}
+.p25-weather-time{display:block;margin-top:7px;color:#98a4aa;font-size:7px}
+.p25-no-weather{padding:14px;background:#f5f8f9;color:#758891;font-size:9px;line-height:1.6}
+.p25-status-block{margin-top:13px;padding-top:11px;border-top:1px solid #edf1f2}
+.p25-status-block>strong{color:#31566a;font-size:9px}
+.p25-status-block p{margin:6px 0 9px;color:#687e88;font-size:9px;line-height:1.65}
+.p25-source-meta{display:grid;gap:4px;padding:9px;background:#f4f8f9;color:#84939a;font-size:7px;line-height:1.5}
+.p25-source-meta b{color:#49697a;font-size:8px}
+.p25-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:13px}
+.p25-links a{color:#315d72;font-size:8px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.phase25-empty{grid-column:1/-1;padding:28px;text-align:center;background:#fff;border:1px dashed #d0dce1;color:#7b8d95;font-size:10px}
+.phase25-footnote{margin-top:16px;color:#84939a;font-size:8px;line-height:1.7}
+@media(max-width:1050px){.phase25-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.phase25-toolbar{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.phase25-section{padding:56px 18px 64px}.phase25-toolbar{grid-template-columns:1fr}.phase25-toolbar button{width:100%}.phase25-summary{grid-template-columns:1fr 1fr}.phase25-summary>div{padding:11px}.phase25-summary b{font-size:19px}.phase25-grid{grid-template-columns:1fr}.p25-card{padding:15px}}
+@media(prefers-reduced-motion:reduce){.phase25-section *{animation:none!important;transition:none!important}}

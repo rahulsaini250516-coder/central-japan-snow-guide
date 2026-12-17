@@ -1,6 +1,6 @@
 {
   "product": "Central Japan Snow Guide",
-  "release": "24.0",
+  "release": "25.0",
   "cumulativePhases": [
     "18.2",
     "18.3",
@@ -13,7 +13,8 @@
     "21.0",
     "22.0",
     "23.0",
-    "24.0"
+    "24.0",
+    "25.0"
   ],
   "base": "18.1",
   "resorts": 37,
@@ -37,7 +38,10 @@
     "Snow depth and snowfall values are modelled at mapped resort coordinates, not on-slope measurements.",
     "Smart trip match scores describe directory-feature fit, not resort quality, safety or guaranteed suitability.",
     "Date-specific forecasts are available only inside the forecast provider's seven-day window and are model outputs at resort coordinates.",
-    "Ticket budget filtering uses only captured 2026–27 adult benchmark rates; resorts with unknown rates remain visible and are labelled unknown."
+    "Ticket budget filtering uses only captured 2026–27 adult benchmark rates; resorts with unknown rates remain visible and are labelled unknown.",
+    "The conditions monitor refreshes model weather but does not continuously poll lift operators or scrape operator websites.",
+    "An official homepage URL without a dated status is a source link only and is not proof of current operation.",
+    "Snapshot age is calculated from the recorded as-of date; a stale snapshot is not a claim that a resort is closed."
   ],
   "features": [
     "Premium full-width homepage hero slideshow with four local winter photographs",
@@ -67,7 +71,12 @@
     "Preference-match scores with explicit explanations and penalties for known postponed/suspended notices",
     "Date-specific seven-day Open-Meteo forecasts for snowfall, wind gusts, precipitation probability and temperature",
     "Side-by-side comparison for up to five resorts, with season-status, ticket-price and model-forecast fields",
-    "Driving directions open in Google Maps; no unverified travel-time or distance estimates"
+    "Driving directions open in Google Maps; no unverified travel-time or distance estimates",
+    "Dedicated live resort conditions monitor covering the 37 resort directory",
+    "On-demand refresh of current Open-Meteo model weather, including temperature, wind, recent modelled snowfall and modelled snow depth",
+    "Operator status records display the recorded state, source type, source label, as-of date and snapshot age",
+    "Filters for resort, prefecture, attention notices and dated versus undated operator records",
+    "Direct links to official resort status, resort profile and confirmed camera sources where recorded"
   ],
   "imageLibrary": {
     "resortThumbnails": 37,
