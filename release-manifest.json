@@ -1,6 +1,6 @@
 {
   "product": "YUKITERRA JAPAN",
-  "release": "45.3",
+  "release": "46.0",
   "cumulativePhases": [
     "18.2",
     "18.3",
@@ -30,7 +30,8 @@
     "45.0",
     "45.1",
     "45.2",
-    "45.3"
+    "45.3",
+    "46.0"
   ],
   "base": "18.1",
   "resorts": 37,
@@ -172,7 +173,8 @@
     "Phase 44: migrated the active website identity to YUKITERRA JAPAN, including header/footer wordmarks, SEO titles and descriptions, PWA manifest, refreshed alpine logo/favicon assets and a versioned service-worker cache. Existing resort data, routes, maps and application integrations were retained.",
     "Phase 45: added an immersive editorial homepage layout, destination-specific Wikimedia hero imagery with attribution, separate photo-and-copy mountain toolkit panels, regional discovery and winter-experience refinements, a dark topographic atlas teaser, mobile-first sizing and a reduced-motion-aware reveal/fallback layer.",
     "Phase 45.1: replaced misleading homepage toolkit and regional photos with verified destination-matched Wikimedia Commons images, original illustrative topographic card art, and corrected iPhone hero controls to prevent statistics/action overlap. Updated photographer/license metadata and photo credit ledger.",
-    "Phase 45.3: raised mobile breakpoint to 760px, corrected Safari resort-search fields, replaced regional and experience imagery with destination-matched photos, created original field-journal and alpine-atlas SVG illustrations, clarified illustrative/non-surveyed map labelling, and updated service-worker cache and photo credits."
+    "Phase 45.3: raised mobile breakpoint to 760px, corrected Safari resort-search fields, replaced regional and experience imagery with destination-matched photos, created original field-journal and alpine-atlas SVG illustrations, clarified illustrative/non-surveyed map labelling, and updated service-worker cache and photo credits.",
+    "Phase 46.0: destination-specific resort photography search across all 37 resorts, Japanese alias coverage, relevance scoring, image resolution/aspect-ratio gates, explicit CC BY/CC BY-SA/CC0/public-domain licence filtering, removal of six source-page-only fallbacks, accessible attribution and responsive image presentation."
   ],
   "imageLibrary": {
     "resortThumbnails": 37,
@@ -1060,5 +1062,22 @@
       "imageCredits": "PHOTO-CREDITS.md updated",
       "qa": "Repository source and service-worker asset checks passed; awaiting Cloudflare build and user visual approval."
     }
+  },
+  "phase46": {
+    "branch": "phase-46-complete-photography-transformation",
+    "base": "phase-45-immersive-visual-rebirth",
+    "resorts": 37,
+    "japaneseAliasCoverage": "37/37",
+    "newJapaneseAliases": 28,
+    "minimumSourceDimensions": "900x550",
+    "landscapeAspectRatio": "1.12–2.45",
+    "allowedLicences": [
+      "CC BY",
+      "CC BY-SA",
+      "CC0",
+      "Public Domain"
+    ],
+    "removedUnlicensedFallbacks": 6,
+    "qaStatus": "Source-level checks implemented; live per-resort photo rendering and Cloudflare preview QA pending."
   }
 }
