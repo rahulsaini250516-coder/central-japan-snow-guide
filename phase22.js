@@ -180,9 +180,9 @@
       ).join("") + '</div>'
       : "";
 
-    document.title = resort.name + " Resort Guide | Central Japan Snow Guide";
+    document.title = resort.name + " Ski Resort Guide | Toyama Central Snow Guide";
     const metaDescription = ((resort.description || "Ski resort guide") +
-      " Explore mountain statistics, weather-model outlook, maps and trip information.").slice(0,300);
+      " Explore " + (resort.area || resort.prefecture || "Japan") + " mountain information, source-linked seasonal details, model weather, maps and trip planning.").slice(0,300);
     const descriptionMeta = document.querySelector('meta[name="description"]');
     if (descriptionMeta) descriptionMeta.setAttribute("content",metaDescription);
     const ogTitle = document.querySelector('meta[property="og:title"]');
