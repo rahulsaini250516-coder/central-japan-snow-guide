@@ -772,6 +772,24 @@
         "manifestJsonParsing": "passed",
         "localeSelectorWiring": "passed",
         "serviceWorkerCacheAndAssets": "passed"
+      },
+      "hotfix": {
+        "date": "2026-12-17",
+        "status": "source-hotfix-committed",
+        "reason": "Browser reported page-unresponsive state after Stage 8 release; locale MutationObserver path was optimized.",
+        "changes": [
+          "Batch mutation records and deduplicate changed nodes.",
+          "Translate only changed or newly inserted nodes for ordinary updates.",
+          "Use a full document pass only for large mutation batches or locale changes.",
+          "Write navigation labels, document title, language metadata and page meta only when values differ.",
+          "Advance the service-worker cache revision to refresh previously cached Stage 8 assets."
+        ],
+        "validation": {
+          "javascriptSyntax": "passed",
+          "incrementalMutationProcessing": "implemented",
+          "cacheRevision": "advanced",
+          "liveBrowserVerification": "pending"
+        }
       }
     }
   }
