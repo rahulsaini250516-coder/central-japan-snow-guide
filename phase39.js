@@ -81,7 +81,17 @@
     }
 
     function setManualPause(paused){
+      if(reducedMotion){
+        manuallyPaused=true;
+        pauseButton.textContent="Motion off";
+        pauseButton.disabled=true;
+        pauseButton.setAttribute("aria-pressed","true");
+        pauseButton.setAttribute("aria-label","Automatic slides disabled by reduced-motion preference");
+        stop();
+        return;
+      }
       manuallyPaused=!!paused;
+      pauseButton.disabled=false;
       pauseButton.textContent=manuallyPaused?"Play":"Pause";
       pauseButton.setAttribute("aria-pressed",manuallyPaused?"true":"false");
       pauseButton.setAttribute("aria-label",manuallyPaused?"Play automatic slides":"Pause automatic slides");
