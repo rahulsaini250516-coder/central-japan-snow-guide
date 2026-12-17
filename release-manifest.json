@@ -652,6 +652,35 @@
         "Cloudflare production deployment confirmation",
         "visual verification of all related resort image contents"
       ]
+    },
+    "stage6": {
+      "status": "source-implementation-committed",
+      "date": "2026-12-17",
+      "report": "PHASE42-STAGE6-WEBSITE-WIDE-REDESIGN.md",
+      "verified": {
+        "routedViewsWithEditorialHeader": 28,
+        "routeSpecificDescriptions": true,
+        "decorativeLocalMastheadImages": true,
+        "commonPagePresentationLayer": true,
+        "japaneseTranslationsAdded": true,
+        "responsiveRulesAdded": true,
+        "reducedMotionRulesAdded": true
+      },
+      "preserved": [
+        "Stage 3 homepage layout",
+        "Stage 5 resort discovery and profile redesign",
+        "existing 30 route keys and query-string routing",
+        "37 resort records",
+        "Leaflet maps and Open-Meteo integrations",
+        "camera, road, pricing, history and planning modules",
+        "existing Cloudflare static deployment configuration"
+      ],
+      "pending": [
+        "desktop and mobile real-browser visual QA",
+        "route-by-route interaction and console checks",
+        "Japanese language-toggle browser QA",
+        "Cloudflare production deployment confirmation"
+      ]
     }
   }
 }
