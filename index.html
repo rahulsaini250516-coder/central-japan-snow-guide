@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="phase25.css">
   <link rel="stylesheet" href="phase26.css">
   <link rel="stylesheet" href="phase27.css">
+  <link rel="stylesheet" href="phase28.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -44,7 +45,7 @@
       <a href="?page=lift-status">Conditions</a>
       <a href="?page=trip-planner">Trip planner</a>
       <details class="nav-more"><summary>Explore more</summary><div class="nav-more-menu">
-        <a href="?page=activities">Activities</a><a href="?page=trail-maps">Trail maps</a><a href="?page=map">Resort map</a><a href="?page=compare">Compare</a><a href="?page=webcams">Webcams</a><a href="?page=road-cameras">Road cams</a><a href="?page=nearby-guide">Nearby guide</a><a href="?page=costs">Ticket costs</a><a href="?page=trip-budget">Trip budget</a><a href="?page=mountain-notes">Mountain notes</a><a href="?page=checklist">Winter checklist</a><a href="?page=favourites">Saved resorts</a><a href="?page=smart-trip-planner">Smart ski trip planner</a><a href="?page=live-resort-conditions">Live resort conditions</a><a href="?page=winter-road-planner">Winter road planner</a><a href="?page=snow-alerts">Snow alerts</a>
+        <a href="?page=activities">Activities</a><a href="?page=trail-maps">Trail maps</a><a href="?page=map">Resort map</a><a href="?page=compare">Compare</a><a href="?page=webcams">Webcams</a><a href="?page=road-cameras">Road cams</a><a href="?page=nearby-guide">Nearby guide</a><a href="?page=costs">Ticket costs</a><a href="?page=trip-budget">Trip budget</a><a href="?page=mountain-notes">Mountain notes</a><a href="?page=checklist">Winter checklist</a><a href="?page=favourites">Saved resorts</a><a href="?page=smart-trip-planner">Smart ski trip planner</a><a href="?page=live-resort-conditions">Live resort conditions</a><a href="?page=winter-road-planner">Winter road planner</a><a href="?page=snow-alerts">Snow alerts</a><a href="?page=mobile-quality-audit">Mobile & QA</a>
       </div></details>
       <a class="nav-cta" href="?page=trip-budget">Estimate trip cost <span>↗</span></a>
     </nav>
@@ -646,6 +647,19 @@
   <p class="phase27-footnote">Source: Open-Meteo Forecast API. Snowfall and wind are forecast variables for the mapped resort coordinates. A strong-wind alert is a prompt to check the resort’s official wind/lift notice; it is not a warning level or an automated closure determination. Refresh cadence is 30 minutes while this page is visible.</p>
 </section>
 
+  
+
+<section class="phase28-section section" id="mobile-quality-audit" aria-labelledby="p28Title">
+  <div class="section-heading compact"><div><div class="eyebrow dark"><span></span> PHASE 28 · MOBILE & QUALITY ASSURANCE</div><h2>Ready for every <em>screen.</em></h2></div><p class="heading-aside">Run a browser check at your current screen size. Review layout overflow, accessibility labels, images, route links and touch-target sizing.</p></div>
+  <div class="phase28-trust"><strong>QA scope:</strong> this tool audits the browser and viewport currently open. It does not emulate every phone/tablet, inspect all third-party services, or replace manual testing on real devices. Warnings are surfaced for review rather than being silently treated as passes.</div>
+  <div class="phase28-toolbar"><div><span class="mini-label">CURRENT VIEWPORT</span><b id="p28Viewport">Checking…</b></div><button class="button button-dark" id="p28Run" type="button">Run quality check ↻</button></div>
+  <div class="phase28-summary" id="p28Summary" aria-live="polite"></div>
+  <div class="phase28-results" id="p28Results" aria-live="polite"><div class="phase28-empty">Running the initial quality check…</div></div>
+  <div class="phase28-breakpoints"><span class="mini-label">RESPONSIVE BREAKPOINT GUIDE</span><div><b>Small phone</b><span>≤ 430 px</span></div><div><b>Phone / small tablet</b><span>431–700 px</span></div><div><b>Tablet / compact desktop</b><span>701–1,000 px</span></div><div><b>Desktop</b><span>Above 1,000 px</span></div></div>
+  <div class="phase28-manual"><h3>Final manual test checklist</h3><p>Use these checks on a real phone and desktop after the Cloudflare deployment updates.</p><div class="phase28-manual-grid"><label><input type="checkbox" data-p28-manual="phone"> Open the homepage and main navigation on a phone</label><label><input type="checkbox" data-p28-manual="planner"> Test the Phase 24 planner and comparison table</label><label><input type="checkbox" data-p28-manual="conditions"> Refresh Phase 25 model weather and open operator sources</label><label><input type="checkbox" data-p28-manual="roads"> Test Phase 26 route links and road portals</label><label><input type="checkbox" data-p28-manual="alerts"> Test Phase 27 watchlist and notification permission</label><label><input type="checkbox" data-p28-manual="offline"> Test a previously visited page while offline</label><label><input type="checkbox" data-p28-manual="keyboard"> Navigate controls using keyboard only</label><label><input type="checkbox" data-p28-manual="reduced"> Check reduced-motion preference and text zoom</label></div><div id="p28ManualProgress" class="phase28-manual-progress" role="status" aria-live="polite">0 of 8 completed on this device</div></div>
+  <p class="phase28-footnote">The browser audit results are calculated at run time and may change with viewport size, content loading, browser permissions and network conditions. Manual device testing remains necessary before treating this release as fully production-verified.</p>
+</section>
+
   </main>
 
   <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-mark">✳</span><span>CENTRAL JAPAN <b>SNOW GUIDE</b></span></a><span>Snow outlook · Resort comparison · Official mountain links</span><span>© <span id="year"></span> CENTRAL JAPAN SNOW GUIDE</span></footer>
@@ -670,6 +684,7 @@
   <script src="phase25.js" defer></script>
   <script src="phase26.js" defer></script>
   <script src="phase27.js" defer></script>
+  <script src="phase28.js" defer></script>
   <script>
 (() => {
   const pages = {
@@ -695,6 +710,7 @@
     'live-resort-conditions': { ids: ['live-resort-conditions'], title: 'Live Resort Conditions Monitor' },
     'winter-road-planner': { ids: ['winter-road-planner'], title: 'Winter Road & Travel Planner' },
     'snow-alerts': { ids: ['snow-alerts'], title: 'Snow Alerts & Resort Watchlist' },
+    'mobile-quality-audit': { ids: ['mobile-quality-audit'], title: 'Mobile Optimisation & Quality Assurance' },
     checklist: { ids: ['trip-checklist'], title: 'Winter Checklist' },
     favourites: { ids: ['favourites'], title: 'Saved Resorts' }
   };
@@ -730,7 +746,7 @@
     activities:'activities', resorts:'resorts', 'snow-report':'snow-report', 'operator-sources':'snow-report', 'snow-intelligence':'snow-intelligence', 'nearby-guide':'nearby-guide', 'multi-trip':'trip-budget', 'mountain-notes':'mountain-notes',
     'lift-status':'lift-status', 'trail-maps':'trail-maps',
     'map-section':'map', compare:'compare', 'trip-planner':'trip-planner',
-    'trip-checklist':'checklist', favourites:'favourites', 'smart-trip-planner':'smart-trip-planner', 'live-resort-conditions':'live-resort-conditions', 'winter-road-planner':'winter-road-planner', 'snow-alerts':'snow-alerts', webcams:'webcams', 'road-cameras':'road-cameras', costs:'costs'
+    'trip-checklist':'checklist', favourites:'favourites', 'smart-trip-planner':'smart-trip-planner', 'live-resort-conditions':'live-resort-conditions', 'winter-road-planner':'winter-road-planner', 'snow-alerts':'snow-alerts', 'mobile-quality-audit':'mobile-quality-audit', webcams:'webcams', 'road-cameras':'road-cameras', costs:'costs'
   };
   document.querySelectorAll('a[href^="#"]').forEach(link => {
     const route = sectionRoutes[link.getAttribute('href').slice(1)];

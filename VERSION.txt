@@ -1,4 +1,4 @@
 Central Japan Snow Guide
-Release: Phase 27.0 — Browser Snow Alerts
-Includes Phases 18.2–26.0 plus browser-local resort watches, user-defined snowfall and wind-gust thresholds, optional browser notifications and visible-tab automatic forecast refresh.
-Alerts operate only while the page remains open and visible. No background push notifications are provided. Weather triggers use model forecasts at resort coordinates and are not measured observations, lift-closure notices or safety warnings.
+Release: Phase 28.0 — Mobile Optimisation & Quality Assurance
+Includes Phases 18.2–27.0 plus small-screen navigation refinements, mobile input sizing, overflow/table handling, reduced-motion rules and an in-browser current-viewport quality audit.
+The audit checks the active browser viewport and current DOM; it does not replace real-device testing, cross-browser testing or verification of third-party network services.

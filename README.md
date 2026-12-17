@@ -482,3 +482,13 @@ Final cumulative release: all six user-requested priorities with snowfall intell
 - Watchlist and notification deduplication state are stored in local browser storage; no account or server-side watchlist is created.
 - Forecast thresholds are planning prompts, not resort measurements, operation status or safety warnings.
 - Updates Phase 27 assets, service-worker cache, README, release manifest and version marker.
+
+
+## Phase 28 — Mobile Optimisation & Quality Assurance
+
+- Adds a dedicated `?page=mobile-quality-audit` view with a current-viewport browser audit.
+- Checks horizontal overflow, viewport meta, duplicate IDs, missing image alt attributes, completed image load failures, detectable form/control labels, unnamed links, interactive targets smaller than 40 px, internal page routes and the main heading count.
+- Adds a manual QA checklist for real phones, the Phase 24–27 tools, offline behaviour, keyboard navigation, reduced motion and text zoom. Progress is saved in local browser storage.
+- Refines mobile navigation submenu layout, touch-target sizing, input font size, narrow 380 px layouts, horizontally scrolling comparison tables, map dialog sizing and reduced-motion behaviour.
+- Adds Phase 28 CSS/JS to the service-worker app shell and advances the release manifest and version marker to 28.0.
+- The QA panel measures the browser currently running it; physical device/browser testing and validation of third-party API, map, webcam and operator pages remain necessary.
