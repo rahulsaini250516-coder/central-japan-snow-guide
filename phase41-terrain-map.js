@@ -370,9 +370,10 @@
   function reportNetwork(collection,cached,savedAt){
     const c=counts(collection),parts=[c.trails+" mapped downhill pistes",c.lifts+" mapped lifts"];
     if(c.stations)parts.push(c.stations+" stations");if(c.peaks)parts.push(c.peaks+" peaks");if(c.facilities)parts.push(c.facilities+" facilities");
+    const renderMode=state.leafletMap?" · 2D topographic fallback":(state.terrainAvailable?" · 3D DEM terrain":" · basemap without DEM relief");
     if(c.trails||c.lifts){
       const time=savedAt?new Date(savedAt).toLocaleTimeString("en-JP",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Tokyo"}):"";
-      setStatus(parts.join(" · ")+(cached?" · cached OSM data":" · live OSM query")+(time?" · retrieved "+time+" JST":"")+". Community mapping, not operator-verified; opening status is not supplied.","success");
+      setStatus(parts.join(" · ")+(cached?" · cached OSM data":" · live OSM query")+renderMode+(time?" · retrieved "+time+" JST":"")+". Community mapping, not operator-verified; opening status is not supplied.","success");
     }else{
       const surface=state.leafletMap?"The 2D topographic fallback remains available.":(state.terrainAvailable?"3D DEM terrain remains available.":"The basemap remains available without DEM relief.");
       setStatus("No mapped downhill piste or lift geometry was returned for "+(state.current?.name||"this resort")+". This does not mean the resort has no runs. "+surface+" Check the official resort map.","warning");
