@@ -896,7 +896,8 @@
       "cardPreviewDemAndHillshade": "passed",
       "cardPreviewOSMPisteLiftOverlays": "passed",
       "cardPreviewFallback": "passed",
-      "cardPreviewAttribution": "passed"
+      "cardPreviewAttribution": "passed",
+      "cardPreviewFailureIsolation": "passed"
     },
     "recovery": {
       "date": "2026-12-17",
@@ -956,7 +957,13 @@
       "fallback": "Leaflet + OpenTopoMap, explicitly labelled 2D when MapLibre/WebGL2 is unavailable",
       "attribution": "OSM contributors, CARTO, Mapzen/AWS Terrain Tiles, OpenTopoMap",
       "cardClick": "Opens the matching resort in the existing full-size terrain explorer",
-      "liveBrowserVerification": "pending"
+      "liveBrowserVerification": "pending",
+      "cacheRevision": "toyama-central-snow-guide-phase41-card-terrain-previews-r2",
+      "failureIsolation": {
+        "mapTileErrors": "do not automatically trigger 2D fallback during initial style loading",
+        "overpassErrors": "do not discard a working 3D terrain preview; show piste-data-unavailable status",
+        "status": "source-validated"
+      }
     }
   }
 }
