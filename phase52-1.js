@@ -276,7 +276,8 @@
   function hydrateWebcams(heroPhotos) {
     const root = $("#profile-cameras");
     if (!root) return;
-    const fallback = heroPhotos?.[0];
+    const fallbackPhotos = Array.isArray(heroPhotos) ? heroPhotos : [];
+    const fallback = fallbackPhotos[0];
     $$(".profile-webcam-card", root).forEach(card => {
       const preview = $(".profile-webcam-preview, .profile-webcam-preview-empty", card);
       if (!preview) return;
@@ -296,7 +297,8 @@
         label.className = "webcam-preview-tag p521-camera-label";
         label.textContent = "RESORT PHOTO · NOT LIVE";
         preview.append(label);
-        applyPhoto(img, [fallback]);
+        applyPhoto(img, fallbackPhotos);
+        img.addEventListener("p521:photo-failed", () => preview.classList.add("p521-camera-unavailable"), { once: true });
         return;
       }
 
@@ -321,7 +323,7 @@
         img.dataset.p521FallbackApplied = "true";
         img.removeAttribute("data-profile-preview-src");
         img.hidden = false;
-        applyPhoto(img, [fallback], () => {
+        applyPhoto(img, fallbackPhotos, () => {
           const tag = $(".webcam-preview-tag", preview);
           if (tag) tag.textContent = "RESORT PHOTO · NOT LIVE";
           const note = $(".webcam-preview-unavailable", preview);
@@ -329,6 +331,7 @@
           preview.classList.add("p521-camera-photo-fallback");
         });
       }, { once: true });
+      img.addEventListener("p521:photo-failed", () => preview.classList.add("p521-camera-unavailable"), { once: true });
     });
   }
 
