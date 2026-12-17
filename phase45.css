@@ -1,0 +1,389 @@
+/* YUKITERRA JAPAN — Phase 45 immersive visual rebirth
+   Editorial alpine system · image-first components · mobile-first layout.
+   Loaded after the retained Phase 43/44 styles by design. */
+:root{
+  --p45-ink:#102735;
+  --p45-navy:#071b29;
+  --p45-deep:#061522;
+  --p45-glacier:#a9c8d4;
+  --p45-blue:#527d91;
+  --p45-copper:#c17a56;
+  --p45-paper:#f5f7f7;
+  --p45-line:#d8e1e4;
+  --p45-muted:#657985;
+}
+html{scroll-padding-top:90px;scroll-behavior:smooth}
+body{color:var(--p45-ink);background:#fff}
+img{backface-visibility:hidden}
+.button,.nav-cta,.under-link,.card-link{transition:color .22s ease,background-color .22s ease,border-color .22s ease,transform .22s ease}
+.button{min-height:46px}
+.button:focus-visible,a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #6d9aac;outline-offset:3px}
+
+/* 01 — Hero: cinematic, controlled, readable */
+.hero.hero-carousel{
+  height:clamp(660px,82svh,850px);
+  min-height:650px;
+  max-height:850px;
+  background:var(--p45-deep);
+  isolation:isolate;
+}
+.hero-slide img{
+  object-position:center 48%;
+  filter:saturate(.95) contrast(1.04);
+  transform:scale(1.045);
+  transition:transform 9s cubic-bezier(.2,.62,.22,1),filter 1.2s ease;
+}
+.hero-slide.is-active img{transform:scale(1);filter:saturate(1.02) contrast(1.04)}
+.hero-shade{
+  background:
+    linear-gradient(90deg,rgba(3,16,26,.82) 0%,rgba(3,16,26,.52) 42%,rgba(3,16,26,.12) 78%,rgba(3,16,26,.04) 100%),
+    linear-gradient(0deg,rgba(3,16,26,.82) 0%,rgba(3,16,26,.08) 46%,rgba(3,16,26,.08) 100%);
+}
+.hero.hero-carousel:after{
+  opacity:.14;
+  background-size:310px 310px,270px 270px,220px 220px,190px 190px;
+  animation:heroSnowDrift 42s linear infinite;
+}
+.hero-content{max-width:900px;padding:clamp(78px,10vh,118px) 8.2vw 168px}
+.hero .eyebrow{font-size:10px;letter-spacing:2.3px}
+.hero-scene-label{font-size:9px;letter-spacing:2.2px;margin:24px 0 -10px}
+.hero h1{font-size:clamp(58px,7.8vw,108px);letter-spacing:-.075em;line-height:.91;margin:27px 0 20px}
+.hero h1 em{color:#b9d3de}
+.hero-copy{max-width:560px;font-size:clamp(14px,1.25vw,16px);line-height:1.78;color:#e5edf0}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero-actions .button{min-width:210px;min-height:50px;padding:15px 20px}
+.hero-actions .button-outline{background:rgba(5,22,34,.24);border-color:rgba(255,255,255,.48);color:#fff;backdrop-filter:blur(8px)}
+.hero-actions .button-outline:hover{background:rgba(255,255,255,.16)}
+.hero-note{margin-top:34px;font-size:8px;letter-spacing:1.65px}
+.hero-side-label{color:#e4edf0}
+.hero-image-disclaimer{right:8vw;bottom:86px;color:rgba(238,246,249,.8);font-size:8px}
+.hero-bottom{
+  left:8.2vw;right:8.2vw;bottom:0;z-index:5;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:26px;padding:17px 0 18px;border-top:1px solid rgba(255,255,255,.34)
+}
+.hero-stats{display:flex;align-items:center;gap:clamp(20px,3.4vw,48px)}
+.hero-stats>div{display:grid;gap:4px}
+.hero-stats strong{font-size:24px;line-height:1;color:#fff}
+.hero-stats span{font-size:7px;letter-spacing:1.35px;line-height:1.4}
+.hero-carousel-controls{gap:9px}
+.hero-arrow{width:38px;height:36px}
+.hero-pause{height:36px;border-radius:0}
+.hero-counter{min-width:48px}
+.hero-carousel-controls .hero-dot{height:4px}
+.hero-carousel-controls .hero-dot.is-active{width:30px}
+
+/* 02 — Editorial sections */
+.home-destinations.section{padding:clamp(66px,8vw,112px) clamp(22px,6.5vw,108px) 72px;background:#fff}
+.home-editorial-heading,.home-tools-heading,.home-experiences-head{
+  max-width:1320px;margin-left:auto;margin-right:auto;
+}
+.home-editorial-heading h2,.home-tools-heading h2,.home-experiences-head h2{
+  font-size:clamp(38px,5.1vw,68px);line-height:.99;letter-spacing:-.068em;
+}
+.home-editorial-heading p,.home-tools-heading p,.home-experiences-head p{
+  max-width:420px;font-size:13px;line-height:1.9;color:var(--p45-muted)
+}
+.home-destination-grid{
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+  grid-template-rows:repeat(2,minmax(210px,260px));gap:13px;
+  max-width:1320px;margin:34px auto 0;
+}
+.home-destination-card{
+  grid-column:span 3;min-height:0;border:1px solid rgba(255,255,255,.28);
+  isolation:isolate;background:#173447;overflow:hidden;
+}
+.home-destination-large{grid-column:span 6;grid-row:span 2}
+.home-destination-card:after{
+  background:linear-gradient(180deg,rgba(4,17,27,.02) 18%,rgba(4,17,27,.13) 45%,rgba(4,17,27,.82) 100%);
+}
+.home-destination-card img{
+  filter:saturate(.92) contrast(1.03);
+  transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .45s ease;
+}
+.home-destination-card:hover img{transform:scale(1.055);filter:saturate(1.08) contrast(1.05)}
+.home-destination-copy{left:22px;right:20px;bottom:22px}
+.home-destination-copy small{font-size:8px;letter-spacing:1.8px;color:#d7e6ec}
+.home-destination-copy strong{font-size:clamp(24px,2.6vw,38px);line-height:1;letter-spacing:-.055em}
+.home-destination-large .home-destination-copy strong{font-size:clamp(34px,4.4vw,62px)}
+.home-destination-copy b{font-size:9px;letter-spacing:.9px;margin-top:12px}
+.home-destination-index{top:17px;left:18px;font-size:8px;letter-spacing:1.45px}
+.home-destinations-foot{max-width:1320px;margin:18px auto 0;gap:16px;color:#71828b}
+
+/* 03 — Snow intelligence */
+.home-snow-summary.section{padding:74px clamp(22px,6.5vw,108px);background:#eef3f5}
+.home-snow-head{max-width:1320px;margin:0 auto 25px;align-items:end}
+.home-snow-head h2{font-size:clamp(36px,4.7vw,60px);line-height:1;letter-spacing:-.065em}
+.home-snow-head p{max-width:470px;color:#657985;font-size:12px;line-height:1.8}
+.home-snow-status{max-width:1320px;margin:0 auto 14px;font-size:10px;color:#607783}
+.home-snow-grid{max-width:1320px;margin:0 auto;gap:10px}
+.home-snow-grid>*{border:1px solid #dbe4e7;background:#fff;border-radius:0;box-shadow:none}
+.home-snow-footnote{max-width:1320px;margin:16px auto 0}
+
+/* 04 — Mountain toolkit: image panel + independent information panel */
+.home-tools.section{padding:clamp(64px,8vw,108px) clamp(22px,6.5vw,108px);background:#f4f7f8}
+.home-tools-heading{margin-bottom:30px}
+.home-tools-grid{
+  max-width:1320px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+  grid-auto-rows:minmax(220px,auto);gap:14px;
+}
+.home-tool-card{
+  position:relative;isolation:isolate;
+  display:grid;grid-template-columns:1fr;grid-template-rows:190px auto auto 1fr auto;
+  grid-column:span 3;grid-row:auto;min-height:0;height:100%;
+  padding:0 0 20px;overflow:hidden;
+  color:var(--p45-ink);background:#fff;border:1px solid #dbe4e7;border-radius:2px;
+  box-shadow:0 8px 28px rgba(13,40,54,.035);
+  transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+.home-tool-card:nth-child(1){grid-column:span 6;grid-row:span 2;min-height:0}
+.home-tool-card:nth-child(2),.home-tool-card:nth-child(3){grid-column:span 3}
+.home-tool-card:after{display:none}
+.home-tool-image{
+  position:relative;inset:auto;z-index:0;display:block;
+  grid-column:1;grid-row:1;width:100%;height:190px;min-height:0;
+  object-fit:cover;object-position:center 48%;filter:none;
+  transform:none;transition:transform .75s cubic-bezier(.2,.7,.2,1);
+}
+.home-tool-card:hover .home-tool-image{transform:scale(1.035);filter:none}
+.home-tool-card:hover{transform:translateY(-4px);border-color:#b2c8d1;box-shadow:0 18px 36px rgba(13,40,54,.085)}
+.home-tool-card .home-tool-icon{
+  position:absolute;top:151px;left:auto;right:17px;z-index:3;
+  display:grid;place-items:center;margin:0;width:42px;height:42px;
+  border:1px solid rgba(255,255,255,.6);background:#102e40;color:#fff;
+}
+.home-tool-card .home-tool-kicker,.home-tool-card strong,
+.home-tool-card>span:not(.home-tool-icon):not(.home-tool-kicker),
+.home-tool-card>b{
+  position:relative;z-index:1;grid-column:1;
+  margin-left:21px;margin-right:21px;color:var(--p45-ink);
+}
+.home-tool-card .home-tool-kicker{margin-top:22px;margin-bottom:9px;color:#738a95;font-size:8px;letter-spacing:1.5px}
+.home-tool-card strong{font-size:24px;line-height:1.05;letter-spacing:-.05em;margin-bottom:9px}
+.home-tool-card>span:not(.home-tool-icon):not(.home-tool-kicker){font-size:11px;line-height:1.7;color:#657984;max-width:390px}
+.home-tool-card>b{align-self:end;margin-top:16px;padding:0;color:#315d70;font-size:9px;letter-spacing:.8px}
+.home-tool-card>b:after{content:" ↗";font-size:13px}
+.home-tool-featured{
+  grid-template-columns:1.08fr .92fr;
+  grid-template-rows:repeat(4,auto);
+  align-content:center;align-items:start;
+  padding:0 0 0 0;
+}
+.home-tool-featured .home-tool-image{
+  grid-column:1;grid-row:1 / span 4;height:100%;min-height:500px;
+}
+.home-tool-featured .home-tool-icon{top:18px;right:18px}
+.home-tool-featured .home-tool-kicker,
+.home-tool-featured strong,
+.home-tool-featured>span:not(.home-tool-icon):not(.home-tool-kicker),
+.home-tool-featured>b{grid-column:2;margin-left:25px;margin-right:24px}
+.home-tool-featured .home-tool-kicker{margin-top:30px}
+.home-tool-featured strong{font-size:clamp(27px,3vw,39px)}
+.home-tool-featured>span:not(.home-tool-icon):not(.home-tool-kicker){font-size:12px;max-width:330px}
+.home-tool-featured>b{margin-bottom:26px}
+.home-tool-featured .home-tool-icon{background:#102e40}
+.home-tool-card:focus-visible{outline:3px solid #6d9aac;outline-offset:3px}
+
+/* 05 — Terrain atlas teaser */
+.home-terrain-showcase{
+  position:relative;grid-template-columns:.9fr 1.1fr;gap:clamp(34px,6vw,92px);
+  padding:clamp(72px,9vw,122px) clamp(22px,7vw,116px);
+  background:#0b2433;color:#fff;overflow:hidden;
+}
+.home-terrain-copy{position:relative;z-index:2;max-width:560px}
+.home-terrain-copy .eyebrow{color:#b7cbd3}
+.home-terrain-copy h2{color:#fff;font-size:clamp(40px,5.3vw,70px)}
+.home-terrain-copy h2 em{color:#a9c8d4}
+.home-terrain-copy p{max-width:475px;color:#c0d0d7;font-size:13px;line-height:1.9}
+.home-terrain-copy .button-dark{background:#f5f8f9;color:#102735}
+.home-terrain-art{
+  min-height:430px;border:1px solid rgba(208,230,236,.28);
+  background:
+    radial-gradient(ellipse at 52% 48%,rgba(164,194,178,.26),transparent 36%),
+    repeating-radial-gradient(ellipse at 53% 49%,transparent 0 17px,rgba(177,213,218,.28) 18px 19px,transparent 20px 33px),
+    linear-gradient(135deg,#183d4e,#0b2535 65%,#102d3d);
+  box-shadow:inset 0 0 90px rgba(0,0,0,.2);
+}
+.home-terrain-art:before{
+  background-image:linear-gradient(rgba(187,218,224,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(187,218,224,.08) 1px,transparent 1px);
+  background-size:38px 38px;opacity:.45;
+}
+.terrain-contour{border-color:rgba(205,230,228,.5);box-shadow:0 0 0 16px rgba(255,255,255,.025),0 0 0 33px rgba(255,255,255,.02)}
+.terrain-contour-one{width:82%;height:76%;left:9%;top:12%}
+.terrain-contour-two{width:60%;height:55%;left:20%;top:22%}
+.terrain-contour-three{width:40%;height:35%;left:30%;top:32%}
+.terrain-pin{color:#e8f4f4;text-shadow:0 3px 20px rgba(0,0,0,.35)}
+.terrain-pin small{color:#c6dce0}
+.terrain-art-caption{color:#c3dbe0}
+
+/* 06 — Winter experiences */
+.home-experiences{padding:clamp(70px,8vw,110px) clamp(22px,6.5vw,108px);background:#eaf0f2}
+.home-experiences-head{margin-bottom:32px}
+.home-experience-grid{max-width:1320px;margin:0 auto;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:13px}
+.home-experience-card{min-height:340px;padding:23px 22px}
+.home-experience-card:after{background:linear-gradient(180deg,rgba(5,20,30,.03) 24%,rgba(5,20,30,.78) 100%)}
+.home-experience-card img{filter:saturate(.96);transition:transform .85s cubic-bezier(.2,.7,.2,1)}
+.home-experience-card:hover img{transform:scale(1.055)}
+.home-experience-card span{font-size:8px;letter-spacing:1.5px}
+.home-experience-card strong{font-size:clamp(23px,2.2vw,34px)}
+
+/* 07 — Strong close */
+.home-closing{
+  min-height:480px;padding:clamp(56px,8vw,112px) clamp(24px,7vw,116px);
+  background:linear-gradient(90deg,rgba(4,19,30,.92),rgba(4,19,30,.5)),url("assets/resort-mini/tsugaike.webp") center 42%/cover no-repeat;
+}
+.home-closing h2{font-size:clamp(48px,7vw,88px);line-height:.93}
+.home-closing p{max-width:470px;font-size:13px;line-height:1.9}
+
+/* Site-wide polish: keep technical pages clear, consistent and tactile */
+.section-heading h2,.map-copy h2,.feature-content h2,.about-main h2{
+  letter-spacing:-.055em;
+}
+.section-heading{margin-bottom:36px}
+.resort-grid{gap:22px 16px}
+.resort-card{border-radius:2px;border-color:#dce5e8;box-shadow:none;transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.resort-card:hover{transform:translateY(-3px);border-color:#b4c8d0;box-shadow:0 14px 32px rgba(14,42,56,.07)}
+.card-image{height:210px}
+.card-body{padding:18px 18px 17px}
+.card-body h3{font-size:18px;letter-spacing:-.04em}
+.card-body p{font-size:11px;line-height:1.7}
+.resort-modal{border-radius:3px}
+.site-header{background:rgba(255,255,255,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.footer{gap:18px;flex-wrap:wrap}
+
+/* One-time scroll reveals; content remains visible without JavaScript. */
+.p45-motion-ready [data-p45-reveal]{
+  opacity:0;transform:translate3d(0,18px,0);
+  transition:opacity .7s ease,transform .75s cubic-bezier(.2,.7,.2,1);
+  transition-delay:var(--p45-delay,0ms);
+}
+.p45-motion-ready [data-p45-reveal].p45-is-visible{opacity:1;transform:none}
+.p45-page-hidden .hero.hero-carousel:after{animation-play-state:paused}
+
+/* Tablet */
+@media(max-width:1050px){
+  .home-destination-grid{grid-template-rows:repeat(2,minmax(190px,220px))}
+  .home-tool-card{grid-column:span 4}
+  .home-tool-card:nth-child(1){grid-column:span 6}
+  .home-tool-card:nth-child(2),.home-tool-card:nth-child(3){grid-column:span 3}
+  .home-experience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home-experience-card{min-height:270px}
+}
+@media(max-width:800px){
+  .home-terrain-showcase{grid-template-columns:1fr}
+  .home-terrain-art{min-height:330px}
+  .home-tool-featured{grid-template-columns:1fr .95fr}
+}
+
+/* iPhone and compact mobile */
+@media(max-width:700px){
+  .hero.hero-carousel{height:min(740px,calc(100svh - 100px));min-height:630px;max-height:740px}
+  .hero-slide img{object-position:58% center}
+  .hero-shade{
+    background:linear-gradient(90deg,rgba(3,15,24,.82),rgba(3,15,24,.28)),
+    linear-gradient(0deg,rgba(3,15,24,.88),rgba(3,15,24,.1) 72%);
+  }
+  .hero-content{padding:63px 21px 192px;max-width:100%}
+  .hero .eyebrow{font-size:8px;letter-spacing:1.55px}
+  .hero-scene-label{font-size:8px;letter-spacing:1.2px;margin-top:20px}
+  .hero h1{font-size:clamp(49px,12.5vw,66px);letter-spacing:-.07em;line-height:.93;margin:24px 0 16px}
+  .hero-copy{max-width:365px;font-size:13px;line-height:1.72}
+  .hero-actions{display:grid;grid-template-columns:1fr;gap:9px;margin-top:22px;max-width:350px}
+  .hero-actions .button{width:100%;min-width:0;min-height:47px}
+  .hero-actions .button-outline{border-color:rgba(255,255,255,.5)}
+  .hero-note,.hero-side-label{display:none}
+  .hero-image-disclaimer{left:21px;right:21px;bottom:146px;text-align:left;font-size:7px}
+  .hero-bottom{left:21px;right:21px;bottom:0;display:grid;gap:10px;padding:12px 0 14px}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .hero-stats>div{display:grid;gap:4px;min-width:0}
+  .hero-stats strong{font-size:19px}
+  .hero-stats span{font-size:6px;letter-spacing:.55px}
+  .hero-carousel-controls{justify-content:space-between;gap:7px}
+  .hero-arrow{width:33px;height:32px}
+  .hero-pause{height:32px;padding:0 9px}
+  .hero-counter{min-width:42px;font-size:8px}
+
+  .home-destinations.section,.home-tools.section,.home-snow-summary.section,.home-experiences,.home-terrain-showcase{padding:58px 19px}
+  .home-editorial-heading,.home-tools-heading,.home-experiences-head{display:block}
+  .home-editorial-heading h2,.home-tools-heading h2,.home-experiences-head h2{font-size:clamp(36px,10.5vw,46px);line-height:.98}
+  .home-editorial-heading p,.home-tools-heading p,.home-experiences-head p{margin-top:15px;font-size:12px;line-height:1.8}
+  .home-destination-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:10px;margin-top:24px}
+  .home-destination-card{grid-column:span 1;grid-row:auto;min-height:220px}
+  .home-destination-large{grid-column:1/-1;grid-row:auto;min-height:300px}
+  .home-destination-copy{left:15px;right:13px;bottom:16px}
+  .home-destination-copy strong{font-size:24px}
+  .home-destination-large .home-destination-copy strong{font-size:36px}
+  .home-destination-copy small{font-size:7px;letter-spacing:1.2px}
+  .home-destination-copy b{font-size:8px}
+  .home-destination-index{left:13px;top:13px;font-size:7px}
+  .home-destinations-foot{display:flex;flex-wrap:wrap;gap:9px 14px;font-size:7px}
+
+  .home-snow-head{display:block}
+  .home-snow-head h2{font-size:clamp(34px,9.5vw,43px)}
+  .home-snow-head p{font-size:11px}
+  .home-snow-grid{grid-template-columns:1fr}
+  .home-snow-footnote{font-size:9px;line-height:1.65}
+
+  .home-tools-heading{margin-bottom:22px}
+  .home-tools-grid{grid-template-columns:1fr;grid-auto-rows:auto;gap:13px}
+  .home-tool-card,.home-tool-card:nth-child(n){
+    display:grid;grid-column:1/-1;grid-row:auto;
+    grid-template-columns:1fr;grid-template-rows:190px auto auto auto auto;
+    min-height:0;padding:0 0 18px;
+  }
+  .home-tool-card .home-tool-image{position:relative;inset:auto;grid-column:1;grid-row:1;width:100%;height:190px;min-height:0;object-fit:cover}
+  .home-tool-card .home-tool-icon{top:151px;right:15px;left:auto;width:39px;height:39px}
+  .home-tool-card .home-tool-kicker{grid-column:1;margin:20px 18px 8px;font-size:8px}
+  .home-tool-card strong{grid-column:1;margin:0 18px 8px;font-size:24px}
+  .home-tool-card>span:not(.home-tool-icon):not(.home-tool-kicker){grid-column:1;margin:0 18px;font-size:11px;line-height:1.65}
+  .home-tool-card>b{grid-column:1;margin:16px 18px 0;padding:0;font-size:9px}
+  .home-tool-featured,.home-tool-card.home-tool-featured{
+    display:grid;grid-template-columns:1fr;grid-template-rows:190px auto auto auto auto;
+  }
+  .home-tool-featured .home-tool-image{grid-column:1;grid-row:1;height:190px;min-height:0}
+  .home-tool-featured .home-tool-icon{top:151px;right:15px}
+  .home-tool-featured .home-tool-kicker,.home-tool-featured strong,
+  .home-tool-featured>span:not(.home-tool-icon):not(.home-tool-kicker),
+  .home-tool-featured>b{grid-column:1;margin-left:18px;margin-right:18px}
+  .home-tool-featured .home-tool-kicker{margin-top:20px}
+  .home-tool-featured strong{font-size:25px}
+  .home-tool-featured>b{margin-bottom:0}
+
+  .home-terrain-showcase{gap:24px}
+  .home-terrain-copy h2{font-size:clamp(38px,10.5vw,48px)}
+  .home-terrain-copy p{font-size:12px}
+  .home-terrain-art{min-height:270px}
+  .home-experiences-head{margin-bottom:22px}
+  .home-experience-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .home-experience-card{min-height:220px;padding:15px}
+  .home-experience-card strong{font-size:22px}
+  .home-experience-card span{font-size:7px;letter-spacing:1.05px}
+  .home-closing{min-height:400px;padding:58px 21px}
+  .home-closing h2{font-size:clamp(43px,11.5vw,58px)}
+  .home-closing p{font-size:12px;line-height:1.75}
+  .section-heading{display:block;margin-bottom:25px}
+  .section-heading h2{font-size:clamp(34px,9vw,45px);line-height:1}
+  .resort-grid{grid-template-columns:1fr;gap:15px}
+  .card-image{height:220px}
+  .card-body{padding:17px}
+  .card-body p{min-height:0}
+  .footer{padding:25px 20px;display:grid;gap:14px}
+}
+@media(max-width:390px){
+  .hero.hero-carousel{min-height:620px}
+  .hero-content{padding-left:18px;padding-right:18px}
+  .home-destination-card{min-height:205px}
+  .home-destination-large{min-height:275px}
+  .home-experience-card{min-height:195px}
+}
+@media(hover:none),(pointer:coarse){
+  .home-tool-card:hover,.home-experience-card:hover,.home-destination-card:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero.hero-carousel:after{animation:none!important}
+  .hero-slide,.hero-slide img,.home-tool-card,.home-tool-image,.home-destination-card img,.home-experience-card img{transition:none!important;animation:none!important}
+  .hero-slide.is-active img{transform:none!important}
+  .p45-motion-ready [data-p45-reveal]{opacity:1;transform:none;transition:none}
+}
