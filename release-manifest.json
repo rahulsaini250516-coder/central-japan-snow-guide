@@ -992,7 +992,8 @@
     "locales": [
       "en",
       "ja",
-      "zh-CN"
+      "zh-CN",
+      "zh-TW"
     ],
     "qa": {
       "javascriptSyntax": "passed",

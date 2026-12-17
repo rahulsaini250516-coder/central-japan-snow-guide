@@ -14,3 +14,5 @@ The nine images reference distinct existing bundled resort assets. The generated
 
 ## QA boundary
 JavaScript syntax and CSS structure passed. Browser visual QA and Cloudflare deployment were not verified.
+
+- Added Traditional Chinese (繁體中文 / zh-TW) to the existing language selector and locale controller, including the Phase 43 homepage content.

@@ -94,3 +94,4 @@ html:lang(ja) .button,html:lang(zh-CN) .button{font-size:11px;line-height:1.45}
  .footer{padding-bottom:max(24px,env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){.main-nav,.main-nav.open,.language-select-wrap select{transition:none!important;animation:none!important}}
+html:lang(zh-TW) body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",var(--font),sans-serif}html:lang(zh-TW) :is(h1,h2,h3,h4,.brand,.main-nav,.button){letter-spacing:normal}
