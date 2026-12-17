@@ -88,11 +88,18 @@
       '</span><b>' + esc(title) + ' ↗</b><small>' + esc(description) + '</small></a>';
   }
 
-  function renderProfile(resort) {
+  function renderProfile(resort, allResorts) {
     const stats = resort.mountainStats || {};
     const levels = Array.isArray(resort.levels) ? resort.levels : [];
     const tags = Array.isArray(resort.tags) ? resort.tags : [];
     const photo = heroPhoto(resort);
+    const related = (Array.isArray(allResorts) ? allResorts : [])
+      .filter(item => item && item.id !== resort.id)
+      .sort((a,b) => {
+        const aSame = a.prefecture === resort.prefecture ? 0 : (a.region === resort.region ? 1 : 2);
+        const bSame = b.prefecture === resort.prefecture ? 0 : (b.region === resort.region ? 1 : 2);
+        return aSame-bSame || a.name.localeCompare(b.name);
+      }).slice(0,3);
     const official = https(resort.official);
     const trailMap = https(resort.trailMapUrl);
     const trailUrl = trailMap || "https://www.google.com/search?q=" +
@@ -114,6 +121,34 @@
     const statsMarkup = statsList.length
       ? statsList.map(item => statCard(item[0],item[1],item[2])).join("")
       : '<div class="profile-camera-empty">Mountain statistics have not yet been verified for this destination. Review the source links below for any operator-published details.</div>';
+    const glanceMarkup = [
+      ["SUMMIT ELEVATION",stats.summitElevationM,"m"],
+      ["VERTICAL DROP",stats.verticalDropM,"m"],
+      ["SKI COURSES",stats.courses,""],
+      ["LIFTS",stats.lifts,""]
+    ].map(([label,value,unit]) => {
+      const shown = value === undefined || value === null || value === ""
+        ? "Not recorded" : number(value) + (unit ? " " + unit : "");
+      return '<div class="profile-glance-item"><span>' + esc(label) + '</span><b>' +
+        esc(shown) + '</b></div>';
+    }).join("");
+    const relatedMarkup = related.map((item,index) => {
+      const scope = item.prefecture === resort.prefecture ? "SAME PREFECTURE" :
+        item.region === resort.region ? "SAME REGION" : "MORE IN CENTRAL JAPAN";
+      const itemStats = item.mountainStats || {};
+      const meta = [
+        item.area || item.prefecture || "Japan",
+        itemStats.verticalDropM ? number(itemStats.verticalDropM) + " m vertical" : ""
+      ].filter(Boolean).join(" · ");
+      return '<a class="profile-related-card" href="./?page=resort&id=' + encodeURIComponent(item.id) +
+        '"><div class="profile-related-media"><img src="assets/resort-mini/' + esc(encodeURIComponent(item.id)) +
+        '.webp" alt="Illustrative directory visual for ' + esc(item.name) +
+        '; verify destination photography with the official operator" loading="lazy" decoding="async"><span>' +
+        esc(scope) + '</span><i>' + String(index+1).padStart(2,"0") +
+        '</i></div><div class="profile-related-body"><small>' + esc(item.prefecture || "Japan") +
+        ' · ' + esc(item.area || "") + '</small><b>' + esc(item.name) +
+        '</b><em>' + esc(meta) + '</em><strong>Explore resort ↗</strong></div></a>';
+    }).join("");
 
     const activityMarkup = (resort.activities || []).map(item =>
       '<span class="profile-chip">' + esc(item) + '</span>').join("");
@@ -199,7 +234,8 @@
     page.push('<div class="profile-hero-actions">' + (official ? '<a class="button button-light" href="' + esc(official) + '" target="_blank" rel="noopener">Official resort website ↗</a>' : "") + '<button class="button profile-share-button" id="profileCopyLink" type="button">Copy profile link</button><button class="button profile-share-button" id="profileSave" type="button">☆ Save resort</button></div></div>');
     page.push('<div class="profile-photo-credit" id="profileHeroCredit">' + (photo.creditUrl ? 'Photo: <a href="' + esc(photo.creditUrl) + '" target="_blank" rel="noopener">' + photo.credit + '</a>' : esc(photo.credit)) + '</div></header>');
 
-    page.push('<nav class="profile-anchor-nav" aria-label="On this resort page"><a href="#profile-overview">Overview</a><a href="#profile-seasonal">Season</a><a href="#profile-mountain">Mountain</a><a href="#profile-weather">Weather</a><a href="#profile-trails">Trail map</a><a href="#profile-cameras">Webcams</a><a href="#profile-access">Access</a><a href="#profile-sources">Sources</a></nav>');
+    page.push('<section class="profile-glance" aria-label="Mountain facts at a glance">' + glanceMarkup + '</section>');
+    page.push('<nav class="profile-anchor-nav" aria-label="On this resort page"><a href="#profile-overview">Overview</a><a href="#profile-seasonal">Season</a><a href="#profile-mountain">Mountain</a><a href="#profile-weather">Weather</a><a href="#profile-trails">Trail map</a><a href="#profile-cameras">Webcams</a><a href="#profile-access">Access</a><a href="#profile-sources">Sources</a><a href="#profile-related">Explore more</a></nav>');
     page.push('<div class="profile-intro-grid" id="profile-overview"><article class="profile-panel"><span class="profile-section-kicker">DESTINATION OVERVIEW</span><h2>Discover ' + esc(resort.name) + '</h2><p class="profile-description">' + esc(resort.description || "No resort description has yet been added to this guide.") + '</p></article>');
     page.push('<aside class="profile-panel profile-side-facts"><div class="profile-side-fact"><span>Prefecture</span><b>' + esc(resort.prefecture || "—") + '</b></div><div class="profile-side-fact"><span>Area</span><b>' + esc(resort.area || "—") + '</b></div><div class="profile-side-fact"><span>Region</span><b>' + esc(resort.region || "—") + '</b></div><div class="profile-side-fact"><span>Profile completeness</span><b>' + esc((resort.dataQuality || "basic").replace(/-/g," ")) + '</b></div></aside></div>');
 
@@ -228,6 +264,9 @@
 
     page.push('<section class="profile-content-section" id="profile-sources"><div class="profile-section-heading"><div><span class="profile-section-kicker">TRANSPARENT RESORT DATA</span><h2>Sources & review record</h2></div><p>Use original sources to confirm current-season details. Review dates describe this guide’s record, not a guarantee that each figure is current.</p></div><div class="profile-source-list">' + sourceMarkup + '</div>');
     page.push('<p class="profile-data-note">Profile reviewed: ' + esc(dateLabel(resort.dataReviewed)) + ' · Data completeness: ' + esc((resort.dataQuality || "basic").replace(/-/g," ")) + ' · Mountain statistics: ' + esc(resort.statsStatus || "not yet verified") + '.</p></section>');
+    if (relatedMarkup) {
+      page.push('<section class="profile-content-section profile-related-section" id="profile-related"><div class="profile-section-heading"><div><span class="profile-section-kicker">KEEP EXPLORING</span><h2>More mountains to discover</h2></div><p>Explore other destinations in the same prefecture or region. Images here are directory visuals; use each official resort source to confirm the location and current details.</p></div><div class="profile-related-grid">' + relatedMarkup + '</div></section>');
+    }
 
     page.push('<div class="profile-footer-actions"><a class="text-button" href="./?page=resorts">← All resorts</a><div><a class="button button-outline" href="./?page=map">Regional resort map</a><a class="button button-outline" href="./?page=costs">Compare trip costs</a>' + (official ? '<a class="button button-dark" href="' + esc(official) + '" target="_blank" rel="noopener">Official website ↗</a>' : '') + '</div></div></div>');
     mount.innerHTML = page.join("");
@@ -357,7 +396,7 @@
         document.title = "Resort not found | Central Japan Snow Guide";
         return;
       }
-      renderProfile(resort);
+      renderProfile(resort,resorts);
     } catch (error) {
       mount.innerHTML = '<div class="profile-not-found"><h1>Resort profile could not load</h1><p>' + esc(error.message) + '</p><a class="button button-dark" href="./?page=resorts">Return to resorts ↗</a></div>';
     }
