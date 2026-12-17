@@ -507,3 +507,10 @@ Final cumulative release: all six user-requested priorities with snowfall intell
 - Added `?page=snow-history` for 7-, 30- and 90-day historical snow review at any directory resort.
 - Uses Open-Meteo archive reanalysis `snowfall` and `snow_depth` variables; daily snowfall is summed and daily depth uses the last hourly value for each Japan Standard Time date.
 - Added a combined chart, 14-day table and CSV export. These are reanalysis estimates, not resort snow-stake observations.
+
+
+## Phase 31.0 — Crowd & Queue Observation Log
+
+- Added `?page=crowd-reports` for saving crowd-level and lift-queue observations for any directory resort.
+- Records are stored locally in the visitor's browser. JSON export/import supports manual sharing between visitors without adding a server or account system.
+- Imported reports are labelled as imported and remain unverified. No live or representative crowd data is claimed.
