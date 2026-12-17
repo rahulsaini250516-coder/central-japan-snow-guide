@@ -73,3 +73,17 @@ The screenshot did not include a readable browser-console exception, so the exac
 **Still pending:** open the deployed page on the same browser/device and verify the actual rendering mode, check the displayed diagnostic message if it falls back, and inspect browser-console/network errors if the 3D path still fails.
 
 - When MapLibre v6 throws a \`GPUInitializationError\`, the fallback status explicitly identifies a WebGL2 graphics-context failure. The detected error is retained in the status line after the selected-resort OSM request finishes, so the failure reason is not overwritten by a later data response.
+
+
+## Screenshot follow-up — fallback state and map viewport
+
+A later user screenshot confirmed that the Leaflet/OpenTopoMap fallback was displaying map tiles, but the UI still showed terrain checkboxes as enabled and the 3D claim as if DEM terrain were active.
+
+Changes:
+- A map-mode badge now reports **3D TERRAIN ACTIVE**, **2D MAP · DEM UNAVAILABLE**, or **2D TOPOGRAPHIC FALLBACK** based on the live engine state.
+- The scale note also changes between DEM terrain and flat-map mode.
+- Terrain, hillshade, exaggeration and a separate contour overlay control are disabled when the selected rendering mode cannot support them. This avoids implying that unavailable features are operating.
+- A **Retry 3D mode** button tears down the Leaflet fallback and attempts to initialise MapLibre again. This is useful after enabling hardware acceleration or updating a browser/GPU driver.
+- The map canvas is explicitly sized to 640px on desktop and 510px / 455px on mobile breakpoints. The desktop layer panel can scroll independently.
+
+The screenshot itself shows a 2D topographic basemap (Leaflet zoom buttons and flat OpenTopoMap-style tiles), not a 3D terrain surface. The actual reason MapLibre failed on the user's system still needs the runtime error/status message or browser console.
