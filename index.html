@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="phase29.css">
   <link rel="stylesheet" href="phase30.css">
   <link rel="stylesheet" href="phase31.css">
+  <link rel="stylesheet" href="phase32.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -48,7 +49,7 @@
       <a href="?page=lift-status">Conditions</a>
       <a href="?page=trip-planner">Trip planner</a>
       <details class="nav-more"><summary>Explore more</summary><div class="nav-more-menu">
-        <a href="?page=activities">Activities</a><a href="?page=trail-maps">Trail maps</a><a href="?page=map">Resort map</a><a href="?page=compare">Compare</a><a href="?page=webcams">Webcams</a><a href="?page=road-cameras">Road cams</a><a href="?page=nearby-guide">Nearby guide</a><a href="?page=costs">Ticket costs</a><a href="?page=trip-budget">Trip budget</a><a href="?page=mountain-notes">Mountain notes</a><a href="?page=checklist">Winter checklist</a><a href="?page=favourites">Saved resorts</a><a href="?page=smart-trip-planner">Smart ski trip planner</a><a href="?page=live-resort-conditions">Live resort conditions</a><a href="?page=winter-road-planner">Winter road planner</a><a href="?page=snow-alerts">Snow alerts</a><a href="?page=live-operations">Lift operations & snow reports</a><a href="?page=snow-history">Historical snow charts</a><a href="?page=crowd-reports">Crowd & queue observations</a><a href="?page=mobile-quality-audit">Mobile & QA</a>
+        <a href="?page=activities">Activities</a><a href="?page=trail-maps">Trail maps</a><a href="?page=map">Resort map</a><a href="?page=compare">Compare</a><a href="?page=webcams">Webcams</a><a href="?page=road-cameras">Road cams</a><a href="?page=nearby-guide">Nearby guide</a><a href="?page=costs">Ticket costs</a><a href="?page=trip-budget">Trip budget</a><a href="?page=mountain-notes">Mountain notes</a><a href="?page=checklist">Winter checklist</a><a href="?page=favourites">Saved resorts</a><a href="?page=smart-trip-planner">Smart ski trip planner</a><a href="?page=live-resort-conditions">Live resort conditions</a><a href="?page=winter-road-planner">Winter road planner</a><a href="?page=snow-alerts">Snow alerts</a><a href="?page=live-operations">Lift operations & snow reports</a><a href="?page=snow-history">Historical snow charts</a><a href="?page=crowd-reports">Crowd & queue observations</a><a href="?page=itinerary-builder">Multi-day itinerary builder</a><a href="?page=mobile-quality-audit">Mobile & QA</a>
       </div></details>
       <a class="nav-cta" href="?page=trip-budget">Estimate trip cost <span>↗</span></a>
     </nav>
@@ -701,6 +702,21 @@
  <div class="p31-history-card"><div class="p31-history-head"><div><span class="mini-label">LOCAL + IMPORTED REPORTS</span><h3>Observation history</h3></div><label>Filter resort <select id="p31Filter"><option value="">All resorts</option></select></label></div><div id="p31Chart" class="p31-chart"><div class="p31-empty">Save or import an observation to see the trend.</div></div><div id="p31Records" class="p31-records" aria-live="polite"></div></div>
  <p class="p31-footnote">Crowd levels are contributor labels, not measured density. Queue minutes are self-reported point observations and may not represent the current wait. Do not include names, contact details or other personal information in notes.</p>
 </section>
+  
+<section class="phase32-section section" id="phase32-itinerary" aria-labelledby="p32Title">
+ <div class="section-heading compact"><div><div class="eyebrow dark"><span></span> PHASE 32 · MULTI-DAY ITINERARY</div><h2>Build your <em>mountain journey.</em></h2></div><p class="heading-aside">Plan up to 14 ski days across the 37 destinations, record overnight stops and notes, and review known ticket benchmarks.</p></div>
+ <div class="p32-trust"><strong>Planning boundary:</strong> Ticket totals use only current-season 2026–27 counter benchmarks captured in this guide. A missing price remains Unknown. Google Maps links provide directions externally; this guide does not invent route distance, travel time, road conditions or accommodation prices.</div>
+ <div class="p32-builder"><h3>Trip settings</h3><div class="p32-settings">
+  <label>First day <input type="date" id="p32StartDate"></label><label>Number of ski days <select id="p32DayCount"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option></select></label>
+  <label>Starting point <input id="p32Origin" type="text" maxlength="120" placeholder="e.g. Toyama Station"></label>
+  <label>Adults <input id="p32Adults" type="number" min="0" max="20" value="1"></label><label>Children <input id="p32Children" type="number" min="0" max="20" value="0"></label><label>Seniors <input id="p32Seniors" type="number" min="0" max="20" value="0"></label>
+ </div><div class="p32-actions"><button class="button button-dark" id="p32Build" type="button">Generate day plan</button><button class="button button-outline" id="p32Load" type="button">Load saved plan</button></div></div>
+ <div id="p32Days" class="p32-days"><div class="p32-empty">Set your trip dates and generate the day-by-day itinerary.</div></div>
+ <div class="p32-results" id="p32Results" aria-live="polite"></div>
+ <div class="p32-actions p32-final-actions"><button class="button button-dark" id="p32Save" type="button">Save plan on this device</button><button class="button button-outline" id="p32Export" type="button">Export itinerary JSON ↓</button><button class="button button-outline" id="p32Print" type="button">Print itinerary</button></div>
+ <p class="p32-status" id="p32Status" role="status" aria-live="polite">Plans are saved in this browser only.</p>
+ <p class="p32-footnote">Ticket prices are comparison references, not guaranteed checkout prices or lift-pass recommendations. Confirm operating hours, lift status, tickets, lodging, weather and winter-road conditions with the relevant operator before departure.</p>
+</section>
   </main>
 
   <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-mark">✳</span><span>CENTRAL JAPAN <b>SNOW GUIDE</b></span></a><span>Snow outlook · Resort comparison · Official mountain links</span><span>© <span id="year"></span> CENTRAL JAPAN SNOW GUIDE</span></footer>
@@ -729,6 +745,7 @@
   <script src="phase29.js" defer></script>
   <script src="phase30.js" defer></script>
   <script src="phase31.js" defer></script>
+  <script src="phase32.js" defer></script>
   <script>
 (() => {
   const pages = {
@@ -758,6 +775,7 @@
     'live-operations': { ids: ['phase29-operations'], title: 'Lift Operations & Official Snow Reports' },
     'snow-history': { ids: ['phase30-snow-history'], title: 'Historical Snowfall & Snow Depth Charts' },
     'crowd-reports': { ids: ['phase31-crowd-log'], title: 'Crowd & Queue Observations' },
+    'itinerary-builder': { ids: ['phase32-itinerary'], title: 'Multi-day Ski Itinerary Builder' },
     checklist: { ids: ['trip-checklist'], title: 'Winter Checklist' },
     favourites: { ids: ['favourites'], title: 'Saved Resorts' }
   };
@@ -793,7 +811,7 @@
     activities:'activities', resorts:'resorts', 'snow-report':'snow-report', 'operator-sources':'snow-report', 'snow-intelligence':'snow-intelligence', 'nearby-guide':'nearby-guide', 'multi-trip':'trip-budget', 'mountain-notes':'mountain-notes',
     'lift-status':'lift-status', 'trail-maps':'trail-maps',
     'map-section':'map', compare:'compare', 'trip-planner':'trip-planner',
-    'trip-checklist':'checklist', favourites:'favourites', 'smart-trip-planner':'smart-trip-planner', 'live-resort-conditions':'live-resort-conditions', 'winter-road-planner':'winter-road-planner', 'snow-alerts':'snow-alerts', 'mobile-quality-audit':'mobile-quality-audit', 'phase29-operations':'live-operations', 'phase30-snow-history':'snow-history', 'phase31-crowd-log':'crowd-reports', webcams:'webcams', 'road-cameras':'road-cameras', costs:'costs'
+    'trip-checklist':'checklist', favourites:'favourites', 'smart-trip-planner':'smart-trip-planner', 'live-resort-conditions':'live-resort-conditions', 'winter-road-planner':'winter-road-planner', 'snow-alerts':'snow-alerts', 'mobile-quality-audit':'mobile-quality-audit', 'phase29-operations':'live-operations', 'phase30-snow-history':'snow-history', 'phase31-crowd-log':'crowd-reports', 'phase32-itinerary':'itinerary-builder', webcams:'webcams', 'road-cameras':'road-cameras', costs:'costs'
   };
   document.querySelectorAll('a[href^="#"]').forEach(link => {
     const route = sectionRoutes[link.getAttribute('href').slice(1)];
