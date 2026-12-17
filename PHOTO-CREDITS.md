@@ -12,7 +12,7 @@ The following destination-matched photographs are served from Wikimedia Commons.
 | Akakura Onsen / Myoko, Niigata | 663highland | CC BY-SA 3.0 | [File page](https://commons.wikimedia.org/wiki/File:Akakura_Onsen_Ski_Area.jpg) · [Licence](https://creativecommons.org/licenses/by-sa/3.0/) |
 | Tanigawadake Tenjindaira, Gunma | Haruyuki Mase | CC BY-SA 3.0 | [File page](https://commons.wikimedia.org/wiki/File:Tenjin03.jpg) · [Licence](https://creativecommons.org/licenses/by-sa/3.0/) |
 | Kawaba Ski Resort, Gunma | Takkitakitaki | Public domain | [File page](https://commons.wikimedia.org/wiki/File:Kawabaski.JPG) |
-| Naeba Ski Resort, Niigata | Syced | CC0 1.0 | [File page](https://commons.wikimedia.org/wiki/File:Naeba_ski_resort,_January_2026_(65788).jpg) · [CC0 deed](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Naeba Ski Resort, Niigata | Abasaa (あばさー) | Public domain | [File page](https://commons.wikimedia.org/wiki/File:Naeba_Ski_Resort_01.JPG) |
 | Unazuki Onsen Ski Area / Unazuki Snow Park, Toyama | ネプチューン | Public domain | [File page](https://commons.wikimedia.org/wiki/File:Unaduki_Onsen_Ski_Area_001.jpg) |
 
 ## Context notes
@@ -20,7 +20,7 @@ The following destination-matched photographs are served from Wikimedia Commons.
 - The Tateyama Snow Wall is the seasonal spring snow corridor on the Tateyama Kurobe Alpine Route; it is not an in-season ski-slope photograph.
 - The Fujiten image is dated 27 December 2006.
 - The Unazuki Snow Park image is an archive photograph dated 10 March 2008.
-- The Naeba contributor describes the image as Naeba Ski Resort in late December 2025.
+- The Naeba image shows the ski-area base, lifts and slopes; the contributor dates the photograph to 3 March 2018.
 - The remaining image attributions are attached to the relevant hero, regional tile, homepage tool tile or resort photo in the website interface.
 - CSS cropping is used for layout; source files are not altered or redistributed from a project asset folder.
 
