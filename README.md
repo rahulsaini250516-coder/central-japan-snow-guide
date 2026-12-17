@@ -500,3 +500,10 @@ Final cumulative release: all six user-requested priorities with snowfall intell
 - Captured dated Hakuba Valley public lift-state and operator-reported snow-depth snapshots for Hakuba Goryu, Hakuba47, Happo-One and Tsugaike; each record displays its own source time and lift list.
 - Other resorts remain explicitly `Unknown` until a dated report can be verified; official source links are provided instead of guessed states.
 - The dashboard is a static point-in-time record, not continuous polling. Visitors must open the linked operator page before travel.
+
+
+## Phase 30.0 — Historical Snowfall & Snow-Depth Charts
+
+- Added `?page=snow-history` for 7-, 30- and 90-day historical snow review at any directory resort.
+- Uses Open-Meteo archive reanalysis `snowfall` and `snow_depth` variables; daily snowfall is summed and daily depth uses the last hourly value for each Japan Standard Time date.
+- Added a combined chart, 14-day table and CSV export. These are reanalysis estimates, not resort snow-stake observations.
