@@ -1,6 +1,6 @@
 {
-  "product": "Toyama Central Snow Guide",
-  "release": "42.0",
+  "product": "YUKITERRA JAPAN",
+  "release": "44.0",
   "cumulativePhases": [
     "18.2",
     "18.3",
@@ -25,7 +25,8 @@
     "33.0",
     "34.0",
     "36.0",
-    "37.0"
+    "37.0",
+    "44.0"
   ],
   "base": "18.1",
   "resorts": 37,
@@ -163,7 +164,8 @@
     "Phase 41 replaces the schematic Trail Maps pilot with a lazy-loaded MapLibre GL JS raster-DEM 3D terrain engine.",
     "Phase 41 adds DEM hillshade, OpenTopoMap contour/relief overlay, terrain exaggeration, three map styles, camera controls and mobile navigation.",
     "Phase 41 queries OpenStreetMap piste and aerialway geometry on demand for the selected resort and separates community mapping from operator information.",
-    "Phase 41 adds clickable mapped features and approximate elevation profiles sampled from the active DEM where sufficient elevation samples exist."
+    "Phase 41 adds clickable mapped features and approximate elevation profiles sampled from the active DEM where sufficient elevation samples exist.",
+    "Phase 44: migrated the active website identity to YUKITERRA JAPAN, including header/footer wordmarks, SEO titles and descriptions, PWA manifest, refreshed alpine logo/favicon assets and a versioned service-worker cache. Existing resort data, routes, maps and application integrations were retained."
   ],
   "imageLibrary": {
     "resortThumbnails": 37,
@@ -1001,5 +1003,13 @@
       "browserVisualQa": "not-run",
       "cloudflareDeployment": "not-verified"
     }
+  },
+  "brandMigration": {
+    "phase": "44.0",
+    "name": "YUKITERRA JAPAN",
+    "tagline": "Explore Japan's Snow Country",
+    "branch": "phase-44-yukiterra-brand-migration",
+    "scope": "Active root static website; historical phase records and nested archived project snapshots remain unchanged.",
+    "validation": "Source updates committed; local production build and deployed browser regression checks not run in this connector session."
   }
 }
