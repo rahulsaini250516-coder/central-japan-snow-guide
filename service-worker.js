@@ -1,5 +1,5 @@
-/* Toyama Central Snow Guide — Phase 42 Alpine Editorial design system app shell */
-const CACHE_NAME = "toyama-central-snow-guide-phase43-cinematic-homepage-r1";
+/* YUKITERRA JAPAN — Phase 44 brand migration app shell */
+const CACHE_NAME = "yukiterra-japan-phase44-brand-migration-r1";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -68,7 +68,7 @@ const APP_SHELL = [
   "./data/resort-pricing.json",
   "./manifest.webmanifest",
   "./release-manifest.json",
-  "./assets/icon.svg",
+  "./assets/icon.svg",\n  "./assets/yukiterra-logo.svg",
   "./assets/home-slideshow/slide-ski.webp",
   "./assets/home-slideshow/slide-snowboard.webp",
   "./assets/home-slideshow/slide-chairlift.webp",
