@@ -1,0 +1,54 @@
+/* Phase 42 — Stage 7: restrained motion and interaction language */
+:root{--p42s7-ease:cubic-bezier(.2,.7,.2,1);--p42s7-duration:220ms}
+
+/* Progressive cross-document navigation transitions; unsupported browsers ignore this block. */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:p42s7-page-out 150ms ease both}
+::view-transition-new(root){animation:p42s7-page-in 360ms var(--p42s7-ease) both}
+.site-header{view-transition-name:p42s7-site-header}
+::view-transition-old(p42s7-site-header){animation:none}
+::view-transition-new(p42s7-site-header){animation:p42s7-header-in 320ms ease both}
+@keyframes p42s7-page-out{to{opacity:0}}
+@keyframes p42s7-page-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes p42s7-header-in{from{opacity:.84}to{opacity:1}}
+
+/* Editorial mastheads arrive in a calm, readable sequence. */
+.p42s7-entrance{opacity:0;transform:translate3d(0,13px,0);animation:p42s7-enter 620ms var(--p42s7-ease) var(--p42s7-delay,0ms) both}
+@keyframes p42s7-enter{to{opacity:1;transform:translate3d(0,0,0)}}
+.p42s7-scroll-in{opacity:0;transform:translate3d(0,15px,0);transition:opacity 580ms ease,transform 620ms var(--p42s7-ease)}
+.p42s7-scroll-in.p42s7-visible{opacity:1;transform:none}
+
+/* Small, consistent tactile feedback for buttons, links and controls. */
+:where(button:not(:disabled),a.button,.button,[role="button"]){-webkit-tap-highlight-color:transparent}
+:where(button:not(:disabled),a.button,.button,[role="button"]):active{transform:translateY(1px) scale(.985);transition-duration:80ms}
+.main-nav>a[aria-current="page"]{color:#173f55;text-decoration:underline;text-decoration-color:#91b2c1;text-decoration-thickness:2px;text-underline-offset:8px}
+.nav-more[open]>.nav-more-menu{transform-origin:top right;animation:p42s7-menu-in 190ms var(--p42s7-ease) both}
+@keyframes p42s7-menu-in{from{opacity:0;transform:translateY(-6px) scale(.985)}to{opacity:1;transform:none}}
+
+/* Modal entry is quick and never delays access to the content. */
+.modal-backdrop:not([hidden]),.resort-map-modal:not([hidden]){animation:p42s7-backdrop-in 180ms ease both}
+.resort-modal,.resort-map-dialog{animation:p42s7-dialog-in 260ms var(--p42s7-ease) both}
+@keyframes p42s7-backdrop-in{from{opacity:0}to{opacity:1}}
+@keyframes p42s7-dialog-in{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}
+
+/* Keep directional cues small and consistent. */
+.stage6-intro-actions a span,.nav-cta span,.card-open,.discovery-primary-link span{transition:transform 180ms var(--p42s7-ease)}
+.stage6-intro-actions a:hover span,.nav-cta:hover span,.discovery-primary-link:hover span{transform:translate(2px,-2px)}
+.stage6-intro-actions a:focus-visible,.discovery-primary-link:focus-visible,.profile-related-card:focus-visible{outline:3px solid #8db8ca;outline-offset:4px}
+.resort-card:focus-within,.profile-related-card:focus-within{border-color:#8eafbd;box-shadow:0 12px 28px rgba(7,27,43,.11)}
+
+/* A thin reading position indicator, hidden without meaningful vertical overflow. */
+.p42s7-scroll-progress{position:fixed;z-index:1200;top:0;left:0;width:100%;height:2px;opacity:0;pointer-events:none;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,#8db9c9 0%,#d6e7ed 52%,#c27a57 100%);transition:opacity 220ms ease}
+.p42s7-scroll-progress.is-scrollable{opacity:.95}
+[aria-busy="true"]{cursor:progress}
+
+@media(hover:none){
+ .stage6-intro-actions a:hover,.discovery-primary-link:hover{transform:none}
+ .stage6-intro-actions a:hover span,.nav-cta:hover span,.discovery-primary-link:hover span{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ ::view-transition-old(root),::view-transition-new(root),::view-transition-old(p42s7-site-header),::view-transition-new(p42s7-site-header){animation:none!important}
+ .p42s7-entrance,.p42s7-scroll-in,.p42s7-scroll-in.p42s7-visible{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+ .p42s7-scroll-progress,:where(button:not(:disabled),a.button,.button,[role="button"]),.stage6-intro-actions a span,.nav-cta span,.discovery-primary-link span{transition:none!important}
+ .modal-backdrop:not([hidden]),.resort-map-modal:not([hidden]),.resort-modal,.resort-map-dialog,.nav-more[open]>.nav-more-menu{animation:none!important}
+}

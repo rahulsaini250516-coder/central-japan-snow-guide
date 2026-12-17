@@ -631,3 +631,11 @@ See `PHASE42-STAGE5-RESORT-REDESIGN.md` for implementation scope and verificatio
 Stage 6 adds a route-aware editorial page-intro system and a consistent presentation layer across the dedicated destination, snow, weather, camera, road, reporting, planning and utility views. It covers 28 routed views while preserving the Stage 3 homepage, Stage 5 individual resort profile, existing page sections, data sources, maps, local browser features and static Cloudflare architecture. The existing English/Japanese toggle receives translations for the new page-intro content.
 
 Implementation and verification boundaries are documented in `PHASE42-STAGE6-WEBSITE-WIDE-REDESIGN.md`. Real-browser and production checks remain outstanding.
+
+
+## Phase 42 — Stage 7: Premium motion and interaction system
+- Added progressive same-site View Transitions in browsers that support cross-document navigation transitions, with graceful fallback elsewhere.
+- Added staggered Stage 6 masthead entrances and profile-specific scroll reveals without duplicating the existing Phase 34 section observer.
+- Added a subtle scroll-position indicator, tactile button feedback, active-navigation cues, dropdown and modal entrance motion.
+- Added reduced-motion overrides and preserved the Phase 39 hero carousel and Phase 34 reveal behaviour.
+- No new dependencies, frameworks, APIs or build steps were introduced. Browser and production QA remain outstanding.

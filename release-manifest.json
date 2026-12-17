@@ -153,7 +153,10 @@
     "A shared-data.js request cache is used by 14 existing page/application scripts for the common resort, season, pricing, road-camera and operations JSON files.",
     "Consolidates the overlapping private Mountain Notes view into the crowd and queue journal; adds a snow-surface field and migrates legacy local notes without deleting the original local-storage backup.",
     "Keeps the historic ?page=mountain-notes route as an alias to the combined crowd and snow journal.",
-    "Adds route-specific client-side page descriptions, canonical query URLs and Open Graph metadata, with resort-profile titles and descriptions personalised to the selected resort."
+    "Adds route-specific client-side page descriptions, canonical query URLs and Open Graph metadata, with resort-profile titles and descriptions personalised to the selected resort.",
+    "Phase 42 Stage 7 adds progressive same-site page transitions, staggered destination masthead entrances and profile-specific scroll reveals.",
+    "Phase 42 Stage 7 adds a document scroll-position indicator, tactile pressed states, active navigation feedback and concise dropdown/modal entrance motion.",
+    "Stage 7 reduced-motion overrides preserve accessibility and retain the existing Phase 34 reveal system and Phase 39 hero carousel."
   ],
   "imageLibrary": {
     "resortThumbnails": 37,
@@ -681,6 +684,47 @@
         "Japanese language-toggle browser QA",
         "Cloudflare production deployment confirmation"
       ]
+    },
+    "stage7": {
+      "status": "source-implementation-committed",
+      "date": "2026-12-17",
+      "report": "PHASE42-STAGE7-MOTION-INTERACTION-SYSTEM.md",
+      "verified": {
+        "progressiveCrossDocumentTransitions": true,
+        "stage6EditorialEntranceSequence": true,
+        "resortProfileSpecificScrollReveals": true,
+        "scrollPositionIndicator": true,
+        "buttonAndNavigationFeedback": true,
+        "dropdownAndModalEntranceMotion": true,
+        "reducedMotionOverrides": true,
+        "phase34RevealPreserved": true,
+        "phase39CarouselPreserved": true,
+        "noNewDependencies": true,
+        "staticArchitecturePreserved": true
+      },
+      "preserved": [
+        "existing 30 route keys and query-string routing",
+        "Stage 3 homepage and Stage 5 resort discovery/profile layouts",
+        "Stage 6 editorial page mastheads",
+        "Phase 34 section-reveal observer and Phase 39 hero carousel",
+        "37 resort records, Leaflet maps, Open-Meteo integrations and local browser features",
+        "Cloudflare Pages static deployment configuration"
+      ],
+      "pending": [
+        "desktop and mobile browser interaction QA",
+        "cross-document View Transition compatibility verification",
+        "keyboard, touch and reduced-motion real-browser checks",
+        "modal opening and closing visual checks",
+        "scroll restoration and console/network checks",
+        "Cloudflare production deployment confirmation"
+      ],
+      "sourceValidation": {
+        "javascriptSyntax": "passed",
+        "cssBraceBalance": "passed",
+        "manifestJsonParsing": "passed",
+        "indexWiring": "passed",
+        "serviceWorkerAssetDeclarations": "passed"
+      }
     }
   }
 }

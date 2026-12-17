@@ -1,5 +1,5 @@
 /* Toyama Central Snow Guide — Phase 42 Alpine Editorial design system app shell */
-const CACHE_NAME = "toyama-central-snow-guide-phase42-stage6-website-wide-destinations";
+const CACHE_NAME = "toyama-central-snow-guide-phase42-stage7-motion-interactions";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -40,6 +40,9 @@ const APP_SHELL = [
   "./phase42-stage5.css",
   "./phase42-stage6.css",
   "./phase42-stage6.js",
+  "./phase42-stage7.css",
+  "./phase42-stage7.js",
+  "./PHASE42-STAGE7-MOTION-INTERACTION-SYSTEM.md",
   "./PHASE42-STAGE5-RESORT-REDESIGN.md",
   "./PHASE42-STAGE6-WEBSITE-WIDE-REDESIGN.md",
   "./PHASE42-STAGE4-PHOTOGRAPHY-AUDIT.md",
