@@ -1,5 +1,5 @@
 Toyama Central Snow Guide
-Release: Phase 39.0 — Creative Winter Experience and Advanced Motion Design
-Introduced a functioning accessible homepage hero carousel with automatic progression, pause/play, previous/next controls, selectable slide indicators, keyboard and touch navigation, visibility-aware timing and reduced-motion support. Added the Phase 39 cinematic motion styling layer while retaining the four existing attributed destination photographs, nine unique homepage feature-card photographs, all routes and existing static application architecture.
-The Phase 39 CSS and JavaScript are included in the service-worker app shell. The Phase 39 cache name is toyama-central-snow-guide-phase39-winter-experience.
-Existing live APIs, resort and road datasets, resort photo discovery, Leaflet maps, local-storage features and Cloudflare deployment configuration are retained. Production visual and interaction checks are still required after deployment.
+Release: Phase 40.0 — Premium Resort Discovery and Profile Experience
+Refined resort directory cards and individual resort profile presentation in the existing static HTML/CSS/JavaScript architecture. Fixed resort profile photo continuity by using the same cjsnow-resort-photos-v10 local gallery cache as the directory. Updated resort card semantics to use a labelled group that correctly contains nested compare/favourite buttons and profile links.
+Phase 40 stylesheet: phase40.css. It is linked from index.html and included in the service-worker app shell. Cache name: toyama-central-snow-guide-phase40-resort-discovery.
+Existing 37-resort data, current photo-discovery and attribution rules, live APIs, forecast data, filters, comparison, favourites, modal, profile routes, maps, trip planning and Cloudflare deployment method are retained. Browser QA remains required after deployment.
