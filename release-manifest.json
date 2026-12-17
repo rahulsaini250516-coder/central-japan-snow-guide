@@ -1079,5 +1079,9 @@
     ],
     "removedUnlicensedFallbacks": 6,
     "qaStatus": "Source-level checks implemented; live per-resort photo rendering and Cloudflare preview QA pending."
-  }
+  },
+  "version": "47.0.0",
+  "phase": "Phase 47 — 3D Topographic Resort Cards",
+  "description": "Compact, lazy-loaded 3D topographic terrain previews on all 37 resort discovery cards, reusing the Phase 41 map engine.",
+  "updatedAt": "2026-12-17"
 }
