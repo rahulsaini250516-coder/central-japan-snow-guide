@@ -19,7 +19,7 @@
       "publisher": "Japan-Ski.com",
       "url": "https://japan-ski.com/lift-ticket-prices",
       "checkedAt": "2026-12-17",
-      "description": "Ticket-counter adult/child/senior/half-day comparison; publisher says values are checked against resort official sites and each row states its season and check date."
+      "description": "Ticket-counter adult/child/senior/half-day comparison; prices include tax. The table reports season and last checked date for each resort row. This benchmark is separate from online offers, area passes and product-specific time-limited tickets."
     },
     "resortSnapshotSources": [
       {
@@ -416,7 +416,20 @@
       "scheduleSourceLabel": "Japan-Ski.com — published 2026–27 resort schedule",
       "scheduleSourceType": "secondary-index",
       "scheduleCheckedAt": "2026-12-17",
-      "ticketCounter": null
+      "ticketCounter": {
+        "adult": 9800,
+        "child": 0,
+        "senior": null,
+        "half": 6300,
+        "season": "2026-27",
+        "checkedAt": "2026-10-06",
+        "note": "Naeba-area standard one-day counter benchmark. Children age 12 and under are listed as free under the operator ticket rules. The Mt. Naeba joint Naeba+Kagura pass is a different product; check current age and membership conditions.",
+        "currency": "JPY",
+        "publisher": "Japan-Ski.com",
+        "sourceUrl": "https://japan-ski.com/lift-ticket-prices",
+        "sourceType": "secondary-comparison-cross-checked-against-operator-sites",
+        "status": "current-season-reference"
+      }
     },
     "gala-yuzawa": {
       "id": "gala-yuzawa",
@@ -755,7 +768,20 @@
       "scheduleSourceLabel": "Japan-Ski.com — published 2026–27 resort schedule",
       "scheduleSourceType": "secondary-index",
       "scheduleCheckedAt": "2026-12-17",
-      "ticketCounter": null
+      "ticketCounter": {
+        "adult": 7500,
+        "child": 4300,
+        "senior": null,
+        "half": null,
+        "season": "2026-27",
+        "checkedAt": "2026-10-03",
+        "note": "2026–27 ticket-counter benchmark for Hakuba Iwatake Snow Field. Senior and half-day prices are not listed in this comparison record.",
+        "currency": "JPY",
+        "publisher": "Japan-Ski.com",
+        "sourceUrl": "https://japan-ski.com/lift-ticket-prices",
+        "sourceType": "secondary-comparison-cross-checked-against-operator-sites",
+        "status": "current-season-reference"
+      }
     },
     "nozawa": {
       "id": "nozawa",
