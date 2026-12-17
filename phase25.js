@@ -76,9 +76,8 @@
   async function init(){
     if(!$("live-resort-conditions"))return;
     try{
-      const pair=await Promise.all([fetch("data/resorts.json"),fetch("data/resort-season.json")]);
-      if(pair.some(r=>!r.ok))throw new Error("Required resort data could not be loaded.");
-      state.resorts=await pair[0].json();state.seasonal=await pair[1].json();fillFilters();render();await refresh(false);
+      const [resorts,seasonal]=await Promise.all([CJSnowData.resorts(),CJSnowData.season()]);
+      state.resorts=resorts;state.seasonal=seasonal;fillFilters();render();await refresh(false);
     }catch(error){$("p25Status").textContent="Conditions monitor setup failed: "+error.message;}
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
