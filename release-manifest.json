@@ -1,6 +1,6 @@
 {
   "product": "YUKITERRA JAPAN",
-  "release": "45.0",
+  "release": "45.1",
   "cumulativePhases": [
     "18.2",
     "18.3",
@@ -167,7 +167,8 @@
     "Phase 41 queries OpenStreetMap piste and aerialway geometry on demand for the selected resort and separates community mapping from operator information.",
     "Phase 41 adds clickable mapped features and approximate elevation profiles sampled from the active DEM where sufficient elevation samples exist.",
     "Phase 44: migrated the active website identity to YUKITERRA JAPAN, including header/footer wordmarks, SEO titles and descriptions, PWA manifest, refreshed alpine logo/favicon assets and a versioned service-worker cache. Existing resort data, routes, maps and application integrations were retained.",
-    "Phase 45: added an immersive editorial homepage layout, destination-specific Wikimedia hero imagery with attribution, separate photo-and-copy mountain toolkit panels, regional discovery and winter-experience refinements, a dark topographic atlas teaser, mobile-first sizing and a reduced-motion-aware reveal/fallback layer."
+    "Phase 45: added an immersive editorial homepage layout, destination-specific Wikimedia hero imagery with attribution, separate photo-and-copy mountain toolkit panels, regional discovery and winter-experience refinements, a dark topographic atlas teaser, mobile-first sizing and a reduced-motion-aware reveal/fallback layer.",
+    "Phase 45.1: replaced misleading homepage toolkit and regional photos with verified destination-matched Wikimedia Commons images, original illustrative topographic card art, and corrected iPhone hero controls to prevent statistics/action overlap. Updated photographer/license metadata and photo credit ledger."
   ],
   "imageLibrary": {
     "resortThumbnails": 37,
@@ -1031,6 +1032,17 @@
     "script": "phase45.js",
     "images": "Four distinct Commons hero images; additional destination-specific Commons imagery for selected homepage cards; original/local images retained as fallbacks.",
     "preservation": "Existing 37 resort records, app routes, map and terrain-map engines, data integrations and Cloudflare configuration unchanged.",
-    "qa": "Source checks and manifest validation are performed before PR. Full mobile/desktop browser screenshots, 37-resort visual image review and live regression checks remain pending preview review."
+    "qa": "Source checks and manifest validation are performed before PR. Full mobile/desktop browser screenshots, 37-resort visual image review and live regression checks remain pending preview review.",
+    "mobileImageCorrection": {
+      "status": "implemented",
+      "changes": [
+        "Hide hero statistic row on narrow mobile screens to prevent overlap with primary actions",
+        "Replace snow outlook, webcam, road camera and trip planner card imagery with relevant documented reference photographs",
+        "Add original decorative topographic SVG for trail-map card; no fabricated piste data",
+        "Replace regional Toyama, Nagano and Gunma imagery and refresh Yamanashi with verified Mount Fuji imagery",
+        "Correct hero slide 2, 3 and 4 photo credits and licenses"
+      ],
+      "browserQa": "Awaiting latest Cloudflare preview validation and user iPhone review."
+    }
   }
 }
