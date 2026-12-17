@@ -14,3 +14,18 @@
 .photo-carousel.image-unavailable{background:linear-gradient(135deg,#dce8ed,#7896a7)}
 .photo-carousel.image-unavailable:after{content:"Destination photograph unavailable";position:absolute;inset:auto 10px 10px;z-index:2;padding:8px 10px;color:#fff;background:rgba(5,20,30,.76);font-size:10px;text-align:center}
 @media(max-width:760px){.photo-carousel,.photo-frame{aspect-ratio:16/10}.photo-carousel .photo-credit{font-size:8px;padding:6px 8px}.photo-carousel .photo-arrow{width:34px;height:34px}}
+
+/* Accessibility: retain visible keyboard focus and respect reduced motion. */
+.photo-carousel .photo-arrow:focus-visible,
+.photo-carousel .photo-credit a:focus-visible{
+  outline:3px solid #e9c6a2;
+  outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce){
+  .photo-carousel *,
+  .photo-frame *{
+    scroll-behavior:auto!important;
+    transition:none!important;
+    animation:none!important;
+  }
+}
