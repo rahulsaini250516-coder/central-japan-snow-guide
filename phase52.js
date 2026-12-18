@@ -11,7 +11,7 @@
   ];
 
   function cachedPhotoFor(id) {
-    const keys = ["yukiterra-resort-photos-v12", "yukiterra-resort-photos-v11", "cjsnow-resort-photos-v10"];
+    const keys = ["yukiterra-resort-photos-v15"];
     for (const key of keys) {
       try {
         const entries = JSON.parse(localStorage.getItem(key) || "[]");
