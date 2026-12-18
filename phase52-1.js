@@ -3,6 +3,7 @@
   "use strict";
   const params = new URLSearchParams(location.search);
   if (params.get("page") !== "resort") return;
+  if (window.YUKITERRA_PHASE72B_ACTIVE) return;
 
   const CACHE_KEY = "yukiterra-resort-photos-v12";
   const OLD_KEYS = ["yukiterra-resort-photos-v11", "cjsnow-resort-photos-v10"];
