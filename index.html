@@ -70,6 +70,7 @@
   <link rel="stylesheet" href="phase52-9.css">
   <link rel="stylesheet" href="phase53.css">
   <link rel="stylesheet" href="phase54.css">
+  <link rel="stylesheet" href="phase55.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -466,7 +467,91 @@
 
 
 
-<section class="phase19-section section snow-intelligence-section" id="snow-intelligence">
+
+<section class="y55-section section" id="snow-intelligence" aria-labelledby="y55Title">
+  <div class="y55-shell">
+    <header class="y55-hero">
+      <div class="y55-hero-top">
+        <div class="y55-eyebrow"><i></i> CENTRAL JAPAN · SNOW FORECAST INTELLIGENCE</div>
+        <span class="y55-model-chip">OPEN-METEO MODEL DATA</span>
+      </div>
+      <div class="y55-hero-main">
+        <div>
+          <h1 id="y55Title">YUKITERRA <em>SNOW OUTLOOK</em></h1>
+          <p class="y55-hero-copy">Find where fresh snow is forecast across Central Japan. Compare 37 mountain locations, explore the regional snowfall pattern and review the coming seven days.</p>
+        </div>
+        <div class="y55-hero-meta"><small>FORECAST DATA RETRIEVED</small><b id="y55Updated">Waiting for forecast</b><span id="y55DataCount">Loading resort locations…</span></div>
+      </div>
+      <div class="y55-hero-bottom">
+        <div class="y55-hero-note">A regional forecast workspace for snowfall timing, modelled mountain weather and resort comparison.<br>Forecast data is not an official operating report or measured on-slope snow depth.</div>
+        <button class="y55-button" id="y55Refresh" type="button">Refresh snow outlook ↻</button>
+      </div>
+    </header>
+
+    <div class="y55-summary" id="y55Summary" aria-live="polite">
+      <article class="y55-summary-card"><span>RESORTS WITH MODEL DATA</span><b>— / 37</b><small>Waiting for regional forecast</small></article>
+      <article class="y55-summary-card"><span>TOP NEXT-24H SNOWFALL</span><b>—</b><small>Waiting for regional forecast</small></article>
+      <article class="y55-summary-card"><span>TOP NEXT-72H SNOWFALL</span><b>—</b><small>Waiting for regional forecast</small></article>
+      <article class="y55-summary-card"><span>COLDEST NEXT-24H MINIMUM</span><b>—</b><small>Waiting for regional forecast</small></article>
+    </div>
+
+    <section class="y55-panel" aria-labelledby="y55MapTitle">
+      <div class="y55-panel-head">
+        <div><span class="y55-panel-kicker">01 / REGIONAL SNOWFALL MAP</span><h2 id="y55MapTitle">Where is the snow forecast?</h2><p>Explore all mapped resort coordinates. Marker size and colour show forecast snowfall over the next 24 hours.</p></div>
+      </div>
+      <div class="y55-map-layout">
+        <div class="y55-map-wrap"><div id="y55Map" role="region" aria-label="Interactive map of resort snowfall forecasts across Central Japan"></div></div>
+        <aside class="y55-map-side"><span class="y55-panel-kicker">TOP FORECAST LOCATIONS</span><h3>Next 24 hours</h3><ol id="y55TopList"><li class="y55-empty">Waiting for forecast data…</li></ol></aside>
+      </div>
+      <div class="y55-map-legend">
+        <span class="y55-legend-item"><i class="y55-legend-dot" style="background:#9bcbd6"></i> Under 3 cm</span>
+        <span class="y55-legend-item"><i class="y55-legend-dot" style="background:#60a9bf"></i> 3–9.9 cm</span>
+        <span class="y55-legend-item"><i class="y55-legend-dot" style="background:#287e9b"></i> 10–19.9 cm</span>
+        <span class="y55-legend-item"><i class="y55-legend-dot" style="background:#0c536f"></i> 20 cm or more</span>
+        <span class="y55-legend-item"><i class="y55-legend-dot" style="background:#879ba4"></i> Zero / unavailable</span>
+      </div>
+      <div class="y55-map-status" id="y55MapStatus">Map and marker values will appear when the shared forecast has loaded.</div>
+    </section>
+
+    <section class="y55-panel" style="margin-top:26px" aria-labelledby="y55TableTitle">
+      <div class="y55-panel-head">
+        <div><span class="y55-panel-kicker">02 / 37-RESORT LEADERBOARD</span><h2 id="y55TableTitle">Compare the regional forecast</h2><p>Sort by the forecast window that matters to your trip. Missing model results remain blank rather than being treated as zero.</p></div>
+      </div>
+      <div class="y55-toolbar">
+        <div class="y55-field"><label for="y55Search">Find resort</label><input id="y55Search" type="search" placeholder="Resort, area or prefecture"></div>
+        <div class="y55-field"><label for="y55Prefecture">Prefecture</label><select id="y55Prefecture"><option value="">All prefectures</option></select></div>
+        <div class="y55-field"><label for="y55Sort">Rank by</label><select id="y55Sort"><option value="next24">Next 24 hours</option><option value="next48">Next 48 hours</option><option value="next72">Next 72 hours</option><option value="next7">Next 7 days</option><option value="recent">Previous 24 hours · model</option><option value="cold">Coldest minimum · 24h</option><option value="wind">Peak wind gust · 24h</option><option value="depth">Model snow depth</option></select></div>
+        <div class="y55-field"><label for="y55SnowOnly">Show</label><select id="y55SnowOnly"><option value="all">All resorts</option><option value="snow">Forecast snowfall only</option></select></div>
+      </div>
+      <div class="y55-table-scroll">
+        <table class="y55-table">
+          <thead><tr><th>Resort</th><th>Prefecture</th><th>24 hours</th><th>48 hours</th><th>72 hours</th><th>7 days</th><th>Min temp</th><th>Peak gust</th><th>Ensemble spread</th></tr></thead>
+          <tbody id="y55Leaderboard"><tr><td colspan="9" class="y55-empty">Waiting for the shared regional forecast…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="y55-table-foot"><span id="y55RowCount">Waiting for resort records</span><span>Snowfall in cm · temperature in °C · wind gust in km/h</span></div>
+    </section>
+
+    <section class="y55-panel y55-compare" aria-labelledby="y55CompareTitle">
+      <div class="y55-panel-head">
+        <div><span class="y55-panel-kicker">03 / MULTI-RESORT FORECAST COMPARISON</span><h2 id="y55CompareTitle">Compare your mountain choices</h2><p>Select up to three resorts to compare daily snowfall totals across the next seven days.</p></div>
+      </div>
+      <div class="y55-compare-controls">
+        <div class="y55-field"><label for="y55CompareA">Resort 01</label><select id="y55CompareA"><option>Loading resorts…</option></select></div>
+        <div class="y55-field"><label for="y55CompareB">Resort 02</label><select id="y55CompareB"><option>Loading resorts…</option></select></div>
+        <div class="y55-field"><label for="y55CompareC">Resort 03</label><select id="y55CompareC"><option>Loading resorts…</option></select></div>
+        <button class="y55-button" id="y55CompareButton" type="button">Compare forecasts ↗</button>
+      </div>
+      <div class="y55-compare-status" id="y55CompareStatus" style="padding:14px 24px 0;color:#7d8f98;font-size:10px" aria-live="polite">Choose resorts and request a detailed daily comparison.</div>
+      <div class="y55-compare-output" id="y55CompareOutput"><div class="y55-empty">Your selected resort forecasts will appear here.</div></div>
+      <div class="y55-compare-note">The comparison uses a fresh seven-day forecast request for the selected resort coordinates. Daily snowfall is a model estimate; it is not a snowfall measurement or a prediction of lift and piste operations.</div>
+    </section>
+
+    <p class="y55-trust" id="y55Status" role="status" aria-live="polite"><strong>DATA NOTE:</strong> Forecasts are coordinate-based model output. Snow depth is modelled, not measured at the resort. Ensemble spread describes variation between model outputs and is not a probability, guarantee or safety rating.</p>
+  </div>
+</section>
+
+<section class="phase19-section section snow-intelligence-section y55-legacy-source" id="snow-intelligence-legacy">
   <div class="section-heading compact">
     <div><div class="eyebrow dark"><span></span> REGIONAL SNOW MODEL</div><h2>Find the fresh <em>snow.</em></h2></div>
     <p class="heading-aside">Compare modelled recent snowfall and the next seven-day outlook across all listed resorts. This is a forecast-model comparison, not measured resort snow reports.</p>
@@ -1028,7 +1113,7 @@
     resort: { ids: ['resort-profile'], title: 'Resort Guide' },
     'snow-report': { ids: ['operator-sources','snow-report'], title: 'Snow & Weather Report' },
     'live-intelligence': { ids: ['live-intelligence','snow-alerts'], title: 'YUKITERRA LIVE — Mountain Intelligence & Alerts' },
-    'snow-intelligence': { ids: ['snow-intelligence','seasonal-status'], title: 'Snow & Seasonal Intelligence' },
+    'snow-intelligence': { ids: ['snow-intelligence','seasonal-status'], title: 'YUKITERRA SNOW OUTLOOK — Forecast Centre' },
     'live-conditions': { ids: ['live-conditions'], title: 'Live Winter Conditions' },
     'nearby-guide': { ids: ['nearby-guide'], title: 'Resort Surroundings Guide' },
     'trip-budget': { ids: ['multi-trip'], title: 'Multi-day Trip Budget' },
@@ -1079,7 +1164,7 @@
     resort: "Explore one ski resort's location, mountain statistics, official links, seasonal information, photography and coordinate-based weather outlook.",
     "snow-report": "Check a selected resort's hourly and seven-day Open-Meteo mountain weather and snowfall forecast, clearly separated from measured resort reports.",
     "live-intelligence": "A winter intelligence centre for official JMA warnings, resort-coordinate snowfall forecasts, dated mountain operation snapshots, road traffic source links, Japan ski news and winter event discovery.",
-    "snow-intelligence": "Compare modelled recent snowfall, forecast snowfall, wind and snow-depth estimates across 37 Central Japan resort locations.",
+    "snow-intelligence": "Explore the YUKITERRA Snow Outlook forecast centre: an interactive map, 37-resort snowfall leaderboard, modelled weather metrics and on-demand seven-day resort comparisons across Central Japan.",
     "live-conditions": "Compare refreshed Open-Meteo weather conditions at resort coordinates across Toyama and Central Japan. Figures are model estimates, not slope observations.",
     "nearby-guide": "Find map-provider searches for onsen, accommodation, restaurants, rentals, stations and parking around a selected ski resort.",
     "trip-budget": "Build a multi-day ski trip budget using recorded ticket references and visitor-entered travel and accommodation cost assumptions.",
@@ -1165,5 +1250,6 @@
 
   <script src="phase53.js" defer></script>
   <script src="phase54.js" defer></script>
+  <script src="phase55.js" defer></script>
 </body>
 </html>
