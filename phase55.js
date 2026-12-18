@@ -25,7 +25,7 @@
   function sortValue(row, mode) {
     const f = row.forecast;
     if (!f) return -Infinity;
-    const mapMode = {next24:"next24",next48:"next48",next72:"next72",next7:"next7",recent:"past24",depth:"currentSnowDepthCm",wind:"windGust24",cold:"tempMin24"};
+    const mapMode = {next24:"next24",next48:"next48",next72:"next72",next7:"next7",recent:"past24",depth:"currentSnowDepthCm",wind:"windGust24",cold:"tempMin24",precip:"precipProbMax24",freezing:"freezingLevelMin24"};
     const key = mapMode[mode] || "next24";
     const value = valueFor(f,key);
     if (value === null) return -Infinity;
@@ -94,7 +94,7 @@
     const rows = visibleRows();
     const body = $("#y55Leaderboard");
     if (!rows.length) {
-      body.innerHTML = '<tr><td colspan="9" class="y55-empty">No resorts match these filters.</td></tr>';
+      body.innerHTML = '<tr><td colspan="13" class="y55-empty">No resorts match these filters.</td></tr>';
     } else {
       body.innerHTML = rows.map((row,index) => {
         const r = row.resort;
@@ -109,8 +109,12 @@
           '<td class="y55-num">' + fmtMetric(valueFor(f,"next48")," cm") + '</td>' +
           '<td class="y55-num">' + fmtMetric(valueFor(f,"next72")," cm") + '</td>' +
           '<td class="y55-num">' + fmtMetric(valueFor(f,"next7")," cm") + '</td>' +
+          '<td class="y55-num">' + fmtMetric(valueFor(f,"past24")," cm") + '</td>' +
+          '<td class="y55-num">' + fmtMetric(valueFor(f,"currentSnowDepthCm")," cm",0) + '</td>' +
           '<td class="y55-num">' + fmtMetric(valueFor(f,"tempMin24"),"°C") + '</td>' +
           '<td class="y55-num">' + fmtMetric(valueFor(f,"windGust24")," km/h",0) + '</td>' +
+          '<td class="y55-num">' + fmtMetric(valueFor(f,"precipProbMax24"),"%",0) + '</td>' +
+          '<td class="y55-num">' + fmtMetric(valueFor(f,"freezingLevelMin24")," m",0) + '</td>' +
           '<td><span class="y55-spread ' + spreadClass + '">' + esc(spread) + '</span></td></tr>';
       }).join("");
     }
