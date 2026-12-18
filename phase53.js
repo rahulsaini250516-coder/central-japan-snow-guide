@@ -130,7 +130,7 @@
       art.setAttribute("aria-label", "Illustrative mountain relief artwork; the link opens the interactive terrain map");
       art.classList.add("phase53-map-relief");
       const oldSvg = $("svg", art);
-      if (oldSvg) oldSvg.outerHTML = reliefArtwork.replace('role="img" aria-label="Illustrative layered winter mountain relief artwork"', 'aria-hidden="true"').replace('viewBox="0 0 760 360"', 'viewBox="0 0 760 360"');
+      if (oldSvg) oldSvg.outerHTML = reliefArtwork.replace('role="img" aria-label="Illustrative layered winter mountain relief artwork"', 'aria-hidden="true"').replace(/p53-/g, "p53-map-");
       const label = $("span", art);
       if (label) label.textContent = "INTERACTIVE TERRAIN EXPLORER";
     }
