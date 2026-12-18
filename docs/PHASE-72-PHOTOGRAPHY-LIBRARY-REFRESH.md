@@ -39,16 +39,51 @@ For every selected image, record the destination/subject match, direct asset URL
 - Remove low-resolution generic resort-mini illustrations as the silent fallback for resort profiles/cards.
 - Refresh the hero and key homepage destination/tool imagery using existing, attributed destination-specific photographs.
 
-### Phase 72.2 — Resort photo library
-- Audit all active resort records, not just the legacy 37-resort dataset.
-- Curate destination-specific images for each active resort where suitable reusable imagery is available.
-- Use consistent, high-resolution primary images and a small complementary gallery where verified.
-- Keep unverified resorts clearly marked rather than inventing a match.
+### Phase 72.2A — Curated 20-image Pexels library
+The first editorial image collection is implemented in `phase72-photo-library.js`. It contains 20 curated assets with CDN rendition URLs, photographer, Pexels source page, stated location (where known), use roles and a licence reference.
 
-### Phase 72.3 — Remaining editorial photography and QA
-- Refresh activity, regional, nearby-guide and other editorial image cards.
-- Check image loading, credits, broken-image fallback, responsive crops and lazy loading.
-- Verify that resort data and non-photo page behaviour remain unchanged.
+| Subject | Photographer | Source |
+|---|---|---|
+| Japanese winter resort panorama | Shashank Brahmavar | https://www.pexels.com/photo/rustic-ski-resort-in-japanese-winter-wonderland-31606463/ |
+| Japanese snow-forest ski lift | Shashank Brahmavar | https://www.pexels.com/photo/snowy-ski-lift-in-winter-wonderland-of-japan-31676528/ |
+| Japan powder skier | Shashank Brahmavar | https://www.pexels.com/photo/dynamic-skiing-adventure-in-japan-s-winter-wonderland-31676521/ |
+| Japanese forest snowboarding | Shashank Brahmavar | https://www.pexels.com/photo/backcountry-snowboarding-in-japanese-winter-forest-31676538/ |
+| Hakuba, Nagano mountain landscape | Gede Oka Wiranatha | https://www.pexels.com/photo/snowy-mountain-landscape-in-hakuba-japan-36472728/ |
+| Yamagata gondolas | Alan Wang | https://www.pexels.com/photo/gondolas-on-a-snowy-mountain-in-yamagata-japan-31365952/ |
+| Japanese mountain cable car | Shashank Brahmavar | https://www.pexels.com/photo/scenic-snowy-mountain-in-japan-with-cable-car-31606465/ |
+| Japanese ski descent | Vivika Stamolis | https://www.pexels.com/photo/thrilling-ski-descent-on-snowy-mountain-slope-31112549/ |
+| Japanese snow-capped mountain | Shashank Brahmavar | https://www.pexels.com/photo/snow-capped-japanese-mountain-landscape-31606417/ |
+| Snowy mountain resort lodge | Sarah O'Shea | https://www.pexels.com/photo/skiing-resort-in-snowy-mountains-12003450/ |
+| Yuzawa, Niigata winter ski scene | Maheshwaran Shanmugam | https://www.pexels.com/photo/people-skiing-in-winter-19810895/ |
+| Snowshoe / winter mountain hiker | Matias Mango | https://www.pexels.com/photo/person-hiking-on-snowy-mountain-4893872/ |
+| Children in snow | Heather Jonasson | https://www.pexels.com/photo/backview-of-children-on-a-snow-covered-ground-11606933/ |
+| Snowy mountain gondola | Peter Fazekas | https://www.pexels.com/photo/gondola-lift-in-snowy-mountains-19011372/ |
+| Japanese winter forest skiing | Shashank Brahmavar | https://www.pexels.com/photo/winter-skiing-adventure-in-snowy-japanese-forest-31676526/ |
+| Hokkaido snow rafting | Ryan Lee | https://www.pexels.com/photo/snow-rafting-adventure-in-hokkaido-japan-31944787/ |
+| Snow tubing | Igor Photography | https://www.pexels.com/photo/person-snow-tubing-down-a-snowy-hill-in-winter-35817892/ |
+| Snow fat-bike riders | Dmitrii Eremin | https://www.pexels.com/photo/people-riding-bikes-in-snow-in-winter-countryside-15742721/ |
+| Snowmobile rider | Tim Nullmeier | https://www.pexels.com/photo/unrecognizable-man-riding-snowmobile-on-snow-slope-at-winter-day-4064674/ |
+| Snowy forest path | Mikhail Peace | https://www.pexels.com/photo/snow-in-forest-in-winter-20236218/ |
+
+All 20 are linked to the Pexels License: https://www.pexels.com/license/. Photographer attribution is retained in the library and in resort image overlays as a courtesy. Pexels stock imagery is not presumed to depict a named resort. Where the photographed location is unknown or only a broad country/region is given, cards explicitly label the image as an editorial reference rather than as that resort's documentary photo.
+
+Implementation completed in this stage:
+- The library is loaded before `app.js` and precached by the service worker.
+- The home hero, region cards, destination cards, toolkit cards, experience cards, winter escape feature and activity cards now use curated Pexels photography.
+- Resort directory cards and the resort photo frame use the Pexels library as their first-choice editorial image. The image overlay states that it is not a resort-specific documentary photo.
+- Static images used for webcam and road-camera discovery remain explicitly labelled as reference imagery, not live feeds.
+- Resort photo browser cache key was bumped to v14 so prior image selections are not reused.
+
+### Phase 72.2B — Destination-specific resort images
+- Continue sourcing exact operator- or destination-specific images for all active resort records where rights allow.
+- Replace representative/editorial fallback images only when the exact resort match has been verified.
+- Keep unverified resort names and images distinct; never create a false match.
+
+### Phase 72.3 — Site-wide image QA
+- Verify CDN image requests, broken-image fallback, credits, mobile crops and responsive loading in the Cloudflare preview.
+- Review every homepage/editorial card, all resort directory cards and full resort profile photo frames.
+- Verify webcam and road-camera imagery remains clearly labelled as reference photography.
+- Verify resort data and non-photo page behaviour remain unchanged.
 
 ## Acceptance criteria
 - No resort is represented by an unrelated destination photograph.
@@ -59,4 +94,4 @@ For every selected image, record the destination/subject match, direct asset URL
 - Preview deployment and browser-level visual testing are recorded separately from source changes.
 
 ## Current status
-Phase 72.1 is in progress on a new development branch created from the recovered Phase 71 baseline. This document records scope and safeguards; it does not imply that the preview has been deployed or visually tested.
+Phase 72.2A source changes are committed on `phase-72-photography-library-refresh`, created from the recovered Phase 71 baseline. GitHub source integration is complete for the 20-image library and current card targets. Cloudflare preview deployment, image CDN loading and browser-level visual QA remain unverified. Production has not been changed.
