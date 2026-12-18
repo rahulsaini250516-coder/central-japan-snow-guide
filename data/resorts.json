@@ -113,13 +113,13 @@
       "lifts": 7,
       "longestRunM": 3000,
       "maxGradientDeg": 32,
-      "source": "https://japan-ski.com/ja/regions/toyama",
-      "sourceName": "Japan-Ski.com · Toyama directory",
+      "source": "https://www.pref.toyama.jp/shared/site_sportslink/documents/ski.pdf",
+      "sourceName": "Toyama Prefecture official ski-area guide (January 2026)",
       "sourceSeason": "2026-01"
     },
-    "statsStatus": "partially verified",
+    "statsStatus": "official prefectural figures recorded; remaining fields may be unverified",
     "courseDifficulty": null,
-    "dataReviewed": "2026-12-16",
+    "dataReviewed": "2026-12-18",
     "dataQuality": "partial",
     "profileSources": [
       {
@@ -214,13 +214,13 @@
       "lifts": 3,
       "longestRunM": 2000,
       "maxGradientDeg": 20,
-      "source": "https://japan-ski.com/ja/regions/toyama",
-      "sourceName": "Japan-Ski.com · Toyama directory",
+      "source": "https://www.pref.toyama.jp/shared/site_sportslink/documents/ski.pdf",
+      "sourceName": "Toyama Prefecture official ski-area guide (January 2026)",
       "sourceSeason": "2026-01"
     },
-    "statsStatus": "partially verified",
+    "statsStatus": "official prefectural figures recorded; remaining fields may be unverified",
     "courseDifficulty": null,
-    "dataReviewed": "2026-12-16",
+    "dataReviewed": "2026-12-18",
     "dataQuality": "partial",
     "profileSources": [
       {
@@ -3282,11 +3282,15 @@
       "Snowboarding"
     ],
     "mountainStats": {
-      "source": "https://www.toyamashi-kankoukyoukai.jp/en/spot/awasunoski/",
-      "sourceName": "Toyama City Official Tourism Website",
-      "sourceSeason": "not yet verified"
+      "source": "https://www.pref.toyama.jp/shared/site_sportslink/documents/ski.pdf",
+      "sourceName": "Toyama Prefecture official ski-area guide (January 2026)",
+      "sourceSeason": "2026-01",
+      "verticalDropM": 225,
+      "courses": 5,
+      "lifts": 2,
+      "longestRunM": 1000
     },
-    "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
+    "statsStatus": "official prefectural figures recorded; remaining fields may be unverified",
     "courseDifficulty": null,
     "dataReviewed": "2026-12-18",
     "dataQuality": "partial",
@@ -3298,6 +3302,10 @@
       {
         "label": "Toyama City Official Tourism Website",
         "url": "https://www.toyamashi-kankoukyoukai.jp/en/spot/awasunoski/"
+      },
+      {
+        "label": "Toyama Prefecture official ski-area guide (January 2026)",
+        "url": "https://www.pref.toyama.jp/shared/site_sportslink/documents/ski.pdf"
       }
     ],
     "knownHighlights": [
@@ -3350,10 +3358,13 @@
     ],
     "mountainStats": {
       "source": "https://www.pref.toyama.jp/shared/site_sportslink/documents/ski.pdf",
-      "sourceName": "Toyama Prefecture ski-area guide",
-      "sourceSeason": "not yet verified"
+      "sourceName": "Toyama Prefecture official ski-area guide (January 2026)",
+      "sourceSeason": "2026-01",
+      "courses": 3,
+      "lifts": 1,
+      "maxGradientDeg": 30
     },
-    "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
+    "statsStatus": "official prefectural figures recorded; remaining fields may be unverified",
     "courseDifficulty": null,
     "dataReviewed": "2026-12-18",
     "dataQuality": "partial",
