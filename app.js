@@ -1137,7 +1137,7 @@ async function init(){
   state.roadCameras=optionalLoads[0].status==="fulfilled"?optionalLoads[0].value:[];
   state.pricing=optionalLoads[1].status==="fulfilled"?optionalLoads[1].value:{};
   $("#resortMapClose")?.addEventListener("click",closeResortMapModal);$("#resortMapModal")?.addEventListener("click",e=>{if(e.target.id==="resortMapModal")closeResortMapModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeResortMapModal()});
-  populatePrefectures();loadFavourites();restorePhotoCache();state.filtered=[...state.resorts];renderCards();renderDataAudit();renderLiftStatus();renderTrailLibrary();setupLazyMapInitialisation();wireEvents();if($("#snow-report")?.style.display!=="none")initWeatherPicker();renderCompare();if($("#webcams")?.style.display!=="none")renderWebcams();renderRoadCameras();renderCostComparison();initTripPlanner();renderFavourites();setupTripChecklist();setupShortlistTransfer();setupLazyPhotoLoading();
+  populatePrefectures();loadFavourites();restorePhotoCache();state.filtered=[...state.resorts];renderCards();renderDataAudit();renderLiftStatus();renderTrailLibrary();setupLazyMapInitialisation();wireEvents();if($("#snow-report")?.style.display!=="none")initWeatherPicker();renderCompare();if($("#webcams")?.style.display!=="none")renderWebcams();renderRoadCameras();renderFavourites();setupShortlistTransfer();setupLazyPhotoLoading();
 }
 document.addEventListener("DOMContentLoaded",init);
 
