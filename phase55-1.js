@@ -30,9 +30,14 @@
     if (!isNumber(degrees)) return "—";
     return ["N","NE","E","SE","S","SW","W","NW"][Math.round(degrees/45)%8];
   }
+  function parseJstTime(value) {
+    if (!value) return new Date(NaN);
+    const text = String(value);
+    return new Date(/[zZ]$|[+-]\\d{2}:?\\d{2}$/.test(text) ? text : text + "+09:00");
+  }
   function formatTime(date) {
     if (!date) return "Update time unavailable";
-    const d = new Date(date);
+    const d = parseJstTime(date);
     if (!Number.isFinite(d.getTime())) return "Update time unavailable";
     return d.toLocaleString("en-GB",{timeZone:"Asia/Tokyo",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}) + " JST";
   }
@@ -61,7 +66,7 @@
     }
     const maxSnow = Math.max(0.2,...selected.map((h) => isNumber(h.snowfall) ? h.snowfall : 0));
     grid.innerHTML = selected.map((hour) => {
-      const d = new Date(hour.time);
+      const d = parseJstTime(hour.time);
       const time = Number.isFinite(d.getTime()) ? d.toLocaleTimeString("en-GB",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit"}) : "--:--";
       const [label,icon] = condition(hour.weatherCode);
       const snow = isNumber(hour.snowfall) ? hour.snowfall : null;
