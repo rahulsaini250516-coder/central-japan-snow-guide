@@ -5,7 +5,8 @@
     "directory": "./",
     "binding": "ASSETS",
     "run_worker_first": [
-      "/api/live/*"
+      "/api/live/*",
+      "/api/weather/*"
     ]
   },
   "preview_urls": true,
