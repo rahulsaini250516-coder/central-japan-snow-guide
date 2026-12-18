@@ -241,3 +241,22 @@ Develop on `phase-69-resort-directory-expansion`, based on the Phase 68 developm
 - Nagano candidates promoted to canonical directory to date: 16 of 40.
 - All five new records include numeric coordinates, official destination URL, coordinate source and review date.
 - Daily operation remains time-sensitive; the records do not imply these resorts are open today.
+
+
+## Phase 69.4 implementation log — five more Nagano resorts — 18 December 2026
+
+### Five verified candidates promoted
+
+- Added **Yomase Onsen Ski Resort**, **Saku Ski Garden Parada**, **Karuizawa Prince Hotel Ski Resort**, **Yachiho Kogen Ski Resort**, and **Chateraise Ski Valley Koumi**.
+- Each record includes an official operator or destination URL, Nagano locality, Japanese and English names, mapped ski-area coordinates with provenance, review date, profile sources and cautious operating-status text.
+- Cluster review: Yomase is separately identified from X-JAM Takaifuji even though a link lift connects them; their statistics are not combined. Saku Parada is one destination with North and South zones. Yachiho Kogen and Chateraise Ski Valley Koumi are separate operators and separately mapped ski areas.
+- Current status caveats: Yomase's operator lists a planned 2026-12-23 start; Saku Parada's operator-issued announcement planned 2026-12-19; Karuizawa Prince Hotel's official page lists a tentative 2026-11-01 start; Yachiho's operator calendar lists 2026-11-30 to 2027-04-04; Chateraise Ski Valley Koumi postponed its planned 2026-12-19 opening on 2026-12-15 and was targeting around 2026-12-23. These schedule entries do not replace daily lift-status checks.
+- No unverified webcam stream URLs were inserted. Official live-camera sections are noted where embedded, without inventing direct feed links. Unverified course/lift totals were left blank.
+
+### Phase 69.4 counts and validation
+
+- Canonical directory: **82 records** (previously 77; +5).
+- Nagano candidates promoted: **21 of 40**.
+- New records include numeric coordinates, official destination URLs, coordinate provenance and review dates.
+- Daily operating status remains time-sensitive. The directory does not imply that every destination is open today.
+- Browser, responsive, map/profile and connected-feature regression tests remain pending; no preview, pull request, merge or deployment was performed.
