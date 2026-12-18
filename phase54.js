@@ -8,7 +8,9 @@
   const state={resorts:[],jma:[],snow:[],operations:[],news:[],events:[],checkedAt:null,busy:false,failures:[]};
   const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const fmt=value=>{if(!value)return "Time unavailable";const date=new Date(value);return Number.isNaN(date.getTime())?"Time unavailable":date.toLocaleString("en-GB",{timeZone:"Asia/Tokyo",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})+" JST";};
-  const prefMatch=(item,pref)=>!pref||[...(item.prefectures||[]),item.prefecture||"",item.region||"",item.area||"",item.title||"",item.name||""].some(value=>String(value).includes(pref));
+  const PREFECTURE_JA={Toyama:"富山県",Niigata:"新潟県",Nagano:"長野県",Gunma:"群馬県",Yamanashi:"山梨県",Gifu:"岐阜県",Fukui:"福井県",Ishikawa:"石川県",Shizuoka:"静岡県",Aichi:"愛知県",Tokyo:"東京都",Kanagawa:"神奈川県"};
+  const includesRegion=(value,pref)=>String(value||"").includes(pref)||(PREFECTURE_JA[pref]?String(value||"").includes(PREFECTURE_JA[pref]):false);
+  const prefMatch=(item,pref)=>!pref||[...(item.prefectures||[]),item.prefecture||"",item.region||"",item.area||"",item.title||"",item.name||""].some(value=>includesRegion(value,pref));
   const currentPref=()=>$("y54Prefecture")?.value||"";
   const currentCategory=()=>$("y54FeedFilter")?.value||"all";
   const fmtNumber=(value,digits=1)=>Number.isFinite(Number(value))?Number(value).toFixed(digits):"—";
@@ -144,7 +146,7 @@
   }
   function renderStories(targetId,items){
     const pref=currentPref();
-    const rows=items.filter(item=>!pref||String(item.title||"").includes(pref)||String(item.summary||"").includes(pref)).slice(0,8);
+    const rows=items.filter(item=>!pref||includesRegion(item.title,pref)||includesRegion(item.summary,pref)).slice(0,8);
     $(targetId).innerHTML=rows.length?rows.map(item=>{
       const source=item.sourceName||"Publisher not identified";
       return '<a class="y54-story-item" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer"><div class="y54-story-meta"><span>'+esc(source)+'</span><span>Published '+esc(fmt(item.publishedAt))+'</span></div><h3>'+esc(item.title)+'</h3>'+(item.summary?'<p>'+esc(item.summary)+'</p>':'')+'</a>';
@@ -156,7 +158,7 @@
       ...state.jma.filter(item=>prefMatch(item,pref)).map(item=>({type:"official",time:item.publishedAt||item.updatedAt,title:(item.warningKinds||[]).join(" / ")||item.title,detail:[...(item.prefectures||[]),...(item.areas||[])].filter(Boolean).slice(0,4).join(" · ")||"JMA winter bulletin"})),
       ...state.snow.filter(item=>prefMatch(item,pref)&&item.next24>=10).map(item=>({type:"forecast",time:item.updated,title:"Forecast snowfall · "+item.name,detail:fmtNumber(item.next24)+" cm expected in the next 24 hours · model estimate"})),
       ...state.operations.filter(item=>!pref||item.prefecture===pref).map(item=>({type:"operations",time:item.asOf,title:"Dated resort snapshot · "+item.name,detail:String(item.state||"unknown").replace(/-/g," ")+" · "+(item.sourceName||"source not named")})),
-      ...state.news.filter(item=>!pref||String(item.title||"").includes(pref)).slice(0,5).map(item=>({type:"news",time:item.publishedAt,title:item.title,detail:item.sourceName||"News discovery"}))
+      ...state.news.filter(item=>!pref||includesRegion(item.title,pref)).slice(0,5).map(item=>({type:"news",time:item.publishedAt,title:item.title,detail:item.sourceName||"News discovery"}))
     ].sort((a,b)=>Date.parse(b.time||0)-Date.parse(a.time||0)).slice(0,16);
     setText("y54TimelineCount",timeline.length+" updates");
     $("y54Timeline").innerHTML=timeline.length?timeline.map(item=>'<article class="y54-timeline-item" data-type="'+esc(item.type)+'"><time class="y54-timeline-time">'+esc(fmt(item.time))+'</time><i class="y54-timeline-mark"></i><div><h3>'+esc(item.title)+'</h3><p>'+esc(item.detail)+'</p></div></article>').join(""):'<div class="y54-empty">No updates match the selected region yet.</div>';
