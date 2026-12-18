@@ -760,6 +760,8 @@ function renderWebcams(){
   const noCamera=resortRows.filter(r=>!(r.webcams||[]).some(c=>c&&c.url));
   const rows=all.filter(({r,c})=>{
     const kind=webcamSourceKind(c),status=webcamStatus(c,r).key;
+    if(av==="unlisted")return false;
+    if(q&&!(String(r.name+" "+r.area+" "+r.prefecture+" "+(c.label||"")).toLowerCase().includes(q)))return false;
     if(t&&kind!==t)return false;
     if(av==="responding"&&status!=="responding")return false;
     if(av==="unavailable"&&status!=="unavailable")return false;
@@ -774,7 +776,7 @@ function renderWebcams(){
     const profile='<a class="p59-profile-link" href="./?page=resort&id='+encodeURIComponent(r.id)+'">Resort details ↗</a>';
     return '<article class="webcam-card webcam-live-card p59-webcam-card" data-camera-key="'+escapeHTML(key)+'" data-camera-kind="'+kind+'" data-camera-status="'+status.key+'">'+preview+'<div class="webcam-card-body"><div class="p59-card-meta"><span>'+escapeHTML(r.prefecture.toUpperCase())+' · '+escapeHTML(r.area)+'</span><span class="p59-source-kind">'+(kind==="youtube"?"YOUTUBE":kind==="still"?"IMAGE FEED":"EXTERNAL")+'</span></div><h3>'+escapeHTML(r.name)+'</h3><p class="webcam-camera-label">'+escapeHTML(c.label)+'</p><p class="p59-camera-description">'+detail+'</p><div class="p59-card-links"><a class="webcam-open-link" href="'+escapeHTML(c.url)+'" target="_blank" rel="noopener noreferrer">'+(kind==="youtube"?"Open YouTube feed ↗":kind==="still"?"Open original camera ↗":"Open provider camera ↗")+'</a>'+viewer+'</div>'+profile+'</div></article>';
   }).join("");
-  const showUnlisted=!t&&!av||av==="unlisted";
+  const showUnlisted=(!t&&!av)||av==="unlisted";
   const unmatched=showUnlisted?noCamera.map(r=>'<article class="webcam-card webcam-unlisted-card p59-webcam-card p59-no-camera"><div class="webcam-preview webcam-preview-empty"><div class="webcam-preview-empty-icon">⌖</div><div><strong>No camera link confirmed</strong><span>No verified camera source is listed for this resort yet.</span></div><span class="p59-camera-status p59-status-unlisted">NO CAMERA LISTED</span></div><div class="webcam-card-body"><div class="p59-card-meta"><span>'+escapeHTML(r.prefecture.toUpperCase())+' · '+escapeHTML(r.area)+'</span><span class="p59-source-kind">NOT LISTED</span></div><h3>'+escapeHTML(r.name)+'</h3><p class="p59-camera-description">No confirmed camera link is currently available in the directory.</p><a class="webcam-open-link" href="'+escapeHTML(r.official||"#")+'" target="_blank" rel="noopener noreferrer">Check official resort site ↗</a><a class="p59-profile-link" href="./?page=resort&id='+encodeURIComponent(r.id)+'">Resort details ↗</a></div></article>').join(""):"";
   grid.innerHTML=cards+unmatched||'<p class="lift-status-empty">No cameras match these filters. Try another prefecture or camera type.</p>';
   grid.querySelectorAll(".webcam-preview-image").forEach(img=>{
@@ -784,7 +786,7 @@ function renderWebcams(){
       const card=img.closest(".p59-webcam-card"),badge=card?.querySelector("[data-camera-status-tag]");
       if(card){card.dataset.cameraStatus=status;if(badge){badge.textContent=status==="responding"?(img.closest(".webcam-preview")?.dataset.previewKind==="youtube"?"THUMBNAIL RESPONDING":"PREVIEW RESPONDING"):"PREVIEW UNAVAILABLE";badge.className="p59-camera-status p59-status-"+status;}}
       if(status==="unavailable"){img.hidden=true;const wrap=img.closest(".webcam-preview");if(wrap){wrap.classList.add("webcam-preview-failed");const note=wrap.querySelector(".webcam-preview-unavailable");if(note)note.hidden=false;}}
-      updateWebcamSummary();updateWebcamCount(grid.querySelectorAll(".p59-webcam-card").length,all);
+      updateWebcamSummary();updateWebcamCount(rows.length,all);
     };
     img.addEventListener("load",()=>setStatus("responding"),{once:true});
     img.addEventListener("error",()=>setStatus("unavailable"),{once:true});
@@ -1036,6 +1038,8 @@ function wireEvents(){
   $("#costSearch")?.addEventListener("input",renderCostComparison);$("#costPrefecture")?.addEventListener("change",renderCostComparison);
   ["costDays","costDayType","costAdults","costChildren","costSeniors","costIncludeRental"].forEach(id=>$("#"+id)?.addEventListener("change",renderCostComparison));
   $("#webcamSearch")?.addEventListener("input",renderWebcams);$("#webcamPrefecture")?.addEventListener("change",renderWebcams);
+  $("#webcamType")?.addEventListener("change",renderWebcams);$("#webcamAvailability")?.addEventListener("change",renderWebcams);
+  $("#webcamReset")?.addEventListener("click",()=>{["webcamSearch","webcamPrefecture","webcamType","webcamAvailability"].forEach(id=>{const node=$("#"+id);if(node)node.value="";});renderWebcams();});
   $("#smartTripMatch")?.addEventListener("click",renderSmartTripMatches);
   $("#trailSearch")?.addEventListener("input",renderTrailLibrary);$("#trailPrefecture")?.addEventListener("change",renderTrailLibrary);
   $("#searchInput").addEventListener("input",applyFilters);$("#prefectureFilter").addEventListener("change",applyFilters);$("#levelFilter").addEventListener("change",applyFilters);$("#resortSort")?.addEventListener("change",applyFilters);$("#searchButton").addEventListener("click",()=>{applyFilters();$("#resorts").scrollIntoView({behavior:"smooth"})});
