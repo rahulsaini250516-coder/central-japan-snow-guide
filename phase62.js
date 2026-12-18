@@ -16,7 +16,7 @@
     const s=r.mountainStats||{},statsCount=countStats(r),statsSource=validUrl(s.source),sources=(r.profileSources||[]).filter(x=>validUrl(x.url));
     const webcam=Array.isArray(r.webcams)&&r.webcams.some(x=>validUrl(x.url));
     const trail=validUrl(r.trailMapUrl);
-    const difficulty=!!r.courseDifficulty&&["beginner","intermediate","advanced"].every(k=>Number.isFinite(Number(r.courseDifficulty[k])));
+    const difficulty=!!r.courseDifficulty&&["beginner","intermediate","advanced"].every(k=>r.courseDifficulty[k]!==null&&r.courseDifficulty[k]!==undefined&&r.courseDifficulty[k]!==""&&Number.isFinite(Number(r.courseDifficulty[k]))&&Number(r.courseDifficulty[k])>=0&&Number(r.courseDifficulty[k])<=100);
     const checks=[
       !!(Number.isFinite(r.lat)&&Number.isFinite(r.lng)),
       validUrl(r.official),
