@@ -223,8 +223,9 @@ async function weatherForecast(request, env, ctx, url) {
         weatherNextAt=Date.now()+WEATHER_MIN_GAP_MS;
         return fetch(upstreamUrl,{headers:{Accept:"application/json"},cf:{cacheTtl:WEATHER_FRESH_MS/1000,cacheEverything:true}});
       };
-      const response=await weatherQueue.then(run,run);
-      weatherQueue=Promise.resolve();
+      const upstreamJob=weatherQueue.then(run,run);
+      weatherQueue=upstreamJob.catch(()=>{});
+      const response=await upstreamJob;
       if(!response.ok) {
         const retryAfter=response.headers.get("Retry-After");
         if(cached && Date.now()-cached.savedAt<=WEATHER_STALE_MS) {
@@ -263,7 +264,7 @@ export default {
     if(request.method!=="GET")return json({error:"Method not allowed"},405,"no-store");
     try {
       if(url.pathname==="/api/weather/forecast")return await weatherForecast(request,env,ctx,url);
-      if(url.pathname==="/api/live/health")return json({service:"YUKITERRA LIVE API",status:"ok",checkedAt:new Date().toISOString(),feeds:["JMA high-frequency XML","Open-Meteo Forecast API (browser)","Google News RSS discovery (news/events)"]});
+      if(url.pathname==="/api/live/health")return json({service:"YUKITERRA LIVE API",status:"ok",checkedAt:new Date().toISOString(),feeds:["JMA high-frequency XML","Open-Meteo Forecast API (central cached worker)","Google News RSS discovery (news/events)"]});
       if(url.pathname==="/api/live/jma")return json(await jmaFeed(),200,"public, max-age=20, s-maxage=45");
       if(url.pathname==="/api/live/news")return json(await newsFeed(),200,"public, max-age=180, s-maxage=240");
       if(url.pathname==="/api/live/events")return json(await eventFeed(),200,"public, max-age=300, s-maxage=360");
