@@ -45,7 +45,7 @@
     {
       "name": "Jigatake",
       "nameJa": "爺ガ岳スキー場",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "identity-and-source-partially-verified; coordinate-and-duplicate-review-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
@@ -58,6 +58,18 @@
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://jiigatake.com/",
+        "address": "4819 Taira, Omachi-shi, Nagano 398-0001, Japan",
+        "locality": "Omachi",
+        "prefecture": "Nagano",
+        "sources": [
+          "https://jiigatake.com/contact/",
+          "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf"
+        ],
+        "note": "Official operator contact page confirms destination and address. Need to check cluster relation to Hakuba Valley and obtain a reliable map coordinate.",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
@@ -99,7 +111,7 @@
     {
       "name": "Tangram Ski Circus",
       "nameJa": "タングラムスキーサーカス",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "identity-and-source-partially-verified; coordinate-and-duplicate-review-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
@@ -112,12 +124,24 @@
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://www.tangram.jp/ski/index.php",
+        "address": "3575-8 Furumi, Shinano-machi, Kamiminochi-gun, Nagano 389-1302, Japan",
+        "locality": "Shinano",
+        "prefecture": "Nagano",
+        "sources": [
+          "https://www.tangram.jp/ski/index.php",
+          "https://db.go-nagano.net/topics_detail6/id%3D6823"
+        ],
+        "note": "Official operator and Go! NAGANO destination listing confirm identity and address. Listed as a 2026–27 season-pass destination; coordinates and overlap relationship with Madarao still require verification.",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
       "name": "Kurohime Kogen",
       "nameJa": "黒姫高原スノーパーク",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "identity-and-source-partially-verified; coordinate-and-duplicate-review-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
@@ -130,12 +154,24 @@
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://kurohime-kogen.co.jp/winter/",
+        "address": "3807 Nojiri, Shinano-machi, Kamiminochi-gun, Nagano 389-1303, Japan",
+        "locality": "Shinano",
+        "prefecture": "Nagano",
+        "sources": [
+          "https://kurohime-kogen.co.jp/winter/",
+          "https://db.go-nagano.net/themelist/detail/id%3D16973"
+        ],
+        "note": "Official operator page confirms destination, address and 2026–27 planned seasonal dates (subject to change).",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
       "name": "Togari Onsen",
       "nameJa": "戸狩温泉スキー場",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "identity-and-source-partially-verified; coordinate-and-duplicate-review-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
@@ -148,6 +184,18 @@
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://togari.jp/winter/",
+        "address": "6356-2 Toyoda, Iiyama-shi, Nagano 389-2411, Japan",
+        "locality": "Iiyama",
+        "prefecture": "Nagano",
+        "sources": [
+          "https://togari.jp/winter/access/",
+          "https://togari.jp/winter/"
+        ],
+        "note": "Official operator access page confirms resort identity and street address. Operator news page includes a 2026-12-16 opening-delay notice; seasonal inclusion is confirmed by Go! NAGANO's 2026–27 shared lift season-pass list, but actual operating status must be rechecked.",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
@@ -171,7 +219,7 @@
     {
       "name": "Iizuna Resort",
       "nameJa": "飯綱リゾートスキー場",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "identity-and-source-partially-verified; coordinate-and-duplicate-review-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
@@ -184,12 +232,24 @@
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://iizunaresort.com/",
+        "address": "2755-209 Kawakami, Iizuna-machi, Kamiminochi-gun, Nagano 389-1226, Japan",
+        "locality": "Iizuna",
+        "prefecture": "Nagano",
+        "sources": [
+          "https://db.go-nagano.net/topics_detail6/id%3D6872",
+          "https://iizunaresort.com/"
+        ],
+        "note": "Go! NAGANO official tourism listing confirms ski area identity, locality and address. Exact operator URL should be confirmed directly before canonical promotion.",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
       "name": "Sugadaira Kogen",
       "nameJa": "菅平高原スノーリゾート",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "identity-and-source-partially-verified; coordinate-and-duplicate-review-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
@@ -202,6 +262,20 @@
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://sugadaira.com/",
+        "address": "1223-146 Sugadaira Kogen, Ueda-shi, Nagano 386-2204, Japan",
+        "locality": "Ueda",
+        "prefecture": "Nagano",
+        "lat": 36.530604,
+        "lng": 138.324767,
+        "sources": [
+          "https://go.ueda-kanko.or.jp/spot/sugadaira-highlands-snow-resort/",
+          "https://www.westjr.co.jp/global/en/ticket/hokuriku-arch-pass/Explore_Japan/spot/nagano/sugadaira-kogen-snow-resort/"
+        ],
+        "note": "Ueda official tourism confirms destination and address; JR West destination listing supplies a map coordinate. Confirm coordinate placement against the resort's mapped base/central area before canonical use.",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
@@ -728,5 +802,5 @@
     }
   ],
   "lastReviewed": "2026-12-18",
-  "reviewNote": "All 40 queued candidate names were checked against the official Go! NAGANO 2026–27 shared lift season-pass resort list. This is a source-verification milestone only; none of the 40 are automatically promoted into data/resorts.json."
+  "reviewNote": "40 candidate names matched the official 2026–27 Go! NAGANO shared lift season-pass list. Six candidates now have additional operator/tourism source evidence recorded (Togari, Tangram, Kurohime Kogen, Iizuna, Jigatake, Sugadaira). These are not canonical additions yet; coordinates/duplicate checks remain open."
 }
