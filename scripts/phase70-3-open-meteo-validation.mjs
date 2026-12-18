@@ -53,9 +53,10 @@ try {
     page.on("response", async response => {
       const status = response.status(), url = response.url();
       if (new URL(url).pathname === "/api/weather/forecast") {
-        if (status === 429 || status === 403 || status >= 500) {
-          let headers = {};
-          try { headers = await response.allHeaders(); } catch {}
+        let headers = {};
+        try { headers = await response.allHeaders(); } catch {}
+        const upstreamStatus = Number(headers["x-yukiterra-upstream-status"] || 0);
+        if (status === 429 || status === 403 || status >= 500 || upstreamStatus === 429) {
           resourceFailures.push({
             viewport: viewport.name, status, url,
             retryAfter: headers["retry-after"] || null,
@@ -117,6 +118,6 @@ console.log(JSON.stringify({
   openMeteoRequests: report.openMeteoRequestCount,
   uniqueOpenMeteoUrls: report.openMeteoUniqueUrlCount,
   duplicateOpenMeteoRequests: report.duplicateOpenMeteoRequestCount,
-  rateLimitResponses: resourceFailures.filter(x => x.status === 429).length
+  rateLimitResponses: resourceFailures.filter(x => x.status === 429 || x.upstreamStatus === "429").length
 }, null, 2));
-if (report.navigationFailures || report.pageErrors || resourceFailures.some(x => x.status === 429)) process.exitCode = 1;
+if (report.navigationFailures || report.pageErrors || resourceFailures.some(x => x.status === 429 || x.upstreamStatus === "429" || x.status >= 500)) process.exitCode = 1;
