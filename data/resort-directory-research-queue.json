@@ -4,487 +4,729 @@
   "purpose": "Discovery candidates from the Go! NAGANO 2026–27 shared lift-season-pass list. These are not counted as directory resorts until each candidate's distinct identity, operating status, official source, prefecture, locality and map coordinate have been independently checked.",
   "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
   "sourceLabel": "Go! NAGANO 2026–27 shared lift season-pass resort list",
-  "reviewStatus": "discovery-only; not yet approved for canonical resort directory",
+  "reviewStatus": "official-season-list-evidence-added; canonical inclusion still pending operator/location/duplicate verification",
   "candidates": [
     {
       "name": "Takeshi Banshogahara",
       "nameJa": "武石番所ヶ原スキー場",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Hijiri Kogen",
       "nameJa": "聖高原スキー場",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Jigatake",
       "nameJa": "爺ガ岳スキー場",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Hakuba Cortina",
       "nameJa": "白馬コルチナ",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Sakae Club",
       "nameJa": "さかえ倶楽部スキー場",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Tangram Ski Circus",
       "nameJa": "タングラムスキーサーカス",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Kurohime Kogen",
       "nameJa": "黒姫高原スノーパーク",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Togari Onsen",
       "nameJa": "戸狩温泉スキー場",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Snow Resort Romance no Kami-sama",
       "nameJa": "スノーリゾート ロマンスの神様",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Iizuna Resort",
       "nameJa": "飯綱リゾートスキー場",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Sugadaira Kogen",
       "nameJa": "菅平高原スノーリゾート",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Yunomaru",
       "nameJa": "湯の丸スキー場",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Takamine Mountain Park",
       "nameJa": "高峰マウンテンパーク",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "YAMABOKU Wild Snow Park",
       "nameJa": "YAMABOKUワイルドスノーパーク",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Kitashiga Komaruyama",
       "nameJa": "北志賀小丸山スキー場",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "X-JAM Takaifuji",
       "nameJa": "X-JAM高井富士",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Yomase Onsen",
       "nameJa": "よませ温泉スキー場",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Saku Parada",
       "nameJa": "佐久スキーガーデン パラダ",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Karuizawa Prince Hotel Ski Resort",
       "nameJa": "軽井沢プリンスホテルスキー場",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Yachiho Kogen",
       "nameJa": "八千穂高原スキー場",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Chateraise Ski Valley Koumi",
       "nameJa": "シャトレーゼスキーバレー小海",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Family Gelande Kirigamine",
       "nameJa": "ファミリーゲレンデ霧ヶ峰",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Kurumayama Kogen",
       "nameJa": "車山高原SKYPARKスキー場",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Shirakaba Royal Hill",
       "nameJa": "白樺湖ロイヤルヒル",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Shirakaba 2in1",
       "nameJa": "白樺湖2in1スキー場",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Shirakaba Kokusai",
       "nameJa": "白樺高原国際スキー場",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Blanche Takayama",
       "nameJa": "ブランシュたかやまスキーリゾート",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Pilatus Tateshina",
       "nameJa": "ピラタス蓼科スノーリゾート",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Tateshina Tokyu",
       "nameJa": "蓼科東急スキー場",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Fujimi Panorama",
       "nameJa": "富士見パノラマリゾート",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Fujimi Kogen",
       "nameJa": "富士見高原スキー場",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Heavens Sonohara",
       "nameJa": "ヘブンスそのはらSNOW WORLD",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Jibusaka",
       "nameJa": "治部坂高原スキー場",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Hiraya Kogen",
       "nameJa": "平谷高原スキー場",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Yabuhara Kogen",
       "nameJa": "やぶはら高原スキー場",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Kiso Fukushima",
       "nameJa": "木曽福島スキー場",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Ontake Ski Resort",
       "nameJa": "御嶽スキー場",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Asahi Prime",
       "nameJa": "あさひプライムスキー場",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Nomugi Pass",
       "nameJa": "野麦峠スキー場",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     },
     {
       "name": "Mt Norikura Snow Resort",
       "nameJa": "Mt.乗鞍スノーリゾート",
-      "status": "needs-verification",
+      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
         "confirm current operating/seasonal status from operator or official tourism source",
         "confirm prefecture and locality",
         "confirm map coordinate from an authoritative or traceable map source",
         "record official URL and review date"
-      ]
+      ],
+      "seasonListEvidence": {
+        "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
+        "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
+        "checkedDate": "2026-12-18",
+        "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      }
     }
-  ]
+  ],
+  "lastReviewed": "2026-12-18",
+  "reviewNote": "All 40 queued candidate names were checked against the official Go! NAGANO 2026–27 shared lift season-pass resort list. This is a source-verification milestone only; none of the 40 are automatically promoted into data/resorts.json."
 }
