@@ -9,3 +9,12 @@
 @media(max-width:390px){.home-tools-grid{grid-template-columns:1fr}.home-tool-card:nth-child(n){grid-column:span 1;min-height:270px}.home-tool-card:nth-child(1){grid-column:span 1;min-height:370px}.home-experience-card{min-height:185px}}
 @media(prefers-reduced-motion:reduce){.home-tool-image,.home-destination-card img,.home-experience-card img{transition:none!important}.home-tool-card:hover .home-tool-image,.home-experience-card:hover img{transform:none}}
 .p43-reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.p43-reveal.p43-visible{opacity:1;transform:none}@media(prefers-reduced-motion:reduce){.p43-reveal{opacity:1;transform:none;transition:none}}
+
+/* Phase 72.3 — visible photographer/source attribution on homepage photography */
+.hero-photo-credit{position:absolute;left:22px;bottom:14px;z-index:6;max-width:calc(100% - 44px);padding:6px 9px;background:rgba(4,17,28,.72);color:#fff;font:600 8px/1.35 var(--mono,monospace);letter-spacing:.07em;text-transform:uppercase}
+.hero-photo-credit a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+.hero-photo-credit a:hover{color:#c6e4f0}
+.home-tool-photo-credit{max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.home-experience-card{position:relative}
+.home-experience-photo-credit{position:absolute;right:8px;bottom:8px;z-index:3;max-width:calc(100% - 16px);padding:5px 7px;background:rgba(4,17,28,.72);color:#fff;font:600 7px/1.25 var(--mono,monospace);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:700px){.hero-photo-credit{left:14px;bottom:10px;font-size:7px;max-width:calc(100% - 28px)}.home-experience-photo-credit{font-size:6px;right:5px;bottom:5px}}
