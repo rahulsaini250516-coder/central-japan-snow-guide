@@ -3977,7 +3977,7 @@
       "Family"
     ],
     "description": "A compact local ski area in the Kuzuryu valley near Kuzuryuko Station, offering a small-scale regional snow destination.",
-    "official": "https://www.snowjapan.com/ski-areas-in-japan/fukui-prefecture/ono-city/kuzuryu",
+    "official": "https://kuzuryu-skiland.com/",
     "webcamUrl": null,
     "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
     "photoQuery": "Kuzuryu Ski Area",
@@ -3993,22 +3993,22 @@
       "Snowboarding"
     ],
     "mountainStats": {
-      "source": "https://www.snowjapan.com/ski-areas-in-japan/fukui-prefecture/ono-city/kuzuryu/location",
-      "sourceName": "SnowJapan location and access listing",
+      "source": "https://www.fuku-e.com/spot/detail_1297.html",
+      "sourceName": "Fukui Prefecture Official Tourism Guide",
       "sourceSeason": "not yet verified"
     },
-    "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
+    "statsStatus": "Course, lift and mountain figures need structured verification from the operator.",
     "courseDifficulty": null,
     "dataReviewed": "2026-12-18",
     "dataQuality": "partial",
     "profileSources": [
       {
-        "label": "Official destination website",
-        "url": "https://www.snowjapan.com/ski-areas-in-japan/fukui-prefecture/ono-city/kuzuryu"
+        "label": "Official Kuzuryu Ski Area website",
+        "url": "https://kuzuryu-skiland.com/"
       },
       {
-        "label": "SnowJapan location and access listing",
-        "url": "https://www.snowjapan.com/ski-areas-in-japan/fukui-prefecture/ono-city/kuzuryu/location"
+        "label": "Fukui Prefecture Official Tourism Guide",
+        "url": "https://www.fuku-e.com/spot/detail_1297.html"
       }
     ],
     "knownHighlights": [],
@@ -4708,8 +4708,8 @@
       "Winter activities"
     ],
     "mountainStats": {
-      "source": "https://en.tabitabigujo.com/spots/takasu/bokka-no-sato/",
-      "sourceName": "TABITABI Gujo regional tourism guide",
+      "source": "https://www.centrair.jp/en/special/campaign/snowtravel-japan/gifu/",
+      "sourceName": "Chubu Centrair winter snow travel guide",
       "sourceSeason": "not yet verified"
     },
     "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
@@ -4718,12 +4718,12 @@
     "dataQuality": "basic",
     "profileSources": [
       {
-        "label": "Official destination website",
+        "label": "Official Bokka no Sato website",
         "url": "https://www.bokka.co.jp/"
       },
       {
-        "label": "TABITABI Gujo regional tourism guide",
-        "url": "https://en.tabitabigujo.com/spots/takasu/bokka-no-sato/"
+        "label": "Chubu Centrair winter snow travel guide",
+        "url": "https://www.centrair.jp/en/special/campaign/snowtravel-japan/gifu/"
       }
     ],
     "knownHighlights": [
