@@ -1,6 +1,6 @@
 {
   "product": "YUKITERRA JAPAN",
-  "release": "55.0",
+  "release": "55.1",
   "cumulativePhases": [
     "18.2",
     "18.3",
@@ -39,7 +39,8 @@
     "53.0",
     "53.1",
     "54.0",
-    "55.0"
+    "55.0",
+    "55.1"
   ],
   "base": "18.1",
   "resorts": 37,
@@ -93,7 +94,8 @@
     "Crowd and snow-surface observations are visitor-entered local/imported records, not live resort-wide conditions; imported and migrated legacy entries remain unverified.",
     "Phase 55 snow outlook uses the shared Phase 19 Open-Meteo regional forecast pipeline; all snowfall, model snow depth, temperature, wind and freezing-level values are coordinate-based model output, not resort observations.",
     "Phase 55 ensemble spread is model-output variation and is not a calibrated snowfall probability, guarantee, avalanche rating or mountain safety assessment.",
-    "Phase 55 selected-resort comparisons request a seven-day model forecast for up to three selected resort coordinates; daily snowfall totals are not measured resort snow reports."
+    "Phase 55 selected-resort comparisons request a seven-day model forecast for up to three selected resort coordinates; daily snowfall totals are not measured resort snow reports.",
+    "Phase 55.1 homepage current-weather and hourly snowfall values reuse the existing regional Open-Meteo batch at each mapped resort coordinate; model snow depth is not measured on-slope accumulation."
   ],
   "features": [
     "Premium full-width homepage hero slideshow with four local winter photographs",
@@ -199,7 +201,11 @@
     "Phase 55 sortable and filterable 37-resort snowfall leaderboard with 24/48/72-hour and seven-day snowfall, recent modelled snowfall, model snow depth, minimum temperature, wind gust and ensemble spread.",
     "Phase 55 on-demand seven-day snowfall comparison for up to three visitor-selected resort coordinates.",
     "Phase 55 forecast summary metrics and a shared in-page snapshot bridge to the existing Phase 19 deterministic and ensemble forecast pipeline.",
-    "Phase 55 integrates the existing Phase 30 Open-Meteo ERA5 / ERA5-Land historical snowfall and model snow-depth reanalysis chart, 7/30/90-day selector, daily records and CSV export into the unified Snow Outlook route; historical values remain reanalysis, not resort observations."
+    "Phase 55 integrates the existing Phase 30 Open-Meteo ERA5 / ERA5-Land historical snowfall and model snow-depth reanalysis chart, 7/30/90-day selector, daily records and CSV export into the unified Snow Outlook route; historical values remain reanalysis, not resort observations.",
+    "Phase 55.1 homepage mountain weather snapshot with a 37-resort selector, current model conditions, feels-like temperature, wind direction and speed, gusts, humidity, model snow depth and current precipitation.",
+    "Phase 55.1 homepage snowfall totals for the next 24/48/72 hours and a two-hourly 24-hour snowfall/temperature/wind strip.",
+    "Phase 55.1 reuses the Phase 19 shared regional 37-resort Open-Meteo forecast request and browser snapshot bridge; it does not create a separate homepage weather feed.",
+    "Phase 55.1 remembers the visitor's selected homepage resort in browser-local storage and links to the dedicated seven-day Mountain Forecast page."
   ],
   "imageLibrary": {
     "resortThumbnails": 37,
