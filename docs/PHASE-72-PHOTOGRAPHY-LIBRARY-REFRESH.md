@@ -18,8 +18,18 @@ Replace inconsistent, low-resolution and mismatched imagery with a coherent, pre
 - Activity photography: the activity itself should be visible and correctly represented.
 - Consistent card crops and responsive focal points; keep the source image uncropped in metadata.
 
-## Image source policy
-Use images with explicit reuse terms that permit the intended use (for example, public domain, CC0, CC BY or CC BY-SA), or original AI-created decorative artwork. Retain attribution and source links where required. Official resort feeds remain the authority for live camera images; static editorial photos must be labelled as references.
+## Image source policy and source priority
+Do not default to Wikimedia Commons. Choose the strongest photograph for the subject, then verify the right to use it. Search across these source groups:
+
+1. **Official resort media libraries and press galleries** — first choice for destination accuracy, resort identity, lift infrastructure and terrain. Follow each operator's media-use conditions; a press image is not automatically cleared for unrestricted use.
+2. **Official prefectural / destination tourism photo libraries** — high-resolution regional and activity photography. Complete registration or applications where the library requires them.
+3. **Professional stock and creator platforms** — Unsplash, Pexels and licensed stock libraries such as Adobe Stock. Check the applicable licence, model/property releases and restrictions for depicted brands, people or artwork.
+4. **Photographer portfolios and specialist ski publications** — use only with a direct licence or written permission when the image is not explicitly offered for reuse.
+5. **Open-licence archives including Wikimedia Commons and Openverse** — useful additional sources, not the default visual style or exclusive image pool.
+
+Use original AI-generated artwork for atmospheric/editorial imagery when a documentary resort photograph is unavailable. Clearly treat it as illustrative; never imply that it documents a real named resort, trail, lift, current snow condition or live camera view.
+
+For every selected image, record the destination/subject match, direct asset URL, source page, creator, applicable permission/licence, licence URL, dimensions and intended placement. Prefer downloaded, locally hosted originals or approved stock delivery URLs over fragile hotlinks. Retain visible attribution where required. Official resort feeds remain the authority for live camera images; static editorial photos must be labelled as references.
 
 ## Implementation stages
 ### Phase 72.1 — Photography engine and homepage foundation
