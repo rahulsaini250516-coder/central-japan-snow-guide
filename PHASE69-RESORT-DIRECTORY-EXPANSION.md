@@ -192,3 +192,21 @@ Develop on `phase-69-resort-directory-expansion`, based on the Phase 68 developm
 - All six new records have numeric Nagano coordinates, an official destination URL, coordinate-source URL and review date.
 - Related operations, pricing and trail-network datasets were not padded with invented records; their missing data remains unknown.
 - Full browser regression, mobile visual checks and deployment preview remain pending.
+
+
+## Phase 69.2 implementation log — additional Nagano verification — 18 December 2026
+
+### Second verified group promoted
+
+- Added five more distinct Nagano destinations: Yunomaru Ski Area, Takamine Mountain Park, YAMABOKU Wild Snow Park, Kitashiga Komaruyama Ski Resort and X-JAM Takaifuji.
+- Added official operator URLs, source-backed locality, mapped coordinates and coordinate provenance, Japanese names, destination descriptions and review dates.
+- Cluster checks: Yunomaru and Takamine are separate operators despite close proximity; Kitashiga Komaruyama remains distinct from nearby Ryuoo and X-JAM; X-JAM is recorded separately from Yomase within the Mt. Kosha operator group; YAMABOKU's Tacochi route is not treated as a second resort record.
+- YAMABOKU's operator lists a 2026-12-19 opening target; Yunomaru's operator announced a delayed reopening target of 2026-12-19. Neither is asserted to be open before that date. Takamine's lift/course availability is variable and must be checked on its official site.
+- No unsupported course, lift, elevation or pricing totals were inserted.
+
+### Updated counts
+
+- Canonical directory: 72 destinations (previously 67; +5 in this group).
+- Phase 69.2 Nagano additions to date: 11.
+- All new records include numeric Nagano coordinates, an official destination URL, a coordinate source and a review date.
+- Daily operating status remains time-sensitive and is not inferred from season-pass eligibility.
