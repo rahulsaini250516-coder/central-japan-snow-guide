@@ -1,4 +1,83 @@
 const state={resorts:[],filtered:[],visible:9,quick:"all",category:"all",sort:"recommended",map:null,markers:new Map(),compareIds:[],weatherResortId:null,weatherCache:new Map(),favourites:new Set(),tripResortId:null,tripOrigin:"",activityFilter:"all",activityMap:null,activityMarkers:new Map()};
+
+const OPEN_METEO_CACHE_KEY = "yukiterra-open-meteo-cache-v1";
+const OPEN_METEO_FRESH_MS = 10 * 60 * 1000;
+const OPEN_METEO_STALE_MS = 6 * 60 * 60 * 1000;
+const OPEN_METEO_MIN_GAP_MS = 1100;
+const openMeteoCache = new Map();
+const openMeteoInflight = new Map();
+let openMeteoQueue = Promise.resolve();
+let openMeteoNextRequestAt = 0;
+let openMeteoBlockedUntil = 0;
+function openMeteoCacheId(url) {
+  let hash = 2166136261;
+  for (let i = 0; i < url.length; i++) { hash ^= url.charCodeAt(i); hash = Math.imul(hash, 16777619); }
+  return "om-" + (hash >>> 0).toString(16);
+}
+function readOpenMeteoCache(url) {
+  const id = openMeteoCacheId(url);
+  let entry = openMeteoCache.get(id);
+  if (!entry) {
+    try {
+      const stored = JSON.parse(sessionStorage.getItem(OPEN_METEO_CACHE_KEY) || "{}");
+      entry = stored[id];
+      if (entry && entry.url === url) openMeteoCache.set(id, entry);
+    } catch (_) {}
+  }
+  return entry && entry.url === url ? entry : null;
+}
+function writeOpenMeteoCache(url, data) {
+  const id = openMeteoCacheId(url), entry = { url, savedAt: Date.now(), data };
+  openMeteoCache.set(id, entry);
+  try {
+    const stored = JSON.parse(sessionStorage.getItem(OPEN_METEO_CACHE_KEY) || "{}");
+    stored[id] = entry;
+    const entries = Object.entries(stored).sort((a,b) => b[1].savedAt - a[1].savedAt).slice(0, 24);
+    sessionStorage.setItem(OPEN_METEO_CACHE_KEY, JSON.stringify(Object.fromEntries(entries)));
+  } catch (_) {}
+}
+function openMeteoRetryDelay(response) {
+  const value = response.headers.get("Retry-After");
+  if (!value) return 5000;
+  const seconds = Number(value);
+  const ms = Number.isFinite(seconds) ? seconds * 1000 : Date.parse(value) - Date.now();
+  return Math.max(1000, Math.min(30000, Number.isFinite(ms) ? ms : 5000));
+}
+async function fetchOpenMeteo(url, options = {}) {
+  const now = Date.now(), cached = readOpenMeteoCache(url);
+  if (!options.force && cached && now - cached.savedAt < OPEN_METEO_FRESH_MS) {
+    return { ...cached.data, __yukiterraCache: { savedAt: cached.savedAt, stale: false, source: "session-cache" } };
+  }
+  if (openMeteoInflight.has(url)) return openMeteoInflight.get(url);
+  const run = async () => {
+    let response;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const wait = Math.max(0, openMeteoNextRequestAt - Date.now(), openMeteoBlockedUntil - Date.now());
+      if (wait) await new Promise(resolve => setTimeout(resolve, wait));
+      openMeteoNextRequestAt = Date.now() + OPEN_METEO_MIN_GAP_MS;
+      response = await fetch(url, { headers: { Accept: "application/json" } });
+      if (response.status !== 429) break;
+      const delay = openMeteoRetryDelay(response);
+      openMeteoBlockedUntil = Date.now() + delay;
+      if (attempt === 1) throw new Error("Open-Meteo rate limit persists after one Retry-After retry");
+    }
+    if (!response || !response.ok) throw new Error("Open-Meteo returned HTTP " + (response?.status || "network error"));
+    const data = await response.json();
+    writeOpenMeteoCache(url, data);
+    return { ...data, __yukiterraCache: { savedAt: Date.now(), stale: false, source: "network" } };
+  };
+  const job = openMeteoQueue.then(run, run).catch(error => {
+    const stale = readOpenMeteoCache(url);
+    if (stale && Date.now() - stale.savedAt <= OPEN_METEO_STALE_MS) {
+      return { ...stale.data, __yukiterraCache: { savedAt: stale.savedAt, stale: true, source: "stale-session-cache", error: error.message } };
+    }
+    throw error;
+  }).finally(() => openMeteoInflight.delete(url));
+  openMeteoInflight.set(url, job);
+  openMeteoQueue = job.catch(() => {});
+  return job;
+}
+
 const $=s=>document.querySelector(s);
 const escapeHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -454,7 +533,7 @@ function openResortMapModal(r){
   setTimeout(()=>resortDetailMap&&resortDetailMap.invalidateSize(),150);
  },120);
  const params=new URLSearchParams({latitude:r.lat,longitude:r.lng,timezone:"Asia/Tokyo",current:"temperature_2m,apparent_temperature,weather_code,snowfall,wind_speed_10m",daily:"snowfall_sum,temperature_2m_min,temperature_2m_max",forecast_days:"1"});
- fetch("https://api.open-meteo.com/v1/forecast?"+params).then(response=>{if(!response.ok)throw new Error("Weather unavailable");return response.json();}).then(data=>{
+ fetchOpenMeteo("https://api.open-meteo.com/v1/forecast?"+params.toString()).then(data=>{
   const current=data.current||{};
   $("#resortMapStatus").textContent="Current model weather · "+(current.temperature_2m??"—")+"°C · Snowfall "+(current.snowfall??"—")+" cm · Wind "+(current.wind_speed_10m??"—")+" km/h. Lift and trail operation must be checked with the official resort.";
  }).catch(()=>{$("#resortMapStatus").textContent="Current weather is temporarily unavailable. Check the official resort report.";});
@@ -643,11 +722,13 @@ async function loadWeather(force=false){
     hourly:"snow_depth,snowfall,temperature_2m,precipitation_probability,wind_speed_10m,wind_gusts_10m,weather_code,freezing_level_height",
     daily:"weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max"
   });
+  const url=`https://api.open-meteo.com/v1/forecast?${params.toString()}`;
   try{
-    const response=await fetch(`https://api.open-meteo.com/v1/forecast?${params.toString()}`);
-    if(!response.ok)throw new Error(`Weather service returned ${response.status}`);
-    const data=await response.json();state.weatherCache.set(r.id,data);renderWeather(r,data);
+    const data=await fetchOpenMeteo(url,{force});
+    state.weatherCache.set(r.id,data);renderWeather(r,data);
   }catch(err){
+    const previous=state.weatherCache.get(r.id);
+    if(previous){renderWeather(r,{...previous,__yukiterraCache:{stale:true,savedAt:Date.now(),source:"memory-fallback"}});return}
     status.innerHTML=`Forecast unavailable right now. Please retry or check <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. <span>${escapeHTML(err.message)}</span>`;
   }
 }
@@ -662,7 +743,8 @@ function renderWeather(r,d){
   const sum24=snowTotal(24),sum48=snowTotal(48),sum72=snowTotal(72);
   const updated=c.time?new Date(c.time).toLocaleString("en-US",{timeZone:"Asia/Tokyo",dateStyle:"medium",timeStyle:"short"}):new Date().toLocaleString("en-US",{timeZone:"Asia/Tokyo",dateStyle:"medium",timeStyle:"short"});
   const windDirection=c.wind_direction_10m==null?"":` · ${Math.round(c.wind_direction_10m)}°`;
-  $("#weatherStatus").textContent=`${r.name} · Model update ${updated} JST · Forecast point elevation ${d.elevation??"—"} m`;
+  const cacheNote=d.__yukiterraCache?.stale?" · Cached forecast (may be out of date)":d.__yukiterraCache?.source==="session-cache"?" · Recent session cache":"";
+  $("#weatherStatus").textContent=`${r.name} · Model update ${updated} JST · Forecast point elevation ${d.elevation??"—"} m${cacheNote}`;
   $("#weatherCurrent").innerHTML=`
     <div class="current-weather-main"><div class="current-weather-icon weather-icon-stage ${weatherMotionClass(code)}">${weatherMotionMarkup(code,"current")}<span class="weather-glyph">${weatherIcon(code)}</span></div><div><span class="weather-small-label">CURRENT MODEL CONDITIONS</span><strong>${c.temperature_2m??"—"}°C</strong><span>${weatherCodeLabel(code)}</span></div></div>
     <div class="weather-metric"><span>FEELS LIKE</span><b>${c.apparent_temperature??"—"}°C</b></div>
@@ -990,9 +1072,7 @@ async function renderSmartTripMatches(){
     const r=item.r;
     try{
       const params=new URLSearchParams({latitude:String(r.lat),longitude:String(r.lng),timezone:'Asia/Tokyo',forecast_days:'7',daily:'snowfall_sum,precipitation_probability_max,wind_gusts_10m_max,temperature_2m_max,weather_code'});
-      const response=await fetch(`https://api.open-meteo.com/v1/forecast?${params.toString()}`);
-      if(!response.ok)throw new Error('Forecast service unavailable');
-      const d=await response.json(),index=(d.daily?.time||[]).indexOf(date);
+      const d=await fetchOpenMeteo(`https://api.open-meteo.com/v1/forecast?${params.toString()}`),index=(d.daily?.time||[]).indexOf(date);
       if(index<0)throw new Error('Date not present in forecast');
       const snow=Number(d.daily.snowfall_sum?.[index]||0),precip=Number(d.daily.precipitation_probability_max?.[index]||0),gust=Number(d.daily.wind_gusts_10m_max?.[index]||0),max=Number(d.daily.temperature_2m_max?.[index]||0);
       let adjustment=0,reasons=[];
