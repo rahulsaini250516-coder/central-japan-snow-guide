@@ -4,7 +4,7 @@
   "purpose": "Discovery candidates from the Go! NAGANO 2026–27 shared lift-season-pass list. These are not counted as directory resorts until each candidate's distinct identity, operating status, official source, prefecture, locality and map coordinate have been independently checked.",
   "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
   "sourceLabel": "Go! NAGANO 2026–27 shared lift season-pass resort list",
-  "reviewStatus": "thirty-one Nagano candidates promoted after operator/source/location and distinct-identity review; daily operation remains time-sensitive",
+  "reviewStatus": "thirty-six Nagano candidates promoted after operator/source/location and distinct-identity review; daily operation remains time-sensitive",
   "candidates": [
     {
       "name": "Takeshi Banshogahara",
@@ -820,91 +820,126 @@
     {
       "name": "Heavens Sonohara",
       "nameJa": "ヘブンスそのはらSNOW WORLD",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation, snow conditions and operator notices before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://mt-heavens.com/winter/",
+        "prefecture": "Nagano",
+        "locality": "Achi · Chisato",
+        "lat": 35.4533,
+        "lng": 137.6372,
+        "coordinateSource": "https://skiareaguide.com/area/wikidata-q11336587",
+        "identityAndClusterReview": "distinct gondola-served ski area in Achi Village; separately mapped from nearby Jibuzaka and Hiraya Kogen, with no shared lift connection or merged statistics",
+        "statusReview": "operator postponed planned 2026-12-19 ski opening due to snow shortage; latest surfaced resort information indicates 2026-12-24 as provisional target",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
       "name": "Jibusaka",
       "nameJa": "治部坂高原スキー場",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation, snow conditions and operator notices before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://www.jibuzaka.co.jp/",
+        "prefecture": "Nagano",
+        "locality": "Achi · Namiai",
+        "lat": 35.35112,
+        "lng": 137.67589,
+        "coordinateSource": "https://xionia.com/snow-atlas/resorts/jibusaka-ski-area/",
+        "identityAndClusterReview": "distinct ski area in Achi Village beside Route 153; mapped separately from Heavens Sonohara and Hiraya Kogen",
+        "statusReview": "operator notice dated 2026-12-15 postponed opening because slope preparation was not ready; no replacement date in notice",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
       "name": "Hiraya Kogen",
       "nameJa": "平谷高原スキー場",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation, snow conditions and operator notices before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://www.hiraya-kougen.com/",
+        "prefecture": "Nagano",
+        "locality": "Hiraya Village",
+        "lat": 35.30553,
+        "lng": 137.62466,
+        "coordinateSource": "https://xionia.com/snow-atlas/resorts/hiraya-kogen-ski-area/",
+        "identityAndClusterReview": "distinct family-oriented ski area in Hiraya Village, separate from Jibuzaka and Heavens Sonohara",
+        "statusReview": "official 2026-27 page postponed planned 2026-12-19 opening due to insufficient snow; no replacement date in latest notice",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
       "name": "Yabuhara Kogen",
       "nameJa": "やぶはら高原スキー場",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation, snow conditions and operator notices before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://www.yabuhara-kogen.jp/",
+        "prefecture": "Nagano",
+        "locality": "Kiso · Kiso Village",
+        "lat": 35.9611,
+        "lng": 137.7294,
+        "coordinateSource": "https://skiareaguide.com/area/wikidata-q11280431",
+        "identityAndClusterReview": "distinct ski area in Kiso Village, separately mapped from Kiso Fukushima Ski Resort; nearby resorts are not connected by lifts",
+        "statusReview": "operator notice dated 2026-12-16 postponed planned 2026-12-19 opening and set 2026-12-25 as target, subject to conditions",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
       "name": "Kiso Fukushima",
       "nameJa": "木曽福島スキー場",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation, snow conditions and operator notices before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://kisofukushima-ski.com/",
+        "prefecture": "Nagano",
+        "locality": "Kiso · Shinkai",
+        "lat": 35.9478,
+        "lng": 137.6778,
+        "coordinateSource": "https://skiareaguide.com/area/wikidata-q11264820",
+        "identityAndClusterReview": "distinct skier-only ski area in Kiso Town, separately mapped from Yabuhara Kogen and not part of a combined lift area",
+        "statusReview": "operator notice dated 2026-12-14 postponed planned 2026-12-19 opening due to warm weather and is aiming for opening before year-end",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
@@ -981,5 +1016,5 @@
     }
   ],
   "lastReviewed": "2026-12-18",
-  "reviewNote": "Five additional candidates (Blanche Takayama, Pilatus Tateshina, Tateshina Tokyu, Fujimi Panorama and Fujimi Kogen) were promoted in Phase 69.6 after official operator/tourism source review, locality confirmation, mapped-coordinate review and duplicate/cluster checks. Current opening dates remain subject to daily operator notices."
+  "reviewNote": "Phase 69.7 promoted Heavens Sonohara, Jibuzaka Kogen, Hiraya Kogen, Yabuhara Kogen and Kiso Fukushima after checking operator/tourism information, mapped ski-area coordinates and separate resort identity. All five have official destination URLs, coordinate provenance and current-season status caveats."
 }
