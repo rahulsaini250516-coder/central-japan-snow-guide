@@ -27,6 +27,7 @@ function readOpenMeteoCache(url) {
   return entry && entry.url === url ? entry : null;
 }
 function writeOpenMeteoCache(url, data) {
+  if (data?.__yukiterraCache?.stale) return;
   const id = openMeteoCacheId(url), entry = { url, savedAt: Date.now(), data };
   openMeteoCache.set(id, entry);
   try {
