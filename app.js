@@ -63,7 +63,11 @@ function photoLicenseAllowed(value) {
     /\bcc-by(?:-sa)?(?:-|\s|$)/.test(license);
   return attribution && !/\b(nc|nd)\b/.test(license);
 }
-async function fetchPhotoJSON(url, timeoutMs = 10000) {
+// Wikimedia Commons is a shared public API. Serialize requests and apply
+// bounded backoff so scrolling through resort cards does not create bursts.
+let photoRequestQueue = Promise.resolve();
+let lastPhotoRequestAt = 0;
+async function requestPhotoJSON(url, timeoutMs) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -71,11 +75,40 @@ async function fetchPhotoJSON(url, timeoutMs = 10000) {
       signal: controller.signal,
       headers: { Accept: "application/json" }
     });
+    if (response.status === 429) {
+      const retryAfter = Number(response.headers.get("Retry-After"));
+      const delay = Number.isFinite(retryAfter) && retryAfter > 0
+        ? Math.min(30000, retryAfter * 1000)
+        : 1800;
+      const error = new Error(`Photo source rate limited the request (HTTP 429); retry in ${Math.ceil(delay / 1000)}s`);
+      error.retryDelay = delay;
+      throw error;
+    }
     if (!response.ok) throw new Error(`Photo source returned ${response.status}`);
     return await response.json();
   } finally {
     clearTimeout(timer);
   }
+}
+async function fetchPhotoJSON(url, timeoutMs = 10000) {
+  const run = async () => {
+    const spacing = Math.max(0, 350 - (Date.now() - lastPhotoRequestAt));
+    if (spacing) await new Promise(resolve => setTimeout(resolve, spacing));
+    lastPhotoRequestAt = Date.now();
+    try {
+      return await requestPhotoJSON(url, timeoutMs);
+    } catch (error) {
+      if (error.retryDelay) {
+        await new Promise(resolve => setTimeout(resolve, error.retryDelay));
+        lastPhotoRequestAt = Date.now();
+        return requestPhotoJSON(url, timeoutMs);
+      }
+      throw error;
+    }
+  };
+  const job = photoRequestQueue.then(run, run);
+  photoRequestQueue = job.catch(() => {});
+  return job;
 }
 
 function photoSearchText(value) {
@@ -179,7 +212,7 @@ async function searchCommonsPhotos(r) {
   // browser CORS access for this site, so calling it from workers.dev always
   // fails before a photo can be returned. Wikimedia Commons explicitly
   // supports cross-origin API requests with origin=* (set above).
-  const tasks = queries.slice(0, 6).map(phrase => searchCommonsPhrase(r, phrase));
+  const tasks = queries.slice(0, 2).map(phrase => searchCommonsPhrase(r, phrase));
   const results = await Promise.allSettled(tasks);
   const collected = new Map();
   for (const result of results) {
