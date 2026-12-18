@@ -232,19 +232,20 @@
       const daily = row.data.daily || {};
       const times = daily.time || [];
       const snow = daily.snowfall_sum || [];
-      const maximum = Math.max(1,...snow.map((v) => Number(v) || 0));
-      const total = snow.reduce((sum,value) => sum + (Number(value) || 0),0);
+      const validSnow = snow.filter((v) => typeof v === "number" && Number.isFinite(v));
+      const maximum = Math.max(1,...validSnow);
+      const total = validSnow.length ? validSnow.reduce((sum,value) => sum + value,0) : null;
       const bars = times.map((time,index) => {
-        const amount = Number(snow[index]) || 0;
-        const height = Math.max(2,Math.round(amount / maximum * 82));
+        const amount = typeof snow[index] === "number" && Number.isFinite(snow[index]) ? snow[index] : null;
+        const height = amount === null ? 2 : Math.max(2,Math.round(amount / maximum * 82));
         const day = new Date(time + "T12:00:00+09:00").toLocaleDateString("en-GB",{timeZone:"Asia/Tokyo",weekday:"short"});
-        return '<div class="y55-day"><b>' + num(amount) + '</b><i style="height:' + height + 'px" title="' + esc(time) + ': ' + num(amount) + ' cm"></i><small>' + esc(day) + '</small></div>';
+        return '<div class="y55-day"><b>' + (amount === null ? "—" : num(amount)) + '</b><i style="height:' + height + 'px" title="' + esc(time) + ': ' + (amount === null ? "unavailable" : num(amount) + " cm") + '"></i><small>' + esc(day) + '</small></div>';
       }).join("");
-      const gusts = daily.wind_gusts_10m_max || [];
-      const temps = daily.temperature_2m_min || [];
-      const avgMin = temps.length ? temps.reduce((sum,v) => sum + (Number(v) || 0),0) / temps.length : null;
-      const peakGust = gusts.length ? Math.max(...gusts.map((v) => Number(v) || 0)) : null;
-      return '<article class="y55-compare-card"><header><h3>' + esc(row.resort.name) + '</h3><b>' + num(total) + ' cm</b></header><p>' + esc(row.resort.prefecture) + ' · seven-day snowfall sum · model</p><div class="y55-bars">' + bars + '</div><p>Average daily minimum ' + fmtMetric(avgMin,"°C") + ' · peak daily gust ' + fmtMetric(peakGust," km/h",0) + '</p></article>';
+      const gusts = (daily.wind_gusts_10m_max || []).filter((v) => typeof v === "number" && Number.isFinite(v));
+      const temps = (daily.temperature_2m_min || []).filter((v) => typeof v === "number" && Number.isFinite(v));
+      const avgMin = temps.length ? temps.reduce((sum,v) => sum + v,0) / temps.length : null;
+      const peakGust = gusts.length ? Math.max(...gusts) : null;
+      return '<article class="y55-compare-card"><header><h3>' + esc(row.resort.name) + '</h3><b>' + (total === null ? "—" : num(total) + " cm") + '</b></header><p>' + esc(row.resort.prefecture) + ' · seven-day snowfall sum · model</p><div class="y55-bars">' + bars + '</div><p>Average daily minimum ' + fmtMetric(avgMin,"°C") + ' · peak daily gust ' + fmtMetric(peakGust," km/h",0) + '</p></article>';
     }).join("");
   }
   function init() {
