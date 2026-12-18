@@ -535,7 +535,7 @@ function openResortMapModal(r){
  const params=new URLSearchParams({latitude:r.lat,longitude:r.lng,timezone:"Asia/Tokyo",current:"temperature_2m,apparent_temperature,weather_code,snowfall,wind_speed_10m",daily:"snowfall_sum,temperature_2m_min,temperature_2m_max",forecast_days:"1"});
  fetchOpenMeteo("https://api.open-meteo.com/v1/forecast?"+params.toString()).then(data=>{
   const current=data.current||{};
-  $("#resortMapStatus").textContent="Current model weather · "+(current.temperature_2m??"—")+"°C · Snowfall "+(current.snowfall??"—")+" cm · Wind "+(current.wind_speed_10m??"—")+" km/h. Lift and trail operation must be checked with the official resort.";
+  $("#resortMapStatus").textContent="Current model weather · "+(current.temperature_2m??"—")+"°C · Snowfall "+(current.snowfall??"—")+" cm · Wind "+(current.wind_speed_10m??"—")+" km/h"+(data.__yukiterraCache?.stale?" · Cached data may be out of date":"")+". Lift and trail operation must be checked with the official resort.";
  }).catch(()=>{$("#resortMapStatus").textContent="Current weather is temporarily unavailable. Check the official resort report.";});
 }
 
@@ -715,7 +715,6 @@ async function loadWeather(force=false){
   const r=state.resorts.find(x=>x.id===state.weatherResortId);if(!r)return;
   const status=$("#weatherStatus");status.textContent=`Fetching forecast for ${r.name}…`;
   $("#weatherCurrent").innerHTML="";$("#snowfallSummary").innerHTML="";$("#hourlyWeatherGrid").innerHTML="";$("#forecastGrid").innerHTML="";
-  if(!force&&state.weatherCache.has(r.id)){renderWeather(r,state.weatherCache.get(r.id));return}
   const params=new URLSearchParams({
     latitude:r.lat,longitude:r.lng,timezone:"Asia/Tokyo",forecast_days:"7",
     current:"temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,snowfall,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m",
@@ -1075,6 +1074,7 @@ async function renderSmartTripMatches(){
       const d=await fetchOpenMeteo(`https://api.open-meteo.com/v1/forecast?${params.toString()}`),index=(d.daily?.time||[]).indexOf(date);
       if(index<0)throw new Error('Date not present in forecast');
       const snow=Number(d.daily.snowfall_sum?.[index]||0),precip=Number(d.daily.precipitation_probability_max?.[index]||0),gust=Number(d.daily.wind_gusts_10m_max?.[index]||0),max=Number(d.daily.temperature_2m_max?.[index]||0);
+      if(d.__yukiterraCache?.stale)reasons.push('using cached forecast; data may be out of date');
       let adjustment=0,reasons=[];
       if(snow>=10){adjustment+=4;reasons.push(`model forecast ${snow.toFixed(1)} cm snow`)}else if(snow>=3){adjustment+=3;reasons.push(`model forecast ${snow.toFixed(1)} cm snow`)}else if(snow>=1){adjustment+=1;reasons.push(`model forecast ${snow.toFixed(1)} cm snow`)}else reasons.push('little forecast snowfall');
       if(gust>=65){adjustment-=4;reasons.push(`strong gust forecast ${Math.round(gust)} km/h`)}else if(gust>=45){adjustment-=2;reasons.push(`wind gusts ${Math.round(gust)} km/h`)}
