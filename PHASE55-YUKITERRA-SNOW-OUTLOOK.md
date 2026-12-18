@@ -6,6 +6,8 @@
 - Uses the existing 37-resort directory coordinates and prefecture metadata.
 - Adds a Leaflet map, compact resort leaderboard, filters, sorting, summary metrics and an on-demand three-resort seven-day comparison.
 - Moves 2026–27 opening dates and dated operator notices to a separate Season Watch route, linked from Explore, so the forecast centre stays focused on weather and snowfall.
+- Integrates the existing Phase 30 historical snowfall and ERA5 / ERA5-Land reanalysis module into the same Snow Outlook route, preserving 7/30/90-day selection, daily chart, records table and CSV export.
+- Changes the historical-snow navigation shortcut to open the unified Snow Outlook at the historical section.
 - Preserves YUKITERRA LIVE and the Phase 54 worker endpoints.
 
 ## Data semantics
