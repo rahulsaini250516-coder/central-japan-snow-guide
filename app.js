@@ -235,7 +235,13 @@ function photoRelevanceScore(r, corpus) {
   const normalized = photoSearchText(corpus);
   const compactCorpus = normalized.replace(/\s+/g, "");
   const stop = new Set(["ski","skis","skiing","resort","snow","winter","mountain","japan","area","park","the","and","of","at","on","by","no","in"]);
-  const matchKeys = typeof r.photoMatch === "string" ? r.photoMatch.split(/[|,;]/).map(value => value.trim()).filter(Boolean) : [];
+  // A one-word match is useful only when it identifies the actual resort.
+  // Discard broad region/activity tokens from legacy photoMatch hints so a
+  // nearby resort or generic ski-area photo cannot be assigned by coincidence.
+  const genericMatchWords = new Set(["ski","skis","skiing","resort","snow","winter","mountain","area","park","the","and","of","at","on","by","no","in","garden","valley","kogen","hakuba","yuzawa","niigata","nagano","toyama","gifu","gunma","fukui","yamanashi","tochigi","japan","central","hillside","world","play","sato"]);
+  const matchKeys = typeof r.photoMatch === "string"
+    ? r.photoMatch.split(/[|,;]/).map(value => value.trim()).filter(value => value && !genericMatchWords.has(value.toLowerCase().replace(/[^a-z0-9]/g, "")))
+    : [];
   const candidates = [...new Set([r.name, r.nameJa, ...matchKeys, r.photoQuery, ...(Array.isArray(r.photoQueries) ? r.photoQueries : [])].filter(Boolean))];
   let best = 0;
   for (const candidate of candidates) {
