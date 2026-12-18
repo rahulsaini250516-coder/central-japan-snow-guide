@@ -133,6 +133,123 @@ async function eventFeed() {
   }).sort((a,b)=>Date.parse(b.publishedAt||0)-Date.parse(a.publishedAt||0)).slice(0,12);
   return {provider:"Google News RSS event discovery",status:items.length?"connected":"empty",checkedAt:new Date().toISOString(),items,disclaimer:"Event discovery only. Publication time is not the event date; check dates, venue and ticket availability with the original organiser."};
 }
+
+// Central Open-Meteo forecast broker. Cache API provides edge/colo caching;
+// isolate memory and the in-flight map suppress duplicate work within a Worker.
+const WEATHER_FRESH_MS = 10 * 60 * 1000;
+const WEATHER_STALE_MS = 6 * 60 * 60 * 1000;
+const WEATHER_MIN_GAP_MS = 1100;
+const WEATHER_ALLOWED_PARAMS = new Set([
+  "latitude","longitude","timezone","past_days","forecast_days","current",
+  "hourly","daily","models","temperature_unit","wind_speed_unit",
+  "precipitation_unit","timeformat"
+]);
+const weatherMemory = new Map();
+const weatherInflight = new Map();
+let weatherQueue = Promise.resolve();
+let weatherNextAt = 0;
+
+function weatherJson(data, status=200, extra={}) {
+  return new Response(JSON.stringify(data), {status, headers:{
+    "Content-Type":"application/json; charset=utf-8",
+    "Cache-Control":"no-store",
+    "X-Content-Type-Options":"nosniff",
+    ...extra
+  }});
+}
+function weatherCacheKey(requestUrl) {
+  const key = new URL(requestUrl);
+  key.pathname = "/__yukiterra_cache/open-meteo/forecast";
+  key.searchParams.delete("refresh");
+  return new Request(key.toString(), {method:"GET"});
+}
+async function readWeatherCache(cache, key) {
+  let response = weatherMemory.get(key.url) || null;
+  if (!response && cache) {
+    try { response = await cache.match(key); } catch (_) {}
+  }
+  if (!response) return null;
+  try {
+    const savedAt = Number(response.headers.get("X-Yukiterra-Cached-At") || 0);
+    const data = await response.json();
+    if (!savedAt || !data || typeof data !== "object") return null;
+    const entry = {data, savedAt};
+    weatherMemory.set(key.url, new Response(JSON.stringify(data), {
+      headers:{"X-Yukiterra-Cached-At":String(savedAt)}
+    }));
+    return entry;
+  } catch (_) { return null; }
+}
+async function writeWeatherCache(cache, key, data, savedAt) {
+  const response = new Response(JSON.stringify(data), {headers:{
+    "Content-Type":"application/json; charset=utf-8",
+    "Cache-Control":"public, max-age=21600",
+    "X-Yukiterra-Cached-At":String(savedAt)
+  }});
+  weatherMemory.set(key.url, response.clone());
+  if (cache) { try { await cache.put(key, response.clone()); } catch (_) {} }
+}
+async function weatherForecast(request, env, ctx, url) {
+  if (request.method !== "GET") return weatherJson({error:"Method not allowed"},405);
+  const params = new URLSearchParams();
+  for (const [name,value] of url.searchParams) {
+    if (name === "refresh") continue;
+    if (!WEATHER_ALLOWED_PARAMS.has(name)) return weatherJson({error:"Unsupported forecast parameter",parameter:name},400);
+    if (!value || value.length > 12000) return weatherJson({error:"Invalid forecast parameter",parameter:name},400);
+    params.append(name,value);
+  }
+  const latitude=params.get("latitude"), longitude=params.get("longitude");
+  if (!latitude || !longitude || latitude.split(",").length !== longitude.split(",").length ||
+      latitude.split(",").length > 100 ||
+      !latitude.split(",").every(v=>Number.isFinite(Number(v))&&Number(v)>=-90&&Number(v)<=90) ||
+      !longitude.split(",").every(v=>Number.isFinite(Number(v))&&Number(v)>=-180&&Number(v)<=180)) {
+    return weatherJson({error:"Valid matching latitude and longitude coordinates are required"},400);
+  }
+  const upstreamUrl="https://api.open-meteo.com/v1/forecast?"+params.toString();
+  const cache=globalThis.caches?.default;
+  const key=weatherCacheKey(request.url);
+  const cached=await readWeatherCache(cache,key);
+  const age=cached?Date.now()-cached.savedAt:Infinity;
+  if (!url.searchParams.has("refresh") && cached && age < WEATHER_FRESH_MS) {
+    return weatherJson({...cached.data,__yukiterraCache:{savedAt:cached.savedAt,stale:false,source:"edge-cache"}},
+      200,{"X-Yukiterra-Cache":"HIT","X-Yukiterra-Cache-Age":String(Math.floor(age/1000))});
+  }
+  if (weatherInflight.has(key.url)) return weatherInflight.get(key.url);
+  const job=(async()=>{
+    try {
+      const run=async()=>{
+        const wait=Math.max(0,weatherNextAt-Date.now());
+        if(wait) await new Promise(resolve=>setTimeout(resolve,wait));
+        weatherNextAt=Date.now()+WEATHER_MIN_GAP_MS;
+        return fetch(upstreamUrl,{headers:{Accept:"application/json"},cf:{cacheTtl:WEATHER_FRESH_MS/1000,cacheEverything:true}});
+      };
+      const response=await weatherQueue.then(run,run);
+      weatherQueue=Promise.resolve();
+      if(!response.ok) {
+        const retryAfter=response.headers.get("Retry-After");
+        if(cached && Date.now()-cached.savedAt<=WEATHER_STALE_MS) {
+          return weatherJson({...cached.data,__yukiterraCache:{savedAt:cached.savedAt,stale:true,source:"stale-edge-cache",upstreamStatus:response.status}},
+            200,{"X-Yukiterra-Cache":"STALE","X-Yukiterra-Upstream-Status":String(response.status)});
+        }
+        return weatherJson({error:"Weather provider temporarily unavailable",upstreamStatus:response.status,retryAfter},503,
+          retryAfter?{"Retry-After":retryAfter}:{});
+      }
+      const data=await response.json(), savedAt=Date.now();
+      await writeWeatherCache(cache,key,data,savedAt);
+      return weatherJson({...data,__yukiterraCache:{savedAt,stale:false,source:"edge-upstream"}},
+        200,{"X-Yukiterra-Cache":"MISS"});
+    } catch(error) {
+      if(cached && Date.now()-cached.savedAt<=WEATHER_STALE_MS) {
+        return weatherJson({...cached.data,__yukiterraCache:{savedAt:cached.savedAt,stale:true,source:"stale-edge-cache",error:String(error?.message||error)}},
+          200,{"X-Yukiterra-Cache":"STALE"});
+      }
+      return weatherJson({error:"Weather provider temporarily unavailable"},503);
+    }
+  })().finally(()=>weatherInflight.delete(key.url));
+  weatherInflight.set(key.url,job);
+  return job;
+}
+
 function json(data,status=200,cache="public, max-age=30, s-maxage=60") {
   return new Response(JSON.stringify(data),{status,headers:{
     "Content-Type":"application/json; charset=utf-8",
@@ -141,10 +258,11 @@ function json(data,status=200,cache="public, max-age=30, s-maxage=60") {
   }});
 }
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url=new URL(request.url);
     if(request.method!=="GET")return json({error:"Method not allowed"},405,"no-store");
     try {
+      if(url.pathname==="/api/weather/forecast")return await weatherForecast(request,env,ctx,url);
       if(url.pathname==="/api/live/health")return json({service:"YUKITERRA LIVE API",status:"ok",checkedAt:new Date().toISOString(),feeds:["JMA high-frequency XML","Open-Meteo Forecast API (browser)","Google News RSS discovery (news/events)"]});
       if(url.pathname==="/api/live/jma")return json(await jmaFeed(),200,"public, max-age=20, s-maxage=45");
       if(url.pathname==="/api/live/news")return json(await newsFeed(),200,"public, max-age=180, s-maxage=240");
