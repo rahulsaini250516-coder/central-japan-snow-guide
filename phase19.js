@@ -185,6 +185,7 @@
       }catch(error){
         if(status)status.textContent="Regional forecast could not be fully loaded: "+error.message+". Try refreshing, or open an individual resort forecast.";
         if(grid)grid.innerHTML='<div class="phase19-empty">No regional forecast data is available right now. Your resort directory and individual forecast pages remain available.</div>';
+        publishSnowOutlookSnapshot();
       }finally{app.forecastPromise=null;}
     })();
     return app.forecastPromise;
