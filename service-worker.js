@@ -1,5 +1,5 @@
 /* YUKITERRA JAPAN — Phase 44 brand migration app shell */
-const CACHE_NAME = "yukiterra-japan-phase72-2a-photo-library-r4";
+const CACHE_NAME = "yukiterra-japan-phase72-2b-resort-photography-r1";
 const APP_SHELL = [
   "./",
   "./index.html",
