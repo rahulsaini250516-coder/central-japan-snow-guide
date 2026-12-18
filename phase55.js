@@ -248,6 +248,7 @@
     }).join("");
   }
   function init() {
+    if (!root.classList.contains("page-current")) return;
     document.addEventListener("yukiterra:snow-outlook-data",receiveSnapshot);
     ["#y55Prefecture","#y55Sort","#y55SnowOnly"].forEach((selector) => $(selector).addEventListener("change",onFiltersChanged));
     $("#y55Search").addEventListener("input",onFiltersChanged);
