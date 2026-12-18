@@ -35,7 +35,8 @@
     "48.0",
     "49.0",
     "50.0",
-    "51.1"
+    "51.1",
+    "53.0"
   ],
   "base": "18.1",
   "resorts": 37,
@@ -184,7 +185,10 @@
     "Added resort data-completeness sorting while preserving the dedicated terrain explorer.",
     "Phase 49 makes resort cards, resort-map pins, saved-resort shortcuts and resort status detail actions open the full shareable individual resort profile directly, bypassing the quick-view modal.",
     "Phase 49 updates individual resort page titles to YUKITERRA JAPAN and versions the offline app-shell cache.",
-    "Phase 50 enhances each resort profile with the complete resort-specific webcam collection, using the same preview, YouTube playback, provider links and periodic still refresh behaviour as the dedicated Webcams directory. The dedicated Webcams page and its filtering remain unchanged."
+    "Phase 50 enhances each resort profile with the complete resort-specific webcam collection, using the same preview, YouTube playback, provider links and periodic still refresh behaviour as the dedicated Webcams directory. The dedicated Webcams page and its filtering remain unchanged.",
+    "Phase 53 premium resort profile refinement with a more cinematic image-led hero, upgraded mountain conditions dashboard hierarchy and active section navigation.",
+    "Phase 53 adds an explicitly illustrative mountain-relief preview that links to the existing interactive terrain explorer; no piste or lift geometry is fabricated.",
+    "Phase 53 improves webcam unavailable-state presentation and related-resort photo gallery hierarchy while preserving existing source links and resort data."
   ],
   "imageLibrary": {
     "resortThumbnails": 37,
@@ -1090,10 +1094,10 @@
     "removedUnlicensedFallbacks": 6,
     "qaStatus": "Source-level checks implemented; live per-resort photo rendering and Cloudflare preview QA pending."
   },
-  "version": "51.0.0",
-  "phase": "Phase 51 — Resort Intelligence Dashboard",
-  "description": "Source-aware resort conditions dashboard with model weather, snowfall outlook, clearly separated model and reported snow depth, dated operating status, seasonal schedule and webcam counts.",
-  "updatedAt": "2026-12-17",
+  "version": "53.0.0",
+  "phase": "Phase 53 — Premium Resort Experience Transformation",
+  "description": "Premium editorial refinement of individual resort profiles, including stronger hero composition, terrain explorer promotion, active section navigation and improved information hierarchy.",
+  "updatedAt": "2026-12-18",
   "phase48": {
     "branch": "phase-48-resort-discovery-refinement",
     "base": "phase-47-3d-topographic-resort-cards",
@@ -1169,6 +1173,33 @@
       "dataPreservation": "pending",
       "cloudflarePreview": "pending",
       "mobileDesktopVisual": "pending"
+    }
+  },
+  "phase53": {
+    "status": "source-implementation-committed",
+    "branch": "phase-53-premium-resort-experience",
+    "scope": "Shared resort profile presentation only",
+    "changes": [
+      "Cinematic hero hierarchy and photography treatment refined",
+      "Mountain relief artwork explicitly labelled illustrative and separated from navigational map data",
+      "Removed repeated hero mountain metrics from the terrain visual",
+      "Active section navigation with IntersectionObserver and reduced-motion-aware scrolling",
+      "Improved webcam no-listing state with official resort website shortcut when available",
+      "Refined weather, related-resort and mobile/tablet presentation"
+    ],
+    "preserved": [
+      "37 resort data records and existing data schema",
+      "Weather, pricing, seasonal and operations source integrations",
+      "Webcam source URLs, trail map links and full-size terrain explorer route",
+      "Favourites, share, navigation and language features"
+    ],
+    "sourceValidation": {
+      "indexWiring": "pending",
+      "javascriptSyntax": "pending",
+      "cssBraceBalance": "pending",
+      "serviceWorkerAssets": "pending",
+      "liveBrowserVerification": "pending",
+      "mobileDesktopRegression": "pending"
     }
   }
 }
