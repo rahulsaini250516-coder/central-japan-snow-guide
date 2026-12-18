@@ -37,7 +37,8 @@
     "50.0",
     "51.1",
     "53.0",
-    "53.1"
+    "53.1",
+    "54.0"
   ],
   "base": "18.1",
   "resorts": 37,
@@ -1096,8 +1097,8 @@
     "qaStatus": "Source-level checks implemented; live per-resort photo rendering and Cloudflare preview QA pending."
   },
   "version": "53.0.0",
-  "phase": "Phase 53.1 - Multi-Resort Validation",
-  "description": "Cross-resort source validation and resort-aware terrain explorer navigation.",
+  "phase": "Phase 54 - YUKITERRA LIVE: Complete Intelligence Centre Transformation",
+  "description": "Unifies official JMA winter bulletins, model snowfall outlooks, dated resort operation snapshots, official road-service links, Japan snow news and event discovery in a dedicated live intelligence centre.",
   "updatedAt": "2026-12-18",
   "phase48": {
     "branch": "phase-48-resort-discovery-refinement",
@@ -1250,5 +1251,62 @@
       "ticketRates": "https://www.happo-one.jp/en/ticket/"
     },
     "report": "PHASE53-1-MULTI-RESORT-VALIDATION.md"
+  },
+  "phase54": {
+    "status": "source-implementation-complete-cloudflare-preview-qa-pending",
+    "route": "?page=live-intelligence",
+    "report": "PHASE54-YUKITERRA-LIVE-INTELLIGENCE-CENTRE.md",
+    "apiEndpoints": [
+      "/api/live/health",
+      "/api/live/jma",
+      "/api/live/news",
+      "/api/live/events"
+    ],
+    "dataClasses": [
+      "JMA recent official warning/weather bulletins",
+      "Open-Meteo model snowfall forecasts at 37 resort coordinates",
+      "Dated resort operation snapshots from existing JSON records",
+      "Official external road/traffic service links",
+      "Google News RSS discovery for ski news and winter events"
+    ],
+    "refreshPolicy": {
+      "dashboard": "Manual refresh plus 15-minute refresh while the page is visible",
+      "jmaUpstreamCacheSeconds": 45,
+      "newsUpstreamCacheSeconds": 240,
+      "eventsUpstreamCacheSeconds": 360
+    },
+    "trustPolicy": [
+      "An empty high-frequency JMA recent-bulletin feed does not mean there are no active warnings.",
+      "Forecast thresholds are YUKITERRA model-based watch levels, not official JMA warning levels.",
+      "Dated resort operation snapshots are not live operation monitoring.",
+      "News and event discovery is aggregated; publication dates are not event dates.",
+      "Road status is provided by external official services; local-road coverage is not implied."
+    ],
+    "preserved": [
+      "Existing 37-resort directory and schema",
+      "Existing Phase 20 regional weather and Open-Meteo forecast features",
+      "Existing Phase 27 browser-local My Snow Alerts watchlist and notification flow",
+      "Existing Phase 29 dated resort operation records",
+      "All previous resort profiles, 3D terrain explorer, pricing, favourites and trip tools"
+    ],
+    "sourceValidation": {
+      "cloudflareWorkerSyntax": "passed",
+      "dashboardJavaScriptSyntax": "passed",
+      "cssBraceBalance": "passed",
+      "jmaAtomParserSample": "passed",
+      "jmaXmlParserSample": "passed",
+      "rssParserSample": "passed",
+      "wranglerJsonc": "passed",
+      "workerAssetsBinding": "passed",
+      "workerEntrypointExcludedFromStaticAssets": "passed",
+      "routeAndAssetWiring": "passed",
+      "serviceWorkerCacheAndApiBypass": "passed",
+      "cloudflarePreviewDeployment": "pending",
+      "deployedJmaFeed": "pending",
+      "deployedNewsAndEventsFeeds": "pending",
+      "multiResortForecastBrowserRequest": "pending",
+      "browserNotificationsRegression": "pending",
+      "mobileDesktopQA": "pending"
+    }
   }
 }
