@@ -1,0 +1,32 @@
+/* Phase 72.2A — curated Pexels winter photography library.
+   Images are served from Pexels CDN. Photographer/source links are retained for courtesy attribution.
+   Pexels licence summary: https://www.pexels.com/license/
+*/
+(() => {
+  "use strict";
+  const photos = [
+    { id:"japan-resort-panorama", pexelsId:31606463, title:"Rustic Ski Resort in Japanese Winter Wonderland", author:"Shashank Brahmavar", source:"https://www.pexels.com/photo/rustic-ski-resort-in-japanese-winter-wonderland-31606463/", location:"Japan", role:["hero","resort","regional"], resortRepresentative:true, description:"Wide winter view of a Japanese ski resort in the snowy mountains." },
+    { id:"japan-snow-forest-lift", pexelsId:31676528, title:"Snowy Ski Lift in Winter Wonderland of Japan", author:"Shashank Brahmavar", source:"https://www.pexels.com/photo/snowy-ski-lift-in-winter-wonderland-of-japan-31676528/", location:"Japan", role:["hero","chairlift","webcam-reference"], resortRepresentative:true, description:"Empty chairlift among snow-covered Japanese forest trees." },
+    { id:"japan-powder-skier", pexelsId:31676521, title:"Dynamic Skiing Adventure in Japan's Winter Wonderland", author:"Shashank Brahmavar", source:"https://www.pexels.com/photo/dynamic-skiing-adventure-in-japan-s-winter-wonderland-31676521/", location:"Japan", role:["powder","ski","experience"], resortRepresentative:true, description:"Skier navigating fresh powder beneath snow-laden trees in Japan." },
+    { id:"japan-snowboard-forest", pexelsId:31676538, title:"Backcountry Snowboarding in Japanese Winter Forest", author:"Shashank Brahmavar", source:"https://www.pexels.com/photo/backcountry-snowboarding-in-japanese-winter-forest-31676538/", location:"Japan", role:["snowboard","powder","activity"], resortRepresentative:true, description:"Snowboarder descending through a snowy Japanese forest." },
+    { id:"hakuba-winter-landscape", pexelsId:36472728, title:"Snowy Mountain Landscape in Hakuba, Japan", author:"Gede Oka Wiranatha", source:"https://www.pexels.com/photo/snowy-mountain-landscape-in-hakuba-japan-36472728/", location:"Hakuba, Nagano, Japan", role:["hero","regional","resort"], resortRepresentative:true, description:"Winter mountain landscape photographed in Hakuba, Nagano." },
+    { id:"yamagata-gondolas", pexelsId:31365952, title:"Gondolas on a Snowy Mountain in Yamagata, Japan", author:"Alan Wang", source:"https://www.pexels.com/photo/gondolas-on-a-snowy-mountain-in-yamagata-japan-31365952/", location:"Yamagata, Japan", role:["gondola","lift","hero"], resortRepresentative:true, description:"Twin gondolas crossing a snow-covered mountain in Yamagata." },
+    { id:"japan-red-cable-car", pexelsId:31606465, title:"Scenic Snowy Mountain in Japan with Cable Car", author:"Shashank Brahmavar", source:"https://www.pexels.com/photo/scenic-snowy-mountain-in-japan-with-cable-car-31606465/", location:"Japan", role:["gondola","mountain","regional"], resortRepresentative:true, description:"Snowy Japanese mountain landscape with a red cable car." },
+    { id:"japan-ski-descent", pexelsId:31112549, title:"Thrilling Ski Descent on Snowy Mountain Slope", author:"Vivika Stamolis", source:"https://www.pexels.com/photo/thrilling-ski-descent-on-snowy-mountain-slope-31112549/", location:"Japan", role:["ski","slope","action"], resortRepresentative:true, description:"Skier descending a snowy mountain slope in Japan." },
+    { id:"japan-snow-mountain", pexelsId:31606417, title:"Snow-Capped Japanese Mountain Landscape", author:"Shashank Brahmavar", source:"https://www.pexels.com/photo/snow-capped-japanese-mountain-landscape-31606417/", location:"Japan", role:["landscape","forecast","regional"], resortRepresentative:true, description:"Wide snow-covered Japanese mountain landscape." },
+    { id:"winter-ski-lodge", pexelsId:12003450, title:"Skiing Resort in Snowy Mountains", author:"Sarah O'Shea", source:"https://www.pexels.com/photo/skiing-resort-in-snowy-mountains-12003450/", location:"Not specified", role:["lodge","nearby-guide","winter-escape"], resortRepresentative:false, description:"Snow-covered resort lodge in a mountain setting." },
+    { id:"yuzawa-snowmobile", pexelsId:19810895, title:"People Skiing in Winter", author:"Maheshwaran Shanmugam", source:"https://www.pexels.com/photo/people-skiing-in-winter-19810895/", location:"Yuzawa, Niigata, Japan", role:["snowmobile","niigata","winter-activity"], resortRepresentative:true, description:"Skiers and a snowmobile at a winter resort in Yuzawa, Niigata." },
+    { id:"snowshoe-mountain-hike", pexelsId:4893872, title:"Person Hiking on Snowy Mountain", author:"Matias Mango", source:"https://www.pexels.com/photo/person-hiking-on-snowy-mountain-4893872/", location:"Not specified", role:["snowshoe","winter-hike","activity"], resortRepresentative:false, description:"Snowshoer moving through a snowy mountain landscape." },
+    { id:"winter-sledding", pexelsId:11606933, title:"Backview of Children on a Snow Covered Ground", author:"Heather Jonasson", source:"https://www.pexels.com/photo/backview-of-children-on-a-snow-covered-ground-11606933/", location:"Not specified", role:["sledding","family-snow-play","activity"], resortRepresentative:false, description:"Children enjoying sledding on a snowy hill." },
+    { id:"snowy-gondola-lift", pexelsId:19011372, title:"Gondola Lift in Snowy Mountains", author:"Peter Fazekas", source:"https://www.pexels.com/photo/gondola-lift-in-snowy-mountains-19011372/", location:"Not specified", role:["gondola","lift","mountain"], resortRepresentative:false, description:"Colourful gondola lift crossing a snow-covered mountain slope." },
+    { id:"japan-winter-forest", pexelsId:31676526, title:"Winter Skiing Adventure in Snowy Japanese Forest", author:"Shashank Brahmavar", source:"https://www.pexels.com/photo/winter-skiing-adventure-in-snowy-japanese-forest-31676526/", location:"Japan", role:["forest","snowfall","landscape"], resortRepresentative:true, description:"Snow-covered forest trail in a Japanese winter landscape." }
+  ].map(photo => ({
+    ...photo,
+    src: `https://images.pexels.com/photos/${photo.pexelsId}/pexels-photo-${photo.pexelsId}.jpeg?auto=compress&cs=tinysrgb&w=1800`,
+    cardSrc: `https://images.pexels.com/photos/${photo.pexelsId}/pexels-photo-${photo.pexelsId}.jpeg?auto=compress&cs=tinysrgb&w=1100`,
+    provider: "Pexels",
+    license: "Pexels License",
+    licenseUrl: "https://www.pexels.com/license/"
+  }));
+  window.YUKITERRA_PHOTO_LIBRARY = Object.freeze(photos.map(photo => Object.freeze(photo)));
+})();
