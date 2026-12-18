@@ -280,3 +280,22 @@ Develop on `phase-69-resort-directory-expansion`, based on the Phase 68 developm
 - No duplicate IDs or exact resort names; all coordinates are within valid geographic ranges.
 - Service-worker cache key: `yukiterra-japan-phase69-5-nagano-highlands-directory-r1`.
 - Browser, responsive, map/profile and connected-feature regression tests remain pending. No preview, pull request, merge or deployment was performed.
+
+
+## Phase 69.6 implementation log — five Nagano resorts — 18 December 2026
+
+### Five verified candidates promoted
+
+- Added **Blanche Takayama Ski Resort**, **Pilatus Tateshina Snow Resort**, **Tateshina Tokyu Ski Resort**, **Fujimi Panorama Resort**, and **Fujimi Kogen Ski Resort**.
+- Each canonical record includes English/Japanese identity, Nagano locality, official operator URL, numeric mapped coordinates with provenance, review date, profile sources and a cautious operating-status note.
+- Identity and cluster review: Pilatus Tateshina and Tateshina Tokyu are separate ski areas despite their proximity; Fujimi Panorama and Fujimi Kogen are distinct destinations and are not combined. No cross-resort course/lift statistics were merged.
+- Current opening caveats: Blanche Takayama's operator moved the planned opening to 2026-12-26; Pilatus Tateshina postponed its planned 2026-12-19 ski opening again on 2026-12-17 with no replacement date in that notice; Tateshina Tokyu's operator lists a 2026-12-18 seasonal start and published an opening announcement, but daily lift/course status still needs checking; Fujimi Panorama's latest located operator notice moved the planned start to 2026-12-19, with no later official update confirmed in this review; Fujimi Kogen's official calendar lists a planned 2026-12-19 start. All dates remain subject to operator updates and safe snow conditions.
+- No unverified direct webcam stream URLs were inserted. Unsupported course/lift totals were left blank; only operator/tourism-source-backed headline facts were retained.
+
+### Phase 69.6 counts and validation
+
+- Canonical directory: **92 records** (previously 87; +5).
+- Nagano candidates promoted: **31 of 40**; 9 remain in the research queue.
+- All five new records include numeric coordinates, official destination URLs, coordinate provenance and review dates.
+- Service-worker cache key: `yukiterra-japan-phase69-6-nagawa-tateshina-fujimi-directory-r1`.
+- Browser, responsive, map/profile and connected-feature regression tests remain pending. No preview deployment, pull request, merge or production deployment was performed.
