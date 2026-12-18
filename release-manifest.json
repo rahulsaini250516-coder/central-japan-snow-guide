@@ -1,6 +1,6 @@
 {
   "product": "YUKITERRA JAPAN",
-  "release": "55.0",
+  "release": "72.3",
   "cumulativePhases": [
     "18.2",
     "18.3",
@@ -39,10 +39,13 @@
     "53.0",
     "53.1",
     "54.0",
-    "55.0"
+    "55.0",
+    "72.2A",
+    "72.2B",
+    "72.3"
   ],
   "base": "18.1",
-  "resorts": 37,
+  "resorts": 101,
   "prefectures": 9,
   "dataBoundaries": [
     "Snowfall is model output at mapped resort coordinates, not a resort observation.",
@@ -199,7 +202,10 @@
     "Phase 55 sortable and filterable 37-resort snowfall leaderboard with 24/48/72-hour and seven-day snowfall, recent modelled snowfall, model snow depth, minimum temperature, wind gust and ensemble spread.",
     "Phase 55 on-demand seven-day snowfall comparison for up to three visitor-selected resort coordinates.",
     "Phase 55 forecast summary metrics and a shared in-page snapshot bridge to the existing Phase 19 deterministic and ensemble forecast pipeline.",
-    "Phase 55 integrates the existing Phase 30 Open-Meteo ERA5 / ERA5-Land historical snowfall and model snow-depth reanalysis chart, 7/30/90-day selector, daily records and CSV export into the unified Snow Outlook route; historical values remain reanalysis, not resort observations."
+    "Phase 55 integrates the existing Phase 30 Open-Meteo ERA5 / ERA5-Land historical snowfall and model snow-depth reanalysis chart, 7/30/90-day selector, daily records and CSV export into the unified Snow Outlook route; historical values remain reanalysis, not resort observations.",
+    "Phase 72.2A: curated 20-image Pexels winter editorial library with photographer/source and licence metadata.",
+    "Phase 72.2B: destination-first resort photography for 101 active resort records, strict reusable-licence and relevance filtering, shared directory/profile photo cache, and labelled editorial fallback.",
+    "Phase 72.3: visible homepage photographer/source credits, corrected misleading image descriptions, geographically honest editorial fallbacks, legacy miniature-fallback suppression, and static/browser photography QA runners."
   ],
   "imageLibrary": {
     "resortThumbnails": 37,
@@ -1317,5 +1323,29 @@
       "browserNotificationsRegression": "pending",
       "mobileDesktopQA": "pending"
     }
+  },
+  "phase72_3": {
+    "branch": "phase-72-3-sitewide-photography-qa",
+    "base": "phase-72-2b-destination-resort-photography",
+    "status": "static-source-validation-passed-live-browser-qa-pending",
+    "scope": "Site-wide photography QA across homepage, resort directory, resort profiles, photo attributions, legacy fallback recovery and service-worker assets.",
+    "staticValidation": {
+      "activeResorts": 101,
+      "uniqueResortIds": 101,
+      "japanesePhotoQueryCoverage": "101/101",
+      "curatedEditorialImages": 20,
+      "heroPhotoCredits": "4/4",
+      "homeToolPhotoCredits": 6,
+      "regionalExperiencePhotoCredits": 4,
+      "missingHomepageAltAttributes": 0,
+      "missingLocalHtmlReferences": 0,
+      "serviceWorkerPrecacheAssets": 187,
+      "missingPrecacheAssets": 0,
+      "javascriptSyntax": "passed"
+    },
+    "browserValidation": "pending Phase 72.3 Cloudflare preview URL and Playwright Chromium run",
+    "production": "unchanged",
+    "merge": "not performed",
+    "report": "PHASE72-3-SITEWIDE-PHOTOGRAPHY-QA.md"
   }
 }
