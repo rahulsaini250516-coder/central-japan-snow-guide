@@ -123,7 +123,10 @@
       ["Steepest gradient",stats.maxGradientDeg,"degrees"]
     ].filter(item => item[1] !== undefined && item[1] !== null && item[1] !== "");
     const statsMarkup = statsList.length
-      ? statsList.map(item => statCard(item[0],item[1],item[2])).join("")
+      ? statsList.map(item => {
+          const key = item[0].toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+          return statCard(item[0],item[1],item[2]).replace('<article class="profile-stat-card"', '<article class="profile-stat-card" data-stat-key="' + key + '"');
+        }).join("")
       : '<div class="profile-camera-empty">Mountain statistics have not yet been verified for this destination. Review the source links below for any operator-published details.</div>';
     const glanceMarkup = [
       ["SUMMIT ELEVATION",stats.summitElevationM,"m"],
