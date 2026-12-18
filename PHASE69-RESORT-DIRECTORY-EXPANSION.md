@@ -124,3 +124,26 @@ These are discovery and corroboration starting points, not blanket proof that ev
 ## Release boundary
 
 Develop on `phase-69-resort-directory-expansion`, based on the Phase 68 development branch. Keep the separate Phase 68 production release candidate PR #56 unchanged. Create a separate Phase 69 pull request when implementation and validation are complete. Do not merge or deploy without explicit approval.
+
+
+## Phase 69 implementation log — 18 December 2026
+
+### Completed in the current development branch
+
+- Added **Unazuki Snow Park (宇奈月スノーパーク)** as destination ID `unazuki-snow-park`, bringing the canonical directory from 60 to **61** records. Its official operator site and Toyama Prefecture ski-area guide are recorded in the profile sources. The prefectural guide supports the recorded 230 m vertical drop, 2 courses, 2 lifts and 1,100 m longest run; unknown mountain fields remain unfilled. Coordinates are based on the ski-area location record, not represented as a lift-station or parking coordinate.
+- Added Japanese name and alias search support to the directory search corpus, retaining the existing English search behavior.
+- Added a dynamic region selector alongside the existing prefecture and skill filters. It is populated from the canonical dataset and participates in the same filtering pipeline.
+- Added `data/resort-directory-research-queue.json` with 40 discovery candidates from the Go! NAGANO 2026–27 shared lift-pass list. These candidates are explicitly **not** counted as confirmed directory resorts. Each requires duplicate-cluster, operator/status, location and coordinate verification before inclusion.
+
+### Validation completed so far
+
+- Parsed the canonical resort JSON after the addition.
+- Confirmed 61 records and no duplicate IDs.
+- Confirmed the new resort has a numeric map coordinate, official operator URL, official prefectural source URL and review date.
+- Confirmed the region selector exists in the directory markup and the JavaScript filter pipeline includes region matching and reset behavior.
+
+### Remaining before Phase 69 is complete
+
+- Continue source-by-source verification of research-queue candidates and add only destinations meeting the inclusion rules.
+- Run JavaScript syntax and full browser regression checks, including desktop/mobile and the connected resort features.
+- Update release notes and prepare the combined Phases 65–69 release candidate only after those checks.
