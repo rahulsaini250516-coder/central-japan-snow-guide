@@ -1,6 +1,6 @@
 {
   "product": "YUKITERRA JAPAN",
-  "release": "51.1",
+  "release": "55.0",
   "cumulativePhases": [
     "18.2",
     "18.3",
@@ -38,7 +38,8 @@
     "51.1",
     "53.0",
     "53.1",
-    "54.0"
+    "54.0",
+    "55.0"
   ],
   "base": "18.1",
   "resorts": 37,
@@ -89,7 +90,10 @@
     "Resort card lift/snow details are labelled dated operator-source snapshots with their source timestamps, not continuously live status.",
     "Phase 36 feature-card photographs link to their source and licence pages; when a remote photograph fails, the matching local resort visual is shown and explicitly labelled illustrative.",
     "Shared browser-side data loading reuses one in-document request for each static resort, season, pricing, road-camera and operations dataset; this does not merge or replace live external forecast requests.",
-    "Crowd and snow-surface observations are visitor-entered local/imported records, not live resort-wide conditions; imported and migrated legacy entries remain unverified."
+    "Crowd and snow-surface observations are visitor-entered local/imported records, not live resort-wide conditions; imported and migrated legacy entries remain unverified.",
+    "Phase 55 snow outlook uses the shared Phase 19 Open-Meteo regional forecast pipeline; all snowfall, model snow depth, temperature, wind and freezing-level values are coordinate-based model output, not resort observations.",
+    "Phase 55 ensemble spread is model-output variation and is not a calibrated snowfall probability, guarantee, avalanche rating or mountain safety assessment.",
+    "Phase 55 selected-resort comparisons request a seven-day model forecast for up to three selected resort coordinates; daily snowfall totals are not measured resort snow reports."
   ],
   "features": [
     "Premium full-width homepage hero slideshow with four local winter photographs",
@@ -190,7 +194,12 @@
     "Phase 50 enhances each resort profile with the complete resort-specific webcam collection, using the same preview, YouTube playback, provider links and periodic still refresh behaviour as the dedicated Webcams directory. The dedicated Webcams page and its filtering remain unchanged.",
     "Phase 53 premium resort profile refinement with a more cinematic image-led hero, upgraded mountain conditions dashboard hierarchy and active section navigation.",
     "Phase 53 adds an explicitly illustrative mountain-relief preview that links to the existing interactive terrain explorer; no piste or lift geometry is fabricated.",
-    "Phase 53 improves webcam unavailable-state presentation and related-resort photo gallery hierarchy while preserving existing source links and resort data."
+    "Phase 53 improves webcam unavailable-state presentation and related-resort photo gallery hierarchy while preserving existing source links and resort data.",
+    "Phase 55 YUKITERRA Snow Outlook forecast centre with an interactive Central Japan map covering 37 resort coordinates, forecast-snowfall marker legend and top forecast locations.",
+    "Phase 55 sortable and filterable 37-resort snowfall leaderboard with 24/48/72-hour and seven-day snowfall, recent modelled snowfall, model snow depth, minimum temperature, wind gust and ensemble spread.",
+    "Phase 55 on-demand seven-day snowfall comparison for up to three visitor-selected resort coordinates.",
+    "Phase 55 forecast summary metrics and a shared in-page snapshot bridge to the existing Phase 19 deterministic and ensemble forecast pipeline.",
+    "Phase 55 integrates the existing Phase 30 Open-Meteo ERA5 / ERA5-Land historical snowfall and model snow-depth reanalysis chart, 7/30/90-day selector, daily records and CSV export into the unified Snow Outlook route; historical values remain reanalysis, not resort observations."
   ],
   "imageLibrary": {
     "resortThumbnails": 37,
