@@ -7,6 +7,13 @@
   const $ = (selector, root=document) => root.querySelector(selector);
   const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
   const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches || false;
+  function terrainExplorerUrl(){
+    const target=new URL("./",window.location.href);
+    target.searchParams.set("page","trail-maps");
+    const resortId=params.get("id")||params.get("resort");
+    if(resortId)target.searchParams.set("resort",resortId);
+    return target.toString();
+  }
 
   const reliefArtwork = `
     <svg viewBox="0 0 760 360" role="img" aria-label="Illustrative layered winter mountain relief artwork" preserveAspectRatio="xMidYMid slice">
@@ -75,7 +82,7 @@
     copy.textContent = "Open the interactive terrain explorer to inspect mapped pistes, lift lines and mountain features where available. Map coverage varies by destination.";
     const action = document.createElement("a");
     action.className = "phase53-terrain-cta";
-    action.href = "./?page=trail-maps";
+    action.href = terrainExplorerUrl();
     action.textContent = "Open interactive terrain map";
     const note = document.createElement("small");
     note.className = "phase53-art-note";
@@ -125,6 +132,7 @@
     if (!feature || feature.dataset.phase53Ready === "true") return Boolean(feature);
     feature.dataset.phase53Ready = "true";
     feature.classList.add("phase53-map-feature");
+    feature.href = terrainExplorerUrl();
     const art = $(".p52-map-art", feature);
     if (art) {
       art.setAttribute("aria-label", "Illustrative mountain relief artwork; the link opens the interactive terrain map");
