@@ -4869,5 +4869,418 @@
     "destinationFeatures": [
       "family-snow-park"
     ]
+  },
+  {
+    "id": "jigatake",
+    "name": "Jigatake Ski Area",
+    "japaneseName": "爺ガ岳スキー場",
+    "prefecture": "Nagano",
+    "area": "Omachi",
+    "region": "Shinetsu",
+    "lat": 36.5604,
+    "lng": 137.7983,
+    "levels": [
+      "Beginner",
+      "Intermediate"
+    ],
+    "tags": [
+      "Family"
+    ],
+    "description": "A family- and beginner-oriented ski area in Omachi, forming a distinct lift-served destination within the wider Hakuba region.",
+    "official": "https://jiigatake.com/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "Jigatake Ski Area Omachi Nagano",
+    "photoQueries": [
+      "爺ガ岳スキー場",
+      "Jigatake Ski Area Nagano"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "source": "https://jiigatake.com/contact/",
+      "sourceName": "Official operator contact page; mountain statistics not yet verified"
+    },
+    "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official resort website",
+        "url": "https://jiigatake.com/"
+      },
+      {
+        "label": "Official operator contact and address",
+        "url": "https://jiigatake.com/contact/"
+      },
+      {
+        "label": "OpenStreetMap ski-area location via Mapcarta",
+        "url": "https://mapcarta.com/W324162841"
+      }
+    ],
+    "knownHighlights": [
+      "Beginner- and family-oriented ski area"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "official operator description",
+    "destinationFeatures": [],
+    "coordinateSource": "https://mapcarta.com/W324162841",
+    "coordinateSourceName": "OpenStreetMap ski-area feature via Mapcarta",
+    "operatingStatus": "seasonal-operation; check operator before travel"
+  },
+  {
+    "id": "tangram-ski-circus",
+    "name": "Tangram Ski Circus",
+    "japaneseName": "タングラムスキーサーカス",
+    "prefecture": "Nagano",
+    "area": "Shinano · Madarao",
+    "region": "Shinetsu",
+    "lat": 36.85026,
+    "lng": 138.26394,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Snowboard",
+      "Tree runs"
+    ],
+    "description": "A distinct ski resort at the Tangram Madarao resort complex in Shinano, with its own lift-served terrain adjacent to Madarao Mountain Resort.",
+    "official": "https://www.tangram.jp/ski/index.php",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "Tangram Ski Circus Nagano",
+    "photoQueries": [
+      "タングラムスキーサーカス",
+      "Tangram Ski Circus Nagano"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "source": "https://www.newgoldenroute.jp/spot/nagano/tangram/",
+      "sourceName": "New Golden Route destination listing; mountain statistics not independently verified"
+    },
+    "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Tangram resort website and access details",
+        "url": "https://www.tangram.jp/ski/index.php"
+      },
+      {
+        "label": "New Golden Route mapped destination listing",
+        "url": "https://www.newgoldenroute.jp/spot/nagano/tangram/"
+      },
+      {
+        "label": "OpenStreetMap mapped ski-area feature via Mapcarta",
+        "url": "https://mapcarta.com/W997044731"
+      }
+    ],
+    "knownHighlights": [
+      "Distinct lift-served resort adjacent to Madarao Mountain Resort"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "operator resort identity",
+    "destinationFeatures": [],
+    "coordinateSource": "https://mapcarta.com/W997044731",
+    "coordinateSourceName": "OpenStreetMap ski-area feature via Mapcarta",
+    "operatingStatus": "seasonal-operation; check operator before travel"
+  },
+  {
+    "id": "kurohime-kogen",
+    "name": "Kurohime Kogen Snow Park",
+    "japaneseName": "黒姫高原スノーパーク",
+    "prefecture": "Nagano",
+    "area": "Shinano · Nojiri",
+    "region": "Shinetsu",
+    "lat": 36.82503,
+    "lng": 138.15877,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Snow play",
+      "Snowboard"
+    ],
+    "description": "A family-friendly ski and snow-play destination in Shinano, with terrain for a range of ability levels and dedicated snow activities.",
+    "official": "https://kurohime-kogen.co.jp/winter/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "Kurohime Kogen Snow Park Nagano",
+    "photoQueries": [
+      "黒姫高原スノーパーク",
+      "Kurohime Kogen Snow Park Nagano"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Snow play"
+    ],
+    "mountainStats": {
+      "source": "https://www.japan.travel/national-parks/parks/myoko-togakushi-renzan/see-and-do/kurohime-kogen-snow-park/",
+      "sourceName": "Japan National Tourism Organization destination profile; statistics not added"
+    },
+    "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Kurohime Kogen operator website",
+        "url": "https://kurohime-kogen.co.jp/winter/"
+      },
+      {
+        "label": "Japan National Tourism Organization destination profile",
+        "url": "https://www.japan.travel/national-parks/parks/myoko-togakushi-renzan/see-and-do/kurohime-kogen-snow-park/"
+      },
+      {
+        "label": "OpenStreetMap ski-area feature via Mapcarta",
+        "url": "https://mapcarta.com/W937080875"
+      }
+    ],
+    "knownHighlights": [
+      "Family snow-play area",
+      "Terrain for a range of ability levels"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "operator and JNTO destination descriptions",
+    "destinationFeatures": [
+      "family-snow-park"
+    ],
+    "coordinateSource": "https://mapcarta.com/W937080875",
+    "coordinateSourceName": "OpenStreetMap ski-area feature via Mapcarta",
+    "operatingStatus": "seasonal-operation; check operator before travel"
+  },
+  {
+    "id": "togari-onsen",
+    "name": "Togari Onsen Ski Resort",
+    "japaneseName": "戸狩温泉スキー場",
+    "prefecture": "Nagano",
+    "area": "Iiyama · Toyoda",
+    "region": "Shinetsu",
+    "lat": 36.94003,
+    "lng": 138.38047,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Onsen",
+      "Snowboard"
+    ],
+    "description": "A ski resort in Iiyama with a hot-spring setting and access from the Iiyama area; check the operator's latest opening and lift notices before travelling.",
+    "official": "https://togari.jp/winter/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "Togari Onsen Ski Resort Nagano",
+    "photoQueries": [
+      "戸狩温泉スキー場",
+      "Togari Onsen Ski Resort"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "source": "https://togari.jp/winter/access/",
+      "sourceName": "Official operator access page; mountain statistics not yet verified"
+    },
+    "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Togari Onsen resort website",
+        "url": "https://togari.jp/winter/"
+      },
+      {
+        "label": "Official operator access and address",
+        "url": "https://togari.jp/winter/access/"
+      },
+      {
+        "label": "OpenStreetMap ski-area feature via Mapcarta",
+        "url": "https://mapcarta.com/W1174493817"
+      }
+    ],
+    "knownHighlights": [
+      "Hot-spring facilities beside the slopes"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "official operator resort identity",
+    "destinationFeatures": [
+      "onsen"
+    ],
+    "coordinateSource": "https://mapcarta.com/W1174493817",
+    "coordinateSourceName": "OpenStreetMap ski-area feature via Mapcarta",
+    "operatingStatus": "seasonal-operation; current opening delayed per operator notice dated 2026-12-16; recheck before travel"
+  },
+  {
+    "id": "iizuna-resort",
+    "name": "Iizuna Resort",
+    "japaneseName": "いいづなリゾートスキー場",
+    "prefecture": "Nagano",
+    "area": "Iizuna · Kawakami",
+    "region": "Shinetsu",
+    "lat": 36.74128,
+    "lng": 138.15941,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Night skiing"
+    ],
+    "description": "A lift-served ski resort in Iizuna Town, offering a range of terrain and daytime and night-skiing sessions; check the operator for current schedules.",
+    "official": "https://iizunaresort.com/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "Iizuna Resort Nagano ski",
+    "photoQueries": [
+      "いいづなリゾートスキー場",
+      "Iizuna Resort Nagano"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Night skiing"
+    ],
+    "mountainStats": {
+      "source": "https://db.go-nagano.net/themelist/detail/id%3D6872",
+      "sourceName": "Go! NAGANO official tourism listing",
+      "sourceSeason": "2025 listing"
+    },
+    "statsStatus": "Official tourism listing describes 3 lifts and 12 courses; these are not yet independently reconciled with the current operator season.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Iizuna Resort website",
+        "url": "https://iizunaresort.com/"
+      },
+      {
+        "label": "Go! NAGANO official tourism listing",
+        "url": "https://db.go-nagano.net/themelist/detail/id%3D6872"
+      },
+      {
+        "label": "OpenStreetMap ski-area feature via Mapcarta",
+        "url": "https://mapcarta.com/W936983829"
+      }
+    ],
+    "knownHighlights": [
+      "Night skiing listed by official tourism guide"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "official tourism listing",
+    "destinationFeatures": [],
+    "coordinateSource": "https://mapcarta.com/W936983829",
+    "coordinateSourceName": "OpenStreetMap ski-area feature via Mapcarta",
+    "operatingStatus": "seasonal-operation; check operator before travel"
+  },
+  {
+    "id": "sugadaira-kogen",
+    "name": "Sugadaira Kogen Snow Resort",
+    "japaneseName": "菅平高原スノーリゾート",
+    "prefecture": "Nagano",
+    "area": "Ueda · Sugadaira Kogen",
+    "region": "Shinetsu",
+    "lat": 36.530604,
+    "lng": 138.324767,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Snowboard",
+      "Snowcat"
+    ],
+    "description": "A large highland ski destination in Ueda comprising the Davos, Taro and Pine Beak areas, with a broad mix of terrain and winter activities.",
+    "official": "https://sugadaira.com/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "Sugadaira Kogen Snow Resort Nagano",
+    "photoQueries": [
+      "菅平高原スノーリゾート",
+      "Sugadaira Kogen Snow Resort"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Snowcat tours"
+    ],
+    "mountainStats": {
+      "source": "https://go.ueda-kanko.or.jp/spot/sugadaira-highlands-snow-resort/",
+      "sourceName": "Ueda City official tourism listing; course statistics require current operator verification"
+    },
+    "statsStatus": "Official tourism listing describes a multi-area destination; numeric course totals are not promoted to canonical statistics until current operator verification.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Sugadaira Kogen tourism association website",
+        "url": "https://sugadaira.com/"
+      },
+      {
+        "label": "Ueda City official tourism listing",
+        "url": "https://go.ueda-kanko.or.jp/spot/sugadaira-highlands-snow-resort/"
+      },
+      {
+        "label": "JR West mapped destination coordinates",
+        "url": "https://www.westjr.co.jp/global/en/ticket/hokuriku-arch-pass/Explore_Japan/spot/nagano/sugadaira-kogen-snow-resort/index.html"
+      }
+    ],
+    "knownHighlights": [
+      "Three connected destination areas: Davos, Taro and Pine Beak"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "official tourism destination identity",
+    "destinationFeatures": [],
+    "coordinateSource": "https://www.westjr.co.jp/global/en/ticket/hokuriku-arch-pass/Explore_Japan/spot/nagano/sugadaira-kogen-snow-resort/index.html",
+    "coordinateSourceName": "JR West destination map coordinate",
+    "operatingStatus": "seasonal-operation; check operator before travel"
   }
 ]
