@@ -4,7 +4,7 @@
   "purpose": "Discovery candidates from the Go! NAGANO 2026–27 shared lift-season-pass list. These are not counted as directory resorts until each candidate's distinct identity, operating status, official source, prefecture, locality and map coordinate have been independently checked.",
   "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
   "sourceLabel": "Go! NAGANO 2026–27 shared lift season-pass resort list",
-  "reviewStatus": "twenty-six Nagano candidates promoted after operator/source/location and distinct-identity review; daily operation remains time-sensitive",
+  "reviewStatus": "thirty-one Nagano candidates promoted after operator/source/location and distinct-identity review; daily operation remains time-sensitive",
   "candidates": [
     {
       "name": "Takeshi Banshogahara",
@@ -695,91 +695,126 @@
     {
       "name": "Blanche Takayama",
       "nameJa": "ブランシュたかやまスキーリゾート",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation, snow conditions and operator notices before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://blanche-ski.com/winter/",
+        "prefecture": "Nagano",
+        "locality": "Nagawa · Daimon",
+        "lat": 36.13379,
+        "lng": 138.19747,
+        "coordinateSource": "https://xionia.com/snow-atlas/resorts/blanche-takayama/",
+        "identityAndClusterReview": "distinct mapped ski area north of Lake Shirakaba; separately identified from nearby Kurumayama, Royal Hill, and Kirigamine areas",
+        "statusReview": "official operator notice dated 2026-12-16 postponed planned 2026-12-19 opening to 2026-12-26 because safe snow cover was insufficient",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
       "name": "Pilatus Tateshina",
       "nameJa": "ピラタス蓼科スノーリゾート",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation, snow conditions and operator notices before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://www.pilatus.jp/",
+        "prefecture": "Nagano",
+        "locality": "Chino · Kitayama · Tateshina",
+        "lat": 36.0689,
+        "lng": 138.3019,
+        "coordinateSource": "https://ski.yamato-kenkou.com/resort/pilatus-tateshina-snow-resort/",
+        "identityAndClusterReview": "distinct ropeway-served ski area in the northern Yatsugatake area; not the nearby Tateshina Tokyu family ski area",
+        "statusReview": "official operator notice dated 2026-12-17 postponed the planned 2026-12-19 ski opening again after heavy rain; no new date in the notice",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
       "name": "Tateshina Tokyu",
       "nameJa": "蓼科東急スキー場",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation, snow conditions and operator notices before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://www.tateshina-tokyu.com/activity/ski/",
+        "prefecture": "Nagano",
+        "locality": "Chino · Kitayama · Shikayama",
+        "lat": 36.0697,
+        "lng": 138.25793,
+        "coordinateSource": "https://xionia.com/snow-atlas/resorts/tateshina-tokyu-ski-area/",
+        "identityAndClusterReview": "distinct compact family ski area inside Tokyu Resort Town Tateshina, separate from Pilatus Tateshina and other nearby Tateshina ski areas",
+        "statusReview": "operator lists 2026-12-18 to 2027-03-07 season period and published a 2026-12-08 opening announcement; daily lift/course status remains to be checked",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
       "name": "Fujimi Panorama",
       "nameJa": "富士見パノラマリゾート",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation, snow conditions and operator notices before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://www.fujimipanorama.com/snow/",
+        "prefecture": "Nagano",
+        "locality": "Fujimi · Nyukasa",
+        "lat": 35.9103,
+        "lng": 138.1917,
+        "coordinateSource": "https://ski.yamato-kenkou.com/resort/fujimi-panorama-resort/",
+        "identityAndClusterReview": "distinct ski resort on Mt. Nyukasa's eastern slopes; not the separate Fujimi Kogen Ski Resort",
+        "statusReview": "operator notice dated 2026-12-08 moved planned opening from 2026-12-12 to 2026-12-19; no later official update confirmed in this review",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
       "name": "Fujimi Kogen",
       "nameJa": "富士見高原スキー場",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation, snow conditions and operator notices before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://fujimikogen-resort.jp/",
+        "prefecture": "Nagano",
+        "locality": "Fujimi · Sakai",
+        "lat": 35.92055,
+        "lng": 138.30907,
+        "coordinateSource": "https://xionia.com/snow-atlas/resorts/fujimi-kougen-snow-resort/",
+        "identityAndClusterReview": "separate small ski area within Fujimi Kogen Resort; distinct from Fujimi Panorama Resort, which is on Mt. Nyukasa",
+        "statusReview": "official operator calendar lists planned 2026-12-19 to 2027-03-22 ski season, subject to snow conditions",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
@@ -946,5 +981,5 @@
     }
   ],
   "lastReviewed": "2026-12-18",
-  "reviewNote": "40 candidate names matched the official 2026–27 Go! NAGANO shared lift season-pass list. Six candidates now have additional operator/tourism source evidence recorded (Togari, Tangram, Kurohime Kogen, Iizuna, Jigatake, Sugadaira). These are not canonical additions yet; coordinates/duplicate checks remain open."
+  "reviewNote": "Five additional candidates (Blanche Takayama, Pilatus Tateshina, Tateshina Tokyu, Fujimi Panorama and Fujimi Kogen) were promoted in Phase 69.6 after official operator/tourism source review, locality confirmation, mapped-coordinate review and duplicate/cluster checks. Current opening dates remain subject to daily operator notices."
 }
