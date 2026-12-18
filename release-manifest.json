@@ -1194,12 +1194,14 @@
       "Favourites, share, navigation and language features"
     ],
     "sourceValidation": {
-      "indexWiring": "pending",
-      "javascriptSyntax": "pending",
-      "cssBraceBalance": "pending",
-      "serviceWorkerAssets": "pending",
+      "indexWiring": "passed",
+      "javascriptSyntax": "passed",
+      "cssBraceBalance": "passed",
+      "releaseManifestJson": "passed",
+      "serviceWorkerAssets": "passed",
       "liveBrowserVerification": "pending",
-      "mobileDesktopRegression": "pending"
+      "mobileDesktopRegression": "pending",
+      "resortRegression37": "pending"
     }
   }
 }
