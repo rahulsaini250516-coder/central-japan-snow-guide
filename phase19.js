@@ -32,7 +32,7 @@
     const qs=new URLSearchParams({
       latitude:rows.map(r=>r.lat).join(","),longitude:rows.map(r=>r.lng).join(","),
       timezone:"Asia/Tokyo",past_days:"2",forecast_days:"7",
-      current:"temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m",
+      current:"temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m",
       hourly:"snowfall,snow_depth,temperature_2m,wind_speed_10m,wind_gusts_10m,precipitation_probability,freezing_level_height",
       daily:"snowfall_sum,temperature_2m_min,temperature_2m_max,wind_gusts_10m_max,precipitation_probability_max"
     });
@@ -69,6 +69,10 @@
       currentSnowDepthCm:Number.isFinite(depth)?depth*100:null,
       tempNow:Number.isFinite(current.temperature_2m)?current.temperature_2m:null,
       apparentNow:Number.isFinite(current.apparent_temperature)?current.apparent_temperature:null,
+      humidityNow:Number.isFinite(current.relative_humidity_2m)?current.relative_humidity_2m:null,
+      precipNow:Number.isFinite(current.precipitation)?current.precipitation:null,
+      weatherCode:Number.isFinite(current.weather_code)?current.weather_code:null,
+      windDirectionNow:Number.isFinite(current.wind_direction_10m)?current.wind_direction_10m:null,
       windNow:Number.isFinite(current.wind_speed_10m)?current.wind_speed_10m:null,
       gustNow:Number.isFinite(current.wind_gusts_10m)?current.wind_gusts_10m:null,
       tempMin24:temps.length?Math.min(...temps):null,
