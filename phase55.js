@@ -145,7 +145,7 @@
   }
   function renderMap() {
     if (!snapshot) return;
-    const rows = normalisedRows();
+    const rows = visibleRows();
     renderTopList(rows);
     if (!mapReady) initMap();
     if (!mapReady) {
@@ -169,11 +169,13 @@
       marker.bindPopup('<div style="min-width:170px"><strong>' + esc(r.name) + '</strong><br><span>' + esc(r.prefecture) + '</span><br><b>' + esc(valueText) + '</b><br><a href="./?page=resort&id=' + encodeURIComponent(r.id) + '">Open resort profile ↗</a></div>');
       markers.push(marker);
     });
-    if (points.length && !map._y55Fitted) {
-      map.fitBounds(points,{padding:[24,24],maxZoom:7});
-      map._y55Fitted = true;
+    const filterKey = [$("#y55Prefecture").value,$("#y55Search").value.trim(),$("#y55SnowOnly").value].join("|");
+    if (points.length && map._y55FilterKey !== filterKey) {
+      if (points.length === 1) map.setView(points[0],8);
+      else map.fitBounds(points,{padding:[24,24],maxZoom:7});
+      map._y55FilterKey = filterKey;
     }
-    $("#y55MapStatus").textContent = points.length + " mapped resort locations · marker colour represents forecast snowfall over the next 24 hours, not measured fresh snow.";
+    $("#y55MapStatus").textContent = points.length + " resort location(s) shown · marker colour represents forecast snowfall over the next 24 hours, not measured fresh snow.";
   }
   function render() {
     if (!snapshot) return;
