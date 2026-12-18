@@ -16,7 +16,10 @@
 - Missing values remain unavailable rather than being silently displayed as zero.
 
 ## QA status
-- Source checks and route checks: pending after commit.
+- Source delimiter checks for the Phase 19 bridge, Phase 55.1 JavaScript, CSS and service worker: passed.
+- Release manifest and 37-resort JSON: parsed successfully; resort count remains 37.
+- Homepage route wiring, asset links, all widget selector IDs and duplicate-ID checks: passed.
+- Data-flow checks: requested current and hourly fields are present in the shared Phase 19 batch; Phase 55.1 consumes the existing snapshot event and makes no independent Open-Meteo request.
 - Cloudflare preview deployment: pending.
 - Browser visual QA: pending.
 - Production: unchanged; no merge performed.
