@@ -46,20 +46,22 @@ try {
     });
     page.on("pageerror", error => results.push({ type: "pageerror", viewport: viewport.name, message: error.message }));
     page.on("request", request => {
-      if (new URL(request.url()).hostname === "api.open-meteo.com") {
+      if (new URL(request.url()).pathname === "/api/weather/forecast") {
         openMeteoRequests.push({ viewport: viewport.name, url: request.url(), method: request.method() });
       }
     });
     page.on("response", async response => {
       const status = response.status(), url = response.url();
-      if (new URL(url).hostname === "api.open-meteo.com") {
+      if (new URL(url).pathname === "/api/weather/forecast") {
         if (status === 429 || status === 403 || status >= 500) {
           let headers = {};
           try { headers = await response.allHeaders(); } catch {}
           resourceFailures.push({
             viewport: viewport.name, status, url,
             retryAfter: headers["retry-after"] || null,
-            rateLimitRemaining: headers["x-ratelimit-remaining"] || headers["ratelimit-remaining"] || null
+            rateLimitRemaining: headers["x-ratelimit-remaining"] || headers["ratelimit-remaining"] || null,
+            cacheStatus: headers["x-yukiterra-cache"] || null,
+            upstreamStatus: headers["x-yukiterra-upstream-status"] || null
           });
         }
       }
@@ -100,6 +102,7 @@ const report = {
   navigationFailures: results.filter(x => x.type === "route" && (!x.status || x.status >= 400)).length,
   pageErrors: results.filter(x => x.type === "pageerror").length,
   consoleErrors: results.filter(x => x.type === "console"),
+  weatherApiRequestCount: openMeteoRequests.length,
   openMeteoRequestCount: openMeteoRequests.length,
   openMeteoUniqueUrlCount: uniqueUrls.length,
   duplicateOpenMeteoRequestCount: openMeteoRequests.length - uniqueUrls.length,
