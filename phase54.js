@@ -140,7 +140,7 @@
       const lifts=Array.isArray(item.lifts)?item.lifts.length:0;
       const snow=item.snowDepthCm!==null&&item.snowDepthCm!==undefined?Number(item.snowDepthCm)+" cm snow-depth snapshot":"No snow-depth figure stored";
       return '<article class="y54-ops-item"><div><h3>'+esc(item.name)+'</h3><p>'+esc(item.prefecture||"Japan")+' · '+esc(snow)+' · '+lifts+' lift entries</p><p>Snapshot '+esc(fmt(item.asOf))+' · '+esc(item.sourceName||"Source not named")+'</p></div><span class="y54-ops-state" data-state="'+esc(stateLabel)+'">'+esc(stateLabel)+'</span>'+(item.sourceUrl?'<a href="'+esc(item.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Open original source ↗</a>':'')+'</article>';
-    }).join(""):'<div class="y54-empty">No dated operations snapshot is stored for this region. Check each resort operator's current report.</div>';
+    }).join(""):'<div class="y54-empty">No dated operations snapshot is stored for this region. Check each resort operator report.</div>';
   }
   function renderStories(targetId,items){
     const pref=currentPref();
