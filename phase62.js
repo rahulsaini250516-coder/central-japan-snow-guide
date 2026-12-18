@@ -14,7 +14,7 @@
   const countStats=r=>STAT_FIELDS.filter(([key])=>Number.isFinite(Number(r.mountainStats?.[key]))&&Number(r.mountainStats[key])>0).length;
   function audit(r){
     const s=r.mountainStats||{},statsCount=countStats(r),statsSource=validUrl(s.source),sources=(r.profileSources||[]).filter(x=>validUrl(x.url));
-    const webcam=(Array.isArray(r.webcams)&&r.webcams.some(x=>validUrl(x.url)))||validUrl(r.webcamUrl);
+    const webcam=Array.isArray(r.webcams)&&r.webcams.some(x=>validUrl(x.url));
     const trail=validUrl(r.trailMapUrl);
     const difficulty=!!r.courseDifficulty&&["beginner","intermediate","advanced"].every(k=>Number.isFinite(Number(r.courseDifficulty[k])));
     const checks=[
@@ -55,7 +55,7 @@
     const root=$("#p62Coverage");if(!root)return;
     const dimensions=[
       ["Coordinates",r=>Number.isFinite(r.lat)&&Number.isFinite(r.lng),"Mapped destination location"],
-      ["Official website",r=>validUrl(r.official),"Operator or destination link"],
+      ["Official / destination link",r=>validUrl(r.official),"Operator, municipal or destination authority link"],
       ["Profile sources",r=>r._sources.length>0,"At least one named reference"],
       ["Mountain statistics",r=>r._statsCount>=4&&r._statsSource,"Four or more numeric fields plus a source"],
       ["Difficulty mix",r=>r._difficulty,"Beginner / intermediate / advanced breakdown"],
