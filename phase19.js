@@ -4,7 +4,7 @@
   const $ = (s) => document.querySelector(s);
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
   const yen = (n) => `¥${Math.round(Number(n)||0).toLocaleString("ja-JP")}`;
-  const cacheKey = "cjsnow-phase23-forecast-v2";
+  const cacheKey = "cjsnow-phase23-forecast-v3";
   const ensembleCacheKey = "cjsnow-phase23-ensemble-v1";
   const app = { resorts: [], pricing: {}, forecasts: new Map(), forecastLoadedAt: null, forecastPromise: null, ensemble: new Map(), ensembleLoadedAt: null, ensemblePromise: null, ensembleState: "pending" };
 
