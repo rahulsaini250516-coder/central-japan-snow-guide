@@ -88,7 +88,7 @@
       <a href="?page=trip-planner">Plan a trip</a>
       <details class="nav-more"><summary>Explore</summary><div class="nav-more-menu">
         <div class="nav-menu-group"><span>DISCOVER</span><a href="?page=activities">Winter activities</a><a href="?page=trail-maps">Trail maps</a><a href="?page=map">Resort map</a><a href="?page=compare">Compare resorts</a><a href="?page=webcams">Webcams</a><a href="?page=nearby-guide">Nearby places</a></div>
-        <div class="nav-menu-group"><span>SNOW & CONDITIONS</span><a href="?page=snow-report">Mountain forecast</a><a href="?page=live-conditions">Regional weather</a><a href="?page=lift-status">Operator links</a><a href="?page=live-resort-conditions">Resort condition monitor</a><a href="?page=snow-history">Historical snow</a><a href="?page=snow-alerts">Snow alerts</a><a href="?page=road-cameras">Road cameras</a><a href="?page=winter-road-planner">Winter road planner</a></div>
+        <div class="nav-menu-group"><span>SNOW & CONDITIONS</span><a href="?page=seasonal-status">Opening dates & season watch</a><a href="?page=snow-report">Mountain forecast</a><a href="?page=live-conditions">Regional weather</a><a href="?page=lift-status">Operator links</a><a href="?page=live-resort-conditions">Resort condition monitor</a><a href="?page=snow-history">Historical snow</a><a href="?page=snow-alerts">Snow alerts</a><a href="?page=road-cameras">Road cameras</a><a href="?page=winter-road-planner">Winter road planner</a></div>
         <div class="nav-menu-group"><span>TRIP PLANNING</span><a href="?page=smart-trip-planner">Find a ski day</a><a href="?page=costs">Ticket costs</a><a href="?page=trip-budget">Trip budget</a><a href="?page=itinerary-builder">Multi-day itinerary</a><a href="?page=checklist">Winter checklist</a></div>
         <div class="nav-menu-group"><span>MY GUIDE</span><a href="?page=favourites">Saved resorts</a><a href="?page=crowd-reports">Crowd & snow journal</a><a href="?page=mobile-quality-audit">Site quality check</a></div>
       </div></details>
@@ -1113,7 +1113,8 @@
     resort: { ids: ['resort-profile'], title: 'Resort Guide' },
     'snow-report': { ids: ['operator-sources','snow-report'], title: 'Snow & Weather Report' },
     'live-intelligence': { ids: ['live-intelligence','snow-alerts'], title: 'YUKITERRA LIVE — Mountain Intelligence & Alerts' },
-    'snow-intelligence': { ids: ['snow-intelligence','seasonal-status'], title: 'YUKITERRA SNOW OUTLOOK — Forecast Centre' },
+    'snow-intelligence': { ids: ['snow-intelligence'], title: 'YUKITERRA SNOW OUTLOOK — Forecast Centre' },
+    'seasonal-status': { ids: ['seasonal-status'], title: 'Resort Opening Dates & Season Watch' },
     'live-conditions': { ids: ['live-conditions'], title: 'Live Winter Conditions' },
     'nearby-guide': { ids: ['nearby-guide'], title: 'Resort Surroundings Guide' },
     'trip-budget': { ids: ['multi-trip'], title: 'Multi-day Trip Budget' },
@@ -1165,6 +1166,7 @@
     "snow-report": "Check a selected resort's hourly and seven-day Open-Meteo mountain weather and snowfall forecast, clearly separated from measured resort reports.",
     "live-intelligence": "A winter intelligence centre for official JMA warnings, resort-coordinate snowfall forecasts, dated mountain operation snapshots, road traffic source links, Japan ski news and winter event discovery.",
     "snow-intelligence": "Explore the YUKITERRA Snow Outlook forecast centre: an interactive map, 37-resort snowfall leaderboard, modelled weather metrics and on-demand seven-day resort comparisons across Central Japan.",
+    "seasonal-status": "Review published resort opening schedules and dated 2026–27 operator notices for the 37 listed destinations. Scheduled dates are not proof of current lift or terrain operation.",
     "live-conditions": "Compare refreshed Open-Meteo weather conditions at resort coordinates across Toyama and Central Japan. Figures are model estimates, not slope observations.",
     "nearby-guide": "Find map-provider searches for onsen, accommodation, restaurants, rentals, stations and parking around a selected ski resort.",
     "trip-budget": "Build a multi-day ski trip budget using recorded ticket references and visitor-entered travel and accommodation cost assumptions.",
@@ -1220,7 +1222,7 @@
 
   // Route internal section shortcuts to the corresponding dedicated view.
   const sectionRoutes = {
-    activities:'activities', resorts:'resorts', 'snow-report':'snow-report', 'operator-sources':'snow-report', 'snow-intelligence':'snow-intelligence', 'nearby-guide':'nearby-guide', 'multi-trip':'trip-budget', 'mountain-notes':'crowd-reports',
+    activities:'activities', resorts:'resorts', 'snow-report':'snow-report', 'operator-sources':'snow-report', 'snow-intelligence':'snow-intelligence', 'seasonal-status':'seasonal-status', 'nearby-guide':'nearby-guide', 'multi-trip':'trip-budget', 'mountain-notes':'crowd-reports',
     'lift-status':'lift-status', 'trail-maps':'trail-maps',
     'map-section':'map', compare:'compare', 'trip-planner':'trip-planner',
     'trip-checklist':'checklist', favourites:'favourites', 'smart-trip-planner':'smart-trip-planner', 'live-resort-conditions':'live-resort-conditions', 'winter-road-planner':'winter-road-planner', 'snow-alerts':'snow-alerts', 'mobile-quality-audit':'mobile-quality-audit', 'phase29-operations':'live-operations', 'phase30-snow-history':'snow-history', 'phase31-crowd-log':'crowd-reports', 'phase32-itinerary':'itinerary-builder', 'phase33-rankings':'resort-rankings', webcams:'webcams', 'road-cameras':'road-cameras', costs:'costs'
