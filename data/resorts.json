@@ -6746,5 +6746,373 @@
     "coordinateSource": "https://mapcarta.com/W664954071",
     "coordinateSourceName": "OpenStreetMap mapped ski-area feature via Mapcarta",
     "operatingStatus": "Operator announced that the planned 2026-12-12 opening was postponed because warm weather prevented snowmaking; confirm the latest opening date and lift status on the official operator page."
+  },
+  {
+    "id": "blanche-takayama",
+    "name": "Blanche Takayama Ski Resort",
+    "japaneseName": "ブランシュたかやまスキーリゾート",
+    "prefecture": "Nagano",
+    "area": "Nagawa · Daimon",
+    "region": "Shinetsu",
+    "lat": 36.13379,
+    "lng": 138.19747,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Snow park",
+      "Snowboard"
+    ],
+    "description": "A mountain ski resort in Nagawa, above the Lake Shirakaba area, known for its broad alpine views and family-oriented facilities. Snowboarding is now part of the resort's winter offering.",
+    "official": "https://blanche-ski.com/winter/",
+    "webcamUrl": null,
+    "webcamNote": "No independently verified direct webcam feed has been added; check the official operator site for current snow, lift and course information.",
+    "photoQuery": "Blanche Takayama Ski Resort Nagano winter slopes",
+    "photoQueries": [
+      "ブランシュたかやまスキーリゾート",
+      "Blanche Takayama Ski Resort"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Kids' snow play"
+    ],
+    "mountainStats": null,
+    "statsStatus": "Course and lift totals are left blank until reconciled with current official operator material; secondary directory totals are not copied into the canonical profile.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Blanche Takayama resort website",
+        "url": "https://blanche-ski.com/winter/"
+      },
+      {
+        "label": "Official 2026-27 opening-delay notice (2026-12-16)",
+        "url": "https://blanche-ski.com/winter/accomodation/オープン再延期のお知らせ/"
+      },
+      {
+        "label": "OpenStreetMap ski-area centroid via XIONIA",
+        "url": "https://xionia.com/snow-atlas/resorts/blanche-takayama/"
+      }
+    ],
+    "knownHighlights": [
+      "Panoramic mountain views",
+      "Family-oriented facilities and kids' area",
+      "Snowboarding included in the resort's winter offering"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-direct-camera-feed-verified",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "official operator resort website and mapped ski-area feature",
+    "destinationFeatures": [
+      "family-snow-park"
+    ],
+    "coordinateSource": "https://xionia.com/snow-atlas/resorts/blanche-takayama/",
+    "coordinateSourceName": "OpenStreetMap / OpenSkiMap ski-area feature centroid via XIONIA",
+    "operatingStatus": "The operator's 2026-12-16 notice postponed the planned 2026-12-19 opening to 2026-12-26 because safe snow cover was insufficient. Treat 2026-12-26 as a planned date, not a confirmed opening; check the operator's latest notice before travel."
+  },
+  {
+    "id": "pilatus-tateshina",
+    "name": "Pilatus Tateshina Snow Resort",
+    "japaneseName": "ピラタス蓼科スノーリゾート",
+    "prefecture": "Nagano",
+    "area": "Chino · Kitayama · Tateshina",
+    "region": "Shinetsu",
+    "lat": 36.0689,
+    "lng": 138.3019,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "High altitude",
+      "Ropeway",
+      "Scenic views"
+    ],
+    "description": "A high-altitude ski resort in the northern Yatsugatake area above Tateshina, with a ropeway ascent toward the 2,240 m summit and a long mountain descent. The resort also offers winter snowshoe activities.",
+    "official": "https://www.pilatus.jp/",
+    "webcamUrl": null,
+    "webcamNote": "The official site provides live mountain and lift-status information; no independently verified direct webcam feed URL has been added.",
+    "photoQuery": "Pilatus Tateshina Snow Resort ropeway snowy mountain Nagano",
+    "photoQueries": [
+      "ピラタス蓼科スノーリゾート",
+      "Pilatus Tateshina Snow Resort"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Snowshoeing"
+    ],
+    "mountainStats": {
+      "summitElevationM": 2240,
+      "longestRunM": 4000,
+      "source": "https://www.pilatus.jp/",
+      "sourceName": "Official Pilatus Tateshina Snow Resort website",
+      "sourceSeason": "2026-27"
+    },
+    "statsStatus": "The operator identifies a 2,240 m summit and a 4 km longest descent. Other course and lift totals are omitted pending reconciliation with the current official trail map.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Pilatus Tateshina resort website and current lift status",
+        "url": "https://www.pilatus.jp/"
+      },
+      {
+        "label": "Official 2026-12-17 opening re-postponement notice",
+        "url": "https://www.pilatus.jp/"
+      },
+      {
+        "label": "OpenStreetMap mapped ski-area coordinates",
+        "url": "https://ski.yamato-kenkou.com/resort/pilatus-tateshina-snow-resort/"
+      }
+    ],
+    "knownHighlights": [
+      "Ropeway access toward 2,240 m summit",
+      "Approximately 4 km long descent described by the operator",
+      "High-altitude winter scenery and snowshoe options"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": "https://www.pilatus.jp/",
+    "webcamLinkStatus": "official live mountain status available; direct camera feed not verified",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "official operator website and mapped ski-area feature",
+    "destinationFeatures": [
+      "gondola"
+    ],
+    "coordinateSource": "https://ski.yamato-kenkou.com/resort/pilatus-tateshina-snow-resort/",
+    "coordinateSourceName": "OpenStreetMap mapped ski-area coordinates via resort map guide",
+    "operatingStatus": "The operator's 2026-12-17 notice postponed the planned 2026-12-19 ski opening again after heavy rain; no replacement opening date was stated in that notice. The ropeway may operate for sightseeing separately, but ski access remains unavailable until the operator confirms the slopes are ready."
+  },
+  {
+    "id": "tateshina-tokyu",
+    "name": "Tateshina Tokyu Ski Resort",
+    "japaneseName": "蓼科東急スキー場",
+    "prefecture": "Nagano",
+    "area": "Chino · Kitayama · Shikayama",
+    "region": "Shinetsu",
+    "lat": 36.0697,
+    "lng": 138.25793,
+    "levels": [
+      "Beginner",
+      "Intermediate"
+    ],
+    "tags": [
+      "Family",
+      "Kids' snow play",
+      "Beginner-friendly"
+    ],
+    "description": "A compact family ski area within Tokyu Resort Town Tateshina, designed for first-time skiers and relaxed family snow days, with beginner-focused slopes and a snow-play area.",
+    "official": "https://www.tateshina-tokyu.com/activity/ski/",
+    "webcamUrl": null,
+    "webcamNote": "No independently verified direct webcam feed has been added; use the official resort-town activity page and operating calendar for current conditions.",
+    "photoQuery": "Tateshina Tokyu Ski Resort Nagano family ski slope winter",
+    "photoQueries": [
+      "蓼科東急スキー場",
+      "Tateshina Tokyu Ski Resort"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Kids' snow play",
+      "Sledding",
+      "Snow tubing"
+    ],
+    "mountainStats": null,
+    "statsStatus": "The operator describes this as a compact family ski area. Course and lift totals are not added to the canonical record until verified against current official material.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Tateshina Tokyu Ski Resort activity and season information",
+        "url": "https://www.tateshina-tokyu.com/activity/ski/"
+      },
+      {
+        "label": "Official resort opening announcement (2026-12-08)",
+        "url": "https://www.tateshina-tokyu.com/ski/info/info-208/"
+      },
+      {
+        "label": "OpenStreetMap ski-area centroid via XIONIA",
+        "url": "https://xionia.com/snow-atlas/resorts/tateshina-tokyu-ski-area/"
+      }
+    ],
+    "knownHighlights": [
+      "Family-focused beginner ski area",
+      "Snow-play options for non-skiers and young children",
+      "Located within Tokyu Resort Town Tateshina"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-direct-camera-feed-verified",
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "official Tokyu Resort Town Tateshina ski-area page",
+    "destinationFeatures": [
+      "family-snow-park",
+      "sledding"
+    ],
+    "coordinateSource": "https://xionia.com/snow-atlas/resorts/tateshina-tokyu-ski-area/",
+    "coordinateSourceName": "OpenStreetMap / OpenSkiMap ski-area feature centroid via XIONIA",
+    "operatingStatus": "The operator lists the 2026-12-18 to 2027-03-07 season period and published a 2026-12-08 opening announcement. This confirms the planned seasonal start, not every lift or course's live status; check the operator's daily information before visiting."
+  },
+  {
+    "id": "fujimi-panorama",
+    "name": "Fujimi Panorama Resort",
+    "japaneseName": "富士見パノラマリゾート",
+    "prefecture": "Nagano",
+    "area": "Fujimi · Nyukasa",
+    "region": "Shinetsu",
+    "lat": 35.9103,
+    "lng": 138.1917,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Gondola",
+      "Panoramic views",
+      "Family"
+    ],
+    "description": "A ski resort on the eastern slopes of Mt. Nyukasa in Fujimi, with a gondola-served upper mountain, long downhill routes and views toward the Yatsugatake range. The wider resort also operates as a green-season mountain destination.",
+    "official": "https://www.fujimipanorama.com/snow/",
+    "webcamUrl": null,
+    "webcamNote": "No independently verified direct webcam feed has been added; check the official snow-resort page for daily slope and lift updates.",
+    "photoQuery": "Fujimi Panorama Resort Nagano gondola ski slopes winter",
+    "photoQueries": [
+      "富士見パノラマリゾート スキー場",
+      "Fujimi Panorama Resort winter"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Snowshoe trekking",
+      "Kids' snow play"
+    ],
+    "mountainStats": {
+      "summitElevationM": 1780,
+      "longestRunM": 3000,
+      "source": "https://www.go-nagano.net/db/spot/id/4555",
+      "sourceName": "Go! NAGANO official Nagano tourism profile",
+      "sourceSeason": "2026-27 profile"
+    },
+    "statsStatus": "Go! NAGANO's official tourism profile describes a 3,000 m longest course and a summit elevation of 1,780 m. Other totals are omitted pending current operator trail-map verification.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Fujimi Panorama Snow Resort website",
+        "url": "https://www.fujimipanorama.com/snow/"
+      },
+      {
+        "label": "Official resort access and address",
+        "url": "https://www.fujimipanorama.com/snow/access/"
+      },
+      {
+        "label": "Go! NAGANO official tourism profile (updated 2026-11-19)",
+        "url": "https://db.go-nagano.net/topics_detail6/id%3D4555"
+      },
+      {
+        "label": "OpenStreetMap mapped ski-area coordinates",
+        "url": "https://ski.yamato-kenkou.com/resort/fujimi-panorama-resort/"
+      }
+    ],
+    "knownHighlights": [
+      "Gondola access to the upper mountain",
+      "Long downhill course described as 3,000 m by Go! NAGANO",
+      "Views toward the Yatsugatake range",
+      "Winter and green-season mountain activities"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-direct-camera-feed-verified",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "official operator snow-resort site and Go! NAGANO tourism listing",
+    "destinationFeatures": [
+      "gondola",
+      "family-snow-park"
+    ],
+    "coordinateSource": "https://ski.yamato-kenkou.com/resort/fujimi-panorama-resort/",
+    "coordinateSourceName": "OpenStreetMap mapped ski-area coordinates via resort map guide",
+    "operatingStatus": "The operator's latest located opening notice, dated 2026-12-08, moved the planned 2026-12-12 opening to 2026-12-19 because high temperatures and rain prevented safe slope preparation. No later official operator update was confirmed in this review; verify the current opening and course status before travel."
+  },
+  {
+    "id": "fujimi-kogen",
+    "name": "Fujimi Kogen Ski Resort",
+    "japaneseName": "富士見高原スキー場",
+    "prefecture": "Nagano",
+    "area": "Fujimi · Sakai",
+    "region": "Shinetsu",
+    "lat": 35.92055,
+    "lng": 138.30907,
+    "levels": [
+      "Beginner"
+    ],
+    "tags": [
+      "Family",
+      "Kids' snow play",
+      "Beginner-friendly"
+    ],
+    "description": "A small, family-oriented ski area within Fujimi Kogen Resort at the foot of the Yatsugatake range, offering an approachable winter outing for beginners and families.",
+    "official": "https://fujimikogen-resort.jp/",
+    "webcamUrl": null,
+    "webcamNote": "No independently verified direct webcam feed has been added; check the official weekly operating calendar for ski-area availability.",
+    "photoQuery": "Fujimi Kogen Ski Resort Nagano winter snow slopes",
+    "photoQueries": [
+      "富士見高原スキー場",
+      "Fujimi Kogen Ski Resort"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Kids' snow play",
+      "Sledding"
+    ],
+    "mountainStats": null,
+    "statsStatus": "The official calendar confirms a distinct seasonal ski-area operation. Course and lift totals are not added until verified against current operator material.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Fujimi Kogen Resort weekly operating calendar and 2026-27 ski season dates",
+        "url": "https://fujimikogen-resort.jp/calendar/"
+      },
+      {
+        "label": "Fujimi Town official tourism guide to Fujimi Kogen Resort",
+        "url": "https://www.town.fujimi.lg.jp/kanko_en/yatsugatake.html"
+      },
+      {
+        "label": "OpenStreetMap ski-area centroid via XIONIA",
+        "url": "https://xionia.com/snow-atlas/resorts/fujimi-kougen-snow-resort/"
+      }
+    ],
+    "knownHighlights": [
+      "Small beginner-focused ski area",
+      "Part of the wider Fujimi Kogen Resort complex",
+      "Family-oriented winter destination"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-direct-camera-feed-verified",
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "official Fujimi Kogen Resort seasonal calendar identifies a separate ski-area operation",
+    "destinationFeatures": [
+      "family-snow-park"
+    ],
+    "coordinateSource": "https://xionia.com/snow-atlas/resorts/fujimi-kougen-snow-resort/",
+    "coordinateSourceName": "OpenStreetMap / OpenSkiMap ski-area feature centroid via XIONIA",
+    "operatingStatus": "The official operator's 2026-27 calendar lists a planned 2026-12-19 opening through 2027-03-22. Dates are subject to snow conditions; verify the weekly calendar before travel."
   }
 ]
