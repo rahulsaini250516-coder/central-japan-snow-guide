@@ -71,6 +71,7 @@
   <link rel="stylesheet" href="phase53.css">
   <link rel="stylesheet" href="phase54.css">
   <link rel="stylesheet" href="phase55.css">
+  <link rel="stylesheet" href="phase58.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -187,6 +188,28 @@
   <div class="home-snow-status" id="homeSnowStatus" role="status" aria-live="polite">Loading regional snowfall forecast…</div>
   <div class="home-snow-grid" id="homeSnowGrid"><article class="home-snow-placeholder"><span class="home-snow-placeholder-icon">❄</span><b>Regional forecast loading</b><small>Snowfall estimates will appear when forecast data is available.</small></article></div>
   <div class="home-snow-footnote">Source: Open-Meteo forecast model · resort-coordinate estimates · updated when this page loads. Check official resort reports before travelling.</div>
+</section>
+
+<section class="p58-mountain-intelligence section" id="home-mountain-intelligence" aria-labelledby="p58Title">
+  <div class="p58-heading">
+    <div><div class="eyebrow dark"><span></span> PHASE 58 · HOMEPAGE MOUNTAIN INTELLIGENCE</div><h2 id="p58Title">The mountains, <em>right now.</em></h2><p>One regional view of current modelled mountain conditions and the snowfall outlook across the resort network.</p></div>
+    <div class="p58-heading-actions"><span class="p58-live-indicator"><i></i> MODEL DATA</span><button class="button button-outline" id="p58Refresh" type="button">Refresh snapshot ↻</button><a class="button button-dark" href="?page=snow-report">Open mountain forecast ↗</a></div>
+  </div>
+  <div class="p58-status" id="p58Status" role="status" aria-live="polite">Connecting to the shared regional forecast…</div>
+  <div class="p58-overview-grid" id="p58Overview" aria-live="polite">
+    <article class="p58-overview-card"><span>RESORTS WITH DATA</span><strong>—</strong><small>Waiting for regional model results</small></article><article class="p58-overview-card"><span>REGIONAL MEAN · NEXT 24H</span><strong>—</strong><small>Modelled snowfall</small></article><article class="p58-overview-card"><span>TOP SNOWFALL · NEXT 72H</span><strong>—</strong><small>Strongest resort outlook</small></article><article class="p58-overview-card"><span>COLDEST MINIMUM · NEXT 24H</span><strong>—</strong><small>Modelled air temperature</small></article>
+  </div>
+  <div class="p58-content-grid">
+    <article class="p58-focus-panel">
+      <div class="p58-panel-heading"><div><span class="p58-kicker">MOUNTAIN FOCUS</span><h3 id="p58FocusName">Waiting for forecast data</h3><p id="p58FocusMeta">Choose a resort to inspect its conditions.</p></div><label class="p58-select-wrap" for="p58ResortSelect">SELECT RESORT<select id="p58ResortSelect" aria-label="Select a resort for the mountain snapshot"><option value="">Loading resorts…</option></select></label></div>
+      <div class="p58-current-strip" id="p58Current"><div class="p58-current-main"><span class="p58-weather-symbol">❄</span><div><small>CURRENT MODEL TEMPERATURE</small><strong>—°C</strong><span>Forecast loading</span></div></div><div><small>FEELS LIKE</small><b>—°C</b></div><div><small>WIND</small><b>— km/h</b></div><div><small>WIND GUST</small><b>— km/h</b></div></div>
+      <div class="p58-metric-grid" id="p58Metrics"><div><span>MODEL SNOW DEPTH</span><b>— cm</b></div><div><span>HUMIDITY</span><b>—%</b></div><div><span>PRECIPITATION NOW</span><b>— mm</b></div><div><span>MIN TEMP · NEXT 24H</span><b>—°C</b></div></div>
+      <div class="p58-snow-horizon" id="p58SnowHorizon"><div><span>NEXT 24 HOURS</span><b>— cm</b></div><div><span>NEXT 48 HOURS</span><b>— cm</b></div><div><span>NEXT 72 HOURS</span><b>— cm</b></div><div><span>NEXT 7 DAYS</span><b>— cm</b></div></div>
+      <div class="p58-focus-footer"><span id="p58Elevation">Grid elevation —</span><a id="p58ProfileLink" href="?page=resorts">Open resort profile ↗</a></div>
+    </article>
+    <aside class="p58-watch-panel"><div class="p58-watch-heading"><span class="p58-kicker">REGIONAL WATCH</span><h3>What stands out</h3><p>Live rankings from the available resort forecast points.</p></div><div id="p58Watchlist" class="p58-watchlist"><div class="p58-watch-item"><span>01 · SNOWFALL</span><b>Waiting for data</b><small>Next 72 hours</small></div><div class="p58-watch-item"><span>02 · WIND</span><b>Waiting for data</b><small>Peak gust · next 24 hours</small></div><div class="p58-watch-item"><span>03 · TEMPERATURE</span><b>Waiting for data</b><small>Lowest minimum · next 24 hours</small></div></div><a class="p58-watch-link" href="?page=snow-intelligence">Explore the full regional intelligence centre ↗</a></aside>
+  </div>
+  <p class="p58-disclaimer">Source: Open-Meteo forecast model · forecast values are model estimates at mapped resort coordinates, not summit observations or official snow-stake measurements. Availability varies by location. Confirm operating status and safety information with each resort.</p>
 </section>
 
 <section class="home-tools section" id="home-tools" aria-labelledby="homeToolsTitle">
@@ -951,7 +974,7 @@
   <script>
 (() => {
   const pages = {
-    home: { ids: ['hero','search-band','home-destinations','home-snow-summary','home-tools','home-terrain-showcase','home-experiences','home-closing','regions','unazuki-winter-escape','about'], title: 'Explore Japan’s Snow Country' },
+    home: { ids: ['hero','search-band','home-destinations','home-snow-summary','home-mountain-intelligence','home-tools','home-terrain-showcase','home-experiences','home-closing','regions','unazuki-winter-escape','about'], title: 'Explore Japan’s Snow Country' },
     activities: { ids: ['activities'], title: 'Winter Activities' },
     resorts: { ids: ['search-band','resorts'], title: 'Find Ski Resorts' },
     resort: { ids: ['resort-profile'], title: 'Resort Guide' },
@@ -996,7 +1019,7 @@
   });
 
   const pageDescriptions = {
-    home: "Explore 37 ski and snowboard destinations across Toyama and Central Japan, with resort guides, snow forecasts, webcams and road information.",
+    home: "Explore 37 ski and snowboard destinations across Toyama and Central Japan, with resort guides, current mountain conditions, snowfall forecasts, webcams and road information.",
     activities: "Discover ski, snowboard and other winter activities across Toyama and Central Japan, and find resorts listing each activity.",
     resorts: "Search the full directory of 37 ski resorts across nine Central Japan prefectures, with destination filters, resort profiles and official links.",
     resort: "Explore one ski resort's location, mountain statistics, official links, seasonal information, photography and coordinate-based weather outlook.",
@@ -1088,5 +1111,6 @@
   <script src="phase53.js" defer></script>
   <script src="phase54.js" defer></script>
   <script src="phase55.js" defer></script>
+  <script src="phase58.js" defer></script>
 </body>
 </html>
