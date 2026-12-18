@@ -9,6 +9,11 @@
   const $=id=>document.getElementById(id);
   const empty=()=>({type:"FeatureCollection",features:[]});
   const state={resorts:[],current:null,map:null,mapPromise:null,libraryPromise:null,dataPromise:null,ready:false,terrainAvailable:false,started:false,initialised:false,requestId:0,featureToken:0,network:empty(),leafletMap:null,leafletMarker:null,leafletBase:null,leafletNetwork:null,leafletSelection:null,renderFailureReason:null,topoAvailable:false};
+  function requestedResortId(){
+    const params=new URLSearchParams(window.location.search);
+    const requested=params.get("resort")||params.get("id")||"";
+    return requested&&state.resorts.some(row=>row.id===requested)?requested:DEFAULT_ID;
+  }
 
   function setText(id,value){const node=$(id);if(node)node.textContent=String(value==null?"":value);}
   function setStatus(value,tone){const node=$("p41DataStatus");if(node){node.textContent=value;node.dataset.tone=tone||"normal";}}
@@ -54,7 +59,7 @@
       .then(rows=>{
         if(!Array.isArray(rows))throw new Error("Resort directory has an unexpected format.");
         state.resorts=rows.filter(row=>Number.isFinite(Number(row.lat))&&Number.isFinite(Number(row.lng)));
-        populateResorts(DEFAULT_ID);
+        populateResorts(requestedResortId());
         return state.resorts;
       }).finally(()=>{state.dataPromise=null;});
     return state.dataPromise;
@@ -772,7 +777,7 @@
   }
   function init(){
     if(state.initialised)return;state.initialised=true;wireControls();initCardPreviewObserver();
-    loadResorts().then(()=>populateResorts(DEFAULT_ID)).catch(error=>setStatus("Resort directory could not be loaded: "+error.message,"error"));
+    loadResorts().then(()=>populateResorts(requestedResortId())).catch(error=>setStatus("Resort directory could not be loaded: "+error.message,"error"));
     const shell=$("p41Engine");if(!shell)return;
     if(!("IntersectionObserver"in window)){startEngine();return;}
     const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();startEngine();}},{rootMargin:"180px 0px"});
