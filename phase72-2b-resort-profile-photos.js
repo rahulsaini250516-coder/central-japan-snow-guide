@@ -64,7 +64,10 @@
       preferred = library.find(photo => photo.id === "yuzawa-snowmobile");
     }
     if (!preferred) preferred = library.find(photo => photo.id === "japan-resort-panorama");
-    const candidates = [preferred, ...library.filter(photo => photo.resortRepresentative)];
+    const candidates = [
+      preferred,
+      ...library.filter(photo => photo.resortRepresentative && photo.location === "Japan")
+    ];
     const unique = new Set();
     return candidates.filter(photo => {
       if (!photo || unique.has(photo.id)) return false;
