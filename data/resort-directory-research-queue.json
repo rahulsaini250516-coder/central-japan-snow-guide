@@ -4,7 +4,7 @@
   "purpose": "Discovery candidates from the Go! NAGANO 2026–27 shared lift-season-pass list. These are not counted as directory resorts until each candidate's distinct identity, operating status, official source, prefecture, locality and map coordinate have been independently checked.",
   "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
   "sourceLabel": "Go! NAGANO 2026–27 shared lift season-pass resort list",
-  "reviewStatus": "thirty-six Nagano candidates promoted after operator/source/location and distinct-identity review; daily operation remains time-sensitive",
+  "reviewStatus": "all forty Nagano discovery candidates have been promoted after operator/tourism source, location and distinct-identity review; daily operation remains time-sensitive",
   "candidates": [
     {
       "name": "Takeshi Banshogahara",
@@ -945,76 +945,104 @@
     {
       "name": "Ontake Ski Resort",
       "nameJa": "御嶽スキー場",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation and snow conditions before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://ontakeskijo.com/",
+        "prefecture": "Nagano",
+        "locality": "Otaki Village",
+        "lat": 35.8629643,
+        "lng": 137.5285717,
+        "coordinateSource": "https://ontakeskijo.com/access/",
+        "identityAndClusterReview": "distinct mapped ski area in Otaki Village; separately mapped from Kiso Fukushima and Yabuhara Kogen with no shared lift connection",
+        "statusReview": "operator homepage update dated 2026-12-17 postponed the planned opening again to 2026-12-24 after warm weather and rain; provisional target only",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
       "name": "Asahi Prime",
       "nameJa": "あさひプライムスキー場",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation and snow conditions before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://asahivalley.jp/",
+        "prefecture": "Nagano",
+        "locality": "Asahi Village · Komi",
+        "lat": 36.11708,
+        "lng": 137.83028,
+        "coordinateSource": "https://xionia.com/snow-atlas/resorts/asahi-prime-ski-area/",
+        "identityAndClusterReview": "distinct local ski area in Asahi Village; no existing canonical resort at this mapped location",
+        "statusReview": "Asahi Village official notice dated 2026-11-10 postponed planned 2026-12-19 opening because snowmaking temperatures were insufficient; no replacement date in that notice",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
       "name": "Nomugi Pass",
       "nameJa": "野麦峠スキー場",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation and snow conditions before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://gakutoresort.jp/",
+        "prefecture": "Nagano",
+        "locality": "Matsumoto · Nagawa",
+        "lat": 36.04686,
+        "lng": 137.7228,
+        "coordinateSource": "https://mapcarta.com/W1201230619",
+        "identityAndClusterReview": "distinct ski-area feature in Matsumoto's Nagawa district; separate from nearby Mt. Norikura and Yabuhara Kogen, with no combined resort statistics",
+        "statusReview": "2026-27 season-list inclusion and Matsumoto City tourism profile verified; previously announced 2026-12-18 opening could not be confirmed against an accessible current operator update",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
       "name": "Mt Norikura Snow Resort",
       "nameJa": "Mt.乗鞍スノーリゾート",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation and snow conditions before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://www.brnorikura.jp/",
+        "prefecture": "Nagano",
+        "locality": "Matsumoto · Norikura Kogen",
+        "lat": 36.120766,
+        "lng": 137.614606,
+        "coordinateSource": "https://www.brnorikura.jp/access/",
+        "identityAndClusterReview": "distinct ski resort in Norikura Kogen, separately mapped from Nomugi Pass and other Matsumoto-area resorts",
+        "statusReview": "official live page on 2026-12-18 at 08:19 said opening would occur when preparations were complete after postponement due to insufficient snow",
+        "reviewedDate": "2026-12-18"
       }
     }
   ],
   "lastReviewed": "2026-12-18",
-  "reviewNote": "Phase 69.7 promoted Heavens Sonohara, Jibuzaka Kogen, Hiraya Kogen, Yabuhara Kogen and Kiso Fukushima after checking operator/tourism information, mapped ski-area coordinates and separate resort identity. All five have official destination URLs, coordinate provenance and current-season status caveats."
+  "reviewNote": "Phase 69.8 promoted the final four candidates—Ontake Ski Resort, Asahi Prime, Nomugi Pass and Mt. Norikura Snow Resort—after confirming official or municipal destination evidence, traceable mapped coordinates and distinct resort identity. All four now have official destination URLs, coordinate provenance, review dates and current-season operating-status caveats."
 }
