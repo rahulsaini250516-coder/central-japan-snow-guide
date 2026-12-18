@@ -210,3 +210,15 @@ Develop on `phase-69-resort-directory-expansion`, based on the Phase 68 developm
 - Phase 69.2 Nagano additions to date: 11.
 - All new records include numeric Nagano coordinates, an official destination URL, a coordinate source and a review date.
 - Daily operating status remains time-sensitive and is not inferred from season-pass eligibility.
+
+
+### Phase 69.2 branch validation checkpoint
+
+- Canonical JSON parses successfully and contains **72** records.
+- All **61** baseline IDs from the Phase 69.1 commit remain present.
+- The 11 newly promoted records have unique IDs and names, numeric coordinates within valid geographic ranges, official destination URLs, coordinate provenance and review dates.
+- Full canonical ID scan: no duplicate IDs; no duplicate exact display names; no invalid numeric coordinates.
+- Research queue: 40 Nagano candidates total; 11 promoted; 29 still awaiting source/identity/location review.
+- Service-worker cache name is now `yukiterra-japan-phase69-2-nagano-directory-r1`.
+- GitHub Actions returned no workflow runs for the latest push commit. No automated browser or CI test result is available from this branch checkpoint.
+- No preview deployment, pull request, merge or production deployment was performed. Full browser, responsive, profile/map and connected-feature regression remains outstanding.
