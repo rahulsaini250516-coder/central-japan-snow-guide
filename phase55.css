@@ -120,3 +120,13 @@
  .y55-trust{padding:15px}
  .y55-model-chip{font-size:8px}
 }
+
+
+/* Phase 55 — in-page navigation and historical archive integration */
+.y55-jump-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 21px}
+.y55-jump-nav a{display:inline-flex;align-items:center;min-height:36px;padding:8px 13px;border:1px solid #d9e5e8;border-radius:999px;background:#fff;color:#345768;font-size:10px;font-weight:800;transition:background .18s,border-color .18s,transform .18s}
+.y55-jump-nav a:hover{background:#e9f2f4;border-color:#b7d0d8;transform:translateY(-1px)}
+.y55-history-section{margin-top:0;padding-top:42px;border-top:1px solid #dce7ea}
+.y55-history-section .section-heading{max-width:1480px;margin-left:auto;margin-right:auto}
+.y55-history-section .p30-trust,.y55-history-section .p30-controls,.y55-history-section .p30-summary,.y55-history-section .p30-chart-card,.y55-history-section .p30-table-wrap,.y55-history-section .p30-status,.y55-history-section .p30-footnote{max-width:1480px;margin-left:auto;margin-right:auto}
+@media(max-width:700px){.y55-jump-nav{gap:6px}.y55-jump-nav a{font-size:9px;padding:7px 10px}.y55-history-section{padding-top:32px}}
