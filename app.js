@@ -682,78 +682,132 @@ function renderRecommendations(){
   root.querySelectorAll("[data-rec-open]").forEach(b=>b.addEventListener("click",()=>{const r=state.resorts.find(x=>x.id===b.dataset.recOpen);if(r)openModal(r)}));
 }
 
-function webcamCacheUrl(url, bucket){
-  if(!url)return '';
-  const join=url.includes('?')?'&':'?';
-  return `${url}${join}cjsnow=${bucket}`;
+const webcamAvailability = new Map();
+function webcamKey(resort,camera){return String(resort.id)+"|"+String(camera.url||"");}
+function webcamCacheUrl(url,bucket){
+  if(!url)return "";
+  const join=url.includes("?")?"&":"?";
+  return url+join+"cjsnow="+bucket;
 }
 function webcamVideoId(url){
-  try{const u=new URL(url);if(u.hostname.includes('youtube.com'))return u.searchParams.get('v');if(u.hostname==='youtu.be')return u.pathname.slice(1)}catch(e){}
+  try{const u=new URL(url);if(u.hostname.includes("youtube.com"))return u.searchParams.get("v");if(u.hostname==="youtu.be")return u.pathname.slice(1)}catch(e){}
   return null;
 }
-function webcamPreviewMarkup(c,idx){
-  const videoId=webcamVideoId(c.url);
-  const refresh=Math.max(30,Number(c.previewRefreshSeconds)||(videoId?120:60));
-  let previewUrl=c.previewUrl|| (videoId?`https://i.ytimg.com/vi/${videoId}/hqdefault_live.jpg`:null);
+function webcamSourceKind(camera){
+  if(webcamVideoId(camera.url))return "youtube";
+  if(camera.previewUrl)return "still";
+  return "external";
+}
+function webcamStatus(camera,resort){
+  const kind=webcamSourceKind(camera),state=webcamAvailability.get(webcamKey(resort,camera));
+  if(kind==="external")return {key:"external",label:"EXTERNAL VIEWER",detail:"Provider page · not independently checked"};
+  if(state==="unavailable")return {key:"unavailable",label:"PREVIEW UNAVAILABLE",detail:"Preview image did not load in this browser"};
+  if(state==="responding")return {key:"responding",label:kind==="youtube"?"THUMBNAIL RESPONDING":"PREVIEW RESPONDING",detail:kind==="youtube"?"Thumbnail loaded · stream status not verified":"Camera image endpoint responded"};
+  return {key:"checking",label:"CHECKING PREVIEW",detail:"Waiting for preview image response"};
+}
+function updateWebcamSummary(){
+  const node=$("#webcamSummary");if(!node)return;
+  const cameras=state.resorts.flatMap(r=>(r.webcams||[]).filter(c=>c&&c.url).map(c=>({r,c})));
+  const previews=cameras.filter(({c})=>webcamSourceKind(c)!=="external");
+  const external=cameras.length-previews.length;
+  const responding=previews.filter(({r,c})=>webcamAvailability.get(webcamKey(r,c))==="responding").length;
+  const unavailable=previews.filter(({r,c})=>webcamAvailability.get(webcamKey(r,c))==="unavailable").length;
+  node.innerHTML=[
+    ["CAMERA LINKS",cameras.length,"Across "+new Set(cameras.map(x=>x.r.id)).size+" resort locations"],
+    ["IMAGE PREVIEWS",previews.length,"Still images and YouTube thumbnails"],
+    ["EXTERNAL VIEWERS",external,"Operator-hosted camera pages"],
+    ["PREVIEWS RESPONDING",responding,unavailable+" preview(s) unavailable in this session"]
+  ].map((x,i)=>'<article class="'+(i===3?"p59-stat-emphasis":"")+'"><span>'+x[0]+'</span><b>'+x[1]+'</b><small>'+escapeHTML(x[2])+'</small></article>').join("");
+}
+function updateWebcamCount(visible,all){
+  const node=$("#webcamCount");if(!node)return;
+  const responding=all.filter(({r,c})=>webcamAvailability.get(webcamKey(r,c))==="responding").length;
+  const unavailable=all.filter(({r,c})=>webcamAvailability.get(webcamKey(r,c))==="unavailable").length;
+  node.textContent=visible+" of "+all.length+" camera links shown · "+responding+" previews responding · "+unavailable+" unavailable";
+}
+function webcamPreviewMarkup(camera,resort,idx){
+  const videoId=webcamVideoId(camera.url);
+  const refresh=Math.max(30,Number(camera.previewRefreshSeconds)||(videoId?120:60));
+  const previewUrl=camera.previewUrl||(videoId?"https://i.ytimg.com/vi/"+videoId+"/hqdefault_live.jpg":null);
+  const status=webcamStatus(camera,resort);
   if(!previewUrl){
-    return `<div class="webcam-preview webcam-preview-empty"><div class="webcam-preview-empty-icon">◉</div><div><strong>Preview hosted by camera provider</strong><span>This source does not expose a reusable still image. Use the original or alternative viewer.</span></div><span class="webcam-preview-tag">EXTERNAL VIEWER</span></div>`;
+    return '<div class="webcam-preview webcam-preview-empty p59-camera-empty"><div class="webcam-preview-empty-icon">◉</div><div><strong>Camera hosted by provider</strong><span>Open the operator’s camera page to view the current image or stream.</span></div><span class="webcam-preview-tag">EXTERNAL VIEWER</span></div>';
   }
   const bucket=Math.floor(Date.now()/(refresh*1000));
-  const kind=videoId?'youtube':'still';
-  const kicker=videoId?'YOUTUBE CAMERA FRAME':'LIVE CAMERA STILL';
-  const play=videoId?`<button type="button" class="webcam-play-btn" data-webcam-play="${idx}" data-video-id="${escapeHTML(videoId)}">▶ Play live feed</button>`:'';
-  return `<div class="webcam-preview webcam-preview-${kind}" data-preview-kind="${kind}"><img class="webcam-preview-image" src="${escapeHTML(webcamCacheUrl(previewUrl,bucket))}" data-preview-src="${escapeHTML(previewUrl)}" data-preview-refresh="${refresh}" loading="lazy" decoding="async" alt="${escapeHTML(c.label)} live camera preview"/><span class="webcam-preview-tag">${kicker}</span><span class="webcam-preview-unavailable" hidden>Preview is unavailable right now</span>${play}</div>`;
+  const kind=videoId?"youtube":"still";
+  const play=videoId?'<button type="button" class="webcam-play-btn" data-webcam-play="'+idx+'" data-video-id="'+escapeHTML(videoId)+'">▶ Open live player</button>':"";
+  return '<div class="webcam-preview webcam-preview-'+kind+' p59-camera-preview" data-preview-kind="'+kind+'"><img class="webcam-preview-image" src="'+escapeHTML(webcamCacheUrl(previewUrl,bucket))+'" data-preview-src="'+escapeHTML(previewUrl)+'" data-preview-refresh="'+refresh+'" data-camera-key="'+escapeHTML(webcamKey(resort,camera))+'" loading="lazy" decoding="async" alt="'+escapeHTML(resort.name+" — "+camera.label+" camera preview")+'"><span class="webcam-preview-tag">'+(videoId?"YOUTUBE THUMBNAIL":"OPERATOR IMAGE")+'</span><span class="p59-camera-status p59-status-'+status.key+'" data-camera-status-tag>'+status.label+'</span><span class="webcam-preview-unavailable" hidden>Preview image unavailable</span>'+play+'</div>';
 }
 function startWebcamPreviewRefresh(){
   if(window.__cjsnowWebcamRefresh)return;
-  window.__cjsnowWebcamRefresh=setInterval(()=>{
+  window.__cjsnowWebcamRefresh=window.setInterval(()=>{
     if(document.hidden)return;
-    document.querySelectorAll('#webcamGrid img[data-preview-src]').forEach(img=>{
+    document.querySelectorAll("#webcamGrid img[data-preview-src]").forEach(img=>{
       const seconds=Math.max(30,Number(img.dataset.previewRefresh)||60);
+      if(img.dataset.previewState==="unavailable")return;
       const bucket=Math.floor(Date.now()/(seconds*1000));
       img.src=webcamCacheUrl(img.dataset.previewSrc,bucket);
     });
   },30000);
 }
 function renderWebcams(){
-  const grid=$("#webcamGrid"),search=$("#webcamSearch"),pref=$("#webcamPrefecture");if(!grid)return;
+  const grid=$("#webcamGrid"),search=$("#webcamSearch"),pref=$("#webcamPrefecture"),type=$("#webcamType"),availability=$("#webcamAvailability");
+  if(!grid)return;
   if(pref){const existing=new Set([...pref.options].map(o=>o.value));[...new Set(state.resorts.map(r=>r.prefecture))].sort().forEach(name=>{if(!existing.has(name)){const o=document.createElement("option");o.value=name;o.textContent=name;pref.append(o)}})}
-  const q=(search?.value||"").trim().toLowerCase(),p=pref?.value||"";
-  const resorts=state.resorts.filter(r=>(!p||r.prefecture===p)&&(!q||`${r.name} ${r.area} ${r.prefecture}`.toLowerCase().includes(q))).sort((a,b)=>a.prefecture.localeCompare(b.prefecture)||a.name.localeCompare(b.name));
-  const rows=resorts.flatMap(r=>(r.webcams||[]).map(c=>({r,c}))).filter(x=>x.c&&x.c.url);
-  const resortCount=new Set(rows.map(x=>x.r.id)).size;
-  const previewCount=rows.filter(({c})=>c.previewUrl||webcamVideoId(c.url)).length;
-  const count=$("#webcamCount");if(count)count.textContent=`${rows.length} camera links · ${resortCount} resorts · ${previewCount} preview images`;
+  const q=(search?.value||"").trim().toLowerCase(),p=pref?.value||"",t=type?.value||"",av=availability?.value||"";
+  const resortRows=state.resorts.filter(r=>(!p||r.prefecture===p)&&(!q||(""+r.name+" "+r.area+" "+r.prefecture).toLowerCase().includes(q)));
+  const all=resortRows.flatMap(r=>(r.webcams||[]).filter(c=>c&&c.url).map(c=>({r,c})));
+  const noCamera=resortRows.filter(r=>!(r.webcams||[]).some(c=>c&&c.url));
+  const rows=all.filter(({r,c})=>{
+    const kind=webcamSourceKind(c),status=webcamStatus(c,r).key;
+    if(av==="unlisted")return false;
+    if(q&&!(String(r.name+" "+r.area+" "+r.prefecture+" "+(c.label||"")).toLowerCase().includes(q)))return false;
+    if(t&&kind!==t)return false;
+    if(av==="responding"&&status!=="responding")return false;
+    if(av==="unavailable"&&status!=="unavailable")return false;
+    if(av==="external"&&kind!=="external")return false;
+    return true;
+  });
   const cards=rows.map(({r,c},idx)=>{
-    const preview=webcamPreviewMarkup(c,idx);
-    const viewer=c.viewerUrl?`<a class="webcam-alternative-link" href="${escapeHTML(c.viewerUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(c.viewerLabel||'Alternative camera viewer')} ↗</a>`:'';
-    const description=(c.previewUrl||webcamVideoId(c.url))
-      ? `${escapeHTML(c.previewSourceLabel||(webcamVideoId(c.url)?'YouTube live camera thumbnail':'Original camera still'))} · Preview refreshes automatically; feed availability may change.`
-      : `The operator hosts this camera on its own viewer. This guide links to the original source rather than copying a restricted feed.`;
-    return `<article class="webcam-card webcam-live-card">${preview}<div class="webcam-card-body"><span>${escapeHTML(r.prefecture.toUpperCase())} · ${escapeHTML(r.area)}</span><h3>${escapeHTML(r.name)}</h3><p class="webcam-camera-label">${escapeHTML(c.label)}</p><p>${description}</p><div class="webcam-card-actions"><a class="webcam-open-link" href="${escapeHTML(c.url)}" target="_blank" rel="noopener noreferrer">Open original camera ↗</a>${viewer}</div></div></article>`;
+    const key=webcamKey(r,c),kind=webcamSourceKind(c),status=webcamStatus(c,r);
+    const preview=webcamPreviewMarkup(c,r,idx);
+    const viewer=c.viewerUrl?'<a class="webcam-alternative-link" href="'+escapeHTML(c.viewerUrl)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(c.viewerLabel||"Alternative camera viewer")+' ↗</a>':"";
+    const detail=kind==="youtube"?"YouTube thumbnail preview · the live stream is not verified until opened.":kind==="still"?"Operator-hosted image · refreshes on the provider’s published image URL.":"The camera is hosted by its operator; YUKITERRA links to the original viewer.";
+    const profile='<a class="p59-profile-link" href="./?page=resort&id='+encodeURIComponent(r.id)+'">Resort details ↗</a>';
+    return '<article class="webcam-card webcam-live-card p59-webcam-card" data-camera-key="'+escapeHTML(key)+'" data-camera-kind="'+kind+'" data-camera-status="'+status.key+'">'+preview+'<div class="webcam-card-body"><div class="p59-card-meta"><span>'+escapeHTML(r.prefecture.toUpperCase())+' · '+escapeHTML(r.area)+'</span><span class="p59-source-kind">'+(kind==="youtube"?"YOUTUBE":kind==="still"?"IMAGE FEED":"EXTERNAL")+'</span></div><h3>'+escapeHTML(r.name)+'</h3><p class="webcam-camera-label">'+escapeHTML(c.label)+'</p><p class="p59-camera-description">'+detail+'</p><div class="p59-card-links"><a class="webcam-open-link" href="'+escapeHTML(c.url)+'" target="_blank" rel="noopener noreferrer">'+(kind==="youtube"?"Open YouTube feed ↗":kind==="still"?"Open original camera ↗":"Open provider camera ↗")+'</a>'+viewer+'</div>'+profile+'</div></article>';
   }).join("");
-  const unmatched=resorts.filter(r=>!(r.webcams||[]).some(c=>c&&c.url)).map(r=>`<article class="webcam-card webcam-unlisted-card"><div class="webcam-preview webcam-preview-empty"><div class="webcam-preview-empty-icon">⌖</div><div><strong>No camera link found</strong><span>No matching camera source has been confirmed for this resort yet.</span></div></div><div class="webcam-card-body"><span>${escapeHTML(r.prefecture.toUpperCase())} · ${escapeHTML(r.area)}</span><h3>${escapeHTML(r.name)}</h3><p>No confirmed camera link is currently listed for this resort.</p><a class="webcam-open-link" href="${escapeHTML(r.official||'#')}" target="_blank" rel="noopener noreferrer">Check official resort site ↗</a></div></article>`).join("");
-  grid.innerHTML=cards+unmatched||'<p class="lift-status-empty">No resorts match this search.</p>';
-  grid.querySelectorAll('.webcam-preview-image').forEach(img=>img.addEventListener('error',()=>{
-    img.hidden=true;
-    const wrap=img.closest('.webcam-preview');
-    if(wrap){wrap.classList.add('webcam-preview-failed');const note=wrap.querySelector('.webcam-preview-unavailable');if(note)note.hidden=false;}
-  },{once:true}));
-  grid.querySelectorAll('[data-webcam-play]').forEach(button=>button.addEventListener('click',()=>{
-    const id=button.dataset.videoId,wrap=button.closest('.webcam-preview');if(!id||!wrap)return;
-    const frame=document.createElement('iframe');
-    frame.className='webcam-video-frame';
-    frame.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&controls=1&rel=0`;
-    frame.title='Live ski resort camera';
-    frame.loading='lazy';
-    frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  const showUnlisted=!t&&(!av||av==="unlisted");
+  const unmatched=showUnlisted?noCamera.map(r=>'<article class="webcam-card webcam-unlisted-card p59-webcam-card p59-no-camera"><div class="webcam-preview webcam-preview-empty"><div class="webcam-preview-empty-icon">⌖</div><div><strong>No camera link confirmed</strong><span>No verified camera source is listed for this resort yet.</span></div><span class="p59-camera-status p59-status-unlisted">NO CAMERA LISTED</span></div><div class="webcam-card-body"><div class="p59-card-meta"><span>'+escapeHTML(r.prefecture.toUpperCase())+' · '+escapeHTML(r.area)+'</span><span class="p59-source-kind">NOT LISTED</span></div><h3>'+escapeHTML(r.name)+'</h3><p class="p59-camera-description">No confirmed camera link is currently available in the directory.</p><a class="webcam-open-link" href="'+escapeHTML(r.official||"#")+'" target="_blank" rel="noopener noreferrer">Check official resort site ↗</a><a class="p59-profile-link" href="./?page=resort&id='+encodeURIComponent(r.id)+'">Resort details ↗</a></div></article>').join(""):"";
+  grid.innerHTML=cards+unmatched||'<p class="lift-status-empty">No cameras match these filters. Try another prefecture or camera type.</p>';
+  grid.querySelectorAll(".webcam-preview-image").forEach(img=>{
+    const setStatus=(status)=>{
+      const key=img.dataset.cameraKey;if(key)webcamAvailability.set(key,status);
+      img.dataset.previewState=status==="unavailable"?"unavailable":"responding";
+      const card=img.closest(".p59-webcam-card"),badge=card?.querySelector("[data-camera-status-tag]");
+      if(card){card.dataset.cameraStatus=status;if(badge){badge.textContent=status==="responding"?(img.closest(".webcam-preview")?.dataset.previewKind==="youtube"?"THUMBNAIL RESPONDING":"PREVIEW RESPONDING"):"PREVIEW UNAVAILABLE";badge.className="p59-camera-status p59-status-"+status;}}
+      if(status==="unavailable"){img.hidden=true;const wrap=img.closest(".webcam-preview");if(wrap){wrap.classList.add("webcam-preview-failed");const note=wrap.querySelector(".webcam-preview-unavailable");if(note)note.hidden=false;}}
+      updateWebcamSummary();updateWebcamCount(rows.length,all);
+    };
+    img.addEventListener("load",()=>setStatus("responding"),{once:true});
+    img.addEventListener("error",()=>setStatus("unavailable"),{once:true});
+    if(img.complete&&img.naturalWidth>0)setStatus("responding");
+    else if(img.complete&&img.naturalWidth===0&&img.currentSrc)setStatus("unavailable");
+  });
+  grid.querySelectorAll("[data-webcam-play]").forEach(button=>button.addEventListener("click",()=>{
+    const id=button.dataset.videoId,wrap=button.closest(".webcam-preview");if(!id||!wrap)return;
+    const frame=document.createElement("iframe");
+    frame.className="webcam-video-frame";
+    frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?autoplay=1&mute=1&controls=1&rel=0";
+    frame.title="YouTube ski resort camera player";
+    frame.loading="lazy";
+    frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
     frame.allowFullscreen=true;
-    frame.referrerPolicy='strict-origin-when-cross-origin';
+    frame.referrerPolicy="strict-origin-when-cross-origin";
     wrap.replaceChildren(frame);
   }));
+  updateWebcamSummary();updateWebcamCount(grid.querySelectorAll(".p59-webcam-card").length,all);
   startWebcamPreviewRefresh();
 }
-
 function yen(value){return value===null||value===undefined?"Not published":`¥${Number(value).toLocaleString("ja-JP")}`}
 function renderRoadCameras(){
   const grid=$("#roadCameraGrid"),search=$("#roadCameraSearch"),pref=$("#roadCameraPrefecture");if(!grid||!Array.isArray(state.roadCameras))return;
@@ -984,6 +1038,8 @@ function wireEvents(){
   $("#costSearch")?.addEventListener("input",renderCostComparison);$("#costPrefecture")?.addEventListener("change",renderCostComparison);
   ["costDays","costDayType","costAdults","costChildren","costSeniors","costIncludeRental"].forEach(id=>$("#"+id)?.addEventListener("change",renderCostComparison));
   $("#webcamSearch")?.addEventListener("input",renderWebcams);$("#webcamPrefecture")?.addEventListener("change",renderWebcams);
+  $("#webcamType")?.addEventListener("change",renderWebcams);$("#webcamAvailability")?.addEventListener("change",renderWebcams);
+  $("#webcamReset")?.addEventListener("click",()=>{["webcamSearch","webcamPrefecture","webcamType","webcamAvailability"].forEach(id=>{const node=$("#"+id);if(node)node.value="";});renderWebcams();});
   $("#smartTripMatch")?.addEventListener("click",renderSmartTripMatches);
   $("#trailSearch")?.addEventListener("input",renderTrailLibrary);$("#trailPrefecture")?.addEventListener("change",renderTrailLibrary);
   $("#searchInput").addEventListener("input",applyFilters);$("#prefectureFilter").addEventListener("change",applyFilters);$("#levelFilter").addEventListener("change",applyFilters);$("#resortSort")?.addEventListener("change",applyFilters);$("#searchButton").addEventListener("click",()=>{applyFilters();$("#resorts").scrollIntoView({behavior:"smooth"})});

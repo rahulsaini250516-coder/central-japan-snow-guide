@@ -72,6 +72,7 @@
   <link rel="stylesheet" href="phase54.css">
   <link rel="stylesheet" href="phase55.css">
   <link rel="stylesheet" href="phase58.css">
+  <link rel="stylesheet" href="phase59.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -724,9 +725,20 @@
         <div><div class="eyebrow dark"><span></span> SEE THE MOUNTAIN BEFORE YOU GO</div><h2>Webcams & <em>mountain updates.</em></h2></div>
         <p class="heading-aside">Browse direct camera links for ski resorts across Central Japan. Filter by prefecture and open the original camera provider.</p>
       </div>
-      <div class="webcam-note"><strong>Live camera previews.</strong> YouTube previews use the platform's current live thumbnail; still-image previews load directly from the camera operator and refresh automatically where supported. Videos and images remain the property of their providers. We do not store or redistribute camera footage. When a provider does not expose an embeddable preview, use its official page or the alternative viewer where available. Camera availability and refresh timing may change. Sources: <a href="https://www.snowjapan.com/webcams" target="_blank" rel="noopener">SnowJapan ↗</a> · <a href="https://www.japow-now.com/en/livecams" target="_blank" rel="noopener">Japow Now ↗</a> · <a href="https://snolio.ski/en/livecam/" target="_blank" rel="noopener">SNOLIO ↗</a>.</div>
-      <div class="webcam-controls"><label>Find a resort <input id="webcamSearch" type="search" placeholder="Search resort, area or prefecture..."></label><label>Prefecture <select id="webcamPrefecture"><option value="">All prefectures</option></select></label><span id="webcamCount" class="status-count">Camera links from SnowJapan</span></div>
-      <div class="webcam-grid" id="webcamGrid"></div>
+      <div class="p59-webcam-intro"><span class="p59-live-label"><i></i> CAMERA DIRECTORY · PROVIDER-LINKED</span><p>Explore mountain viewpoints across Central Japan. Preview images refresh where supported; open the original operator feed for the authoritative view.</p></div>
+      <div class="p59-webcam-stats" id="webcamSummary" aria-live="polite">
+        <article><span>CAMERA LINKS</span><b>—</b><small>Across resort locations</small></article><article><span>IMAGE PREVIEWS</span><b>—</b><small>Still or video thumbnails</small></article><article><span>EXTERNAL VIEWERS</span><b>—</b><small>Operator-hosted camera pages</small></article><article><span>PREVIEWS RESPONDING</span><b>—</b><small>Checked in this browser session</small></article>
+      </div>
+      <div class="p59-webcam-controls">
+        <label class="p59-search-field">SEARCH MOUNTAINS<input id="webcamSearch" type="search" placeholder="Resort, area or camera location…"></label>
+        <label>PREFECTURE<select id="webcamPrefecture"><option value="">All prefectures</option></select></label>
+        <label>CAMERA SOURCE<select id="webcamType"><option value="">All camera types</option><option value="youtube">YouTube preview</option><option value="still">Image preview</option><option value="external">External viewer</option></select></label>
+        <label>AVAILABILITY<select id="webcamAvailability"><option value="">All availability</option><option value="responding">Preview responding</option><option value="unavailable">Preview unavailable</option><option value="external">External viewer only</option><option value="unlisted">No camera listed</option></select></label>
+        <button type="button" id="webcamReset" class="p59-reset-button">Reset filters</button>
+      </div>
+      <div class="p59-webcam-results"><span id="webcamCount" class="status-count" aria-live="polite">Loading camera directory…</span><span class="p59-sort-note">RESORTS · VIEWPOINTS · ORIGINAL SOURCES</span></div>
+      <div class="webcam-grid p59-webcam-grid" id="webcamGrid" aria-live="polite"></div>
+      <div class="p59-webcam-footnote"><strong>Availability guide:</strong> “Preview responding” means the preview image loaded in this browser; it does not prove that a video stream is currently broadcasting. YouTube thumbnails are not a live-stream health check. External provider pages are not probed by this site. Camera operators control feed availability and refresh timing. YUKITERRA does not store or redistribute camera footage.</div>
     </section>
 
 
