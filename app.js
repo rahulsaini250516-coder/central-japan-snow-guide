@@ -55,7 +55,11 @@ async function fetchOpenMeteo(url, options = {}) {
       const wait = Math.max(0, openMeteoNextRequestAt - Date.now(), openMeteoBlockedUntil - Date.now());
       if (wait) await new Promise(resolve => setTimeout(resolve, wait));
       openMeteoNextRequestAt = Date.now() + OPEN_METEO_MIN_GAP_MS;
-      response = await fetch(url, { headers: { Accept: "application/json" } });
+      const upstream = new URL(url);
+      const endpoint = new URL("/api/weather/forecast", location.origin);
+      endpoint.search = upstream.search;
+      if (options.force) endpoint.searchParams.set("refresh", "1");
+      response = await fetch(endpoint.toString(), { headers: { Accept: "application/json" }, cache: "no-store" });
       if (response.status !== 429) break;
       const delay = openMeteoRetryDelay(response);
       openMeteoBlockedUntil = Date.now() + delay;
