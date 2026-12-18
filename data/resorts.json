@@ -261,9 +261,7 @@
     "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
     "destinationType": "local-ski-area",
     "destinationTypeStatus": "provisional-scale-classification",
-    "destinationFeatures": [
-      "family-snow-park"
-    ]
+    "destinationFeatures": []
   },
   {
     "id": "taira-ski",
