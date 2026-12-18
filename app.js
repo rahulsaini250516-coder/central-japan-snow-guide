@@ -488,28 +488,76 @@ function initActivityMap(){
   if(!select)return;
   const activities=[...new Set(state.resorts.flatMap(r=>r.activities||[]))].sort();
   activities.forEach(a=>{const o=document.createElement("option");o.value=a;o.textContent=a;select.append(o)});
-  if(!window.L){$("#activityMap").innerHTML='<div class="activity-map-fallback">The interactive map could not load. Please check your internet connection.</div>';return}
-  state.activityMap=L.map("activityMap",{scrollWheelZoom:false}).setView([36.55,138.05],7);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(state.activityMap);
-  state.resorts.forEach(r=>{
-    const marker=L.circleMarker([r.lat,r.lng],{radius:7,color:"#fff",weight:2,fillColor:"#e66d3e",fillOpacity:1});
-    marker.bindPopup(`<div class="map-popup"><b>${escapeHTML(r.name)}</b><span>${escapeHTML(r.area)}, ${escapeHTML(r.prefecture)}</span><br><a href="#" data-activity-resort="${escapeHTML(r.id)}">Open resort guide ↗</a></div>`);
-    marker.on("popupopen",e=>{const a=e.popup.getElement().querySelector("[data-activity-resort]");a?.addEventListener("click",ev=>{ev.preventDefault();openModal(r)})});
-    state.activityMarkers.set(r.id,marker);
+  if(window.L){
+    state.activityMap=L.map("activityMap",{scrollWheelZoom:false}).setView([36.55,138.05],7);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(state.activityMap);
+    state.resorts.forEach(r=>{
+      const marker=L.circleMarker([r.lat,r.lng],{radius:7,color:"#fff",weight:2,fillColor:"#e66d3e",fillOpacity:1});
+      marker.bindPopup(`<div class="map-popup"><b>${escapeHTML(r.name)}</b><span>${escapeHTML(r.area)}, ${escapeHTML(r.prefecture)}</span><br><a href="./?page=resort&amp;id=${encodeURIComponent(r.id)}">Open full resort guide ↗</a></div>`);
+      marker.on("click",()=>setActiveActivityCard(r.id,false));
+      state.activityMarkers.set(r.id,marker);
+    });
+  }else{
+    $("#activityMap").innerHTML='<div class="activity-map-fallback">The interactive map could not load. Matching resort cards are still available below.</div>';
+  }
+  select.addEventListener("change",()=>{state.activityFilter=select.value;renderActivityMap(select.value)});
+  $("#activityDestinationSearch")?.addEventListener("input",()=>renderActivityMap(state.activityFilter));
+  $("#activityDestinationSort")?.addEventListener("change",()=>renderActivityMap(state.activityFilter));
+  renderActivityMap(state.activityFilter||"all");
+}
+function activityDestinationMatches(activity){
+  const query=($("#activityDestinationSearch")?.value||"").trim().toLocaleLowerCase();
+  let matches=state.resorts.filter(r=>(activity==="all"||(r.activities||[]).includes(activity))&&(!query||[r.name,r.area,r.prefecture,r.region].some(v=>String(v||"").toLocaleLowerCase().includes(query))));
+  const sort=$("#activityDestinationSort")?.value||"recommended";
+  if(sort==="name")matches.sort((a,b)=>a.name.localeCompare(b.name));
+  if(sort==="prefecture")matches.sort((a,b)=>a.prefecture.localeCompare(b.prefecture)||a.name.localeCompare(b.name));
+  return matches;
+}
+function renderActivityCards(matches){
+  const grid=$("#activityResortCards");if(!grid)return;
+  $("#activityCardCount").textContent=`${matches.length} matching ${matches.length===1?"resort":"resorts"}`;
+  $("#activityMatchingCount").textContent=`${matches.length} ${matches.length===1?"destination":"destinations"}`;
+  grid.innerHTML=matches.map((r,index)=>{
+    const activities=(r.activities||[]).slice(0,4).map(a=>`<span class="activity-resort-tag">${escapeHTML(a)}</span>`).join("");
+    const stats=r.mountainStats||{};
+    const facts=[[stats.summitElevationM,"m summit"],[stats.courses,"courses"],[stats.lifts,"lifts"]].filter(([v])=>v!==undefined&&v!==null&&v!=="").slice(0,3);
+    const factMarkup=facts.map(([v,label])=>`<span><b>${Number(v).toLocaleString("en-US")}</b> ${label}</span>`).join("");
+    return `<article class="activity-resort-card" data-activity-card="${escapeHTML(r.id)}">
+      <div class="activity-resort-image">${photoMarkup(r)}<span class="activity-resort-region">${escapeHTML((r.region||"JAPAN").toUpperCase())}</span></div>
+      <div class="activity-resort-content"><div class="activity-resort-location">${escapeHTML(r.area||"Area not listed")} · ${escapeHTML(r.prefecture||"Japan")}</div>
+      <h4>${escapeHTML(r.name)}</h4><p>${escapeHTML(r.description||"Explore this mountain destination in the official resort guide.")}</p>
+      <div class="activity-resort-tags">${activities}</div><div class="activity-resort-facts">${factMarkup||"<span>Mountain statistics not verified</span>"}</div>
+      <div class="activity-resort-actions"><button type="button" class="activity-locate-button" data-activity-locate="${escapeHTML(r.id)}">Locate on map <span>⌖</span></button><a class="activity-profile-button" href="./?page=resort&amp;id=${encodeURIComponent(r.id)}">Explore resort ↗</a></div></div></article>`;
+  }).join("")||'<div class="activity-cards-empty"><b>No matching destinations found.</b><span>Try a different resort name, city or prefecture, or choose another activity.</span></div>';
+  grid.querySelectorAll("[data-activity-locate]").forEach(button=>button.addEventListener("click",()=>setActiveActivityCard(button.dataset.activityLocate,true)));
+  matches.forEach(r=>loadResortPhoto(r));
+}
+function setActiveActivityCard(id,scrollToCard=false){
+  document.querySelectorAll("[data-activity-card]").forEach(card=>{
+    const active=card.dataset.activityCard===id;
+    card.classList.toggle("is-map-selected",active);
+    if(active){card.setAttribute("aria-current","true");if(scrollToCard)card.scrollIntoView({behavior:"smooth",block:"center"})}
+    else{card.removeAttribute("aria-current")}
   });
-  select.addEventListener("change",()=>renderActivityMap(select.value));
-  renderActivityMap("all");
+  const marker=state.activityMarkers.get(id);
+  if(marker&&state.activityMap){
+    state.activityMap.setView(marker.getLatLng(),10,{animate:true});
+    marker.openPopup();
+  }
 }
 function renderActivityMap(activity="all"){
-  const matches=state.resorts.filter(r=>activity==="all"||(r.activities||[]).includes(activity));
+  const matches=activityDestinationMatches(activity);
   state.activityMarkers.forEach((marker,id)=>{
-    const r=state.resorts.find(x=>x.id===id),show=activity==="all"||(r.activities||[]).includes(activity);
-    if(show){if(!state.activityMap.hasLayer(marker))marker.addTo(state.activityMap)}else if(state.activityMap.hasLayer(marker))state.activityMap.removeLayer(marker);
+    const r=state.resorts.find(x=>x.id===id);
+    const show=matches.some(match=>match.id===id);
+    if(show){if(!state.activityMap.hasLayer(marker))marker.addTo(state.activityMap)}
+    else if(state.activityMap.hasLayer(marker))state.activityMap.removeLayer(marker);
   });
-  $("#activityMapCount").textContent=`${matches.length} ${matches.length===1?"destination":"destinations"} ${activity==="all"?"listed":`with ${activity.toLowerCase()} listed`}`;
-  $("#activityMapList").innerHTML=matches.map(r=>`<button type="button" class="activity-map-result" data-activity-open="${escapeHTML(r.id)}"><b>${escapeHTML(r.name)}</b><span>${escapeHTML(r.area)} · ${escapeHTML(r.prefecture)}</span></button>`).join("")||'<p class="activity-map-empty">No destinations currently list this activity in the guide.</p>';
-  $("#activityMapList").querySelectorAll("[data-activity-open]").forEach(b=>b.addEventListener("click",()=>{const r=state.resorts.find(x=>x.id===b.dataset.activityOpen);if(!r)return;state.activityMap.setView([r.lat,r.lng],10,{animate:true});state.activityMarkers.get(r.id)?.openPopup()}));
-  if(matches.length){const bounds=L.latLngBounds(matches.map(r=>[r.lat,r.lng]));state.activityMap.fitBounds(bounds.pad(.12),{maxZoom:8})}
+  $("#activityMapCount").textContent=`${matches.length} ${matches.length===1?"destination":"destinations"} ${activity==="all"?"matching your search":`matching ${activity.toLowerCase()}`}`;
+  $("#activityMapList").innerHTML=matches.map(r=>`<button type="button" class="activity-map-result" data-activity-open="${escapeHTML(r.id)}"><b>${escapeHTML(r.name)}</b><span>${escapeHTML(r.area)} · ${escapeHTML(r.prefecture)}</span></button>`).join("")||'<p class="activity-map-empty">No destinations match this search. Try another name or prefecture.</p>';
+  $("#activityMapList").querySelectorAll("[data-activity-open]").forEach(b=>b.addEventListener("click",()=>setActiveActivityCard(b.dataset.activityOpen,true)));
+  renderActivityCards(matches);
+  if(state.activityMap&&matches.length){const bounds=L.latLngBounds(matches.map(r=>[r.lat,r.lng]));state.activityMap.fitBounds(bounds.pad(.12),{maxZoom:8})}
 }
 function focusMarker(id){const m=state.markers.get(id);if(m){state.map.setView(m.getLatLng(),10,{animate:true});m.openPopup()}}
 
@@ -939,9 +987,9 @@ function wireEvents(){
   $("#trailSearch")?.addEventListener("input",renderTrailLibrary);$("#trailPrefecture")?.addEventListener("change",renderTrailLibrary);
   $("#searchInput").addEventListener("input",applyFilters);$("#prefectureFilter").addEventListener("change",applyFilters);$("#levelFilter").addEventListener("change",applyFilters);$("#resortSort")?.addEventListener("change",applyFilters);$("#searchButton").addEventListener("click",()=>{applyFilters();$("#resorts").scrollIntoView({behavior:"smooth"})});
   $("#quickFilters").addEventListener("click",e=>{const b=e.target.closest("[data-quick]");if(!b)return;state.quick=b.dataset.quick;document.querySelectorAll("[data-quick]").forEach(x=>{const active=x===b;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});applyFilters()});
-  $("#activityFilters").addEventListener("click",e=>{const b=e.target.closest("[data-activity]");if(!b)return;state.activityFilter=b.dataset.activity;$("#activityMapFilter").value=state.activityFilter;renderActivityMap(state.activityFilter);document.querySelectorAll("[data-activity]").forEach(x=>x.classList.toggle("active",x===b));state.quick="all";document.querySelectorAll("[data-quick]").forEach(x=>{const active=x.dataset.quick==="all";x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});applyFilters();$("#resorts").scrollIntoView({behavior:"smooth"});});
+  $("#activityFilters").addEventListener("click",e=>{const b=e.target.closest("[data-activity]");if(!b)return;state.activityFilter=b.dataset.activity;$("#activityMapFilter").value=state.activityFilter;$("#activityDestinationSearch").value="";renderActivityMap(state.activityFilter);document.querySelectorAll("[data-activity]").forEach(x=>x.classList.toggle("active",x===b));state.quick="all";document.querySelectorAll("[data-quick]").forEach(x=>{const active=x.dataset.quick==="all";x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});$("#activity-map-panel")?.scrollIntoView({behavior:"smooth",block:"start"});});
   $("#showMore").addEventListener("click",()=>{state.visible+=9;renderCards()});
-  $("#clearFilters").addEventListener("click",()=>{$("#searchInput").value="";$("#prefectureFilter").value="";$("#levelFilter").value="";if($("#resortSort"))$("#resortSort").value="recommended";state.sort="recommended";state.quick="all";state.activityFilter="all";$("#activityMapFilter").value="all";renderActivityMap("all");document.querySelectorAll("[data-activity]").forEach(x=>x.classList.toggle("active",x.dataset.activity==="all"));document.querySelectorAll("[data-quick]").forEach(x=>{const active=x.dataset.quick==="all";x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});applyFilters()});
+  $("#clearFilters").addEventListener("click",()=>{$("#searchInput").value="";$("#prefectureFilter").value="";$("#levelFilter").value="";if($("#resortSort"))$("#resortSort").value="recommended";state.sort="recommended";state.quick="all";state.activityFilter="all";$("#activityMapFilter").value="all";if($("#activityDestinationSearch"))$("#activityDestinationSearch").value="";state.activityFilter="all";renderActivityMap("all");document.querySelectorAll("[data-activity]").forEach(x=>x.classList.toggle("active",x.dataset.activity==="all"));document.querySelectorAll("[data-quick]").forEach(x=>{const active=x.dataset.quick==="all";x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});applyFilters()});
   $("#modalClose").addEventListener("click",closeModal);$("#resortModal").addEventListener("click",e=>{if(e.target===$("#resortModal"))closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
   document.querySelectorAll("[data-region]").forEach(b=>b.addEventListener("click",()=>{state.quick=b.dataset.region;document.querySelectorAll("[data-quick]").forEach(x=>{const active=x.dataset.quick===state.quick;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});applyFilters();$("#resorts").scrollIntoView({behavior:"smooth"})}));
   $("#menuToggle").addEventListener("click",()=>{const open=$("#mainNav").classList.toggle("open");$("#menuToggle").setAttribute("aria-expanded",String(open))});
