@@ -6019,5 +6019,366 @@
     "coordinateSource": "https://www.mapion.co.jp/m2/basic/36.81984635%2C138.40340553%2C16?icon=home%7C138.40340553%2C36.81984635&poi=0000KJDS_001pa&size=628x628&t=print_pd",
     "coordinateSourceName": "Mapion mapped resort location",
     "operatingStatus": "2026-27 opening date not yet confirmed in Kijimadaira Tourism Promotion Bureau update dated 2026-12-17; check operator"
+  },
+  {
+    "id": "yomase-onsen",
+    "name": "Yomase Onsen Ski Resort",
+    "japaneseName": "よませ温泉スキー場",
+    "prefecture": "Nagano",
+    "area": "Yamanouchi · Yomase",
+    "region": "Shinetsu",
+    "lat": 36.7906,
+    "lng": 138.4111,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Wide groomers",
+      "Local ski area",
+      "Mountain connection"
+    ],
+    "description": "A distinct ski area on the southern slopes of Mt. Kosha in Yamanouchi, connected to neighbouring X-JAM Takaifuji by a link lift. It remains a separate destination record; shared mountain access does not make the two areas one resort.",
+    "official": "https://x-jam.jp/",
+    "webcamUrl": null,
+    "webcamNote": "The official Mt. Kosha site publishes separate Yomase daily mountain and lift information; a direct camera feed URL has not been independently verified.",
+    "photoQuery": "Yomase Onsen Ski Resort Nagano Japan",
+    "photoQueries": [
+      "よませ温泉スキー場",
+      "Yomase Onsen Ski Resort"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": null,
+    "statsStatus": "The operator publishes Yomase-specific lift status and seasonal information. Course and lift totals are not copied from neighbouring X-JAM Takaifuji or combined Mt. Kosha figures.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Mt. Kosha operator site with separate Yomase and X-JAM status, access and lift information",
+        "url": "https://x-jam.jp/"
+      },
+      {
+        "label": "Official operator 2026-27 season period and lift-pass information",
+        "url": "https://x-jam.jp/liftpass/"
+      },
+      {
+        "label": "Official Kita-Shiga Kogen Tourism Association Yomase profile",
+        "url": "https://www.kita-shigakogen.jp/spot.html"
+      },
+      {
+        "label": "Mapped ski-area coordinates (OpenStreetMap/Wikidata)",
+        "url": "https://skiareaguide.com/area/wikidata-q11281198"
+      }
+    ],
+    "knownHighlights": [
+      "Separate Yomase ski area connected to X-JAM Takaifuji by a link lift",
+      "Wide groomed main slope described by the local tourism association"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": "https://x-jam.jp/",
+    "webcamLinkStatus": "official site provides daily conditions; direct camera feed not verified",
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "operator and Kita-Shiga Kogen Tourism Association identify Yomase separately",
+    "destinationFeatures": [],
+    "coordinateSource": "https://skiareaguide.com/area/wikidata-q11281198",
+    "coordinateSourceName": "OpenStreetMap/Wikidata ski-area centroid",
+    "operatingStatus": "Operator lists the 2026-27 Yomase season as 2026-12-23 to 2027-03-22 (planned); check the official Yomase lift-status panel before travel."
+  },
+  {
+    "id": "saku-ski-garden-parada",
+    "name": "Saku Ski Garden Parada",
+    "japaneseName": "佐久スキーガーデン パラダ",
+    "prefecture": "Nagano",
+    "area": "Saku · Shimohirao",
+    "region": "Shinetsu",
+    "lat": 36.28739,
+    "lng": 138.51343,
+    "levels": [
+      "Beginner",
+      "Intermediate"
+    ],
+    "tags": [
+      "Family",
+      "Beginner-friendly",
+      "Highway access"
+    ],
+    "description": "A family-oriented ski area in Saku with North and South Parada zones, directly accessible from the Joshinetsu Expressway service area and Saku-daira Smart IC.",
+    "official": "https://www.saku-parada.jp/ski/",
+    "webcamUrl": null,
+    "webcamNote": "No independently verified direct webcam URL has been added; use the operator's official mountain page for current information.",
+    "photoQuery": "Saku Ski Garden Parada Nagano Japan",
+    "photoQueries": [
+      "佐久スキーガーデン パラダ",
+      "Saku Ski Garden Parada"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Kids' snow play"
+    ],
+    "mountainStats": null,
+    "statsStatus": "The operator confirms the North and South Parada areas and publishes current ticket and operating information; course and lift totals are not added without a reconciled current operator source.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Saku Ski Garden Parada operator page, access and address",
+        "url": "https://www.saku-parada.jp/ski/"
+      },
+      {
+        "label": "Operator-issued 2026-27 season announcement",
+        "url": "https://en.atpress.com/news/641555"
+      },
+      {
+        "label": "OpenStreetMap ski-area feature centroid via XIONIA",
+        "url": "https://xionia.com/snow-atlas/resorts/saku-ski-garden-parada/"
+      }
+    ],
+    "knownHighlights": [
+      "Family and beginner-focused ski area",
+      "North and South Parada zones",
+      "Direct access from Saku-daira Smart IC"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-direct-camera-feed-verified",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "operator website and operator-issued 2026-27 season announcement",
+    "destinationFeatures": [
+      "family-snow-park"
+    ],
+    "coordinateSource": "https://xionia.com/snow-atlas/resorts/saku-ski-garden-parada/",
+    "coordinateSourceName": "OpenStreetMap ski-area feature centroid via XIONIA",
+    "operatingStatus": "Operator announced a planned 2026-12-19 start for the 2026-27 season; weather and snow conditions may change the schedule. Recheck the operator's live status before travel."
+  },
+  {
+    "id": "karuizawa-prince-hotel",
+    "name": "Karuizawa Prince Hotel Ski Resort",
+    "japaneseName": "軽井沢プリンスホテルスキー場",
+    "prefecture": "Nagano",
+    "area": "Karuizawa",
+    "region": "Shinetsu",
+    "lat": 36.33629,
+    "lng": 138.64248,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Snowmaking",
+      "Resort town"
+    ],
+    "description": "A conveniently located ski resort beside Karuizawa Station and the Prince Grand Resort shopping and hotel area, using snowmaking to support an early-season schedule.",
+    "official": "https://www.princehotels.com/en/ski/karuizawa/resort.html",
+    "webcamUrl": null,
+    "webcamNote": "No independently verified direct webcam URL has been added; check the official resort page for current lift and snow information.",
+    "photoQuery": "Karuizawa Prince Hotel Ski Resort Nagano Japan",
+    "photoQueries": [
+      "軽井沢プリンスホテルスキー場",
+      "Karuizawa Prince Hotel Ski Resort"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "acreageHa": 30,
+      "courses": 10,
+      "longestRunM": 1200,
+      "verticalDropM": 215,
+      "source": "https://www.princehotels.com/en/ski/lp/",
+      "sourceName": "Prince Hotels official snow resort profile",
+      "sourceSeason": "operator profile; reconfirm seasonal details"
+    },
+    "statsStatus": "Prince Hotels' official resort profile lists 30 ha, 10 trails, a 1,200 m maximum run and 215 m vertical drop; figures should be checked against the current operator trail map.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Prince Hotels 2026-27 resort page",
+        "url": "https://www.princehotels.com/en/ski/karuizawa/resort.html"
+      },
+      {
+        "label": "Official Prince Hotels ski resort profile and mountain statistics",
+        "url": "https://www.princehotels.com/en/ski/lp/"
+      },
+      {
+        "label": "Official Prince Grand Resort Karuizawa area map",
+        "url": "https://www.princehotels.co.jp/karuizawa-area/files/karuizawa-map.pdf"
+      },
+      {
+        "label": "OpenStreetMap mapped ski-area centroid via XIONIA",
+        "url": "https://xionia.com/snow-atlas/resorts/prince-hotels-and-resorts-karuizawa/"
+      }
+    ],
+    "knownHighlights": [
+      "Short walk from Karuizawa Station",
+      "Snowmaking supports early-season operations",
+      "Adjacent to Prince Hotels and Karuizawa Prince Shopping Plaza"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-direct-camera-feed-verified",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "official Prince Hotels resort profile",
+    "destinationFeatures": [],
+    "coordinateSource": "https://xionia.com/snow-atlas/resorts/prince-hotels-and-resorts-karuizawa/",
+    "coordinateSourceName": "OpenStreetMap ski-area feature centroid via XIONIA",
+    "operatingStatus": "Prince Hotels lists a tentative 2026-11-01 opening for the 2026-27 season; confirm today's lift and course operation on the official resort page."
+  },
+  {
+    "id": "yachiho-kogen",
+    "name": "Yachiho Kogen Ski Resort",
+    "japaneseName": "八千穂高原スキー場",
+    "prefecture": "Nagano",
+    "area": "Sakuho · Chiyosato",
+    "region": "Shinetsu",
+    "lat": 36.0694,
+    "lng": 138.3797,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "High altitude",
+      "Snow park",
+      "Family"
+    ],
+    "description": "A high-altitude ski area in Sakuho at the northern Yatsugatake foothills, with a family-focused base area, terrain features and a published 2026-27 operating calendar.",
+    "official": "https://www.yachiho-kogen.com/ski/",
+    "webcamUrl": null,
+    "webcamNote": "The official resort site embeds a live-camera section; the direct camera stream URL has not been independently verified.",
+    "photoQuery": "Yachiho Kogen Ski Resort Nagano Japan",
+    "photoQueries": [
+      "八千穂高原スキー場",
+      "Yachiho Kogen Ski Resort"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Kids' snow play"
+    ],
+    "mountainStats": null,
+    "statsStatus": "The official operator publishes the 2026-27 season calendar and resort information. Course/lift statistics are not copied from secondary directories until reconciled with the current official trail map.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Yachiho Kogen Ski Resort website and address",
+        "url": "https://www.yachiho-kogen.com/ski/"
+      },
+      {
+        "label": "Official 2026-27 operating period and lift hours",
+        "url": "https://yachiho-kogen.com/ski/open.html"
+      },
+      {
+        "label": "OpenStreetMap/Wikidata mapped ski-area centroid",
+        "url": "https://skiareaguide.com/area/wikidata-q11390666"
+      }
+    ],
+    "knownHighlights": [
+      "High-altitude ski area at the northern Yatsugatake foothills",
+      "Official site provides live camera and facility status sections"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": "https://www.yachiho-kogen.com/ski/",
+    "webcamLinkStatus": "official live-camera section embedded; direct feed URL not verified",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "official operator website and 2026-27 operating calendar",
+    "destinationFeatures": [
+      "family-snow-park"
+    ],
+    "coordinateSource": "https://skiareaguide.com/area/wikidata-q11390666",
+    "coordinateSourceName": "OpenStreetMap/Wikidata ski-area centroid",
+    "operatingStatus": "Official operator calendar lists 2026-11-30 to 2027-04-04 for the 2026-27 season (subject to snow and operating updates); verify daily lift status before travel."
+  },
+  {
+    "id": "chateraise-ski-valley-koumi",
+    "name": "Chateraise Ski Valley Koumi",
+    "japaneseName": "シャトレーゼスキーバレー小海",
+    "prefecture": "Nagano",
+    "area": "Koumi · Toyosato",
+    "region": "Shinetsu",
+    "lat": 36.054,
+    "lng": 138.4044,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Snow park",
+      "Hotel and onsen"
+    ],
+    "description": "A family-oriented ski resort in Koumi, operated under the Chateraise brand, with a hotel, hot-spring facilities and a mix of groomed slopes and snow-play attractions.",
+    "official": "https://koumi.chateraiseski.jp/",
+    "webcamUrl": null,
+    "webcamNote": "The official resort homepage embeds a live-camera section; the direct stream URL has not been independently verified.",
+    "photoQuery": "Chateraise Ski Valley Koumi Nagano Japan",
+    "photoQueries": [
+      "シャトレーゼスキーバレー小海",
+      "Chateraise Ski Valley Koumi"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Kids' snow play"
+    ],
+    "mountainStats": null,
+    "statsStatus": "The operator publishes 2026-27 operating dates and lift/course status. Current lift and course totals are not added until verified against the operator's live trail information.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Chateraise Ski Valley Koumi homepage and live status",
+        "url": "https://koumi.chateraiseski.jp/"
+      },
+      {
+        "label": "Official 2026-27 opening-hours and price information",
+        "url": "https://koumi.chateraiseski.jp/fee/"
+      },
+      {
+        "label": "Official 2026-12-15 opening-delay notice",
+        "url": "https://koumi.chateraiseski.jp/news/4096.html"
+      },
+      {
+        "label": "OpenStreetMap mapped ski-area coordinates",
+        "url": "https://ski.yamato-kenkou.com/resort/chateraise-ski-valley-koumi/"
+      }
+    ],
+    "knownHighlights": [
+      "Hotel and hot-spring facilities",
+      "Family snow-play attractions",
+      "Official homepage includes live camera and lift/course status"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": "https://koumi.chateraiseski.jp/",
+    "webcamLinkStatus": "official live-camera section embedded; direct feed URL not verified",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "official operator website and 2026-27 operator notices",
+    "destinationFeatures": [
+      "family-snow-park"
+    ],
+    "coordinateSource": "https://ski.yamato-kenkou.com/resort/chateraise-ski-valley-koumi/",
+    "coordinateSourceName": "OpenStreetMap mapped ski-area coordinates",
+    "operatingStatus": "Operator postponed the planned 2026-12-19 opening on 2026-12-15 because safe slope conditions were not ready; as of the notice it was targeting around 2026-12-23, with a formal date update expected around 2026-12-21. Do not mark open without a newer operator update."
   }
 ]
