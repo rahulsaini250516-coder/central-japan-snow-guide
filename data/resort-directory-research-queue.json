@@ -4,7 +4,7 @@
   "purpose": "Discovery candidates from the Go! NAGANO 2026–27 shared lift-season-pass list. These are not counted as directory resorts until each candidate's distinct identity, operating status, official source, prefecture, locality and map coordinate have been independently checked.",
   "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
   "sourceLabel": "Go! NAGANO 2026–27 shared lift season-pass resort list",
-  "reviewStatus": "sixteen Nagano candidates promoted after operator/source/location and distinct-identity review; daily operation remains time-sensitive",
+  "reviewStatus": "twenty-one Nagano candidates promoted after operator/source/location and distinct-identity review; daily operation remains time-sensitive",
   "candidates": [
     {
       "name": "Takeshi Banshogahara",
@@ -445,91 +445,126 @@
     {
       "name": "Yomase Onsen",
       "nameJa": "よませ温泉スキー場",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation, snow conditions and operator notices before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://x-jam.jp/",
+        "prefecture": "Nagano",
+        "locality": "Yamanouchi · Yomase",
+        "lat": 36.7906,
+        "lng": 138.4111,
+        "coordinateSource": "https://skiareaguide.com/area/wikidata-q11281198",
+        "identityAndClusterReview": "operator and Kita-Shiga Kogen Tourism Association identify Yomase separately from X-JAM Takaifuji; a link lift connects the two, so do not merge their resort records or combine their statistics",
+        "statusReview": "operator lists 2026-27 Yomase season 2026-12-23 to 2027-03-22 planned; separate Yomase daily lift status shown on official Mt. Kosha site",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
       "name": "Saku Parada",
       "nameJa": "佐久スキーガーデン パラダ",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation, snow conditions and operator notices before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://www.saku-parada.jp/ski/",
+        "prefecture": "Nagano",
+        "locality": "Saku · Shimohirao",
+        "lat": 36.28739,
+        "lng": 138.51343,
+        "coordinateSource": "https://xionia.com/snow-atlas/resorts/saku-ski-garden-parada/",
+        "identityAndClusterReview": "distinct Saku ski destination with North and South Parada zones; no matching canonical destination found",
+        "statusReview": "operator-issued 2026-27 announcement planned opening for 2026-12-19; weather and snow conditions may change schedule",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
       "name": "Karuizawa Prince Hotel Ski Resort",
       "nameJa": "軽井沢プリンスホテルスキー場",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation, snow conditions and operator notices before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://www.princehotels.com/en/ski/karuizawa/resort.html",
+        "prefecture": "Nagano",
+        "locality": "Karuizawa",
+        "lat": 36.33629,
+        "lng": 138.64248,
+        "coordinateSource": "https://xionia.com/snow-atlas/resorts/prince-hotels-and-resorts-karuizawa/",
+        "identityAndClusterReview": "distinct Prince Hotels ski area adjacent to Karuizawa Prince hotels and shopping plaza; no duplicate canonical ski destination found",
+        "statusReview": "Prince Hotels official resort page lists a tentative 2026-11-01 opening for 2026-27; confirm current daily lift status with operator",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
       "name": "Yachiho Kogen",
       "nameJa": "八千穂高原スキー場",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation, snow conditions and operator notices before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://www.yachiho-kogen.com/ski/",
+        "prefecture": "Nagano",
+        "locality": "Sakuho · Chiyosato",
+        "lat": 36.0694,
+        "lng": 138.3797,
+        "coordinateSource": "https://skiareaguide.com/area/wikidata-q11390666",
+        "identityAndClusterReview": "distinct ski area in Sakuho; nearby Chateraise Ski Valley Koumi is separately mapped and operated, so retain separate destination records",
+        "statusReview": "official operator lists 2026-11-30 to 2027-04-04 season period, subject to snow and daily operating updates",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
       "name": "Chateraise Ski Valley Koumi",
       "nameJa": "シャトレーゼスキーバレー小海",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation, snow conditions and operator notices before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://koumi.chateraiseski.jp/",
+        "prefecture": "Nagano",
+        "locality": "Koumi · Toyosato",
+        "lat": 36.054,
+        "lng": 138.4044,
+        "coordinateSource": "https://ski.yamato-kenkou.com/resort/chateraise-ski-valley-koumi/",
+        "identityAndClusterReview": "distinct operator resort in Koumi, separate from nearby Yachiho Kogen; separate official websites and mapped ski-area features",
+        "statusReview": "operator postponed planned 2026-12-19 opening on 2026-12-15 and targeted around 2026-12-23; formal update expected around 2026-12-21",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
