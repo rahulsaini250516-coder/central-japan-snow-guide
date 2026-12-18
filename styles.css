@@ -977,3 +977,4 @@ button,input,select,textarea{accent-color:#315f70}button:disabled{opacity:.55;cu
 .photo-editorial-fallback .photo-credit a{color:#fff;text-decoration:underline}
 .photo-editorial-fallback .photo-fallback-note{position:absolute;right:8px;top:8px;z-index:2;padding:4px 7px;border-radius:3px;background:rgba(5,20,31,.72);color:#fff;font-size:7px;letter-spacing:.08em}
 .photo-editorial-fallback.image-unavailable::before{content:'Editorial photograph temporarily unavailable';position:absolute;inset:0;display:grid;place-items:center;padding:18px;text-align:center;color:#284454;background:linear-gradient(135deg,#e6eef1,#b7cbd4);font-size:12px;font-weight:700}
+.photo-editorial-location{position:absolute;left:8px;top:8px;z-index:2;padding:4px 7px;border-radius:3px;background:rgba(5,20,31,.7);color:#fff;font-size:7px;letter-spacing:.05em;max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
