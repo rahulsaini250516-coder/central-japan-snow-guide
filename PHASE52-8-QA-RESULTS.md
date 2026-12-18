@@ -97,3 +97,12 @@ All 37 records were enumerated from the integrated `data/resorts.json`. The live
 **PR #36 must remain open.** Static source checks passed, but the required integrated browser/device QA and Cloudflare verification have not been performed. The 37 profile rows are accounted for, but all are NOT VERIFIED rather than PASS. There is no evidence to certify that Critical/Major runtime or visual defects are absent.
 
 Next required step: provide a reachable Cloudflare preview/production URL or a browser-accessible preview environment, then execute the 37-profile and shared-feature regression matrix before approving and merging PR #36.
+
+## 6. Cloudflare preview configuration follow-up (2026-12-18)
+
+- Confirmed in the Cloudflare dashboard that this Worker is connected to this GitHub repository.
+- Production branch remains `main`; production build is enabled.
+- Cloudflare's `Previews Base` setting shows **Builds for Preview branches: ON**, with preview command `npx wrangler preview` and root directory `/`.
+- This confirms preview builds are configured, but it does not prove that a preview deployment has completed or provide a preview URL.
+- The production deployment visible in the dashboard was still labelled Phase 43. Do not treat it as the Phase 52.7/52.8 build.
+- Live QA remains NOT VERIFIED until the preview deployment is visible and its URL can be opened and tested.
