@@ -54,7 +54,7 @@
 .y55-field input:focus,.y55-field select:focus{border-color:#48899b;box-shadow:0 0 0 3px rgba(72,137,155,.12)}
 .y55-toolbar .y55-button{background:#0c2a3b;color:#fff;min-height:42px}
 .y55-table-scroll{width:100%;overflow:auto}
-.y55-table{width:100%;min-width:950px;border-collapse:collapse;text-align:left}
+ .y55-table{width:100%;min-width:1240px;border-collapse:collapse;text-align:left}
 .y55-table th{padding:13px 14px;background:#f1f6f7;color:#758994;font-size:9px;letter-spacing:.9px;text-transform:uppercase;white-space:nowrap}
 .y55-table th:first-child,.y55-table td:first-child{padding-left:24px}
 .y55-table td{padding:14px;border-top:1px solid #eaf0f2;color:#4f6571;font-size:11px;white-space:nowrap}
