@@ -1,0 +1,143 @@
+/* YUKITERRA JAPAN — Phase 52.8.1 shared resort-profile layout repair
+   Scoped to resort profiles; preserves data, routes and existing feature modules. */
+
+#profileMount{width:100%;min-width:0}
+#profileMount .profile-shell.p52-resort-dashboard,
+#profileMount .profile-shell.p525-final-polish{
+  width:min(1500px,calc(100% - 48px))!important;
+  max-width:1500px!important;
+  margin-inline:auto!important;
+  box-sizing:border-box;
+}
+#profileMount .profile-hero{
+  width:100%;
+  min-width:0;
+  min-height:clamp(390px,42vw,570px);
+  overflow:hidden;
+}
+#profileMount .profile-hero-media{position:absolute;inset:0;z-index:0!important}
+#profileMount .profile-hero-media img{
+  position:absolute;inset:0;width:100%;height:100%;
+  display:block!important;object-fit:cover;opacity:1;visibility:visible;
+}
+#profileMount .profile-hero:after{z-index:1!important;pointer-events:none}
+#profileMount .profile-hero-content{
+  position:relative;z-index:2;width:100%;max-width:900px;
+  opacity:1;visibility:visible;
+}
+#profileMount .profile-hero h1,
+#profileMount .profile-hero-subtitle,
+#profileMount .profile-kicker,
+#profileMount .profile-hero-tags{visibility:visible;opacity:1}
+#profileMount .p52-dashboard-grid{
+  display:grid!important;
+  grid-template-columns:repeat(12,minmax(0,1fr))!important;
+  grid-auto-flow:row;
+  grid-auto-rows:min-content;
+  align-items:start;
+  align-content:start;
+  gap:16px;
+  width:100%;
+  min-width:0;
+}
+#profileMount .p52-dashboard-module{
+  min-width:0!important;
+  max-width:100%;
+  height:auto!important;
+  min-height:0!important;
+  overflow:visible;
+  align-self:start;
+  box-sizing:border-box;
+}
+#profileMount .p52-dashboard-module#profile-overview,
+#profileMount .p52-dashboard-module#profile-cameras,
+#profileMount .p52-dashboard-module#profile-related{grid-column:1/-1!important}
+#profileMount .p52-dashboard-module#profile-seasonal,
+#profileMount .p52-dashboard-module#profile-mountain,
+#profileMount .p52-dashboard-module#profile-weather,
+#profileMount .p52-dashboard-module#profile-trails,
+#profileMount .p52-dashboard-module#profile-access,
+#profileMount .p52-dashboard-module#profile-sources{grid-column:span 6!important}
+#profileMount .profile-intro-grid,
+#profileMount .profile-detail-grid,
+#profileMount .profile-camera-grid,
+#profileMount .profile-location-grid,
+#profileMount .profile-link-grid,
+#profileMount .profile-stat-grid,
+#profileMount .profile-weather-current,
+#profileMount .profile-forecast-row,
+#profileMount .profile-related-grid,
+#profileMount .p524-source-grid{
+  min-width:0;
+}
+#profileMount .profile-anchor-nav{
+  display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-inline:contain;
+  max-width:100%;min-width:0;scrollbar-width:thin;
+}
+#profileMount .profile-anchor-nav a{flex:0 0 auto;white-space:nowrap}
+#profileMount .profile-camera-card,
+#profileMount .profile-source-row,
+#profileMount .profile-stat-card{min-width:0;max-width:100%;box-sizing:border-box}
+#profileMount .profile-source-row span{min-width:0;overflow-wrap:anywhere}
+#profileMount .profile-source-row a{flex:0 0 auto}
+#profileMount .p52-dashboard-footer{
+  position:static!important;
+  inset:auto!important;
+  z-index:auto!important;
+  grid-column:1/-1!important;
+  width:100%;box-sizing:border-box;
+  margin-top:18px!important;
+  padding:18px 0 10px!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#profileMount .p52-dashboard-footer>div{display:flex;flex-wrap:wrap;gap:8px}
+#profileMount .profile-content-section{scroll-margin-top:130px}
+
+@media(max-width:1100px){
+  #profileMount .profile-shell.p52-resort-dashboard,
+  #profileMount .profile-shell.p525-final-polish{
+    width:calc(100% - 40px)!important;
+  }
+  #profileMount .p52-dashboard-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px}
+  #profileMount .p52-dashboard-module,
+  #profileMount .p52-dashboard-module#profile-overview,
+  #profileMount .p52-dashboard-module#profile-seasonal,
+  #profileMount .p52-dashboard-module#profile-mountain,
+  #profileMount .p52-dashboard-module#profile-weather,
+  #profileMount .p52-dashboard-module#profile-trails,
+  #profileMount .p52-dashboard-module#profile-cameras,
+  #profileMount .p52-dashboard-module#profile-access,
+  #profileMount .p52-dashboard-module#profile-sources,
+  #profileMount .p52-dashboard-module#profile-related,
+  #profileMount .p52-dashboard-footer{grid-column:1/-1!important;width:100%}
+  #profileMount .profile-intro-grid,
+  #profileMount .profile-detail-grid,
+  #profileMount .profile-location-grid{grid-template-columns:minmax(0,1fr)!important}
+  #profileMount .profile-section-heading{align-items:flex-start;flex-direction:column;gap:8px}
+}
+@media(max-width:700px){
+  #profileMount .profile-shell.p52-resort-dashboard,
+  #profileMount .profile-shell.p525-final-polish{width:calc(100% - 24px)!important}
+  #profileMount .profile-hero{min-height:410px}
+  #profileMount .profile-hero-content{padding:25px 20px 58px}
+  #profileMount .profile-hero h1{font-size:clamp(38px,10vw,58px);letter-spacing:-1.8px}
+  #profileMount .profile-stat-grid,
+  #profileMount .profile-weather-current,
+  #profileMount .profile-camera-grid,
+  #profileMount .profile-related-grid,
+  #profileMount .p524-source-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #profileMount .profile-footer-actions,
+  #profileMount .p52-dashboard-footer{align-items:flex-start;flex-direction:column}
+  #profileMount .p52-dashboard-footer>div{display:flex;flex-wrap:wrap}
+}
+@media(max-width:420px){
+  #profileMount .profile-stat-grid,
+  #profileMount .profile-camera-grid,
+  #profileMount .profile-related-grid,
+  #profileMount .p524-source-grid{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #profileMount .profile-link-card,
+  #profileMount .profile-related-media img{transition:none!important}
+}
