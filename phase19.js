@@ -345,7 +345,7 @@
 
   function initialise(){
     Promise.all([CJSnowData.resorts(),CJSnowData.pricing().catch(()=>({}))]).then(([resorts,pricing])=>{
-      app.resorts=resorts;app.pricing=pricing;initSnowIntelligence();initNearbyGuide();initMultiTrip();
+      app.resorts=resorts;app.pricing=pricing;initSnowIntelligence();initNearbyGuide();
     }).catch(err=>{console.warn("Phase 18.2–19.0 enhancements unavailable:",err);["#snowIntelStatus"].forEach(s=>{if($(s))$(s).textContent="The additional data could not be loaded. Please refresh when online."})});
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initialise,{once:true});else initialise();
