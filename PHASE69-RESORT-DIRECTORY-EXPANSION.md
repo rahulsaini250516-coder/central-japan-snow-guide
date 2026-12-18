@@ -147,3 +147,28 @@ Develop on `phase-69-resort-directory-expansion`, based on the Phase 68 developm
 - Continue source-by-source verification of research-queue candidates and add only destinations meeting the inclusion rules.
 - Run JavaScript syntax and full browser regression checks, including desktop/mobile and the connected resort features.
 - Update release notes and prepare the combined Phases 65–69 release candidate only after those checks.
+
+
+## Phase 69.1 implementation log — 18 December 2026
+
+### Research and data-quality work completed
+
+- Matched all 40 queued Nagano discovery candidates against the official Go! NAGANO 2026–27 shared lift season-pass resort list: https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf
+- Added per-candidate evidence metadata and a scope caveat. Appearance on the shared season-pass list is evidence of inclusion in the official 2026–27 ski-area programme; it is not proof of current lift operation, exact map position, or a distinct resort identity where neighbouring areas share a resort cluster.
+- Added further operator / official tourism evidence for six candidates: Togari Onsen, Tangram Ski Circus, Kurohime Kogen Snow Park, Iizuna Resort, Jigatake Ski Area and Sugadaira Kogen. The queue records addresses, source URLs and unresolved checks where available.
+- No research-queue candidate was promoted into the canonical directory in this milestone. Coordinate and duplicate-cluster checks remain mandatory before inclusion.
+- Removed stale hard-coded "60 ski resorts" copy from the homepage hero and SEO description. The live directory and hero count already derive from the canonical dataset at runtime, so the displayed total remains data-driven.
+- Bumped the service-worker cache version to yukiterra-japan-phase69-1-directory-audit-r1 so clients fetch the updated directory copy and release assets.
+
+### Current verified counts
+
+- Canonical resort records: 61.
+- Nagano discovery candidates checked against the official 2026–27 season-pass list: 40.
+- Candidates with additional operator / official tourism evidence recorded: 6.
+- New canonical resort records added in Phase 69.1: 0 (none passed all coordinate and duplicate-cluster gates in this milestone).
+
+### Remaining
+
+- Complete coordinate and distinct-identity verification for candidates with operator sources.
+- Continue prefecture-by-prefecture source verification beyond Nagano to reach the 120-destination target without padding or duplicate resort sectors.
+- Run JSON, JavaScript, directory, profile, map, connected-feature and mobile regression tests before a Phase 69 PR or deployment.
