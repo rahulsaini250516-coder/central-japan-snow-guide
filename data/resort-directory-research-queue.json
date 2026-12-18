@@ -4,42 +4,56 @@
   "purpose": "Discovery candidates from the Go! NAGANO 2026–27 shared lift-season-pass list. These are not counted as directory resorts until each candidate's distinct identity, operating status, official source, prefecture, locality and map coordinate have been independently checked.",
   "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
   "sourceLabel": "Go! NAGANO 2026–27 shared lift season-pass resort list",
-  "reviewStatus": "eleven candidates promoted after operator/source/location and distinct-identity review; daily operation remains time-sensitive",
+  "reviewStatus": "sixteen Nagano candidates promoted after operator/source/location and distinct-identity review; daily operation remains time-sensitive",
   "candidates": [
     {
       "name": "Takeshi Banshogahara",
       "nameJa": "武石番所ヶ原スキー場",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation and snow conditions before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://www.ueda-rpc.or.jp/facility/banshogaharaski.html",
+        "prefecture": "Nagano",
+        "locality": "Ueda · Takeshi",
+        "lat": 36.25615,
+        "lng": 138.1105,
+        "coordinateSource": "https://mapcarta.com/ja/W1568987534",
+        "identityAndClusterReview": "distinct municipal ski area in Ueda; no matching canonical resort found",
+        "statusReview": "operator postponed planned 2026-12-19 opening on 2026-12-17 due to insufficient snow; no replacement date published",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
       "name": "Hijiri Kogen",
       "nameJa": "聖高原スキー場",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation and snow conditions before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://www.vill.omi.nagano.jp/kanko/guide/enjoy/kanko66.html",
+        "prefecture": "Nagano",
+        "locality": "Omi",
+        "lat": 36.4869,
+        "lng": 138.0728,
+        "coordinateSource": "https://ski.yamato-kenkou.com/resort/hijiri-kogen/",
+        "identityAndClusterReview": "distinct small ski area in Omi; no existing canonical destination at this mapped location",
+        "statusReview": "Omi Village guide states seasonal operation generally late December to mid-March, subject to snow, temperature and weather",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
@@ -76,37 +90,51 @@
     {
       "name": "Hakuba Cortina",
       "nameJa": "白馬コルチナ",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation and snow conditions before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://www.nori-cor.com/",
+        "prefecture": "Nagano",
+        "locality": "Otari · Chikuni",
+        "lat": 36.77873,
+        "lng": 137.88186,
+        "coordinateSource": "https://mapcarta.com/W773558919",
+        "identityAndClusterReview": "distinct resort mapped separately from Hakuba Norikura Onsen; the two are lift-connected and have a shared-ticket arrangement, so their combined 28-course experience must not be double-counted in individual stats",
+        "statusReview": "operator's 2026-12 notice postponed opening from 2026-12-12 through 2026-12-18 due to insufficient snow; verify latest update",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
       "name": "Sakae Club",
       "nameJa": "さかえ倶楽部スキー場",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation and snow conditions before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://sakaeclub.jp/",
+        "prefecture": "Nagano",
+        "locality": "Sakae · Hokushin",
+        "lat": 36.99959,
+        "lng": 138.55976,
+        "coordinateSource": "https://xionia.com/snow-atlas/resorts/sakae-club-ski-area/",
+        "identityAndClusterReview": "distinct resort in Sakae Village near Niigata border; separate from nearby Nozawa Onsen and Niigata resorts",
+        "statusReview": "operator announced postponement of planned 2026-12-19 opening due to insufficient snow",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
@@ -205,19 +233,26 @@
     {
       "name": "Snow Resort Romance no Kami-sama",
       "nameJa": "スノーリゾート ロマンスの神様",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation and snow conditions before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://kijimadaira-ski.com/",
+        "prefecture": "Nagano",
+        "locality": "Kijimadaira · Kamikijima",
+        "lat": 36.819819,
+        "lng": 138.403387,
+        "coordinateSource": "https://www.mapion.co.jp/m2/basic/36.81984635%2C138.40340553%2C16?icon=home%7C138.40340553%2C36.81984635&poi=0000KJDS_001pa&size=628x628&t=print_pd",
+        "identityAndClusterReview": "distinct major ski resort formerly Kijimadaira Ski Resort; not the existing The Kijima Snow Park (Makinoiri Kogen) entry, which is a separately mapped resort and separately listed in village sources",
+        "statusReview": "Kijimadaira Tourism Promotion Bureau update dated 2026-12-17 says opening date is to be announced after snow and slope conditions improve",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
