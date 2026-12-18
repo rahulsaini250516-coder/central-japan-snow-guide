@@ -5282,5 +5282,350 @@
     "coordinateSource": "https://www.westjr.co.jp/global/en/ticket/hokuriku-arch-pass/Explore_Japan/spot/nagano/sugadaira-kogen-snow-resort/index.html",
     "coordinateSourceName": "JR West destination map coordinate",
     "operatingStatus": "seasonal-operation; check operator before travel"
+  },
+  {
+    "id": "yunomaru",
+    "name": "Yunomaru Ski Area",
+    "japaneseName": "湯の丸スキー場",
+    "prefecture": "Nagano",
+    "area": "Tomi · Yunomaru Kogen",
+    "region": "Shinetsu",
+    "lat": 36.4258,
+    "lng": 138.4232,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Powder",
+      "Family"
+    ],
+    "description": "A high-altitude ski area on Yunomaru Kogen, with a range of lift-served courses and a long winter operating season.",
+    "official": "https://yunomaru.co.jp/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "Yunomaru Ski Area Nagano",
+    "photoQueries": [
+      "湯の丸スキー場",
+      "Yunomaru Ski Area Nagano"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "source": "https://yunomaru.co.jp/",
+      "sourceName": "Official Yunomaru Ski Area website; numeric terrain statistics not added"
+    },
+    "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Yunomaru Ski Area website",
+        "url": "https://yunomaru.co.jp/"
+      },
+      {
+        "label": "Official 2026–27 season announcement",
+        "url": "https://yunomaru.co.jp/2026/11/26/2026-2027%E3%82%B7%E3%83%BC%E3%82%BA%E3%83%B3%E3%81%8C%E5%A7%8B%E3%81%BE%E3%82%8A%E3%81%BE%E3%81%99/"
+      },
+      {
+        "label": "OpenStreetMap ski-area centroid via XIONIA",
+        "url": "https://www.xionia.com/snow-atlas/resorts/yunomaru-ski-area/"
+      }
+    ],
+    "knownHighlights": [
+      "High-altitude highland ski area"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "official operator resort identity",
+    "destinationFeatures": [],
+    "coordinateSource": "https://www.xionia.com/snow-atlas/resorts/yunomaru-ski-area/",
+    "coordinateSourceName": "OpenStreetMap ski-area feature centroid via XIONIA",
+    "operatingStatus": "seasonal-operation; operator reported a delayed reopening with 2026-12-19 as the revised target; recheck before travel"
+  },
+  {
+    "id": "takamine-mountain-park",
+    "name": "Takamine Mountain Park",
+    "japaneseName": "高峰マウンテンパーク",
+    "prefecture": "Nagano",
+    "area": "Komoro · Takamine Kogen",
+    "region": "Shinetsu",
+    "lat": 36.4084,
+    "lng": 138.4633,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "High altitude"
+    ],
+    "description": "A high-altitude ski area on Takamine Kogen above Komoro, with a long winter season and a mix of beginner and more challenging terrain.",
+    "official": "https://asama2000.com/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "Takamine Mountain Park Ski Area Nagano",
+    "photoQueries": [
+      "高峰マウンテンパーク",
+      "Takamine Mountain Park Nagano"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "source": "https://db.go-nagano.net/topics_detail6/id%3D22602",
+      "sourceName": "Go! NAGANO official tourism listing; numeric statistics not added"
+    },
+    "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Takamine Mountain Park website",
+        "url": "https://asama2000.com/"
+      },
+      {
+        "label": "Official access map",
+        "url": "https://asama2000.com/access.html"
+      },
+      {
+        "label": "Go! NAGANO official tourism listing",
+        "url": "https://db.go-nagano.net/topics_detail6/id%3D22602"
+      },
+      {
+        "label": "OpenStreetMap mapped resort point",
+        "url": "https://powder-dayz.com/resorts/japan/takamine-mountain-park-ski-area/"
+      }
+    ],
+    "knownHighlights": [
+      "High-altitude ski area on Takamine Kogen"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "official operator and tourism listings",
+    "destinationFeatures": [],
+    "coordinateSource": "https://powder-dayz.com/resorts/japan/takamine-mountain-park-ski-area/",
+    "coordinateSourceName": "OpenStreetMap ski-area point",
+    "operatingStatus": "seasonal-operation; check operator for current lift and course status"
+  },
+  {
+    "id": "yamaboku-wild-snow-park",
+    "name": "YAMABOKU Wild Snow Park",
+    "japaneseName": "YAMABOKUワイルドスノーパーク",
+    "prefecture": "Nagano",
+    "area": "Takayama · Yamada Farm",
+    "region": "Shinetsu",
+    "lat": 36.6675074,
+    "lng": 138.460074,
+    "levels": [
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Powder",
+      "Off-piste",
+      "Scenic"
+    ],
+    "description": "A natural-terrain ski area at Yamada Farm in Takayama Village, known for ungroomed powder terrain and a long Tacochi touring course; follow operator guidance and current route restrictions.",
+    "official": "https://yamaboku.co.jp/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "YAMABOKU Wild Snow Park Nagano",
+    "photoQueries": [
+      "YAMABOKUワイルドスノーパーク",
+      "YAMABOKU Wild Snow Park"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Ungroomed powder skiing"
+    ],
+    "mountainStats": {
+      "source": "https://db.go-nagano.net/topics_detail6/id%3D21531",
+      "sourceName": "Go! NAGANO official tourism listing; published terrain description"
+    },
+    "statsStatus": "Official tourism guide describes the 1,500–1,750 m ski area and Tacochi course; exact lift and piste totals not added.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official YAMABOKU operator website",
+        "url": "https://yamaboku.co.jp/"
+      },
+      {
+        "label": "Official access and address",
+        "url": "https://yamaboku.co.jp/access/"
+      },
+      {
+        "label": "Go! NAGANO official tourism listing",
+        "url": "https://db.go-nagano.net/topics_detail6/id%3D21531"
+      },
+      {
+        "label": "MapFan mapped location",
+        "url": "https://mapfan.com/spots/SCCCH%2CJ%2CGY"
+      }
+    ],
+    "knownHighlights": [
+      "Natural ungroomed powder terrain",
+      "Tacochi long touring course; check current operating days"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "official operator and tourism listings",
+    "destinationFeatures": [],
+    "coordinateSource": "https://mapfan.com/spots/SCCCH%2CJ%2CGY",
+    "coordinateSourceName": "MapFan mapped ski-area location",
+    "operatingStatus": "seasonal-operation; official operator lists 2026-27 opening target 2026-12-19; recheck before travel"
+  },
+  {
+    "id": "kitashiga-komaruyama",
+    "name": "Kitashiga Komaruyama Ski Resort",
+    "japaneseName": "北志賀小丸山スキー場",
+    "prefecture": "Nagano",
+    "area": "Yamanouchi · Yomase",
+    "region": "Shinetsu",
+    "lat": 36.7933,
+    "lng": 138.4559,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Snowboard"
+    ],
+    "description": "A distinct lift-served ski resort in the Kita-Shiga area, with its own base and terrain near Ryuoo and X-JAM Takaifuji.",
+    "official": "https://www.komaruyama.jp/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "Kitashiga Komaruyama Ski Resort Nagano",
+    "photoQueries": [
+      "北志賀小丸山スキー場",
+      "Kitashiga Komaruyama Ski Resort"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "source": "https://www.komaruyama.jp/",
+      "sourceName": "Official Kitashiga Komaruyama website; numeric statistics not added"
+    },
+    "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Kitashiga Komaruyama website and address",
+        "url": "https://www.komaruyama.jp/"
+      },
+      {
+        "label": "SnowJapan location and access listing",
+        "url": "https://www.snowjapan.com/ski-areas-in-japan/nagano-prefecture/yamanouchi-town/kita-shiga-komaruyama/location"
+      },
+      {
+        "label": "OpenStreetMap coordinates via Ski Area Facts",
+        "url": "https://ski.yamato-kenkou.com/resort/kitashiga-komaruyama/"
+      }
+    ],
+    "knownHighlights": [
+      "Separate resort identity from nearby Ryuoo and X-JAM Takaifuji"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "official operator resort identity",
+    "destinationFeatures": [],
+    "coordinateSource": "https://ski.yamato-kenkou.com/resort/kitashiga-komaruyama/",
+    "coordinateSourceName": "OpenStreetMap ski-area point",
+    "operatingStatus": "seasonal-operation; check operator before travel"
+  },
+  {
+    "id": "x-jam-takaifuji",
+    "name": "X-JAM Takaifuji",
+    "japaneseName": "X-JAM高井富士",
+    "prefecture": "Nagano",
+    "area": "Yamanouchi · Kita-Shiga",
+    "region": "Shinetsu",
+    "lat": 36.79826,
+    "lng": 138.41856,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Snowboard",
+      "Terrain park"
+    ],
+    "description": "A distinct ski area on the slopes of Mt. Kosha, operated within the wider Mt. Kosha destination group alongside Yomase Onsen Ski Resort.",
+    "official": "https://x-jam.jp/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "X-JAM Takaifuji Ski Area Nagano",
+    "photoQueries": [
+      "X-JAM高井富士",
+      "X-JAM Takaifuji Ski Area"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "source": "https://x-jam.jp/",
+      "sourceName": "Official Mt. Kosha operator website; numeric statistics not added"
+    },
+    "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Mt. Kosha operator website",
+        "url": "https://x-jam.jp/"
+      },
+      {
+        "label": "Official X-JAM access and address",
+        "url": "https://x-jam.jp/access/"
+      },
+      {
+        "label": "OpenStreetMap ski-area feature via Mapcarta",
+        "url": "https://mapcarta.com/ja/W954664891"
+      }
+    ],
+    "knownHighlights": [
+      "Distinct X-JAM ski area within the Mt. Kosha operator group"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "official operator destination identity",
+    "destinationFeatures": [],
+    "coordinateSource": "https://mapcarta.com/ja/W954664891",
+    "coordinateSourceName": "OpenStreetMap ski-area feature via Mapcarta",
+    "operatingStatus": "seasonal-operation; check operator before travel"
   }
 ]
