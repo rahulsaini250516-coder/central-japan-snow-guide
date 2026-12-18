@@ -74,6 +74,7 @@
   <link rel="stylesheet" href="phase58.css">
   <link rel="stylesheet" href="phase59.css">
   <link rel="stylesheet" href="phase60.css">\n  <link rel="stylesheet" href="phase61.css">
+  <link rel="stylesheet" href="phase62.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -94,7 +95,7 @@
         <div class="nav-menu-group"><span>DISCOVER</span><a href="?page=activities">Winter activities</a><a href="?page=trail-maps">Trail maps</a><a href="?page=map">Resort map</a><a href="?page=compare">Compare resorts</a><a href="?page=live-map">YUKITERRA Live Mountain Map</a><a href="?page=nearby-guide">Nearby places</a></div>
         <div class="nav-menu-group"><span>SNOW & CONDITIONS</span><a href="?page=seasonal-status">Opening dates & season watch</a><a href="?page=snow-report">Mountain forecast</a><a href="?page=live-conditions">Regional weather</a><a href="?page=lift-status">Operator links</a><a href="?page=live-resort-conditions">Resort condition monitor</a><a href="?page=snow-intelligence#phase30-snow-history">Historical snow</a><a href="?page=snow-alerts">Snow alerts</a><a href="?page=road-cameras">Road cameras</a></div>
 
-        <div class="nav-menu-group"><span>MY GUIDE</span><a href="?page=favourites">Saved resorts</a><a href="?page=crowd-reports">Crowd & snow journal</a><a href="?page=mobile-quality-audit">Site quality check</a></div>
+        <div class="nav-menu-group"><span>MY GUIDE</span><a href="?page=data-intelligence">Resort data intelligence</a><a href="?page=favourites">Saved resorts</a><a href="?page=crowd-reports">Crowd & snow journal</a><a href="?page=mobile-quality-audit">Site quality check</a></div>
       </div></details>
 
     </nav>
@@ -672,6 +673,21 @@
 
     <section class="resort-profile-page section" id="resort-profile" aria-labelledby="profilePageTitle"><div class="profile-loading" id="profileMount" role="status" aria-live="polite"><span class="profile-loading-mark">✳</span><h1 id="profilePageTitle">Preparing resort guide…</h1><p>Loading destination information.</p></div></section>
 
+    <section class="section p62-page" id="resort-data-intelligence" aria-labelledby="p62-title">
+      <div class="p62-hero"><div><div class="eyebrow dark"><span></span> PHASE 62 · DATA TRANSPARENCY</div><h1 id="p62-title">Resort data <em>intelligence.</em></h1><p>Understand what is recorded, where each fact comes from and what still needs research across the YUKITERRA destination network.</p></div><div class="p62-hero-mark"><span>YUKITERRA</span><b>DATA<br>DESK</b><small>60 DESTINATIONS · LIVE AUDIT</small></div></div>
+      <div class="p62-trust-note"><b>Read this correctly</b><span>This dashboard measures data coverage and source references, not real-time accuracy. A linked source is not automatically verified. Confirm current operations, prices, schedules and mountain details with the operator.</span></div>
+      <div class="p62-summary-grid" id="p62Summary" aria-live="polite"><article><span>DESTINATIONS</span><b>—</b><small>Loading shared resort database</small></article><article><span>SOURCE-LINKED</span><b>—</b><small>Official or listed references</small></article><article><span>TRAIL MAP LINKS</span><b>—</b><small>Direct resort map URLs</small></article><article><span>WEBCAM LISTINGS</span><b>—</b><small>Original camera references</small></article></div>
+      <div class="p62-section-heading"><div><span>01 / COVERAGE OVERVIEW</span><h2>What information do we actually have?</h2></div><small id="p62CoverageNote">Calculating coverage from the shared dataset…</small></div>
+      <div class="p62-coverage-grid" id="p62Coverage"></div>
+      <div class="p62-section-heading p62-gap-top"><div><span>02 / RESEARCH QUEUE</span><h2>Find the gaps that matter.</h2><p>Filter destinations by missing or incomplete fields, then open the source and resort profile.</p></div><button class="p62-export" id="p62Export" type="button">↓ Export filtered CSV</button></div>
+      <div class="p62-filter-panel"><label class="p62-search">Search destination<input id="p62Search" type="search" placeholder="Resort, area or prefecture"></label><label>Prefecture<select id="p62Prefecture"><option value="">All prefectures</option></select></label><label>Research priority<select id="p62Issue"><option value="all">All destinations</option><option value="stats">Missing mountain statistics</option><option value="trail">No direct trail map</option><option value="webcam">No webcam listing</option><option value="sources">Limited source references</option><option value="review">Needs data review</option><option value="season">No seasonal record</option><option value="operations">No dated operation record</option><option value="price">No ticket price reference</option></select></label><label>Order by<select id="p62Sort"><option value="priority">Research priority</option><option value="coverage-low">Lowest data coverage</option><option value="coverage-high">Highest data coverage</option><option value="name">Name A–Z</option><option value="prefecture">Prefecture</option></select></label></div>
+      <div class="p62-result-line"><b id="p62ResultCount">Preparing audit…</b><span>Coverage is based on recorded fields only; it is not a quality certification.</span></div>
+      <div class="p62-table-wrap"><table class="p62-table"><thead><tr><th>DESTINATION</th><th>DATA COVERAGE</th><th>MOUNTAIN STATS</th><th>TRAIL MAP</th><th>WEBCAM</th><th>SEASON / OPS / PRICE</th><th>SOURCES</th><th></th></tr></thead><tbody id="p62Rows"><tr><td colspan="8">Loading destination audit…</td></tr></tbody></table></div>
+      <div class="p62-mobile-list" id="p62MobileRows"></div>
+      <div class="p62-method"><b>Methodology & source hierarchy</b><p><strong>Operator source:</strong> information published directly by the resort or its managing operator. <strong>Public authority:</strong> prefectural, municipal or official tourism information. <strong>Secondary reference:</strong> independent ski directories and mapping sources. Each source link is shown for checking; this dashboard does not automatically certify its contents or freshness.</p><p>The coverage index checks eight recorded items: coordinates, official link, profile source list, mountain-stat fields with a source, course difficulty breakdown, direct trail-map URL, webcam reference and a review date. Each item contributes equally to a maximum of 8. Missing information is marked as not recorded, not as proof that the resort lacks the feature.</p></div>
+      <div class="p62-footer"><span>SHARED DATASET · data/resorts.json</span><span id="p62Updated">Audit timestamp: —</span><a href="?page=resorts">Back to destination directory ↗</a></div>
+    </section>
+
     <section class="section resorts-section" id="resorts">
       <div class="section-heading">
         <div><div class="eyebrow dark"><span></span> THE DESTINATION DIRECTORY</div><h2>Mountains worth<br><em>the journey.</em></h2></div>
@@ -969,6 +985,7 @@
   <script src="app.js"></script>
   <script src="phase19.js" defer></script>
   <script src="phase60.js" defer></script>
+  <script src="phase62.js" defer></script>
   <script src="phase20.js" defer></script>
   <script src="phase21.js" defer></script>
   <script src="phase22.js" defer></script>
@@ -1010,6 +1027,7 @@
     activities: { ids: ['activities'], title: 'Winter Activities' },
     resorts: { ids: ['search-band','resorts'], title: 'Find Ski Resorts' },
     resort: { ids: ['resort-profile'], title: 'Resort Guide' },
+    'data-intelligence': { ids: ['resort-data-intelligence'], title: 'Resort Data Intelligence' },
     'snow-report': { ids: ['operator-sources','snow-report'], title: 'Snow & Weather Report' },
     'live-intelligence': { ids: ['live-intelligence','snow-alerts'], title: 'YUKITERRA LIVE — Mountain Intelligence & Alerts' },
     'snow-intelligence': { ids: ['snow-intelligence','phase30-snow-history'], title: 'YUKITERRA SNOW OUTLOOK — Forecast Centre' },
@@ -1057,6 +1075,7 @@
     activities: "Discover ski, snowboard and other winter activities across Toyama and Central Japan, and find resorts listing each activity.",
     resorts: "Search the full directory of 60 major ski resorts, local ski areas and family snow parks across ten Central Japan prefectures, with destination filters, resort profiles and official links.",
     resort: "Explore one ski resort's location, mountain statistics, official links, seasonal information, photography and coordinate-based weather outlook.",
+    "data-intelligence": "Audit the YUKITERRA destination dataset. Review source coverage, mountain statistics, trail-map references, webcams, seasonal records and research priorities across 60 destinations.",
     "snow-report": "Check a selected resort's hourly and seven-day Open-Meteo mountain weather and snowfall forecast, clearly separated from measured resort reports.",
     "live-intelligence": "A winter intelligence centre for official JMA warnings, resort-coordinate snowfall forecasts, dated mountain operation snapshots, road traffic source links, Japan ski news and winter event discovery.",
     "snow-intelligence": "Explore the YUKITERRA Snow Outlook forecast centre with a regional snowfall map, 60-destination leaderboard, seven-day comparisons and historical snowfall and snow-depth reanalysis for individual resorts across Central Japan.",
