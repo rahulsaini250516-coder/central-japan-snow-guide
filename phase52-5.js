@@ -3,6 +3,7 @@
   "use strict";
   const params = new URLSearchParams(location.search);
   if (params.get("page") !== "resort") return;
+  if (window.YUKITERRA_PHASE72B_ACTIVE) return;
   const $ = (s, r=document) => r.querySelector(s);
   const $$ = (s, r=document) => [...r.querySelectorAll(s)];
   const resortId = () => params.get("id") || params.get("resort") || "";
