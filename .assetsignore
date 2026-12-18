@@ -6,3 +6,5 @@
 central-japan-snow-guide-phase17.3-premium-alpine-3d/
 wrangler.jsonc
 .assetsignore
+
+_worker.js
