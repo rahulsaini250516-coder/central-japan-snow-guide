@@ -520,13 +520,13 @@
       <div class="y55-toolbar">
         <div class="y55-field"><label for="y55Search">Find resort</label><input id="y55Search" type="search" placeholder="Resort, area or prefecture"></div>
         <div class="y55-field"><label for="y55Prefecture">Prefecture</label><select id="y55Prefecture"><option value="">All prefectures</option></select></div>
-        <div class="y55-field"><label for="y55Sort">Rank by</label><select id="y55Sort"><option value="next24">Next 24 hours</option><option value="next48">Next 48 hours</option><option value="next72">Next 72 hours</option><option value="next7">Next 7 days</option><option value="recent">Previous 24 hours · model</option><option value="cold">Coldest minimum · 24h</option><option value="wind">Peak wind gust · 24h</option><option value="depth">Model snow depth</option></select></div>
+        <div class="y55-field"><label for="y55Sort">Rank by</label><select id="y55Sort"><option value="next24">Next 24 hours</option><option value="next48">Next 48 hours</option><option value="next72">Next 72 hours</option><option value="next7">Next 7 days</option><option value="recent">Previous 24 hours · model</option><option value="cold">Coldest minimum · 24h</option><option value="wind">Peak wind gust · 24h</option><option value="depth">Model snow depth</option><option value="precip">Precipitation chance</option><option value="freezing">Lowest freezing level</option></select></div>
         <div class="y55-field"><label for="y55SnowOnly">Show</label><select id="y55SnowOnly"><option value="all">All resorts</option><option value="snow">Forecast snowfall only</option></select></div>
       </div>
       <div class="y55-table-scroll">
         <table class="y55-table">
-          <thead><tr><th>Resort</th><th>Prefecture</th><th>24 hours</th><th>48 hours</th><th>72 hours</th><th>7 days</th><th>Min temp</th><th>Peak gust</th><th>Ensemble spread</th></tr></thead>
-          <tbody id="y55Leaderboard"><tr><td colspan="9" class="y55-empty">Waiting for the shared regional forecast…</td></tr></tbody>
+          <thead><tr><th>Resort</th><th>Prefecture</th><th>24 hours</th><th>48 hours</th><th>72 hours</th><th>7 days</th><th>Previous 24h</th><th>Model depth</th><th>Min temp</th><th>Peak gust</th><th>Precipitation chance</th><th>Freezing level</th><th>Ensemble spread</th></tr></thead>
+          <tbody id="y55Leaderboard"><tr><td colspan="13" class="y55-empty">Waiting for the shared regional forecast…</td></tr></tbody>
         </table>
       </div>
       <div class="y55-table-foot"><span id="y55RowCount">Waiting for resort records</span><span>Snowfall in cm · temperature in °C · wind gust in km/h</span></div>
