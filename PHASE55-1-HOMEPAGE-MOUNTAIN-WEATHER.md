@@ -20,6 +20,6 @@
 - Release manifest and 37-resort JSON: parsed successfully; resort count remains 37.
 - Homepage route wiring, asset links, all widget selector IDs and duplicate-ID checks: passed.
 - Data-flow checks: requested current and hourly fields are present in the shared Phase 19 batch; Phase 55.1 consumes the existing snapshot event and makes no independent Open-Meteo request.
-- Cloudflare preview deployment: pending.
-- Browser visual QA: pending.
+- Cloudflare Workers Build: successful; Phase 55.1 preview deployment confirmed.
+- Browser visual QA: pending user review; the deployed workers.dev page could not be rendered by the assistant's browser inspection tool.
 - Production: unchanged; no merge performed.
