@@ -6380,5 +6380,371 @@
     "coordinateSource": "https://ski.yamato-kenkou.com/resort/chateraise-ski-valley-koumi/",
     "coordinateSourceName": "OpenStreetMap mapped ski-area coordinates",
     "operatingStatus": "Operator postponed the planned 2026-12-19 opening on 2026-12-15 because safe slope conditions were not ready; as of the notice it was targeting around 2026-12-23, with a formal date update expected around 2026-12-21. Do not mark open without a newer operator update."
+  },
+  {
+    "id": "family-field-kirigamine",
+    "name": "Family Field Kirigamine Ski Area",
+    "japaneseName": "ファミリーゲレンデ霧ヶ峰",
+    "prefecture": "Nagano",
+    "area": "Suwa · Kirigamine",
+    "region": "Shinetsu",
+    "lat": 36.0965,
+    "lng": 138.1625,
+    "levels": [
+      "Beginner"
+    ],
+    "tags": [
+      "Family",
+      "Kids' snow park",
+      "Local ski area"
+    ],
+    "description": "A compact, family-oriented ski area on the Kirigamine plateau above Suwa, with a beginner-focused slope, sledding and children's snow-play facilities. The municipal facility is now presented under the FAMILY FIELD Kirigamine operator identity.",
+    "official": "https://kirigamine.jp/",
+    "webcamUrl": null,
+    "webcamNote": "No independently verified direct webcam feed has been found; check the official operator page for current snow and lift information.",
+    "photoQuery": "Family Field Kirigamine ski area Suwa Nagano winter",
+    "photoQueries": [
+      "ファミリーゲレンデ霧ヶ峰",
+      "FAMILY FIELD Kirigamine ski area"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Sledding",
+      "Kids' snow play"
+    ],
+    "mountainStats": null,
+    "statsStatus": "Suwa City and the operator describe the family facilities and two municipal chairlifts; course and lift totals are not added pending current operator confirmation.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official FAMILY FIELD Kirigamine operator website and 2026-27 winter schedule",
+        "url": "https://kirigamine.jp/"
+      },
+      {
+        "label": "Suwa City ski-area profile and municipal facility information",
+        "url": "https://www.city.suwa.lg.jp/"
+      },
+      {
+        "label": "OpenStreetMap mapped ski-area location",
+        "url": "https://ski.yamato-kenkou.com/resort/family-gel-nde-kirigamine/"
+      }
+    ],
+    "knownHighlights": [
+      "Family-focused slope and children's snow park",
+      "Sledding and snow-play facilities",
+      "Two municipal chairlifts described in local resort information"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-direct-camera-feed-verified",
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "Suwa City facility and official operator identity",
+    "destinationFeatures": [
+      "family-snow-park",
+      "sledding"
+    ],
+    "coordinateSource": "https://ski.yamato-kenkou.com/resort/family-gel-nde-kirigamine/",
+    "coordinateSourceName": "OpenStreetMap ski-area coordinate via mapped resort guide",
+    "operatingStatus": "The official operator lists a planned 2026-12-24 opening through 2027-03-22. Opening and operating days may change with weather; verify the operator's calendar."
+  },
+  {
+    "id": "kurumayama-kogen-skypark",
+    "name": "Kurumayama Kogen SKYPARK Ski Resort",
+    "japaneseName": "車山高原SKYPARKスキー場",
+    "prefecture": "Nagano",
+    "area": "Chino · Kurumayama",
+    "region": "Shinetsu",
+    "lat": 36.10429,
+    "lng": 138.20615,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "High altitude",
+      "Panoramic views",
+      "Snowmaking"
+    ],
+    "description": "A high-altitude ski resort on Mt. Kurumayama above Chino, with panoramic views toward the Yatsugatake range, Mt. Fuji and the Southern Alps.",
+    "official": "https://winter.kurumayama-skypark.com/",
+    "webcamUrl": null,
+    "webcamNote": "No independently verified direct webcam feed has been added; use the official live mountain status for snow and lift updates.",
+    "photoQuery": "Kurumayama Kogen SKYPARK ski resort Nagano winter",
+    "photoQueries": [
+      "車山高原SKYPARKスキー場",
+      "Kurumayama Kogen SKYPARK"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "summitElevationM": 1925,
+      "maxGradientDeg": 38,
+      "source": "https://winter.kurumayama-skypark.com/",
+      "sourceName": "Official Kurumayama SKYPARK resort website",
+      "sourceSeason": "2026-27"
+    },
+    "statsStatus": "The official operator highlights a 1,925 m summit and maximum gradient of 38 degrees. Other course and lift totals are not added pending reconciliation with the current official trail map.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Kurumayama Kogen SKYPARK 2026-27 resort and daily condition page",
+        "url": "https://winter.kurumayama-skypark.com/"
+      },
+      {
+        "label": "Official operator 2026-27 opening-delay notice",
+        "url": "https://winter.kurumayama-skypark.com/archives/4605"
+      },
+      {
+        "label": "OpenStreetMap mapped ski-area feature via Mapcarta",
+        "url": "https://mapcarta.com/W664620348"
+      }
+    ],
+    "knownHighlights": [
+      "1,925 m summit elevation",
+      "Panoramic views of Yatsugatake, Mt. Fuji and the Southern Alps",
+      "Snowmaking-supported resort"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": "https://winter.kurumayama-skypark.com/",
+    "webcamLinkStatus": "official live mountain status available; direct camera feed not verified",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "official operator winter resort page",
+    "destinationFeatures": [],
+    "coordinateSource": "https://mapcarta.com/W664620348",
+    "coordinateSourceName": "OpenStreetMap mapped ski-area feature via Mapcarta",
+    "operatingStatus": "Operator postponed the planned 2026-12-19 opening because warm weather and rain reduced snowmaking and slope cover; new opening date not yet announced as of 2026-12-18."
+  },
+  {
+    "id": "shirakabako-royal-hill",
+    "name": "Shirakabako Royal Hill Ski Resort",
+    "japaneseName": "白樺湖ロイヤルヒルスキー場",
+    "prefecture": "Nagano",
+    "area": "Chino · Shirakabako",
+    "region": "Shinetsu",
+    "lat": 36.09672,
+    "lng": 138.23926,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Snowmaking",
+      "Terrain park",
+      "Night skiing"
+    ],
+    "description": "A compact ski resort on the southern side of Lake Shirakaba, with snowmaking, family facilities, terrain-park features and a scheduled night-ski programme.",
+    "official": "https://royalhill.co.jp/",
+    "webcamUrl": null,
+    "webcamNote": "No independently verified direct webcam feed has been added; check the official resort status and social channels before travel.",
+    "photoQuery": "Shirakabako Royal Hill Ski Resort Nagano night skiing",
+    "photoQueries": [
+      "白樺湖ロイヤルヒルスキー場",
+      "Shirakabako Royal Hill Ski Resort"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Night skiing"
+    ],
+    "mountainStats": null,
+    "statsStatus": "The operator publishes current season dates and lift information. Course and lift totals are not added until reconciled with its current official trail and lift information.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Shirakabako Royal Hill operator website and daily operating notice",
+        "url": "https://royalhill.co.jp/"
+      },
+      {
+        "label": "Official English resort access and contact information",
+        "url": "https://royalhill.co.jp/english/"
+      },
+      {
+        "label": "OpenStreetMap mapped ski-area feature via Mapcarta",
+        "url": "https://mapcarta.com/W664637993"
+      },
+      {
+        "label": "SnowJapan resort address and access profile",
+        "url": "https://www.snowjapan.com/ski-areas-in-japan/nagano-prefecture/chino-city/shirakabako-royal-hill/location"
+      }
+    ],
+    "knownHighlights": [
+      "Snowmaking-supported slopes",
+      "Family and terrain-park facilities",
+      "Night skiing planned in the 2026-27 calendar"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-direct-camera-feed-verified",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "official operator website and mapped resort feature",
+    "destinationFeatures": [
+      "terrain-park",
+      "night-skiing",
+      "family-snow-park"
+    ],
+    "coordinateSource": "https://mapcarta.com/W664637993",
+    "coordinateSourceName": "OpenStreetMap mapped ski-area feature via Mapcarta",
+    "operatingStatus": "Operator announced a delay to the planned 2026-12-12 opening due to insufficient snow; the new opening date depends on safe slope conditions. Check the operator's daily notice."
+  },
+  {
+    "id": "shirakaba-2in1",
+    "name": "Shirakaba 2in1 Ski Resort",
+    "japaneseName": "しらかば2in1スキー場",
+    "prefecture": "Nagano",
+    "area": "Tateshina · Yashigamine",
+    "region": "Shinetsu",
+    "lat": 36.0951,
+    "lng": 138.25981,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Terrain park",
+      "Shared lift ticket"
+    ],
+    "description": "A ski area in Tateshina with varied groomed terrain, a terrain park and family snow-play facilities. It shares a lift ticket and shuttle connection with Shirakaba Kogen Kokusai, but remains a separately mapped ski area.",
+    "official": "https://whitebirch.co.jp/winter-season/shirakaba2in1/",
+    "webcamUrl": null,
+    "webcamNote": "No independently verified direct webcam feed has been added; check the operator's daily course and lift status.",
+    "photoQuery": "Shirakaba 2in1 ski resort Nagano Japan",
+    "photoQueries": [
+      "しらかば2in1スキー場",
+      "Shirakaba 2in1 Ski Resort"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Kids' snow play"
+    ],
+    "mountainStats": null,
+    "statsStatus": "The operator's official site provides course status and a joint ticket with Shirakaba Kogen Kokusai. Do not merge the two resorts' course/lift totals.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Shirakaba Kogen operator 2in1 daily resort and lift-status page",
+        "url": "https://whitebirch.co.jp/winter-season/shirakaba2in1/"
+      },
+      {
+        "label": "Official 2026-27 joint lift-ticket information",
+        "url": "https://whitebirch.co.jp/winter-season/ski-price2023-24/"
+      },
+      {
+        "label": "Shinshu Tateshina Tourism Association resort profile and shared-ticket explanation",
+        "url": "https://shirakabakogen.jp/spot/shirakaba_2in1_ski/"
+      },
+      {
+        "label": "OpenStreetMap mapped ski-area feature via Mapcarta",
+        "url": "https://mapcarta.com/W664637989"
+      }
+    ],
+    "knownHighlights": [
+      "Terrain park and family snow-play facilities",
+      "Joint lift ticket with Shirakaba Kogen Kokusai",
+      "Shuttle connection between the two separate ski areas"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-direct-camera-feed-verified",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "official operator and tourism association identify it as a separate ski area",
+    "destinationFeatures": [
+      "terrain-park",
+      "family-snow-park"
+    ],
+    "coordinateSource": "https://mapcarta.com/W664637989",
+    "coordinateSourceName": "OpenStreetMap mapped ski-area feature via Mapcarta",
+    "operatingStatus": "Operator confirmed the 2026-11-27 season opening. Its 2026-12-17 notice said operation on 2026-12-18 would continue despite poor slope conditions for a pre-booked school group; check the daily status before visiting as public access and course availability may be restricted."
+  },
+  {
+    "id": "shirakaba-kogen-kokusai",
+    "name": "Shirakaba Kogen Kokusai Ski Resort",
+    "japaneseName": "白樺高原国際スキー場",
+    "prefecture": "Nagano",
+    "area": "Tateshina · Ashidahakkano",
+    "region": "Shinetsu",
+    "lat": 36.12731,
+    "lng": 138.27947,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Gondola",
+      "Tree runs",
+      "Shared lift ticket"
+    ],
+    "description": "A ski area on the north-eastern side of Lake Shirakaba in Tateshina, served by a gondola and lift network, with tree-run terrain and a joint ticket shared with Shirakaba 2in1.",
+    "official": "https://whitebirch.co.jp/winter-season/",
+    "webcamUrl": null,
+    "webcamNote": "No independently verified direct webcam feed has been added; check the official operator's daily status.",
+    "photoQuery": "Shirakaba Kogen Kokusai Ski Resort Nagano gondola winter",
+    "photoQueries": [
+      "白樺高原国際スキー場",
+      "Shirakaba Kogen Kokusai Ski Resort"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": null,
+    "statsStatus": "The operator publishes lift/course status and joint-ticket information. The shared ticket with Shirakaba 2in1 does not mean their course and lift totals should be combined in this resort record.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Shirakaba Kogen operator winter-season status for both areas",
+        "url": "https://whitebirch.co.jp/winter-season/"
+      },
+      {
+        "label": "Official 2026-27 joint lift-ticket information",
+        "url": "https://whitebirch.co.jp/winter-season/ski-price2023-24/"
+      },
+      {
+        "label": "Japan 47 Go official tourism profile and address",
+        "url": "https://www.japan47go.travel/en/detail/cbde43d0-317e-4d97-b349-a93818d826b4"
+      },
+      {
+        "label": "OpenStreetMap mapped ski-area feature via Mapcarta",
+        "url": "https://mapcarta.com/W664954071"
+      }
+    ],
+    "knownHighlights": [
+      "Gondola-served ski area",
+      "Tree-run terrain",
+      "Joint lift ticket with Shirakaba 2in1, approximately 7 km away"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-direct-camera-feed-verified",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "official operator and Japan 47 Go tourism profile",
+    "destinationFeatures": [],
+    "coordinateSource": "https://mapcarta.com/W664954071",
+    "coordinateSourceName": "OpenStreetMap mapped ski-area feature via Mapcarta",
+    "operatingStatus": "Operator announced that the planned 2026-12-12 opening was postponed because warm weather prevented snowmaking; confirm the latest opening date and lift status on the official operator page."
   }
 ]
