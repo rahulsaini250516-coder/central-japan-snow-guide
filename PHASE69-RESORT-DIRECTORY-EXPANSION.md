@@ -299,3 +299,22 @@ Develop on `phase-69-resort-directory-expansion`, based on the Phase 68 developm
 - All five new records include numeric coordinates, official destination URLs, coordinate provenance and review dates.
 - Service-worker cache key: `yukiterra-japan-phase69-6-nagawa-tateshina-fujimi-directory-r1`.
 - Browser, responsive, map/profile and connected-feature regression tests remain pending. No preview deployment, pull request, merge or production deployment was performed.
+
+
+## Phase 69.7 implementation log — five southern Nagano resorts — 18 December 2026
+
+### Five verified candidates promoted
+
+- Added **Heavens Sonohara Snow World**, **Jibuzaka Kogen Ski Resort**, **Hiraya Kogen Ski Resort**, **Yabuhara Kogen Ski Resort**, and **Kiso Fukushima Ski Resort**.
+- Each record includes English/Japanese identity, Nagano locality, official operator URL, numeric OpenStreetMap-derived ski-area coordinates with provenance, review date, profile sources and cautious current-season operating-status text.
+- Identity review: Heavens Sonohara, Jibuzaka and Hiraya are three separately mapped ski areas in southern Nagano; Yabuhara Kogen and Kiso Fukushima are separately mapped ski areas in Kiso. Their course/lift statistics are not combined.
+- Opening caveats: Heavens Sonohara postponed its planned 2026-12-19 ski opening; the latest surfaced resort information lists 2026-12-24 as a provisional target. Jibuzaka postponed its planned opening on 2026-12-15 with no replacement date in that notice. Hiraya Kogen postponed its planned 2026-12-19 opening because of insufficient snow and had not announced a new date in the latest notice reviewed. Yabuhara Kogen postponed its planned 2026-12-19 opening and is targeting 2026-12-25. Kiso Fukushima postponed its planned 2026-12-19 opening due to warm weather and is aiming for an opening before year-end. Daily operator updates remain authoritative.
+- No unverified direct webcam stream URLs were inserted. Course/lift totals were left blank unless reconciled to operator material.
+
+### Phase 69.7 counts and validation
+
+- Canonical directory: **97 records** (previously 92; +5).
+- Nagano candidates promoted: **36 of 40**; 4 remain in the research queue.
+- All five new records include numeric coordinates, official destination URLs, coordinate provenance and review dates.
+- Service-worker cache key: `yukiterra-japan-phase69-7-southern-nagano-directory-r1`.
+- Browser, responsive, map/profile and connected-feature regression tests remain pending. No preview deployment, pull request, merge or production deployment was performed.
