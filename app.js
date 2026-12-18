@@ -102,6 +102,7 @@ const RESORT_PHOTO_FALLBACKS = {
   "naeba": {thumb:"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Naeba_Ski_Resort_01.JPG/960px-Naeba_Ski_Resort_01.JPG",source:"https://commons.wikimedia.org/wiki/File:Naeba_Ski_Resort_01.JPG",author:"Abasaa (あばさー)",license:"Public domain",licenseUrl:"https://commons.wikimedia.org/wiki/File:Naeba_Ski_Resort_01.JPG"},
   "kawaba": {thumb:"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Kawabaski.JPG/960px-Kawabaski.JPG",source:"https://commons.wikimedia.org/wiki/File:Kawabaski.JPG",author:"Takkitakitaki",license:"Public domain",licenseUrl:"https://commons.wikimedia.org/wiki/File:Kawabaski.JPG"},
   "tanigawadake": {thumb:"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Tenjin03.jpg/960px-Tenjin03.jpg",source:"https://commons.wikimedia.org/wiki/File:Tenjin03.jpg",author:"Haruyuki Mase",license:"CC BY-SA 3.0",licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0/"},
+  "unazuki-snow-park": {thumb:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Unaduki_Onsen_Ski_Area_001.jpg/1280px-Unaduki_Onsen_Ski_Area_001.jpg",source:"https://commons.wikimedia.org/wiki/File:Unaduki_Onsen_Ski_Area_001.jpg",author:"ネプチューン",license:"Public domain",licenseUrl:"https://commons.wikimedia.org/wiki/File:Unaduki_Onsen_Ski_Area_001.jpg"},
 };
 
 function plainMetadata(value) {
