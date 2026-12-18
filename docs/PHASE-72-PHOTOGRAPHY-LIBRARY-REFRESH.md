@@ -57,7 +57,7 @@ The first editorial image collection is implemented in `phase72-photo-library.js
 | Yuzawa, Niigata winter ski scene | Maheshwaran Shanmugam | https://www.pexels.com/photo/people-skiing-in-winter-19810895/ |
 | Snowshoe / winter mountain hiker | Matias Mango | https://www.pexels.com/photo/person-hiking-on-snowy-mountain-4893872/ |
 | Children in snow | Heather Jonasson | https://www.pexels.com/photo/backview-of-children-on-a-snow-covered-ground-11606933/ |
-| Snowy mountain gondola | Peter Fazekas | https://www.pexels.com/photo/gondola-lift-in-snowy-mountains-19011372/ |
+| Alpine zipline activity (Tirol, Austria) | winter visual | https://www.pexels.com/photo/adventurer-ziplining-across-alpine-waterfall-33310152/ |
 | Japanese winter forest skiing | Shashank Brahmavar | https://www.pexels.com/photo/winter-skiing-adventure-in-snowy-japanese-forest-31676526/ |
 | Hokkaido snow rafting | Ryan Lee | https://www.pexels.com/photo/snow-rafting-adventure-in-hokkaido-japan-31944787/ |
 | Snow tubing | Igor Photography | https://www.pexels.com/photo/person-snow-tubing-down-a-snowy-hill-in-winter-35817892/ |
@@ -71,7 +71,7 @@ Implementation completed in this stage:
 - The library is loaded before `app.js` and precached by the service worker.
 - The home hero, region cards, destination cards, toolkit cards, experience cards, winter escape feature and activity cards now use curated Pexels photography.
 - Resort directory cards and the resort photo frame use the Pexels library as their first-choice editorial image. The image overlay states that it is not a resort-specific documentary photo.
-- Static images used for webcam and road-camera discovery remain explicitly labelled as reference imagery, not live feeds.
+- Static images used for webcam and road-camera discovery remain explicitly labelled as reference imagery, not live feeds. The zipline activity tile uses a licensed alpine zipline photograph from Tirol, Austria; it is an activity illustration, not evidence of a Japanese resort offering that activity.
 - Resort photo browser cache key was bumped to v14 so prior image selections are not reused.
 
 ### Phase 72.2B — Destination-specific resort images
