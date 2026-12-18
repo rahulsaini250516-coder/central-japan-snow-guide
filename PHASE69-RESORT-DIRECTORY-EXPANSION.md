@@ -318,3 +318,23 @@ Develop on `phase-69-resort-directory-expansion`, based on the Phase 68 developm
 - All five new records include numeric coordinates, official destination URLs, coordinate provenance and review dates.
 - Service-worker cache key: `yukiterra-japan-phase69-7-southern-nagano-directory-r1`.
 - Browser, responsive, map/profile and connected-feature regression tests remain pending. No preview deployment, pull request, merge or production deployment was performed.
+
+
+## Phase 69.8 implementation log — final four Nagano resorts — 18 December 2026
+
+### Four verified candidates promoted
+
+- Added **Ontake Ski Resort**, **Asahi Prime Ski Area**, **Nomugi Pass Ski Resort**, and **Mt. Norikura Snow Resort**.
+- Each record includes English/Japanese identity, Nagano locality, official operator URL, numeric mapped coordinates with provenance, review date, profile sources and a cautious current-season operating-status note.
+- Identity review: Ontake is a distinct ski area in Otaki Village, separate from Kiso Fukushima and Yabuhara Kogen. Asahi Prime is a distinct ski area in Asahi Village. Nomugi Pass and Mt. Norikura are separate ski areas in Matsumoto's Nagawa and Norikura Kogen districts; their terrain and statistics are not combined.
+- Source-backed stats only: Nomugi Pass records the 730 m vertical drop, 12 courses and 4,000 m longest run listed by Matsumoto City tourism. Mt. Norikura records the official operator's 2,000 m summit, 500 m vertical drop, 16 courses and 5,000 m longest run. Unverified totals remain blank.
+- Opening caveats: Ontake's operator postponed the planned opening again to 2026-12-24 on 2026-12-17; Asahi Village postponed the planned 2026-12-19 opening due to insufficient cold for snowmaking and gave no replacement date; Nomugi Pass's previously announced 2026-12-18 opening could not be confirmed against an accessible current operator update; Mt. Norikura's operator page on 2026-12-18 said it would open when preparations were complete after postponement for insufficient snow. Daily operator status remains authoritative.
+- No direct webcam feed URLs were invented. Official camera sections are noted only where the operator advertises them.
+
+### Phase 69.8 counts and validation
+
+- Canonical directory: **101 records** (previously 97; +4).
+- Nagano discovery queue: **40 of 40 candidates promoted**; no unresolved candidates remain in this queue.
+- All four new records have numeric coordinates, official destination URLs, coordinate provenance and review dates.
+- Service-worker cache key: `yukiterra-japan-phase69-8-nagano-directory-complete-r1`.
+- Browser, responsive, map/profile and connected-feature regression tests remain pending. No preview deployment, pull request, merge or production deployment was performed.
