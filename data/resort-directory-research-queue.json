@@ -4,7 +4,7 @@
   "purpose": "Discovery candidates from the Go! NAGANO 2026–27 shared lift-season-pass list. These are not counted as directory resorts until each candidate's distinct identity, operating status, official source, prefecture, locality and map coordinate have been independently checked.",
   "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
   "sourceLabel": "Go! NAGANO 2026–27 shared lift season-pass resort list",
-  "reviewStatus": "twenty-one Nagano candidates promoted after operator/source/location and distinct-identity review; daily operation remains time-sensitive",
+  "reviewStatus": "twenty-six Nagano candidates promoted after operator/source/location and distinct-identity review; daily operation remains time-sensitive",
   "candidates": [
     {
       "name": "Takeshi Banshogahara",
@@ -570,91 +570,126 @@
     {
       "name": "Family Gelande Kirigamine",
       "nameJa": "ファミリーゲレンデ霧ヶ峰",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation, snow conditions and operator notices before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://kirigamine.jp/",
+        "prefecture": "Nagano",
+        "locality": "Suwa · Kirigamine",
+        "lat": 36.0965,
+        "lng": 138.1625,
+        "coordinateSource": "https://ski.yamato-kenkou.com/resort/family-gel-nde-kirigamine/",
+        "identityAndClusterReview": "municipal ski area now operated and branded as FAMILY FIELD Kirigamine from April 2026; distinct from other Kirigamine plateau facilities and no duplicate canonical ski-area feature found",
+        "statusReview": "official operator lists 2026-12-24 to 2027-03-22 as planned 2026-27 ski season",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
       "name": "Kurumayama Kogen",
       "nameJa": "車山高原SKYPARKスキー場",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation, snow conditions and operator notices before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://winter.kurumayama-skypark.com/",
+        "prefecture": "Nagano",
+        "locality": "Chino · Kurumayama",
+        "lat": 36.10429,
+        "lng": 138.20615,
+        "coordinateSource": "https://mapcarta.com/W664620348",
+        "identityAndClusterReview": "distinct ski resort mapped on Mt. Kurumayama; no duplicate canonical destination found",
+        "statusReview": "operator postponed planned 2026-12-19 opening due to warm weather and rain; new date pending as of 2026-12-18",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
       "name": "Shirakaba Royal Hill",
       "nameJa": "白樺湖ロイヤルヒル",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation, snow conditions and operator notices before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://royalhill.co.jp/",
+        "prefecture": "Nagano",
+        "locality": "Chino · Shirakabako",
+        "lat": 36.09672,
+        "lng": 138.23926,
+        "coordinateSource": "https://mapcarta.com/W664637993",
+        "identityAndClusterReview": "distinct ski area on southern shore of Lake Shirakaba; separate mapped ski-area feature from Shirakaba 2in1 and Kurumayama",
+        "statusReview": "operator delayed planned 2026-12-12 opening due to insufficient snow; new opening depends on safe slope conditions",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
       "name": "Shirakaba 2in1",
       "nameJa": "白樺湖2in1スキー場",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation, snow conditions and operator notices before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://whitebirch.co.jp/winter-season/shirakaba2in1/",
+        "prefecture": "Nagano",
+        "locality": "Tateshina · Yashigamine",
+        "lat": 36.0951,
+        "lng": 138.25981,
+        "coordinateSource": "https://mapcarta.com/W664637989",
+        "identityAndClusterReview": "distinct mapped ski area from Shirakaba Kogen Kokusai approximately 7 km away; operator provides joint lift ticket and shuttle, but retains separate ski-area identity",
+        "statusReview": "operator confirmed 2026-11-27 opening; 2026-12-17 notice says 2026-12-18 operation continued despite poor slope conditions for a pre-booked school group; verify public availability and course status",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
       "name": "Shirakaba Kokusai",
       "nameJa": "白樺高原国際スキー場",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation, snow conditions and operator notices before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://whitebirch.co.jp/winter-season/",
+        "prefecture": "Nagano",
+        "locality": "Tateshina · Ashidahakkano",
+        "lat": 36.12731,
+        "lng": 138.27947,
+        "coordinateSource": "https://mapcarta.com/W664954071",
+        "identityAndClusterReview": "distinct mapped ski area from Shirakaba 2in1; shared ticket and shuttle do not merge the separate destinations or their statistics",
+        "statusReview": "operator announced postponement of planned 2026-12-12 opening due to warm weather preventing snowmaking; verify latest operator notice",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
