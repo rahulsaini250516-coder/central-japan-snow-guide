@@ -634,8 +634,17 @@
         <div class="activity-map-heading"><div><span class="mini-label">EXPLORE BY LOCATION</span><h3>Where can I do it?</h3><p>Choose an activity to highlight matching destinations on the map.</p></div>
           <label class="activity-map-select"><span>Activity</span><select id="activityMapFilter" aria-label="Filter activity map"><option value="all">All listed activities</option></select></label>
         </div>
+        <div class="activity-discovery-tools">
+          <label class="activity-discovery-search"><span aria-hidden="true">⌕</span><input id="activityDestinationSearch" type="search" placeholder="Search resort, city or prefecture…" autocomplete="off" aria-label="Search matching activity destinations"></label>
+          <label class="activity-discovery-sort"><span>ORDER BY</span><select id="activityDestinationSort" aria-label="Sort matching destinations"><option value="recommended">Recommended order</option><option value="name">Name · A–Z</option><option value="prefecture">Prefecture</option></select></label>
+          <span class="activity-discovery-live-count" id="activityCardCount" aria-live="polite">Preparing destinations…</span>
+        </div>
         <div class="activity-map-layout"><div id="activityMap" role="application" aria-label="Interactive map of resorts offering selected winter activity"></div><div class="activity-map-results"><b id="activityMapCount">All destinations</b><div id="activityMapList" aria-live="polite"></div></div></div>
         <p class="activity-map-note">Map pins show resort locations, not activity zones or exact trail routes. Activity availability is seasonal and must be confirmed with each operator.</p>
+        <section class="activity-matching-section" aria-labelledby="activityMatchingTitle">
+          <div class="activity-matching-heading"><div><span class="mini-label">YOUR MATCHING DESTINATIONS</span><h3 id="activityMatchingTitle">Explore the resorts.</h3><p>Choose a card to locate it on the map, or open its full resort guide.</p></div><span class="activity-matching-count" id="activityMatchingCount">0 destinations</span></div>
+          <div class="activity-resort-grid" id="activityResortCards" aria-live="polite"></div>
+        </section>
       </div>
     </section>
 
