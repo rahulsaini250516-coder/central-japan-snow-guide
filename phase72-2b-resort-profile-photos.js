@@ -21,6 +21,7 @@
   };
   const licenceAllowed = value => {
     const licence = String(value || "").toLowerCase().replace(/_/g, "-").trim();
+    if (licence === "pexels license") return true;
     if (/^(cc0|cc0 1\.0|public domain|pd|pdm)(\b|$)/.test(licence)) return true;
     const attribution = /\bcc\s*by(?:-sa)?(?:\s|$|-)/.test(licence) ||
       /\bcc-by(?:-sa)?(?:-|\s|$)/.test(licence);
