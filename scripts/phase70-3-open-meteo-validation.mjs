@@ -31,7 +31,7 @@ const viewports = [
   { name: "mobile", width: 390, height: 844 }
 ];
 const browser = await chromium.launch({ headless: true });
-const results = [], openMeteoRequests = [], resourceFailures = [], failedRequests = [];
+const results = [], openMeteoRequests = [], weatherApiResponses = [], resourceFailures = [], failedRequests = [];
 try {
   for (const viewport of viewports) {
     const context = await browser.newContext({
@@ -56,6 +56,7 @@ try {
         let headers = {};
         try { headers = await response.allHeaders(); } catch {}
         const upstreamStatus = Number(headers["x-yukiterra-upstream-status"] || 0);
+        weatherApiResponses.push({viewport:viewport.name,status,cacheStatus:headers["x-yukiterra-cache"]||"unknown",cacheAge:headers["x-yukiterra-cache-age"]||null,upstreamStatus:upstreamStatus||null});
         if (status === 429 || status === 403 || status >= 500 || upstreamStatus === 429) {
           resourceFailures.push({
             viewport: viewport.name, status, url,
@@ -107,7 +108,7 @@ const report = {
   openMeteoRequestCount: openMeteoRequests.length,
   openMeteoUniqueUrlCount: uniqueUrls.length,
   duplicateOpenMeteoRequestCount: openMeteoRequests.length - uniqueUrls.length,
-  openMeteoRequests, resourceFailures, failedRequests, results
+  openMeteoRequests, weatherApiResponses, resourceFailures, failedRequests, results
 };
 fs.mkdirSync("phase70-3-artifacts", { recursive: true });
 fs.writeFileSync("phase70-3-artifacts/open-meteo-audit.json", JSON.stringify(report, null, 2) + "\n");
@@ -118,6 +119,9 @@ console.log(JSON.stringify({
   openMeteoRequests: report.openMeteoRequestCount,
   uniqueOpenMeteoUrls: report.openMeteoUniqueUrlCount,
   duplicateOpenMeteoRequests: report.duplicateOpenMeteoRequestCount,
+  weatherCacheHits: weatherApiResponses.filter(x => x.cacheStatus === "HIT").length,
+  weatherCacheMisses: weatherApiResponses.filter(x => x.cacheStatus === "MISS").length,
+  staleWeatherResponses: weatherApiResponses.filter(x => x.cacheStatus === "STALE").length,
   rateLimitResponses: resourceFailures.filter(x => x.status === 429 || x.upstreamStatus === "429").length
 }, null, 2));
 if (report.navigationFailures || report.pageErrors || resourceFailures.some(x => x.status === 429 || x.upstreamStatus === "429" || x.status >= 500)) process.exitCode = 1;
