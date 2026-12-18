@@ -558,6 +558,7 @@
   }
   function applyNetwork(collection){
     state.network=collection||empty();
+    window.dispatchEvent(new CustomEvent("yukiterra:piste-network",{detail:{resort:state.current,collection:state.network}}));
     if(state.ready&&state.map&&state.map.getSource("p41-network")){
       state.map.getSource("p41-network").setData(state.network);
     }else if(state.leafletMap){
@@ -784,6 +785,8 @@
     observer.observe(shell);
     window.P41TrailMap=Object.freeze({
       selectResort:selectResort,
+      getSnapshot:()=>({resort:state.current,collection:state.network}),
+      selectFeatureById:(osmId)=>{const feature=(state.network.features||[]).find(item=>String(item.properties?.osmId)===String(osmId));if(feature)selectFeature(feature);return !!feature;},
       observeCardPreviews:root=>observeAllCardPreviews(root||document),
       refresh:()=>state.current?loadResortNetwork(state.current,true):Promise.resolve(),
       getMap:()=>state.map
