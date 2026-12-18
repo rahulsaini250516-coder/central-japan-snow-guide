@@ -267,7 +267,9 @@ document.addEventListener("click", event => {
 
 function populatePrefectures(){
   const select=$("#prefectureFilter");
-  [...new Set(state.resorts.map(r=>r.prefecture))].sort().forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;select.append(o)});
+  [...new Set(state.resorts.map(r=>r.prefecture).filter(Boolean))].sort().forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;select.append(o)});
+  const regionSelect=$("#regionFilter");
+  if(regionSelect){[...new Set(state.resorts.map(r=>r.region).filter(Boolean))].sort().forEach(region=>{const o=document.createElement("option");o.value=region;o.textContent=region;regionSelect.append(o)});}
   $("#heroCount").textContent=state.resorts.length+"+";
   const familyCount=state.resorts.filter(r=>r.destinationType==="family-snow-park"||(r.destinationFeatures||[]).includes("family-snow-park")).length;
   const counts={"all":state.resorts.length,"major-resort":state.resorts.filter(r=>r.destinationType==="major-resort").length,"local-ski-area":state.resorts.filter(r=>r.destinationType==="local-ski-area").length,"family-snow-park":familyCount};
@@ -275,15 +277,17 @@ function populatePrefectures(){
   const summary=$("#directorySummary");if(summary)summary.textContent=state.resorts.length+" destinations · "+new Set(state.resorts.map(r=>r.prefecture)).size+" prefectures · source-linked information";
 }
 function applyFilters(){
-  const term=$("#searchInput").value.trim().toLowerCase(),pref=$("#prefectureFilter").value,level=$("#levelFilter").value;
+  const term=$("#searchInput").value.trim().toLocaleLowerCase(),pref=$("#prefectureFilter").value,region=$("#regionFilter")?.value||"",level=$("#levelFilter").value;
   const rows=state.resorts.filter(r=>{
-    const matchesText=!term||[r.name,r.prefecture,r.area,r.region,...(r.tags||[]),...(r.activities||[]),...(r.photoQueries||[])].join(" ").toLowerCase().includes(term);
+    const searchCorpus=[r.name,r.nameJa,r.prefecture,r.area,r.region,...(r.aliases||[]),...(r.tags||[]),...(r.activities||[]),...(r.photoQueries||[])].filter(Boolean).join(" ").normalize("NFKC").toLocaleLowerCase();
+    const matchesText=!term||searchCorpus.includes(term.normalize("NFKC"));
     const matchesPref=!pref||r.prefecture===pref;
+    const matchesRegion=!region||r.region===region;
     const matchesLevel=!level||(r.levels||[]).includes(level);
     const matchesActivity=state.activityFilter==="all"||(r.activities||[]).includes(state.activityFilter);
     const matchesQuick=state.quick==="all"||(state.quick==="saved"?state.favourites.has(r.id):r.region===state.quick);
     const matchesType=state.category==="all"||(state.category==="family-snow-park"?(r.destinationType==="family-snow-park"||(r.destinationFeatures||[]).includes("family-snow-park")):r.destinationType===state.category);
-    return matchesText&&matchesPref&&matchesLevel&&matchesActivity&&matchesQuick&&matchesType;
+    return matchesText&&matchesPref&&matchesRegion&&matchesLevel&&matchesActivity&&matchesQuick&&matchesType;
   });
   const sort=$("#resortSort")?.value||state.sort||"recommended";
   state.sort=sort;
@@ -1055,7 +1059,7 @@ function wireEvents(){
   $("#destinationTypeFilters")?.addEventListener("click",e=>{const b=e.target.closest("[data-destination-type]");if(!b)return;state.category=b.dataset.destinationType;document.querySelectorAll("[data-destination-type]").forEach(x=>{const active=x===b;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});applyFilters()});
   $("#activityFilters").addEventListener("click",e=>{const b=e.target.closest("[data-activity]");if(!b)return;state.activityFilter=b.dataset.activity;$("#activityMapFilter").value=state.activityFilter;$("#activityDestinationSearch").value="";renderActivityMap(state.activityFilter);document.querySelectorAll("[data-activity]").forEach(x=>x.classList.toggle("active",x===b));state.quick="all";document.querySelectorAll("[data-quick]").forEach(x=>{const active=x.dataset.quick==="all";x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});$(".activity-map-panel")?.scrollIntoView({behavior:"smooth",block:"start"});});
   $("#showMore").addEventListener("click",()=>{state.visible+=9;renderCards()});
-  $("#clearFilters").addEventListener("click",()=>{$("#searchInput").value="";$("#prefectureFilter").value="";$("#levelFilter").value="";if($("#resortSort"))$("#resortSort").value="recommended";state.sort="recommended";state.quick="all";state.category="all";document.querySelectorAll("[data-destination-type]").forEach(x=>{const active=x.dataset.destinationType==="all";x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});state.activityFilter="all";$("#activityMapFilter").value="all";if($("#activityDestinationSearch"))$("#activityDestinationSearch").value="";state.activityFilter="all";renderActivityMap("all");document.querySelectorAll("[data-activity]").forEach(x=>x.classList.toggle("active",x.dataset.activity==="all"));document.querySelectorAll("[data-quick]").forEach(x=>{const active=x.dataset.quick==="all";x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});applyFilters()});
+  $("#clearFilters").addEventListener("click",()=>{$("#searchInput").value="";$("#prefectureFilter").value="";if($("#regionFilter"))$("#regionFilter").value="";$("#levelFilter").value="";if($("#resortSort"))$("#resortSort").value="recommended";state.sort="recommended";state.quick="all";state.category="all";document.querySelectorAll("[data-destination-type]").forEach(x=>{const active=x.dataset.destinationType==="all";x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});state.activityFilter="all";$("#activityMapFilter").value="all";if($("#activityDestinationSearch"))$("#activityDestinationSearch").value="";state.activityFilter="all";renderActivityMap("all");document.querySelectorAll("[data-activity]").forEach(x=>x.classList.toggle("active",x.dataset.activity==="all"));document.querySelectorAll("[data-quick]").forEach(x=>{const active=x.dataset.quick==="all";x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});applyFilters()});
   $("#modalClose").addEventListener("click",closeModal);$("#resortModal").addEventListener("click",e=>{if(e.target===$("#resortModal"))closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
   document.querySelectorAll("[data-region]").forEach(b=>b.addEventListener("click",()=>{state.quick=b.dataset.region;document.querySelectorAll("[data-quick]").forEach(x=>{const active=x.dataset.quick===state.quick;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});applyFilters();$("#resorts").scrollIntoView({behavior:"smooth"})}));
   $("#menuToggle").addEventListener("click",()=>{const open=$("#mainNav").classList.toggle("open");$("#menuToggle").setAttribute("aria-expanded",String(open))});
