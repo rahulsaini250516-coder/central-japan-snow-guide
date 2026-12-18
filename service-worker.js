@@ -1,5 +1,5 @@
 /* YUKITERRA JAPAN — Phase 44 brand migration app shell */
-const CACHE_NAME = "yukiterra-japan-phase67-navigation-intelligence-r1";
+const CACHE_NAME = "yukiterra-japan-phase68-mountain-conditions-r1";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -86,13 +86,13 @@ const APP_SHELL = [
   "./phase62.css",
   "./phase64.js",
   "./phase65.js",
-  "./phase66.js",\n  "./phase67.js",
+  "./phase66.js",\n  "./phase67.js",\n  "./phase68.js",
   "./phase64.css",
   "./phase65.css",
-  "./phase66.css",\n  "./phase67.css",
+  "./phase66.css",\n  "./phase67.css",\n  "./phase68.css",
   "./data/resort-trail-network.json",
   "./PHASE65-INTERACTIVE-LIFT-PISTE-EXPLORER.md",
-  "./PHASE66-MOUNTAIN-ROUTE-PLANNER.md",\n  "./PHASE67-MOUNTAIN-NAVIGATION-INTELLIGENCE.md",
+  "./PHASE66-MOUNTAIN-ROUTE-PLANNER.md",\n  "./PHASE67-MOUNTAIN-NAVIGATION-INTELLIGENCE.md",\n  "./PHASE68-MOUNTAIN-CONDITIONS-SAFETY-INTELLIGENCE.md",\n  "./data/phase68-safety-sources.json",
   "./PHASE64-TRAIL-MAP-LIFT-NETWORK.md",
   "./PHASE55-YUKITERRA-SNOW-OUTLOOK.md",
   "./PHASE52-7-DATA-INTEGRITY-VISUAL-QA.md",
