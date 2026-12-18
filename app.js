@@ -87,7 +87,7 @@ const $=s=>document.querySelector(s);
 const escapeHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 // Resort-specific photo carousels. Images are discovered from Wikimedia Commons only.
-const PHOTO_CACHE_KEY = "yukiterra-resort-photos-v11";
+const PHOTO_CACHE_KEY = "yukiterra-resort-photos-v12";
 const photoCache = new Map();
 const photoJobs = new Map();
 const photoAttempted = new Set();
@@ -131,12 +131,10 @@ function photoMarkup(r, mode="card") {
   }
   const fallback = RESORT_PHOTO_FALLBACKS[r.id];
   if (fallback) return `<div class="photo-carousel photo-fallback"><img class="${imageClass}" src="${escapeHTML(fallback.thumb)}" alt="${escapeHTML(r.name)} ski area photograph" loading="lazy" decoding="async" onerror="this.closest('.photo-carousel')?.classList.add('image-unavailable')"><span class="photo-credit">Photo: <a href="${escapeHTML(fallback.source)}" target="_blank" rel="noopener">${escapeHTML(fallback.author)}</a> · <a href="${escapeHTML(fallback.licenseUrl || fallback.source)}" target="_blank" rel="noopener">${escapeHTML(fallback.license || "License details")}</a></span></div>`;
-  // Use a known local resort image only when the requested file exists in the
-  // checked-in image set. The alt text clearly identifies this as an illustration,
-  // not documentary photography of the resort or current snow conditions.
-  const localVisual = `assets/resort-mini/${encodeURIComponent(r.id)}.webp`;
+  // Never present a generic miniature illustration as a photograph of a named resort.
+  // Keep the photo slot in the lazy-loading queue while the destination image is searched.
   const attempted = photoAttempted.has(r.id);
-  return `<div class="photo-carousel photo-illustration-fallback" data-photo-placeholder="${escapeHTML(r.id)}"><img class="${imageClass}" src="${localVisual}" alt="Illustrative winter mountain visual for ${escapeHTML(r.name)}; not a verified photograph of this resort or live conditions" loading="lazy" decoding="async" onerror="this.closest('.photo-carousel')?.classList.add('image-unavailable')"><span class="photo-credit">Illustrative visual · <a href="${escapeHTML(r.official)}" target="_blank" rel="noopener">Official resort information ↗</a></span><span class="photo-fallback-note">${attempted ? "Destination photograph unavailable" : "Destination photograph loading"}</span></div>`;
+  return `<div class="photo-carousel photo-editorial-placeholder${attempted ? " is-checked" : ""}" data-photo-placeholder="${escapeHTML(r.id)}" role="img" aria-label="Verified destination photograph for ${escapeHTML(r.name)} is not currently available"><span class="photo-placeholder-content"><small>YUKITERRA PHOTOGRAPHY</small><strong>${attempted ? "No verified resort photograph found" : "Finding a destination photograph"}</strong><span>${escapeHTML(r.prefecture || "JAPAN")} · ${escapeHTML(r.name)}</span></span></div>`;
 }
 function photoLicenseAllowed(value) {
   const license = String(value || "").toLowerCase().replace(/_/g, "-").trim();
@@ -203,7 +201,8 @@ function photoRelevanceScore(r, corpus) {
   const normalized = photoSearchText(corpus);
   const compactCorpus = normalized.replace(/\s+/g, "");
   const stop = new Set(["ski","skis","skiing","resort","snow","winter","mountain","japan","area","park","the","and","of","at","on","by","no","in"]);
-  const candidates = [...new Set([r.name, r.photoQuery, ...(Array.isArray(r.photoQueries) ? r.photoQueries : [])].filter(Boolean))];
+  const matchKeys = typeof r.photoMatch === "string" ? r.photoMatch.split(/[|,;]/).map(value => value.trim()).filter(Boolean) : [];
+  const candidates = [...new Set([r.name, r.nameJa, ...matchKeys, r.photoQuery, ...(Array.isArray(r.photoQueries) ? r.photoQueries : [])].filter(Boolean))];
   let best = 0;
   for (const candidate of candidates) {
     const target = photoSearchText(candidate);
@@ -288,15 +287,15 @@ async function searchCommonsPhotos(r) {
   // named resort or area, meet landscape-resolution requirements, and carry
   // an explicit reusable licence before it can be displayed.
   const queries = [...new Set([
+    r.photoQuery || `${r.name} ${r.prefecture} Japan ski resort`,
     ...(Array.isArray(r.photoQueries) ? r.photoQueries : []),
-    r.photoQuery || `${r.name} ${r.prefecture} Japan ski`,
-    `${r.name} ski resort Japan`
+    `${r.name} ${r.prefecture} Japan ski resort`
   ])].filter(Boolean);
   // Use Wikimedia Commons only. Openverse's public API does not provide
   // browser CORS access for this site, so calling it from workers.dev always
   // fails before a photo can be returned. Wikimedia Commons explicitly
   // supports cross-origin API requests with origin=* (set above).
-  const tasks = queries.slice(0, 2).map(phrase => searchCommonsPhrase(r, phrase));
+  const tasks = queries.slice(0, 3).map(phrase => searchCommonsPhrase(r, phrase));
   const results = await Promise.allSettled(tasks);
   const collected = new Map();
   for (const result of results) {
