@@ -133,6 +133,7 @@ const APP_SHELL = [
   "./resort-profiles.css",
   "./shared-data.js",
   "./phase72-photo-library.js",
+  "./phase72-2b-resort-profile-photos.js",
   "./app.js",
   "./data/resorts.json",
   "./data/resort-season.json",
