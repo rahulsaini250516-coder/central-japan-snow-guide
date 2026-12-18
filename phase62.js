@@ -120,7 +120,7 @@
     try{
       const api=window.CJSnowData;if(!api)throw new Error("Shared resort data service is unavailable.");
       const [resorts,season,operations,prices]=await Promise.all([api.resorts(),api.season(),api.operations(),api.pricing()]);
-      seasonRecords=season?.records||{};operationRecords=operations?.resorts||{};priceRecords=prices||{};
+      seasonRecords=season?.records||{};operationRecords=Object.fromEntries((operations?.resorts||[]).map(item=>[item.id,item]));priceRecords=prices||{};
       rows=(Array.isArray(resorts)?resorts:[]).map(audit);
       const select=$("#p62Prefecture");
       [...new Set(rows.map(r=>r.prefecture))].sort().forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;select?.append(o);});
