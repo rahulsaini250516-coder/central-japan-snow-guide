@@ -208,6 +208,24 @@
 
   let resortRecords = [];
   let resortById = new Map();
+  let resortDataPromise = null;
+  let photoLookupQueue = Promise.resolve();
+  const requestedPhotoLookups = new Set();
+
+  async function loadResortData() {
+    if (!resortDataPromise) {
+      resortDataPromise = (async () => {
+        resortRecords = await (window.CJSnowData?.resorts?.() || Promise.resolve([]));
+        resortById = new Map(resortRecords.map(resort => [resort.id, resort]));
+        return resortRecords;
+      })().catch(error => {
+        resortDataPromise = null;
+        throw error;
+      });
+    }
+    return resortDataPromise;
+  }
+
   function getResortName(id, card) {
     return resortById.get(id)?.name ||
       $(".profile-related-body b", card || document)?.textContent?.trim() ||
@@ -241,22 +259,28 @@
     });
   }
 
-  async function loadDestinationMatches() {
+  async function ensureDestinationLookups() {
     try {
-      resortRecords = await (window.CJSnowData?.resorts?.() || Promise.resolve([]));
-      resortById = new Map(resortRecords.map(resort => [resort.id, resort]));
+      await loadResortData();
       const ids = [...new Set(profileImageTargets().map(target => target.id))];
       for (const id of ids) {
-        if (readCachedPhotos(id).length) continue;
-        const resort = resortById.get(id);
-        if (!resort || typeof window.loadResortPhoto !== "function") continue;
-        try {
-          await window.loadResortPhoto(resort);
-        } catch (error) {
-          console.warn("Phase 72.2B destination photo search failed for " + resort.name + ":", error);
-        }
-        refreshVisibleImages();
+        if (requestedPhotoLookups.has(id)) continue;
+        requestedPhotoLookups.add(id);
+        const job = photoLookupQueue.then(async () => {
+          const resort = resortById.get(id);
+          if (!resort || typeof window.loadResortPhoto !== "function") return;
+          try {
+            await window.loadResortPhoto(resort);
+          } catch (error) {
+            console.warn("Phase 72.2B destination photo search failed for " + resort.name + ":", error);
+          }
+          refreshVisibleImages();
+        });
+        photoLookupQueue = job.catch(error => {
+          console.warn("Phase 72.2B photo lookup queue failed:", error);
+        });
       }
+      await photoLookupQueue;
     } catch (error) {
       console.warn("Phase 72.2B profile photo bridge could not load resort data:", error);
     }
@@ -273,6 +297,7 @@
       window.requestAnimationFrame(() => {
         queued = false;
         refreshVisibleImages();
+        ensureDestinationLookups();
       });
     };
     const observer = new MutationObserver(schedule);
@@ -283,7 +308,7 @@
       attributeFilter: ["src", "hidden"]
     });
     refreshVisibleImages();
-    loadDestinationMatches();
+    ensureDestinationLookups();
     [700, 1800, 3800, 7000, 12000, 20000].forEach(delay => window.setTimeout(schedule, delay));
     window.addEventListener("pageshow", schedule);
     document.addEventListener("visibilitychange", () => {
