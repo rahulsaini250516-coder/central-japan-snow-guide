@@ -176,9 +176,4 @@ body{background:#fff;color:var(--p71-ink)}
   .main-nav a{text-align:left}
 }
 
-/* These three legacy blocks duplicate the new Phase 71 editorial sections.
-   Their content remains in the document for future reuse, but is not shown on
-   the redesigned homepage. */
-#regions,
-#unazuki-winter-escape,
-#about{display:none!important}
+/* Phase 71.2: duplicate legacy sections are removed from index.html. */
