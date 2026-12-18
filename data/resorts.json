@@ -4788,5 +4788,86 @@
     "coordinateSource": "https://en.japantravel.com/gifu/bokka-no-sato/71374",
     "coordinateSourceName": "Japan Travel mapped location",
     "operatingStatus": "seasonal-operation; check operator before travel"
+  },
+  {
+    "id": "unazuki-snow-park",
+    "name": "Unazuki Snow Park",
+    "nameJa": "宇奈月スノーパーク",
+    "aliases": [
+      "Unazuki Onsen Ski Area",
+      "Unazuki Onsen Ski Land",
+      "宇奈月温泉スキー場"
+    ],
+    "prefecture": "Toyama",
+    "area": "Kurobe · Unazuki Onsen",
+    "region": "Hokuriku",
+    "lat": 36.81018,
+    "lng": 137.58445,
+    "levels": [
+      "Beginner",
+      "Intermediate"
+    ],
+    "tags": [
+      "Family",
+      "Snowboard",
+      "Kids park"
+    ],
+    "description": "A compact hot-spring-town ski area overlooking Unazuki Onsen, with beginner-to-intermediate slopes and a family snow-play zone.",
+    "official": "https://www.unazuki-snowpark.com/",
+    "webcamUrl": "https://www.unazuki-snowpark.com/",
+    "webcamNote": "No independently verified live-camera feed recorded. Check the official site for current mountain information.",
+    "photoQuery": "Unazuki Snow Park Kurobe Toyama ski area",
+    "photoQueries": [
+      "宇奈月スノーパーク",
+      "宇奈月温泉スキー場",
+      "Unazuki Snow Park Kurobe Toyama"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Sledding",
+      "Family snow play"
+    ],
+    "mountainStats": {
+      "verticalDropM": 230,
+      "courses": 2,
+      "lifts": 2,
+      "longestRunM": 1100,
+      "source": "https://www.pref.toyama.jp/shared/site_sportslink/documents/ski.pdf",
+      "sourceName": "Toyama Prefecture official ski-area guide",
+      "sourceSeason": "Prefectural guide"
+    },
+    "statsStatus": "Official prefectural figures; summit elevation and other fields not recorded.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Unazuki Snow Park website",
+        "url": "https://www.unazuki-snowpark.com/"
+      },
+      {
+        "label": "Toyama Prefecture official ski-area guide",
+        "url": "https://www.pref.toyama.jp/shared/site_sportslink/documents/ski.pdf"
+      },
+      {
+        "label": "Toyama Tourism official guide",
+        "url": "https://www.info-toyama.com/attractions/51072"
+      }
+    ],
+    "knownHighlights": [
+      "Hot-spring-town location",
+      "Family snow-play zone",
+      "Short walk from Unazuki Onsen Station"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "official prefectural ski-area listing",
+    "destinationFeatures": [
+      "family-snow-park"
+    ]
   }
 ]
