@@ -7486,5 +7486,319 @@
     "coordinateSource": "https://skiareaguide.com/area/wikidata-q11264820",
     "coordinateSourceName": "OpenStreetMap / Wikidata ski-area centroid factsheet",
     "operatingStatus": "The operator's 2026-12-14 notice postponed the planned 2026-12-19 opening because of warm weather and is aiming to open before year-end. All lifts and courses were listed as stopped in the latest notice reviewed; check the operator's live status before travelling."
+  },
+  {
+    "id": "ontake-ski-resort",
+    "name": "Ontake Ski Resort",
+    "japaneseName": "御嶽スキー場",
+    "prefecture": "Nagano",
+    "area": "Otaki Village",
+    "region": "Shinetsu",
+    "lat": 35.8629643,
+    "lng": 137.5285717,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "High altitude",
+      "Mountain views",
+      "Snowboard"
+    ],
+    "description": "A high-altitude ski resort on the southeastern slopes of Mt. Ontake in Otaki Village, with a long operating history and expansive mountain terrain.",
+    "official": "https://ontakeskijo.com/",
+    "webcamUrl": null,
+    "webcamNote": "No independently verified direct webcam stream URL has been added; use the official resort site for live slope and lift status.",
+    "photoQuery": "Ontake Ski Resort Nagano Mount Ontake winter ski slopes",
+    "photoQueries": [
+      "御嶽スキー場",
+      "Ontake Ski Resort Nagano"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": null,
+    "statsStatus": "The official operator provides live course and lift status. Numeric course and lift totals are not copied into the profile in this milestone.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Ontake Ski Resort live conditions and 2026-12-17 opening-delay notice",
+        "url": "https://ontakeskijo.com/"
+      },
+      {
+        "label": "Official operator access page and embedded map",
+        "url": "https://ontakeskijo.com/access/"
+      },
+      {
+        "label": "Go! NAGANO official tourism profile and address",
+        "url": "https://db.go-nagano.net/themelist/detail/id%3D5752"
+      },
+      {
+        "label": "OpenStreetMap ski-area centroid via XIONIA",
+        "url": "https://xionia.com/snow-atlas/resorts/ontake-ski-area/"
+      }
+    ],
+    "knownHighlights": [
+      "High-altitude ski area beneath Mt. Ontake",
+      "Long-running resort established in 1961",
+      "Official live course and lift status"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": "https://ontakeskijo.com/",
+    "webcamLinkStatus": "official live slope and lift information available; direct camera feed not verified",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "official operator website and Go! NAGANO tourism listing",
+    "destinationFeatures": [
+      "high-altitude"
+    ],
+    "coordinateSource": "https://ontakeskijo.com/access/",
+    "coordinateSourceName": "Official operator Google Maps embed destination point",
+    "operatingStatus": "The operator's 2026-12-17 update postponed the planned opening again to 2026-12-24 after warm weather and rain. Treat the date as provisional and check the operator's live lift/course status before travelling."
+  },
+  {
+    "id": "asahi-prime",
+    "name": "Asahi Prime Ski Area",
+    "japaneseName": "あさひプライムスキー場",
+    "prefecture": "Nagano",
+    "area": "Asahi Village · Komi",
+    "region": "Shinetsu",
+    "lat": 36.11708,
+    "lng": 137.83028,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Beginner-friendly",
+      "Snowmaking"
+    ],
+    "description": "A compact, accessible ski area in Asahi Village with gentle beginner terrain, steeper options for progressing skiers and a family-oriented local atmosphere.",
+    "official": "https://asahivalley.jp/",
+    "webcamUrl": null,
+    "webcamNote": "No independently verified direct webcam stream URL has been added; check the operator and village pages for operating notices.",
+    "photoQuery": "Asahi Prime Ski Area Nagano winter ski slopes",
+    "photoQueries": [
+      "あさひプライムスキー場",
+      "Asahi Prime Ski Area"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Family snow play"
+    ],
+    "mountainStats": null,
+    "statsStatus": "Official village and tourism sources confirm the ski area and its address. Course/lift statistics are left blank pending direct current operator-map verification.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Asahi Village official 2026-27 season and postponement notice",
+        "url": "https://www.vill.asahi.nagano.jp/official/soshikikarasagasu/sangyoshinkoka/shoko_kanko/1/1/428.html"
+      },
+      {
+        "label": "Official Asahi Prime operator website",
+        "url": "https://asahivalley.jp/"
+      },
+      {
+        "label": "Go! NAGANO official tourism profile",
+        "url": "https://db.go-nagano.net/themelist/detail/id%3D22605"
+      },
+      {
+        "label": "OpenStreetMap ski-area feature centroid via XIONIA",
+        "url": "https://xionia.com/snow-atlas/resorts/asahi-prime-ski-area/"
+      }
+    ],
+    "knownHighlights": [
+      "Beginner-friendly slopes",
+      "Snowmaking facilities",
+      "Convenient access from the Matsumoto and Shiojiri area"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": "https://asahivalley.jp/",
+    "webcamLinkStatus": "no-matched-direct-camera-feed-verified",
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "official village tourism page and operator website",
+    "destinationFeatures": [
+      "family-snow-park"
+    ],
+    "coordinateSource": "https://xionia.com/snow-atlas/resorts/asahi-prime-ski-area/",
+    "coordinateSourceName": "OpenStreetMap / OpenSkiMap ski-area feature centroid via XIONIA",
+    "operatingStatus": "Asahi Village's 2026-11-10 notice postponed the planned 2026-12-19 opening because temperatures were not cold enough for snowmaking. No replacement date was given in that notice; check the operator or village page for the next update."
+  },
+  {
+    "id": "nomugi-pass",
+    "name": "Nomugi Pass Ski Resort",
+    "japaneseName": "野麦峠スキー場",
+    "prefecture": "Nagano",
+    "area": "Matsumoto · Nagawa",
+    "region": "Shinetsu",
+    "lat": 36.04686,
+    "lng": 137.7228,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Mountain views",
+      "Family",
+      "Long runs"
+    ],
+    "description": "A mountain ski area in Matsumoto's Nagawa district, known for its high-altitude panorama and a long downhill route overlooking the Northern Alps, Mt. Norikura and Mt. Ontake.",
+    "official": "https://gakutoresort.jp/",
+    "webcamUrl": null,
+    "webcamNote": "No independently verified direct webcam stream URL has been added; check the operator's live slope information before travelling.",
+    "photoQuery": "Nomugi Pass Ski Resort Nagano winter Northern Alps slopes",
+    "photoQueries": [
+      "野麦峠スキー場",
+      "Nomugitoge Ski Resort Nagano"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "verticalDropM": 730,
+      "courses": 12,
+      "longestRunM": 4000,
+      "source": "https://visitmatsumoto.com/spot/detail_1064.html",
+      "sourceName": "Matsumoto City official tourism profile",
+      "sourceSeason": "current tourism profile"
+    },
+    "statsStatus": "Matsumoto City tourism confirms 730 m vertical drop, 4,000 m longest descent and 12 courses. Lift total is omitted because source descriptions differ between summit-access lifts and total installed lifts.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Matsumoto City official tourism profile and address",
+        "url": "https://visitmatsumoto.com/spot/detail_1064.html"
+      },
+      {
+        "label": "Go! NAGANO official 2026-27 shared lift-season list",
+        "url": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf"
+      },
+      {
+        "label": "Operator website listed by official tourism and resort directories",
+        "url": "https://gakutoresort.jp/"
+      },
+      {
+        "label": "OpenStreetMap ski-area feature via Mapcarta",
+        "url": "https://mapcarta.com/W1201230619"
+      }
+    ],
+    "knownHighlights": [
+      "Panoramic views of the Northern Alps, Mt. Norikura and Mt. Ontake",
+      "4,000 m downhill route",
+      "High-altitude summit at approximately 2,130 m"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": "https://gakutoresort.jp/",
+    "webcamLinkStatus": "operator camera page not independently verified",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "Matsumoto City official tourism profile and 2026-27 season-list evidence",
+    "destinationFeatures": [
+      "long-run",
+      "mountain-views"
+    ],
+    "coordinateSource": "https://mapcarta.com/W1201230619",
+    "coordinateSourceName": "OpenStreetMap mapped ski-area feature (way 1201230619)",
+    "operatingStatus": "The resort was listed for the 2026-27 season and had previously announced a 2026-12-18 opening plan. Current operator opening confirmation could not be independently verified from an accessible live operator update; treat the opening date as unconfirmed and check the operator before travelling."
+  },
+  {
+    "id": "mt-norikura-snow-resort",
+    "name": "Mt. Norikura Snow Resort",
+    "japaneseName": "Mt.乗鞍スノーリゾート",
+    "prefecture": "Nagano",
+    "area": "Matsumoto · Norikura Kogen",
+    "region": "Shinetsu",
+    "lat": 36.120766,
+    "lng": 137.614606,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "National park",
+      "Family",
+      "Mountain views",
+      "Snowboard"
+    ],
+    "description": "A highland ski resort in Norikura Kogen within the Northern Alps landscape, offering varied terrain, long runs, family snow-play facilities and nearby hot springs.",
+    "official": "https://www.brnorikura.jp/",
+    "webcamUrl": null,
+    "webcamNote": "The official operator site has a live-camera section; a direct camera feed URL has not been independently verified.",
+    "photoQuery": "Mt Norikura Snow Resort Nagano winter ski mountain",
+    "photoQueries": [
+      "Mt.乗鞍スノーリゾート",
+      "Mt Norikura Snow Resort"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Kids' snow play",
+      "Sledding"
+    ],
+    "mountainStats": {
+      "summitElevationM": 2000,
+      "verticalDropM": 500,
+      "courses": 16,
+      "longestRunM": 5000,
+      "source": "https://www.brnorikura.jp/",
+      "sourceName": "Official Mt. Norikura Snow Resort website",
+      "sourceSeason": "2026-27"
+    },
+    "statsStatus": "The official operator publishes a 2,000 m summit, 500 m vertical drop, 16 courses and 5,000 m longest run. Lift count is omitted.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Mt. Norikura Snow Resort live status, course details and camera section",
+        "url": "https://www.brnorikura.jp/"
+      },
+      {
+        "label": "Official operator access page and Google Maps destination point",
+        "url": "https://www.brnorikura.jp/access/"
+      },
+      {
+        "label": "Matsumoto City official tourism profile",
+        "url": "https://visitmatsumoto.com/spot/detail_1063.html"
+      },
+      {
+        "label": "OpenStreetMap / Wikidata mapped resort location",
+        "url": "https://www.wikidata.org/wiki/Q11233807"
+      }
+    ],
+    "knownHighlights": [
+      "Located in the Chubu Sangaku National Park landscape",
+      "16 courses and a 5,000 m longest run listed by the operator",
+      "Kids' Norikurand snow-play area",
+      "Nearby Norikura Kogen hot springs"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": "https://www.brnorikura.jp/camera.php",
+    "webcamLinkStatus": "official live-camera page advertised; direct feed not verified",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "official operator website and Matsumoto City tourism profile",
+    "destinationFeatures": [
+      "family-snow-park",
+      "national-park"
+    ],
+    "coordinateSource": "https://www.brnorikura.jp/access/",
+    "coordinateSourceName": "Official operator Google Maps directions destination coordinates",
+    "operatingStatus": "The operator's live page on 2026-12-18 at 08:19 said the resort would open when preparations were complete; the earlier 2026-12-19 plan had been postponed due to insufficient snow. Check the live operator status before travelling."
   }
 ]
