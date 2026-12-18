@@ -444,7 +444,7 @@
   "hakuba-happo": {
     "season": "2026-27",
     "currency": "JPY",
-    "reviewedDate": "2026-12-16",
+    "reviewedDate": "2026-12-18",
     "ticketUrl": "https://www.happo-one.jp/en/ticket/",
     "rentalUrl": null,
     "adultDay": 9800,
@@ -464,7 +464,7 @@
     "wearChildDay": null,
     "ticketLabel": "Peak season 1-day ticket · Dec 19, 2026–Mar 22, 2027",
     "rentalLabel": "No current rental price captured",
-    "priceNotes": "2026–27 peak season operator rate: adult ¥9,800, child ages 6–17 ¥4,900, senior 65+ ¥9,500 at ticket window. Early and spring season rates are lower; age proof may be required.",
+    "priceNotes": "Official 2026–27 ticket page: early-season 1-day rate through Dec 18 is adult ¥6,400 and child (6–17) ¥3,200; senior ¥6,000 at ticket windows. Peak-season 1-day window rate from Dec 19, 2026 through Mar 22, 2027 is adult ¥9,800, child ¥4,900 and senior ¥9,500. Early/peak products and purchase channels differ; check the operator page before purchase.",
     "priceStatus": "operator-published"
   },
   "hakuba-goryu": {
