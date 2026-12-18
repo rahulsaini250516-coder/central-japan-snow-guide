@@ -69,6 +69,7 @@
   <link rel="stylesheet" href="phase52-7.css">
   <link rel="stylesheet" href="phase52-9.css">
   <link rel="stylesheet" href="phase53.css">
+  <link rel="stylesheet" href="phase54.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -262,12 +263,12 @@
 
     <div class="y54-toolbar">
       <div class="y54-filter"><label for="y54Prefecture">REGION</label><select id="y54Prefecture"><option value="">All covered regions</option></select></div>
-      <div class="y54-filter"><label for="y54FeedFilter">UPDATE TYPE</label><select id="y54FeedFilter"><option value="all">All information</option><option value="official">Official warnings</option><option value="forecast">Snow forecast alerts</option><option value="operations">Resort operations</option><option value="news">News & events</option></select></div>
+      <div class="y54-filter"><label for="y54FeedFilter">UPDATE TYPE</label><select id="y54FeedFilter"><option value="all">All information</option><option value="official">Official warnings</option><option value="forecast">Snow forecast alerts</option><option value="operations">Resort operations</option><option value="roads">Road & travel</option><option value="news">News & events</option></select></div>
       <span class="y54-toolbar-note">Filters apply to regional updates and forecasts. Official links remain available below.</span>
       <a href="?page=live-intelligence#snow-alerts" class="y54-watch-link">Configure My Snow Alerts ↗</a>
     </div>
 
-    <section class="y54-panel y54-official-panel" aria-labelledby="y54JmaTitle">
+    <section class="y54-panel y54-official-panel" data-y54-category="official" aria-labelledby="y54JmaTitle">
       <div class="y54-panel-heading"><div><span class="y54-overline">01 / OFFICIAL AGENCY INFORMATION</span><h2 id="y54JmaTitle">JMA warnings & winter bulletins</h2><p>Recent official notices relating to heavy snow, snowstorms, strong wind, avalanche and other winter hazards.</p></div><a href="https://www.jma.go.jp/bosai/warning/" target="_blank" rel="noopener noreferrer" class="y54-source-button">Open JMA active warning table ↗</a></div>
       <div class="y54-important-note"><strong>How to read this feed:</strong> JMA's high-frequency XML feed is a recent incoming-bulletin stream, not a complete active-warning register. An empty recent feed does not mean all warnings are clear. Check the current JMA warning table before travelling.</div>
       <div id="y54JmaItems" class="y54-alert-list" aria-live="polite"><div class="y54-empty">Checking the JMA high-frequency bulletin feed…</div></div>
@@ -275,14 +276,14 @@
     </section>
 
     <div class="y54-two-col">
-      <section class="y54-panel" aria-labelledby="y54SnowTitle">
+      <section class="y54-panel" data-y54-category="forecast" aria-labelledby="y54SnowTitle">
         <div class="y54-panel-heading"><div><span class="y54-overline">02 / FORECAST-BASED WATCH</span><h2 id="y54SnowTitle">Heavy snow outlook</h2><p>Resorts with the largest modelled snowfall totals over the next 24 hours.</p></div><span class="y54-chip forecast-chip">MODEL ESTIMATE</span></div>
         <div class="y54-threshold-note">YUKITERRA forecast markers: <b>10 cm+</b> watch · <b>20 cm+</b> significant snowfall outlook. These are guide thresholds, not JMA warning levels or operating decisions.</div>
         <div id="y54SnowItems" class="y54-snow-list" aria-live="polite"><div class="y54-empty">Loading 37 resort forecast locations…</div></div>
         <div class="y54-panel-foot"><span>Open-Meteo Forecast API · resort-coordinate model data</span><a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener noreferrer">Forecast API documentation ↗</a></div>
       </section>
 
-      <section class="y54-panel" aria-labelledby="y54OpsTitle">
+      <section class="y54-panel" data-y54-category="operations" aria-labelledby="y54OpsTitle">
         <div class="y54-panel-heading"><div><span class="y54-overline">03 / RESORT-PUBLISHED RECORDS</span><h2 id="y54OpsTitle">Mountain operations updates</h2><p>Dated lift and snow-depth snapshots where a public source record is stored.</p></div><span class="y54-chip snapshot-chip">DATED SNAPSHOTS</span></div>
         <div class="y54-snapshot-note">These are point-in-time records, not continuous lift tracking. Each card shows its source time. A missing snapshot is shown as unknown—not assumed open or closed.</div>
         <div id="y54OpsItems" class="y54-ops-list" aria-live="polite"><div class="y54-empty">Loading dated resort-operation records…</div></div>
@@ -290,7 +291,7 @@
       </section>
     </div>
 
-    <section class="y54-panel y54-road-panel" aria-labelledby="y54RoadTitle">
+    <section class="y54-panel y54-road-panel" data-y54-category="roads" aria-labelledby="y54RoadTitle">
       <div class="y54-panel-heading"><div><span class="y54-overline">04 / GETTING TO THE MOUNTAIN</span><h2 id="y54RoadTitle">Road & winter travel watch</h2><p>Open official traffic services for current restrictions, closures and winter driving conditions.</p></div><span class="y54-chip external-chip">OFFICIAL EXTERNAL SERVICES</span></div>
       <div class="y54-road-grid">
         <a href="https://www.c-nexco.co.jp/en/jam/" target="_blank" rel="noopener noreferrer"><span>EXPRESSWAY TRAFFIC · CENTRAL JAPAN</span><b>iHighway / NEXCO Central</b><small>Current expressway traffic, restrictions and route information.</small><strong>Open traffic information ↗</strong></a>
@@ -301,12 +302,12 @@
     </section>
 
     <div class="y54-two-col y54-news-row">
-      <section class="y54-panel" aria-labelledby="y54NewsTitle">
+      <section class="y54-panel" data-y54-category="news" aria-labelledby="y54NewsTitle">
         <div class="y54-panel-heading"><div><span class="y54-overline">05 / PUBLISHER DISCOVERY</span><h2 id="y54NewsTitle">Japan snow news</h2><p>Recent articles about ski resorts, snowfall, lift operations and winter travel.</p></div><span class="y54-chip media-chip">AGGREGATED NEWS</span></div>
         <div id="y54NewsItems" class="y54-story-list" aria-live="polite"><div class="y54-empty">Loading recent snow-country news…</div></div>
         <div class="y54-panel-foot"><span>Google News RSS discovery · publisher shown where supplied</span><a href="https://news.google.com/" target="_blank" rel="noopener noreferrer">Open news search ↗</a></div>
       </section>
-      <section class="y54-panel" aria-labelledby="y54EventsTitle">
+      <section class="y54-panel" data-y54-category="news" aria-labelledby="y54EventsTitle">
         <div class="y54-panel-heading"><div><span class="y54-overline">06 / WINTER CALENDAR DISCOVERY</span><h2 id="y54EventsTitle">Events & resort announcements</h2><p>Snow festivals, resort events, competitions and seasonal announcements.</p></div><span class="y54-chip media-chip">EVENT DISCOVERY</span></div>
         <div class="y54-event-note">The date shown on a story is its publication date, not necessarily the event date. Confirm event dates, venue and ticket details with the organiser.</div>
         <div id="y54EventItems" class="y54-story-list" aria-live="polite"><div class="y54-empty">Loading winter event announcements…</div></div>
@@ -1163,5 +1164,6 @@
   </div>
 
   <script src="phase53.js" defer></script>
+  <script src="phase54.js" defer></script>
 </body>
 </html>
