@@ -87,7 +87,7 @@ const $=s=>document.querySelector(s);
 const escapeHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 // Resort-specific photo carousels. Images are discovered from Wikimedia Commons only.
-const PHOTO_CACHE_KEY = "yukiterra-resort-photos-v14";
+const PHOTO_CACHE_KEY = "yukiterra-resort-photos-v15";
 const photoCache = new Map();
 const photoJobs = new Map();
 const photoAttempted = new Set();
@@ -137,47 +137,36 @@ function photoLibraryEditorialMarkup(r, imageClass) {
   const sourceDescription = editorial.location && editorial.location !== "Japan"
     ? editorial.location
     : "Japanese winter editorial collection";
-  return `<div class="photo-carousel photo-editorial-fallback">
+  const searching = !photoAttempted.has(r.id);
+  return `<div class="photo-carousel photo-editorial-fallback${searching ? " is-searching" : ""}" ${searching ? `data-photo-placeholder="${escapeHTML(r.id)}"` : ""}>
     <img class="${imageClass}" src="${escapeHTML(editorial.cardSrc || editorial.src)}" alt="${escapeHTML(editorial.description)} Editorial reference for ${escapeHTML(r.name)}; not a verified photograph of this resort." loading="lazy" decoding="async" onerror="this.closest('.photo-carousel')?.classList.add('image-unavailable');this.remove()">
     <span class="photo-credit">Photo: <a href="${escapeHTML(editorial.source)}" target="_blank" rel="noopener">${escapeHTML(editorial.author)}</a> · <a href="${escapeHTML(editorial.licenseUrl)}" target="_blank" rel="noopener">Pexels License</a></span>
-    <span class="photo-fallback-note">EDITORIAL REFERENCE · NOT RESORT-SPECIFIC</span>
+    <span class="photo-fallback-note">${searching ? "SEARCHING FOR A DESTINATION-MATCHED PHOTO" : "EDITORIAL REFERENCE · NOT RESORT-SPECIFIC"}</span>
     <span class="photo-editorial-location">${escapeHTML(sourceDescription)}</span>
   </div>`;
 }
 function photoMarkup(r, mode="card") {
   const imageClass = mode === "webcam" ? "resort-photo webcam-photo" : "resort-photo";
-  if (mode !== "webcam") {
-    const editorialMarkup = photoLibraryEditorialMarkup(r, imageClass);
-    if (editorialMarkup) return editorialMarkup;
-  }
   const photos = photoList(r.id);
   if (photos.length) {
     const slides = photos.map((photo, index) => `<div class="photo-slide${index===0?" active":""}" data-photo-slide="${index}" ${index===0?"":"hidden"}><img class="${imageClass}" ${index===0 && mode==="modal"?'loading="eager"':'loading="lazy"'} decoding="async" src="${escapeHTML(photo.thumb)}" alt="${escapeHTML(photo.title || `${r.name} ski area photograph`)}" onerror="this.closest('.photo-slide')?.classList.add('photo-failed')"><span class="photo-credit">Photo: <a href="${escapeHTML(photo.source)}" target="_blank" rel="noopener">${escapeHTML(photo.author)}</a> · <a href="${escapeHTML(photo.licenseUrl || photo.source)}" target="_blank" rel="noopener">${escapeHTML(photo.license || "Source")}</a></span></div>`).join("");
     const controls = photos.length > 1 ? `<button class="photo-arrow photo-prev" type="button" data-photo-prev aria-label="Previous photo">‹</button><span class="photo-counter" aria-live="polite">1 / ${photos.length}</span><button class="photo-arrow photo-next" type="button" data-photo-next aria-label="Next photo">›</button><div class="photo-dots">${photos.map((_,i)=>`<span class="photo-dot${i===0?" active":""}"></span>`).join("")}</div>` : "";
     return `<div class="photo-carousel" data-photo-index="0">${slides}${controls}</div>`;
   }
+
   const fallback = RESORT_PHOTO_FALLBACKS[r.id];
-  if (fallback) return `<div class="photo-carousel photo-fallback"><img class="${imageClass}" src="${escapeHTML(fallback.thumb)}" alt="${escapeHTML(r.name)} ski area photograph" loading="lazy" decoding="async" onerror="this.closest('.photo-carousel')?.classList.add('image-unavailable')"><span class="photo-credit">Photo: <a href="${escapeHTML(fallback.source)}" target="_blank" rel="noopener">${escapeHTML(fallback.author)}</a> · <a href="${escapeHTML(fallback.licenseUrl || fallback.source)}" target="_blank" rel="noopener">${escapeHTML(fallback.license || "License details")}</a></span></div>`;
-  // A curated Pexels editorial image is the visual fallback; it is never claimed
-  // to be a documentary photograph of the named resort. Destination search runs lazily.
-  const attempted = photoAttempted.has(r.id);
-  const library = Array.isArray(window.YUKITERRA_PHOTO_LIBRARY) ? window.YUKITERRA_PHOTO_LIBRARY : [];
-  const representative = library.filter(photo => photo.resortRepresentative);
-  const normalizedId = String(r.id || "").toLowerCase();
-  const exactEditorial = normalizedId.includes("hakuba")
-    ? representative.find(photo => photo.id === "hakuba-winter-landscape")
-    : normalizedId.includes("yuzawa")
-      ? representative.find(photo => photo.id === "yuzawa-snowmobile")
-      : null;
-  const index = [...normalizedId].reduce((sum, char) => sum + char.charCodeAt(0), 0);
-  const editorial = exactEditorial || representative[index % Math.max(1, representative.length)] || library[0];
-  if (editorial) {
-    const photoLabel = "Editorial reference image · not verified as a photograph of this resort";
-    return `<div class="photo-carousel photo-editorial-fallback${attempted ? " is-checked" : ""}" ${attempted ? "" : `data-photo-placeholder="${escapeHTML(r.id)}"`}>
-      <img class="${imageClass}" src="${escapeHTML(editorial.cardSrc || editorial.src)}" alt="${escapeHTML(editorial.description)} Editorial reference for ${escapeHTML(r.name)}; not a verified photograph of this resort." loading="lazy" decoding="async" onerror="this.closest('.photo-carousel')?.classList.add('image-unavailable');this.remove()">
-      <span class="photo-credit">Photo: <a href="${escapeHTML(editorial.source)}" target="_blank" rel="noopener">${escapeHTML(editorial.author)}</a> · <a href="${escapeHTML(editorial.licenseUrl)}" target="_blank" rel="noopener">Pexels License</a></span>
-      <span class="photo-fallback-note">EDITORIAL REFERENCE · NOT RESORT-SPECIFIC</span>
+  if (fallback && mode !== "webcam") {
+    const searching = !photoAttempted.has(r.id);
+    return `<div class="photo-carousel photo-fallback${searching ? " is-searching" : ""}" ${searching ? `data-photo-placeholder="${escapeHTML(r.id)}"` : ""}>
+      <img class="${imageClass}" src="${escapeHTML(fallback.thumb)}" alt="${escapeHTML(r.name)} destination-matched ski-area photograph" loading="lazy" decoding="async" onerror="this.closest('.photo-carousel')?.classList.add('image-unavailable')">
+      <span class="photo-credit">Photo: <a href="${escapeHTML(fallback.source)}" target="_blank" rel="noopener">${escapeHTML(fallback.author)}</a> · <a href="${escapeHTML(fallback.licenseUrl || fallback.source)}" target="_blank" rel="noopener">${escapeHTML(fallback.license || "License details")}</a></span>
+      <span class="photo-fallback-note">${searching ? "CHECKING FOR MORE DESTINATION PHOTOGRAPHY" : "DESTINATION PHOTO · SOURCE CREDITED"}</span>
     </div>`;
+  }
+
+  if (mode !== "webcam") {
+    const editorialMarkup = photoLibraryEditorialMarkup(r, imageClass);
+    if (editorialMarkup) return editorialMarkup;
   }
   return `<div class="photo-carousel photo-editorial-placeholder" role="img" aria-label="Resort photograph unavailable for ${escapeHTML(r.name)}"><span class="photo-placeholder-content"><small>YUKITERRA PHOTOGRAPHY</small><strong>Resort photograph unavailable</strong><span>${escapeHTML(r.prefecture || "JAPAN")} · ${escapeHTML(r.name)}</span></span></div>`;
 }
@@ -291,7 +280,7 @@ async function searchCommonsPhrase(r, phrase) {
     const relevance = photoRelevanceScore(r, corpus);
     const hasLandscapeResolution = width >= 900 && height >= 550 && ratio >= 1.12 && ratio <= 2.45;
     if (info.thumburl?.startsWith("https://upload.wikimedia.org/") &&
-        photoLicenseAllowed(license) && relevance >= 55 && hasLandscapeResolution) {
+        photoLicenseAllowed(license) && relevance >= 75 && hasLandscapeResolution) {
       found.push({
         title, thumb: info.thumburl,
         source: page.fullurl || `https://commons.wikimedia.org/wiki/${encodeURIComponent(title.replace(/ /g, "_"))}`,
@@ -366,9 +355,9 @@ function refreshPhotoElements(r) {
 }
 
 async function loadResortPhoto(r) {
-  // Phase 72.2A uses the curated Pexels library as the resort-card default;
-  // do not let an asynchronous Wikimedia search replace that editorial selection.
-  if (Array.isArray(window.YUKITERRA_PHOTO_LIBRARY) && window.YUKITERRA_PHOTO_LIBRARY.length) return [];
+  // Search for a rights-cleared, destination-matched photograph. The Pexels
+  // editorial image remains visible only while this lookup runs or when no exact
+  // reusable photograph is available.
   if (photoCache.has(r.id) || photoAttempted.has(r.id)) return photoList(r.id);
   if (photoJobs.has(r.id)) return photoJobs.get(r.id);
   const job = (async () => {
