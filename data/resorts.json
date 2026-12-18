@@ -5627,5 +5627,397 @@
     "coordinateSource": "https://mapcarta.com/ja/W954664891",
     "coordinateSourceName": "OpenStreetMap ski-area feature via Mapcarta",
     "operatingStatus": "seasonal-operation; check operator before travel"
+  },
+  {
+    "id": "takeshi-banshogahara",
+    "name": "Takeshi Banshogahara Ski Area",
+    "japaneseName": "武石番所ヶ原スキー場",
+    "prefecture": "Nagano",
+    "area": "Ueda · Takeshi",
+    "region": "Shinetsu",
+    "lat": 36.25615,
+    "lng": 138.1105,
+    "levels": [
+      "Beginner",
+      "Intermediate"
+    ],
+    "tags": [
+      "Family",
+      "Local ski area"
+    ],
+    "description": "A compact family ski area in the Takeshi highlands of Ueda, with a broad, visible slope suited to beginner and intermediate skiers and snowboarders.",
+    "official": "https://www.ueda-rpc.or.jp/facility/banshogaharaski.html",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the operator's official page for current mountain information.",
+    "photoQuery": "Takeshi Banshogahara Ski Area Nagano",
+    "photoQueries": [
+      "武石番所ヶ原スキー場",
+      "Takeshi Banshogahara Ski Area"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "source": "https://www.city.ueda.nagano.jp/soshiki/tsangyo/37015.html",
+      "sourceName": "Ueda City official ski area profile"
+    },
+    "statsStatus": "Ueda City describes a 1,300 m elevation ski area and a 1 km slope; current lift and course totals have not been independently verified.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Ueda City official ski area profile and address",
+        "url": "https://www.city.ueda.nagano.jp/soshiki/tsangyo/37015.html"
+      },
+      {
+        "label": "Official operator current notices",
+        "url": "https://www.ueda-rpc.or.jp/facility/banshogaharaski.html"
+      },
+      {
+        "label": "OpenStreetMap mapped ski area via Mapcarta",
+        "url": "https://mapcarta.com/ja/W1568987534"
+      }
+    ],
+    "knownHighlights": [
+      "Family-oriented slope with wide sightlines",
+      "1 km slope described by Ueda City"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "Ueda City official description",
+    "destinationFeatures": [],
+    "coordinateSource": "https://mapcarta.com/ja/W1568987534",
+    "coordinateSourceName": "OpenStreetMap ski-area feature via Mapcarta",
+    "operatingStatus": "2026-27 opening postponed by operator on 2026-12-17 due to insufficient snow; new date not announced"
+  },
+  {
+    "id": "hijiri-kogen",
+    "name": "Hijiri Kogen Ski Resort",
+    "japaneseName": "聖高原スキー場",
+    "prefecture": "Nagano",
+    "area": "Omi",
+    "region": "Shinetsu",
+    "lat": 36.4869,
+    "lng": 138.0728,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Local ski area",
+      "Sledding"
+    ],
+    "description": "A small ski area in Omi Village with three courses, one pair lift and a dedicated sledding slope, overlooking the Hijiri Kogen highlands.",
+    "official": "https://www.vill.omi.nagano.jp/kanko/guide/enjoy/kanko66.html",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check Omi Village's official site for current mountain information.",
+    "photoQuery": "Hijiri Kogen Ski Resort Nagano",
+    "photoQueries": [
+      "聖高原スキー場",
+      "Hijiri Kogen Ski Resort"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Sledding"
+    ],
+    "mountainStats": {
+      "summitElevationM": 1120,
+      "verticalDropM": 120,
+      "courses": 3,
+      "lifts": 1,
+      "longestRunM": 700,
+      "maxGradientDeg": 30,
+      "source": "https://www.vill.omi.nagano.jp/kanko/guide/enjoy/kanko66.html",
+      "sourceName": "Omi Village official ski resort guide",
+      "sourceSeason": "2025-26 guide; confirm 2026-27 operation"
+    },
+    "statsStatus": "Omi Village's official guide confirms three courses, one lift and a sledding slope; operating dates depend on snow and weather.",
+    "courseDifficulty": {
+      "beginner": 40,
+      "intermediate": 30,
+      "advanced": 30
+    },
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Omi Village official ski resort guide",
+        "url": "https://www.vill.omi.nagano.jp/kanko/guide/enjoy/kanko66.html"
+      },
+      {
+        "label": "Omi Village official tourism information",
+        "url": "https://www.vill.omi.nagano.jp/kanko/guide/"
+      },
+      {
+        "label": "OpenStreetMap mapped ski area coordinates",
+        "url": "https://ski.yamato-kenkou.com/resort/hijiri-kogen/"
+      }
+    ],
+    "knownHighlights": [
+      "Three courses and one pair lift",
+      "Free sledding course"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "Omi Village official tourism description",
+    "destinationFeatures": [
+      "sledding"
+    ],
+    "coordinateSource": "https://ski.yamato-kenkou.com/resort/hijiri-kogen/",
+    "coordinateSourceName": "OpenStreetMap ski-area feature coordinate",
+    "operatingStatus": "seasonal-operation; Omi Village says season generally runs late December to mid-March subject to snow, temperature and weather"
+  },
+  {
+    "id": "hakuba-cortina",
+    "name": "Hakuba Cortina Snow Resort",
+    "japaneseName": "白馬コルチナスキー場",
+    "prefecture": "Nagano",
+    "area": "Otari · Chikuni",
+    "region": "Shinetsu",
+    "lat": 36.77873,
+    "lng": 137.88186,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Powder",
+      "Tree runs",
+      "Onsen"
+    ],
+    "description": "A distinct Otari ski resort known for its steep bowl terrain and powder tree areas, lift-connected to neighbouring Hakuba Norikura Onsen under a shared ticket arrangement.",
+    "official": "https://www.nori-cor.com/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the operator's official page for current mountain information.",
+    "photoQuery": "Hakuba Cortina Snow Resort Nagano",
+    "photoQueries": [
+      "白馬コルチナスキー場",
+      "Hakuba Cortina Snow Resort"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "source": "https://db.go-nagano.net/topics_detail6/id%3D22598",
+      "sourceName": "Go! NAGANO official tourism profile",
+      "sourceSeason": "2025-26 profile"
+    },
+    "statsStatus": "Go! NAGANO describes a combined 28-course experience including adjacent Hakuba Norikura; do not attribute the combined total to Cortina alone.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official HAKUBA NORTH operator website and access details",
+        "url": "https://www.nori-cor.com/"
+      },
+      {
+        "label": "Go! NAGANO official Cortina profile",
+        "url": "https://db.go-nagano.net/topics_detail6/id%3D22598"
+      },
+      {
+        "label": "OpenStreetMap mapped ski-area feature",
+        "url": "https://mapcarta.com/W773558919"
+      },
+      {
+        "label": "Go! NAGANO Hakuba Norikura and Cortina access and connection guide",
+        "url": "https://www.go-nagano.net/en/trip-idea/ski-resort-access-from-nagano-city"
+      }
+    ],
+    "knownHighlights": [
+      "Powder and tree terrain",
+      "Lift connection to Hakuba Norikura Onsen; shared ticket described by Go! NAGANO"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "official operator and prefectural tourism guide",
+    "destinationFeatures": [],
+    "coordinateSource": "https://mapcarta.com/W773558919",
+    "coordinateSourceName": "OpenStreetMap ski-area feature via Mapcarta",
+    "operatingStatus": "2026-27 opening was postponed for 2026-12-12 through 2026-12-18 due to insufficient snow; check operator for current reopening notice"
+  },
+  {
+    "id": "sakae-club",
+    "name": "Sakae Club Ski Area",
+    "japaneseName": "さかえ倶楽部スキー場",
+    "prefecture": "Nagano",
+    "area": "Sakae · Hokushin",
+    "region": "Shinetsu",
+    "lat": 36.99959,
+    "lng": 138.55976,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Powder",
+      "Local ski area"
+    ],
+    "description": "A northern Nagano ski area in Sakae Village, close to the Niigata border, with three pair lifts and a mix of groomed and ungroomed terrain.",
+    "official": "https://sakaeclub.jp/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the operator's official site for current mountain information.",
+    "photoQuery": "Sakae Club Ski Area Nagano",
+    "photoQueries": [
+      "さかえ倶楽部スキー場",
+      "Sakae Club Ski Area"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "summitElevationM": 802,
+      "baseElevationM": 398,
+      "verticalDropM": 404,
+      "courses": 9,
+      "lifts": 3,
+      "longestRunM": 1500,
+      "maxGradientDeg": 34,
+      "source": "https://www.japan47go.travel/ja/detail/0c5d7862-97ca-4923-9347-2cfb5b82d4d4",
+      "sourceName": "Japan47Go official tourism listing",
+      "sourceSeason": "2026-27 listing"
+    },
+    "statsStatus": "Japan47Go's 2026-27 tourism listing reports nine courses and three pair lifts; daily lift operation remains subject to snow and operator notices.",
+    "courseDifficulty": {
+      "beginner": 20,
+      "intermediate": 60,
+      "advanced": 20
+    },
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Sakae Club operator website",
+        "url": "https://sakaeclub.jp/"
+      },
+      {
+        "label": "Japan47Go 2026-27 official tourism listing",
+        "url": "https://www.japan47go.travel/ja/detail/0c5d7862-97ca-4923-9347-2cfb5b82d4d4"
+      },
+      {
+        "label": "OpenStreetMap ski-area feature coordinates via XIONIA",
+        "url": "https://xionia.com/snow-atlas/resorts/sakae-club-ski-area/"
+      }
+    ],
+    "knownHighlights": [
+      "Nine courses and three pair lifts in the 2026-27 tourism listing",
+      "Northern Nagano powder area near Niigata"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "official operator and tourism listing",
+    "destinationFeatures": [],
+    "coordinateSource": "https://xionia.com/snow-atlas/resorts/sakae-club-ski-area/",
+    "coordinateSourceName": "OpenStreetMap ski-area feature centroid via XIONIA",
+    "operatingStatus": "2026-27 opening planned for 2026-12-19 was postponed by operator due to insufficient snow; recheck official notices"
+  },
+  {
+    "id": "romance-no-kamisama",
+    "name": "Snow Resort Romance no Kamisama",
+    "japaneseName": "スノーリゾート ロマンスの神様",
+    "prefecture": "Nagano",
+    "area": "Kijimadaira · Kamikijima",
+    "region": "Shinetsu",
+    "lat": 36.819819,
+    "lng": 138.403387,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Powder",
+      "Terrain park"
+    ],
+    "description": "A substantial ski resort on the northern slopes of Mt. Kosha in Kijimadaira Village, formerly known as Kijimadaira Ski Resort, with family terrain and steep ungroomed upper-mountain skiing.",
+    "official": "https://kijimadaira-ski.com/",
+    "webcamUrl": null,
+    "webcamNote": "A third-party live-camera directory lists an operator-managed still-image camera; a direct official camera URL has not yet been independently verified.",
+    "photoQuery": "Snow Resort Romance no Kamisama Nagano",
+    "photoQueries": [
+      "スノーリゾート ロマンスの神様",
+      "Snow Resort Romance no Kamisama"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Kids' snow park"
+    ],
+    "mountainStats": {
+      "summitElevationM": 1271,
+      "baseElevationM": 475,
+      "verticalDropM": 796,
+      "courses": 9,
+      "lifts": 6,
+      "maxGradientDeg": 46,
+      "source": "https://www.snowjapan.com/ski-areas-in-japan/nagano-prefecture/kijimadaira-village/snow-resort-romance-no-kamisama",
+      "sourceName": "SnowJapan 2026-27 resort profile",
+      "sourceSeason": "2026-27"
+    },
+    "statsStatus": "SnowJapan's 2026-27 profile lists nine courses and six lifts; confirm daily operations and current course openings with the operator.",
+    "courseDifficulty": {
+      "beginner": 40,
+      "intermediate": 40,
+      "advanced": 20
+    },
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Snow Resort Romance no Kamisama website and access",
+        "url": "https://kijimadaira-ski.com/access/"
+      },
+      {
+        "label": "Kijimadaira Tourism Promotion Bureau 2026-27 opening update",
+        "url": "https://kijimadaira.org/article/detail/news/26-27season-ski-open/"
+      },
+      {
+        "label": "SnowJapan 2026-27 resort profile",
+        "url": "https://www.snowjapan.com/ski-areas-in-japan/nagano-prefecture/kijimadaira-village/snow-resort-romance-no-kamisama"
+      },
+      {
+        "label": "OpenStreetMap / Mapion mapped location",
+        "url": "https://www.mapion.co.jp/m2/basic/36.81984635%2C138.40340553%2C16?icon=home%7C138.40340553%2C36.81984635&poi=0000KJDS_001pa&size=628x628&t=print_pd"
+      }
+    ],
+    "knownHighlights": [
+      "Formerly Kijimadaira Ski Resort",
+      "Family facilities and steep ungroomed upper-mountain terrain"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": "https://livejapan.fujiyamasan.com/nagano-kijimadaira-ski-resort/",
+    "webcamLinkStatus": "third-party operator-managed still camera listed; direct feed URL not verified",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "operator and tourism identity; SnowJapan 2026-27 profile",
+    "destinationFeatures": [
+      "family-snow-park",
+      "terrain-park"
+    ],
+    "coordinateSource": "https://www.mapion.co.jp/m2/basic/36.81984635%2C138.40340553%2C16?icon=home%7C138.40340553%2C36.81984635&poi=0000KJDS_001pa&size=628x628&t=print_pd",
+    "coordinateSourceName": "Mapion mapped resort location",
+    "operatingStatus": "2026-27 opening date not yet confirmed in Kijimadaira Tourism Promotion Bureau update dated 2026-12-17; check operator"
   }
 ]
