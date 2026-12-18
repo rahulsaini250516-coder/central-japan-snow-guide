@@ -1,5 +1,5 @@
 /* YUKITERRA JAPAN — Phase 44 brand migration app shell */
-const CACHE_NAME = "yukiterra-japan-phase53-1-multi-resort-validation-r1";
+const CACHE_NAME = "yukiterra-japan-phase54-live-intelligence-r1";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -75,6 +75,8 @@ const APP_SHELL = [
   "./phase52-9.css",
   "./phase53.css",
   "./phase53.js",
+  "./phase54.css",
+  "./phase54.js",
   "./PHASE52-7-DATA-INTEGRITY-VISUAL-QA.md",
   "./PHASE52-6-RESORT-STRUCTURE-PHOTOGRAPHY.md",
   "./PHASE52-5-FINAL-RESORT-VISUAL-POLISH.md",
@@ -183,6 +185,10 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith("/api/live/")) {
+    event.respondWith(fetch(request).catch(() => caches.match(request)));
+    return;
+  }
 
   if (request.mode === "navigate") {
     event.respondWith(
