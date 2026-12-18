@@ -4,6 +4,7 @@
 */
 (() => {
   "use strict";
+  window.YUKITERRA_PHASE72B_ACTIVE = true;
   const photos = [
     { id:"japan-resort-panorama", pexelsId:31606463, title:"Rustic Ski Resort in Japanese Winter Wonderland", author:"Shashank Brahmavar", source:"https://www.pexels.com/photo/rustic-ski-resort-in-japanese-winter-wonderland-31606463/", location:"Japan", role:["hero","resort","regional"], resortRepresentative:true, description:"Wide winter view of a Japanese ski resort in the snowy mountains." },
     { id:"japan-snow-forest-lift", pexelsId:31676528, title:"Snowy Ski Lift in Winter Wonderland of Japan", author:"Shashank Brahmavar", source:"https://www.pexels.com/photo/snowy-ski-lift-in-winter-wonderland-of-japan-31676528/", location:"Japan", role:["hero","chairlift","webcam-reference"], resortRepresentative:true, description:"Empty chairlift among snow-covered Japanese forest trees." },
