@@ -222,3 +222,22 @@ Develop on `phase-69-resort-directory-expansion`, based on the Phase 68 developm
 - Service-worker cache name is now `yukiterra-japan-phase69-2-nagano-directory-r1`.
 - GitHub Actions returned no workflow runs for the latest push commit. No automated browser or CI test result is available from this branch checkpoint.
 - No preview deployment, pull request, merge or production deployment was performed. Full browser, responsive, profile/map and connected-feature regression remains outstanding.
+
+
+## Phase 69.3 implementation log — five more Nagano resorts — 18 December 2026
+
+### Five verified candidates promoted
+
+- Added **Takeshi Banshogahara Ski Area**, **Hijiri Kogen Ski Resort**, **Hakuba Cortina Snow Resort**, **Sakae Club Ski Area**, and **Snow Resort Romance no Kamisama**.
+- Each record includes official operator or municipal source, Japanese and English display names, Nagano locality, mapped coordinates and coordinate provenance, review date, profile sources and cautious operating-status text.
+- Cluster review: Hakuba Cortina is a distinct mapped ski area from Hakuba Norikura Onsen, but the resorts are lift-connected and share ticketing; their combined 28-course visitor experience is not attributed solely to Cortina. Romance no Kamisama is the former Kijimadaira Ski Resort and is distinct from the already-listed Makinoiri / The Kijima Snow Park destination.
+- Current operation caveats: Ueda City/operator postponed Takeshi Banshogahara's planned 2026-12-19 opening on 2026-12-17 due to insufficient snow; Sakae Club also postponed its planned 2026-12-19 opening; Hakuba Cortina announced an opening delay through 2026-12-18; Kijimadaira Tourism Promotion Bureau had not yet confirmed Romance no Kamisama's opening date as of 2026-12-17. Hijiri Kogen operation is seasonal and weather-dependent.
+- No webcams were invented. Romance no Kamisama has a third-party listing for an operator-managed still camera, but no direct feed URL was inserted.
+- Numeric data included only where source-backed; combined Hakuba Norikura/Cortina statistics were explicitly not misattributed.
+
+### Phase 69.3 counts and checks
+
+- Canonical directory: 77 records (previously 72; +5).
+- Nagano candidates promoted to canonical directory to date: 16 of 40.
+- All five new records include numeric coordinates, official destination URL, coordinate source and review date.
+- Daily operation remains time-sensitive; the records do not imply these resorts are open today.
