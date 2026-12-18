@@ -172,3 +172,23 @@ Develop on `phase-69-resort-directory-expansion`, based on the Phase 68 developm
 - Complete coordinate and distinct-identity verification for candidates with operator sources.
 - Continue prefecture-by-prefecture source verification beyond Nagano to reach the 120-destination target without padding or duplicate resort sectors.
 - Run JSON, JavaScript, directory, profile, map, connected-feature and mobile regression tests before a Phase 69 PR or deployment.
+
+
+## Phase 69.2 implementation log — 18 December 2026
+
+### Nagano candidate verification and canonical promotion
+
+- Promoted **six** distinct Nagano ski destinations from the research queue into `data/resorts.json`: Jigatake Ski Area, Tangram Ski Circus, Kurohime Kogen Snow Park, Togari Onsen Ski Resort, Iizuna Resort and Sugadaira Kogen Snow Resort.
+- Recorded English/Japanese display names, prefecture/locality, region, official operator or destination URL, coordinates and coordinate-source URLs, review date, and source-backed destination information.
+- Cluster review: Tangram remains a distinct mapped resort adjacent to Madarao; Jigatake remains distinct from Kashimayari within the wider Hakuba region; Togari is separate from Nozawa Onsen; Kurohime and Iizuna are distinct mapped destinations; Sugadaira is represented as one destination comprising its Davos, Taro and Pine Beak areas.
+- Did not fabricate lift counts, course counts, vertical drop, prices or webcams. Iizuna's official tourism listing describes 3 lifts and 12 courses, but those figures are not promoted to canonical mountain statistics pending current operator reconciliation.
+- Togari's operator posted an opening-delay notice on 2026-12-16. The directory record explicitly tells visitors to recheck current status; it is not marked open.
+- Updated the research queue with coordinates, coordinate-source URLs, operator URLs and cluster decisions for all six promoted candidates.
+
+### Phase 69.2 validation
+
+- Canonical resort count: 67 (previously 61; +6).
+- Duplicate IDs: none.
+- All six new records have numeric Nagano coordinates, an official destination URL, coordinate-source URL and review date.
+- Related operations, pricing and trail-network datasets were not padded with invented records; their missing data remains unknown.
+- Full browser regression, mobile visual checks and deployment preview remain pending.
