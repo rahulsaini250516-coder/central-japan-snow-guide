@@ -4,7 +4,7 @@
   const $ = (s) => document.querySelector(s);
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
   const yen = (n) => `¥${Math.round(Number(n)||0).toLocaleString("ja-JP")}`;
-  const cacheKey = "cjsnow-phase23-forecast-v2";
+  const cacheKey = "cjsnow-phase23-forecast-v3-home-weather";
   const ensembleCacheKey = "cjsnow-phase23-ensemble-v1";
   const app = { resorts: [], pricing: {}, forecasts: new Map(), forecastLoadedAt: null, forecastPromise: null, ensemble: new Map(), ensembleLoadedAt: null, ensemblePromise: null, ensembleState: "pending" };
 
@@ -32,8 +32,8 @@
     const qs=new URLSearchParams({
       latitude:rows.map(r=>r.lat).join(","),longitude:rows.map(r=>r.lng).join(","),
       timezone:"Asia/Tokyo",past_days:"2",forecast_days:"7",
-      current:"temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m",
-      hourly:"snowfall,snow_depth,temperature_2m,wind_speed_10m,wind_gusts_10m,precipitation_probability,freezing_level_height",
+      current:"temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,relative_humidity_2m,precipitation,snowfall,wind_direction_10m",
+      hourly:"snowfall,snow_depth,temperature_2m,wind_speed_10m,wind_gusts_10m,precipitation_probability,freezing_level_height,weather_code",
       daily:"snowfall_sum,temperature_2m_min,temperature_2m_max,wind_gusts_10m_max,precipitation_probability_max"
     });
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);
@@ -64,13 +64,36 @@
     const probs=windowValues("precipitation_probability"),freezing=windowValues("freezing_level_height");
     const depthIdx=parsed.findIndex(stamp=>Number.isFinite(stamp)&&stamp>=now);
     const depth=depthIdx>=0?Number(hourly.snow_depth?.[depthIdx]):NaN;
+    const readNumber=value=>{
+      if(value===null||value===undefined)return null;
+      const number=Number(value);
+      return Number.isFinite(number)?number:null;
+    };
+    const hourly24=times.map((time,index)=>({
+      time,
+      stamp:parsed[index],
+      snowfall:readNumber(hourly.snowfall?.[index]),
+      temperature:readNumber(hourly.temperature_2m?.[index]),
+      windSpeed:readNumber(hourly.wind_speed_10m?.[index]),
+      windGust:readNumber(hourly.wind_gusts_10m?.[index]),
+      precipitationProbability:readNumber(hourly.precipitation_probability?.[index]),
+      freezingLevel:readNumber(hourly.freezing_level_height?.[index]),
+      weatherCode:readNumber(hourly.weather_code?.[index])
+    })).filter(row=>Number.isFinite(row.stamp)&&row.stamp>=now&&row.stamp<now+24*hourMs).slice(0,24)
+      .map(({stamp,...row})=>row);
     return {
       past24,next24,next48,next72,next7,forecastDays,
       currentSnowDepthCm:Number.isFinite(depth)?depth*100:null,
-      tempNow:Number.isFinite(current.temperature_2m)?current.temperature_2m:null,
-      apparentNow:Number.isFinite(current.apparent_temperature)?current.apparent_temperature:null,
-      windNow:Number.isFinite(current.wind_speed_10m)?current.wind_speed_10m:null,
-      gustNow:Number.isFinite(current.wind_gusts_10m)?current.wind_gusts_10m:null,
+      tempNow:readNumber(current.temperature_2m),
+      apparentNow:readNumber(current.apparent_temperature),
+      weatherCodeNow:readNumber(current.weather_code),
+      windNow:readNumber(current.wind_speed_10m),
+      windDirectionNow:readNumber(current.wind_direction_10m),
+      gustNow:readNumber(current.wind_gusts_10m),
+      humidityNow:readNumber(current.relative_humidity_2m),
+      precipitationNow:readNumber(current.precipitation),
+      snowfallNow:readNumber(current.snowfall),
+      hourly24,
       tempMin24:temps.length?Math.min(...temps):null,
       windGust24:gusts.length?Math.max(...gusts):null,
       precipProbMax24:probs.length?Math.max(...probs):null,
