@@ -308,7 +308,7 @@
     },
     {
       "name": "Shirakaba Kokusai",
-      "nameJa": "しらかば2in1?",
+      "nameJa": "白樺高原国際スキー場",
       "status": "needs-verification",
       "requiredChecks": [
         "confirm distinct resort identity and avoid existing resort-cluster duplicates",
