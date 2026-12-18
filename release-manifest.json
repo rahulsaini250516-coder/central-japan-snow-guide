@@ -36,7 +36,8 @@
     "49.0",
     "50.0",
     "51.1",
-    "53.0"
+    "53.0",
+    "53.1"
   ],
   "base": "18.1",
   "resorts": 37,
@@ -1095,8 +1096,8 @@
     "qaStatus": "Source-level checks implemented; live per-resort photo rendering and Cloudflare preview QA pending."
   },
   "version": "53.0.0",
-  "phase": "Phase 53 — Premium Resort Experience Transformation",
-  "description": "Premium editorial refinement of individual resort profiles, including stronger hero composition, terrain explorer promotion, active section navigation and improved information hierarchy.",
+  "phase": "Phase 53.1 - Multi-Resort Validation",
+  "description": "Cross-resort source validation and resort-aware terrain explorer navigation.",
   "updatedAt": "2026-12-18",
   "phase48": {
     "branch": "phase-48-resort-discovery-refinement",
@@ -1203,5 +1204,40 @@
       "mobileDesktopRegression": "pending",
       "resortRegression37": "pending"
     }
+  },
+  "phase53_1": {
+    "status": "source-validation-complete-browser-qa-pending",
+    "branch": "phase-53-1-multi-resort-validation",
+    "validationResort": "hakuba-happo",
+    "fixes": [
+      "Profile terrain links retain the current resort ID.",
+      "Terrain explorer selects a valid resort query parameter on initial load.",
+      "PWA cache version updated for the terrain engine change."
+    ],
+    "validation": {
+      "directoryRecords": "37 records / 37 unique IDs",
+      "hakubaHappoRecord": "pass",
+      "seasonalRecord": "pass",
+      "pricingRecord": "pass",
+      "datedOperationsSnapshot": "pass-with-freshness-caveat",
+      "sourceAndCameraUrls": "9 HTTPS URLs syntactically valid",
+      "terrainRoute": "source-wiring-pass",
+      "javascriptSyntax": "pass",
+      "cssBraceBalance": "pass",
+      "serviceWorkerAssets": "pass",
+      "liveBrowserDesktopMobile": "pending",
+      "webcamPlayback": "pending",
+      "photoDelivery": "pending",
+      "webglAndOsmTerrain": "pending",
+      "all37ResortVisualRegression": "pending"
+    },
+    "operationsCaveat": "Hakuba Happo-One operations snapshot is dated 2026-12-16T08:57:00+09:00 and must not be presented as live status.",
+    "preserved": [
+      "37 resort records",
+      "season and pricing records",
+      "terrain engine and fallback",
+      "provenance and webcam links",
+      "favourites and sharing"
+    ]
   }
 }
