@@ -97,6 +97,22 @@ Source changes on `phase-72-2b-destination-resort-photography`:
 **Cloudflare preview and live image QA:** pending.  
 **Production:** unchanged.
 
+### Phase 72.3 — Site-wide photography quality assurance
+
+The source corrections, static audit results, browser QA runner and live acceptance gate are documented in [PHASE72-3-SITEWIDE-PHOTOGRAPHY-QA.md](../PHASE72-3-SITEWIDE-PHOTOGRAPHY-QA.md).
+
+Implemented on `phase-72-3-sitewide-photography-qa`:
+- Prevent unrelated regional photos from being randomly selected as universal resort-profile fallbacks; general Japan-wide editorial imagery is used for other destinations.
+- Disable the Phase 52.2, 52.3 and 52.5 legacy profile recovery handlers while the Phase 72.2B profile bridge is active, preventing old miniature illustrations from overriding resort photography.
+- Correct misleading homepage image descriptions.
+- Add visible photographer/source and licence captions to all four hero slides, six homepage toolkit photographs and four regional experience photographs.
+- Add `scripts/phase72-3-static-audit.mjs` and `scripts/phase72-3-photography-qa.mjs` for repeatable static and browser checks.
+- Bump the service-worker cache revision to `yukiterra-japan-phase72-3-photography-qa-r1`.
+
+**Static source/repository audit:** PASS (101 resort records, 101 Japanese query records, 20 unique editorial images, 14 visible homepage photo-credit placements, 0 missing homepage alt attributes, 0 missing local HTML references, 0 missing service-worker precache assets, JavaScript syntax checks pass).
+
+**Live CDN/image matching and desktop/mobile browser QA:** pending a deployed Phase 72.3 preview. Production remains unchanged.
+
 ### Phase 72.3 — Site-wide image QA
 - Verify CDN image requests, broken-image fallback, credits, mobile crops and responsive loading in the Cloudflare preview.
 - Review every homepage/editorial card, all resort directory cards and full resort profile photo frames.
