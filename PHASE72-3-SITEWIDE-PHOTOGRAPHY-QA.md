@@ -46,7 +46,7 @@ These checks were run against the committed feature-branch source. They are not 
 - A failed destination image must not silently become an unrelated miniature illustration.
 
 ### 2.3 Homepage descriptions and attribution
-- Corrected two misleading homepage image descriptions: a generic Japanese resort panorama was previously described as Ainokura/Gokayama, and a generic ski descent was described as a named Tenjindaira course.
+- Corrected three unsupported homepage image descriptions: generic Japan-wide imagery is no longer described as a specific Ainokura/Gokayama scene, a named Tenjindaira course, or a verified Hokuriku resort photograph.
 - Added linked photographer/source and Pexels licence captions to all four hero slides.
 - Added visible photographer/provider labels to the six Pexels toolkit cards and four regional experience cards.
 - Added responsive credit styling to the existing Phase 43 homepage stylesheet.
