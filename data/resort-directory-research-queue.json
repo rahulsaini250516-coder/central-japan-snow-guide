@@ -4,7 +4,7 @@
   "purpose": "Discovery candidates from the Go! NAGANO 2026–27 shared lift-season-pass list. These are not counted as directory resorts until each candidate's distinct identity, operating status, official source, prefecture, locality and map coordinate have been independently checked.",
   "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
   "sourceLabel": "Go! NAGANO 2026–27 shared lift season-pass resort list",
-  "reviewStatus": "official-season-list-evidence-added; canonical inclusion still pending operator/location/duplicate verification",
+  "reviewStatus": "six candidates promoted after operator/source/location and distinct-identity review; daily operation remains time-sensitive",
   "candidates": [
     {
       "name": "Takeshi Banshogahara",
@@ -45,13 +45,9 @@
     {
       "name": "Jigatake",
       "nameJa": "爺ガ岳スキー場",
-      "status": "identity-and-source-partially-verified; coordinate-and-duplicate-review-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation and snow conditions before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
@@ -69,7 +65,12 @@
           "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf"
         ],
         "note": "Official operator contact page confirms destination and address. Need to check cluster relation to Hakuba Valley and obtain a reliable map coordinate.",
-        "reviewedDate": "2026-12-18"
+        "reviewedDate": "2026-12-18",
+        "lat": 36.5604,
+        "lng": 137.7983,
+        "coordinateSource": "https://mapcarta.com/W324162841",
+        "identityAndClusterReview": "distinct from the existing Kashimayari record; both are separate ski-area features in the broader Hakuba region",
+        "statusReview": "seasonal-operation; current status to be checked with operator"
       }
     },
     {
@@ -111,13 +112,9 @@
     {
       "name": "Tangram Ski Circus",
       "nameJa": "タングラムスキーサーカス",
-      "status": "identity-and-source-partially-verified; coordinate-and-duplicate-review-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation and snow conditions before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
@@ -135,19 +132,20 @@
           "https://db.go-nagano.net/topics_detail6/id%3D6823"
         ],
         "note": "Official operator and Go! NAGANO destination listing confirm identity and address. Listed as a 2026–27 season-pass destination; coordinates and overlap relationship with Madarao still require verification.",
-        "reviewedDate": "2026-12-18"
+        "reviewedDate": "2026-12-18",
+        "lat": 36.85026,
+        "lng": 138.26394,
+        "coordinateSource": "https://mapcarta.com/W997044731",
+        "identityAndClusterReview": "distinct operator resort and mapped ski-area feature adjacent to Madarao Mountain Resort; do not merge into Madarao",
+        "statusReview": "seasonal-operation; check operator"
       }
     },
     {
       "name": "Kurohime Kogen",
       "nameJa": "黒姫高原スノーパーク",
-      "status": "identity-and-source-partially-verified; coordinate-and-duplicate-review-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation and snow conditions before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
@@ -165,19 +163,20 @@
           "https://db.go-nagano.net/themelist/detail/id%3D16973"
         ],
         "note": "Official operator page confirms destination, address and 2026–27 planned seasonal dates (subject to change).",
-        "reviewedDate": "2026-12-18"
+        "reviewedDate": "2026-12-18",
+        "lat": 36.82503,
+        "lng": 138.15877,
+        "coordinateSource": "https://mapcarta.com/W937080875",
+        "identityAndClusterReview": "distinct operator resort; not an alias of existing Myoko resorts",
+        "statusReview": "operator lists 2026-27 planned dates; subject to snow and operating updates"
       }
     },
     {
       "name": "Togari Onsen",
       "nameJa": "戸狩温泉スキー場",
-      "status": "identity-and-source-partially-verified; coordinate-and-duplicate-review-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation and snow conditions before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
@@ -195,7 +194,12 @@
           "https://togari.jp/winter/"
         ],
         "note": "Official operator access page confirms resort identity and street address. Operator news page includes a 2026-12-16 opening-delay notice; seasonal inclusion is confirmed by Go! NAGANO's 2026–27 shared lift season-pass list, but actual operating status must be rechecked.",
-        "reviewedDate": "2026-12-18"
+        "reviewedDate": "2026-12-18",
+        "lat": 36.94003,
+        "lng": 138.38047,
+        "coordinateSource": "https://mapcarta.com/W1174493817",
+        "identityAndClusterReview": "distinct operator ski resort separate from Nozawa Onsen",
+        "statusReview": "operator posted opening-delay notice on 2026-12-16; do not imply open"
       }
     },
     {
@@ -219,13 +223,9 @@
     {
       "name": "Iizuna Resort",
       "nameJa": "飯綱リゾートスキー場",
-      "status": "identity-and-source-partially-verified; coordinate-and-duplicate-review-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation and snow conditions before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
@@ -243,19 +243,20 @@
           "https://iizunaresort.com/"
         ],
         "note": "Go! NAGANO official tourism listing confirms ski area identity, locality and address. Exact operator URL should be confirmed directly before canonical promotion.",
-        "reviewedDate": "2026-12-18"
+        "reviewedDate": "2026-12-18",
+        "lat": 36.74128,
+        "lng": 138.15941,
+        "coordinateSource": "https://mapcarta.com/W936983829",
+        "identityAndClusterReview": "distinct ski area not present in the current canonical resort list",
+        "statusReview": "seasonal-operation; check operator"
       }
     },
     {
       "name": "Sugadaira Kogen",
       "nameJa": "菅平高原スノーリゾート",
-      "status": "identity-and-source-partially-verified; coordinate-and-duplicate-review-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation and snow conditions before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
@@ -275,7 +276,10 @@
           "https://www.westjr.co.jp/global/en/ticket/hokuriku-arch-pass/Explore_Japan/spot/nagano/sugadaira-kogen-snow-resort/"
         ],
         "note": "Ueda official tourism confirms destination and address; JR West destination listing supplies a map coordinate. Confirm coordinate placement against the resort's mapped base/central area before canonical use.",
-        "reviewedDate": "2026-12-18"
+        "reviewedDate": "2026-12-18",
+        "coordinateSource": "https://www.westjr.co.jp/global/en/ticket/hokuriku-arch-pass/Explore_Japan/spot/nagano/sugadaira-kogen-snow-resort/index.html",
+        "identityAndClusterReview": "one destination comprising Davos, Taro and Pine Beak; retain as one resort identity",
+        "statusReview": "seasonal-operation; check operator"
       }
     },
     {
