@@ -1265,7 +1265,7 @@ document.addEventListener("DOMContentLoaded",init);
   Object.assign(DICT,{
     "ALPINE EDITORIAL · JAPAN WINTER COLLECTION":"アルパイン・エディトリアル · 日本の冬",
     "Chase the":"雪を","snow.":"追いかける","Discover Japan.":"日本を発見しよう。",
-    "From Toyama’s alpine peaks to the powder fields of Niigata and the slopes beneath Mount Fuji, discover 60 ski resorts, local ski areas and family snow parks across Central Japan. Find the snow, read the conditions and plan your next winter escape.":"富山のアルプスから新潟のパウダースノー、富士山を望むゲレンデまで。中部日本の37の山岳リゾートを紹介します。積雪予報や現地情報を確認して、次の冬旅を計画しましょう。",
+    "From Toyama’s alpine peaks to the powder fields of Niigata and the slopes beneath Mount Fuji, discover 60 ski resorts, local ski areas and family snow parks across Central Japan. Find the snow, read the conditions and plan your next winter escape.":"富山のアルプスから新潟のパウダースノー、富士山を望むゲレンデまで。中部日本の60のスキーリゾート、ローカルスキー場、ファミリー向けスノーパークを紹介します。積雪予報や現地情報を確認して、次の冬旅を計画しましょう。",
     "Check snow conditions":"積雪状況を確認",
     "FOUR WAYS INTO WINTER":"4つのエリアから冬を楽しむ",
     "Find the mountain":"自分に合う山を","that moves you.":"見つけよう。",
