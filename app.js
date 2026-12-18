@@ -530,6 +530,7 @@ function renderActivityCards(matches){
       <div class="activity-resort-actions"><button type="button" class="activity-locate-button" data-activity-locate="${escapeHTML(r.id)}">Locate on map <span>⌖</span></button><a class="activity-profile-button" href="./?page=resort&amp;id=${encodeURIComponent(r.id)}">Explore resort ↗</a></div></div></article>`;
   }).join("")||'<div class="activity-cards-empty"><b>No matching destinations found.</b><span>Try a different resort name, city or prefecture, or choose another activity.</span></div>';
   grid.querySelectorAll("[data-activity-locate]").forEach(button=>button.addEventListener("click",()=>setActiveActivityCard(button.dataset.activityLocate,true)));
+  grid.querySelectorAll("[data-activity-card]").forEach(card=>card.addEventListener("click",event=>{if(event.target.closest("a,button"))return;setActiveActivityCard(card.dataset.activityCard,false)}));
   matches.forEach(r=>loadResortPhoto(r));
 }
 function setActiveActivityCard(id,scrollToCard=false){
