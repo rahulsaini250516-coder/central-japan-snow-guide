@@ -68,7 +68,10 @@
     const response=await fetch("./data/resort-operations.json",{cache:"no-cache"});
     if(!response.ok)throw new Error("Resort operations JSON HTTP "+response.status);
     const data=await response.json();
-    state.operations=Array.isArray(data.snapshots)?data.snapshots:[];
+    state.operations=(Array.isArray(data.snapshots)?data.snapshots:[]).map(item=>{
+      const resort=state.resorts.find(row=>row.id===item.id);
+      return {...item,prefecture:item.prefecture||resort?.prefecture||"",area:item.area||resort?.area||""};
+    });
     return data;
   }
   async function loadSnow(){
