@@ -7114,5 +7114,377 @@
     "coordinateSource": "https://xionia.com/snow-atlas/resorts/fujimi-kougen-snow-resort/",
     "coordinateSourceName": "OpenStreetMap / OpenSkiMap ski-area feature centroid via XIONIA",
     "operatingStatus": "The official operator's 2026-27 calendar lists a planned 2026-12-19 opening through 2027-03-22. Dates are subject to snow conditions; verify the weekly calendar before travel."
+  },
+  {
+    "id": "heavens-sonohara",
+    "name": "Heavens Sonohara Snow World",
+    "japaneseName": "ヘブンスそのはらSNOW WORLD",
+    "prefecture": "Nagano",
+    "area": "Achi · Chisato",
+    "region": "Shinetsu",
+    "lat": 35.4533,
+    "lng": 137.6372,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Gondola",
+      "Family",
+      "Kids' snow park",
+      "Snowboard"
+    ],
+    "description": "A gondola-served ski and snow-play destination in Achi Village, with beginner terrain, a dedicated children's snow-play area and access to the highlands above Sonohara. Snowboarding is permitted across the ski area.",
+    "official": "https://mt-heavens.com/winter/",
+    "webcamUrl": null,
+    "webcamNote": "The operator site provides mountain information; no independently verified direct webcam stream URL has been added.",
+    "photoQuery": "Heavens Sonohara Snow World Nagano gondola ski slopes winter",
+    "photoQueries": [
+      "ヘブンスそのはらSNOW WORLD",
+      "Heavens Sonohara Snow World"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Kids' snow play",
+      "Sledding",
+      "Snowshoeing"
+    ],
+    "mountainStats": null,
+    "statsStatus": "Official and tourism sources confirm the gondola-served ski area and family facilities. Course and lift totals are not added until reconciled with current operator information.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Heavens Sonohara winter resort website",
+        "url": "https://mt-heavens.com/winter/"
+      },
+      {
+        "label": "Official operator opening-delay notice (linked from resort information)",
+        "url": "https://mt-heavens.com/important-info/important-1"
+      },
+      {
+        "label": "Go! NAGANO official tourism profile and address",
+        "url": "https://db.go-nagano.net/topics_detail6/id%3D16997"
+      },
+      {
+        "label": "OpenStreetMap ski-area centroid factsheet",
+        "url": "https://skiareaguide.com/area/wikidata-q11336587"
+      }
+    ],
+    "knownHighlights": [
+      "Gondola access to the upper ski area",
+      "Dedicated Kids World snow-play area",
+      "Family-friendly beginner terrain",
+      "Snowshoe activities"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": "https://mt-heavens.com/winter/",
+    "webcamLinkStatus": "official mountain information available; direct camera feed not verified",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "official operator winter website and Go! NAGANO tourism listing",
+    "destinationFeatures": [
+      "gondola",
+      "family-snow-park",
+      "sledding"
+    ],
+    "coordinateSource": "https://skiareaguide.com/area/wikidata-q11336587",
+    "coordinateSourceName": "OpenStreetMap / Wikidata ski-area centroid factsheet",
+    "operatingStatus": "The operator postponed the planned 2026-12-19 ski opening because of insufficient snow. The latest surfaced resort information lists 2026-12-24 as the new target, but treat this as provisional and check the operator's notice before travelling."
+  },
+  {
+    "id": "jibuzaka-kogen",
+    "name": "Jibuzaka Kogen Ski Resort",
+    "japaneseName": "治部坂高原スキー場",
+    "prefecture": "Nagano",
+    "area": "Achi · Namiai",
+    "region": "Shinetsu",
+    "lat": 35.35112,
+    "lng": 137.67589,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Kids' snow park",
+      "Beginner-friendly"
+    ],
+    "description": "A family-oriented ski area in Achi Village beside National Route 153, with beginner-friendly slopes, a kids' park and ski and snowboard lessons. Its accessible location makes it a popular day-trip option in southern Nagano.",
+    "official": "https://www.jibuzaka.co.jp/",
+    "webcamUrl": null,
+    "webcamNote": "The official operator site advertises a live slope camera; the direct stream URL has not been independently verified.",
+    "photoQuery": "Jibuzaka Kogen Ski Resort Nagano winter ski slopes",
+    "photoQueries": [
+      "治部坂高原スキー場",
+      "Jibuzaka Kogen Ski Resort"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Kids' snow play",
+      "Sledding"
+    ],
+    "mountainStats": null,
+    "statsStatus": "The official operator publishes a trail map and live slope information. Course/lift totals are left blank pending reconciliation with the current operator map.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Jibuzaka Kogen Ski Resort website and live slope information",
+        "url": "https://www.jibuzaka.co.jp/"
+      },
+      {
+        "label": "Official 2026-27 opening-delay notice (2026-12-15)",
+        "url": "https://www.jibuzaka.co.jp/post/オープン延期のお知らせ"
+      },
+      {
+        "label": "OpenStreetMap ski-area feature coordinates via XIONIA",
+        "url": "https://xionia.com/snow-atlas/resorts/jibusaka-ski-area/"
+      }
+    ],
+    "knownHighlights": [
+      "Direct access from National Route 153",
+      "Kids' park and sledding area",
+      "Ski and snowboard lessons",
+      "Official live slope camera section"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": "https://www.jibuzaka.co.jp/",
+    "webcamLinkStatus": "official live slope camera advertised; direct feed URL not verified",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "official operator website and mapped ski-area feature",
+    "destinationFeatures": [
+      "family-snow-park",
+      "sledding"
+    ],
+    "coordinateSource": "https://xionia.com/snow-atlas/resorts/jibusaka-ski-area/",
+    "coordinateSourceName": "OpenStreetMap / OpenSkiMap ski-area feature centroid via XIONIA",
+    "operatingStatus": "The operator's 2026-12-15 notice postponed the 2026-27 opening because slope preparation was not ready. No replacement opening date was announced in that notice; check the official website for the next update."
+  },
+  {
+    "id": "hiraya-kogen",
+    "name": "Hiraya Kogen Ski Resort",
+    "japaneseName": "ひらや高原スキー場",
+    "prefecture": "Nagano",
+    "area": "Hiraya Village",
+    "region": "Shinetsu",
+    "lat": 35.30553,
+    "lng": 137.62466,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Kids' snow park",
+      "Beginner-friendly"
+    ],
+    "description": "A compact, family-friendly ski resort in Hiraya Village in southern Nagano, with a welcoming beginner area, kids' facilities and skiing and snowboarding across the slopes.",
+    "official": "https://www.hiraya-kougen.com/",
+    "webcamUrl": null,
+    "webcamNote": "No independently verified direct webcam stream URL has been added; check the official operator site for opening and slope updates.",
+    "photoQuery": "Hiraya Kogen Ski Resort Nagano winter snow slopes",
+    "photoQueries": [
+      "ひらや高原スキー場",
+      "Hiraya Kogen Ski Resort"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Kids' snow play",
+      "Sledding"
+    ],
+    "mountainStats": null,
+    "statsStatus": "The official operator confirms the ski area and current seasonal notices. Course/lift totals are not added pending current official trail-map verification.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Hiraya Kogen Ski Resort 2026-27 season updates",
+        "url": "https://www.hiraya-kougen.com/2026-27.php"
+      },
+      {
+        "label": "Official operator access, address and contact information",
+        "url": "https://www.hiraya-kougen.com/access.php"
+      },
+      {
+        "label": "OpenStreetMap ski-area feature coordinates via XIONIA",
+        "url": "https://xionia.com/snow-atlas/resorts/hiraya-kogen-ski-area/"
+      }
+    ],
+    "knownHighlights": [
+      "Family-oriented beginner slopes",
+      "Snowboarding allowed across the ski area",
+      "Kids' snow-play facilities",
+      "Located in southern Nagano near Route 153"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-direct-camera-feed-verified",
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "official operator 2026-27 season page and access information",
+    "destinationFeatures": [
+      "family-snow-park",
+      "sledding"
+    ],
+    "coordinateSource": "https://xionia.com/snow-atlas/resorts/hiraya-kogen-ski-area/",
+    "coordinateSourceName": "OpenStreetMap / OpenSkiMap ski-area feature centroid via XIONIA",
+    "operatingStatus": "The operator's 2026-27 season page says the planned 2026-12-19 opening was postponed because of insufficient snow. No replacement date was given in the latest notice reviewed; check the operator's update before travelling."
+  },
+  {
+    "id": "yabuhara-kogen",
+    "name": "Yabuhara Kogen Ski Resort",
+    "japaneseName": "やぶはら高原スキー場",
+    "prefecture": "Nagano",
+    "area": "Kiso · Kiso Village",
+    "region": "Shinetsu",
+    "lat": 35.9611,
+    "lng": 137.7294,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Family",
+      "Terrain park",
+      "Snow park"
+    ],
+    "description": "A varied ski resort in Kiso Village with a broad selection of natural-terrain runs, family slopes and terrain for progressing skiers and snowboarders. Its north-facing slopes are promoted for snow quality.",
+    "official": "https://www.yabuhara-kogen.jp/",
+    "webcamUrl": null,
+    "webcamNote": "The operator publishes live weather and lift information; no independently verified direct webcam stream URL has been added.",
+    "photoQuery": "Yabuhara Kogen Ski Resort Nagano winter groomed ski slopes",
+    "photoQueries": [
+      "やぶはら高原スキー場",
+      "Yabuhara Kogen Ski Resort"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding",
+      "Kids' snow play",
+      "Sledding"
+    ],
+    "mountainStats": null,
+    "statsStatus": "The operator's current site describes 13 courses and 6 lifts, but the directory leaves numeric stats blank until reconciled against the current official trail and lift map.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Yabuhara Kogen Ski Resort website and live lift information",
+        "url": "https://www.yabuhara-kogen.jp/"
+      },
+      {
+        "label": "Official 2026-12-16 opening-delay notice",
+        "url": "https://www.yabuhara-kogen.jp/staff-blog/オープン延期のお知らせ/"
+      },
+      {
+        "label": "OpenStreetMap ski-area centroid factsheet",
+        "url": "https://skiareaguide.com/area/wikidata-q11280431"
+      }
+    ],
+    "knownHighlights": [
+      "North-facing slopes",
+      "13 courses and 6 lifts described by the operator",
+      "Family and varied terrain options",
+      "Live lift and weather information on the operator site"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": "https://www.yabuhara-kogen.jp/",
+    "webcamLinkStatus": "official live conditions information available; direct camera feed not verified",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "official operator website and mapped ski-area feature",
+    "destinationFeatures": [
+      "terrain-park",
+      "family-snow-park"
+    ],
+    "coordinateSource": "https://skiareaguide.com/area/wikidata-q11280431",
+    "coordinateSourceName": "OpenStreetMap / Wikidata ski-area centroid factsheet",
+    "operatingStatus": "The operator's 2026-12-16 notice postponed the planned 2026-12-19 opening because there was not enough snow. It is now targeting 2026-12-25, subject to weather and slope preparation; confirm the latest operator update."
+  },
+  {
+    "id": "kiso-fukushima",
+    "name": "Kiso Fukushima Ski Resort",
+    "japaneseName": "木曽福島スキー場",
+    "prefecture": "Nagano",
+    "area": "Kiso · Shinkai",
+    "region": "Shinetsu",
+    "lat": 35.9478,
+    "lng": 137.6778,
+    "levels": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "tags": [
+      "Skiers only",
+      "Family",
+      "Mountain views"
+    ],
+    "description": "A skier-only mountain resort in Kiso Town, facing Mt. Ontake and offering a range of beginner, intermediate and advanced terrain. Snowboards are not permitted on its ski courses.",
+    "official": "https://kisofukushima-ski.com/",
+    "webcamUrl": null,
+    "webcamNote": "The official operator site includes a slope-camera section; no direct camera stream URL has been independently verified.",
+    "photoQuery": "Kiso Fukushima Ski Resort Nagano Mount Ontake winter ski slopes",
+    "photoQueries": [
+      "木曽福島スキー場",
+      "Kiso Fukushima Ski Resort"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Kids' snow play",
+      "Snowshoeing"
+    ],
+    "mountainStats": null,
+    "statsStatus": "Go! NAGANO and the operator identify this as a skier-only resort with eight courses. Other lift and mountain statistics are not copied into the canonical profile pending current official-map reconciliation.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Kiso Fukushima Ski Resort daily conditions and 2026-12-14 opening-delay notice",
+        "url": "https://kisofukushima-ski.com/"
+      },
+      {
+        "label": "Official 2026-27 season dates, lift hours and ticket information",
+        "url": "https://kisofukushima-ski.com/service/"
+      },
+      {
+        "label": "Go! NAGANO official tourism profile and resort details",
+        "url": "https://db.go-nagano.net/themelist/detail/id%3D5524"
+      },
+      {
+        "label": "OpenStreetMap ski-area centroid factsheet",
+        "url": "https://skiareaguide.com/area/wikidata-q11264820"
+      }
+    ],
+    "knownHighlights": [
+      "Skiers-only mountain; snowboards are not permitted",
+      "Views toward Mt. Ontake",
+      "Eight courses described by Go! NAGANO",
+      "Free seasonal shuttle bus from Kiso-Fukushima Station"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": "https://kisofukushima-ski.com/",
+    "webcamLinkStatus": "official slope-camera section present; direct feed URL not verified",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "official operator website and Go! NAGANO tourism listing",
+    "destinationFeatures": [],
+    "coordinateSource": "https://skiareaguide.com/area/wikidata-q11264820",
+    "coordinateSourceName": "OpenStreetMap / Wikidata ski-area centroid factsheet",
+    "operatingStatus": "The operator's 2026-12-14 notice postponed the planned 2026-12-19 opening because of warm weather and is aiming to open before year-end. All lifts and courses were listed as stopped in the latest notice reviewed; check the operator's live status before travelling."
   }
 ]
