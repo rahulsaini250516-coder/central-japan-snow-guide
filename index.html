@@ -71,6 +71,7 @@
   <link rel="stylesheet" href="phase53.css">
   <link rel="stylesheet" href="phase54.css">
   <link rel="stylesheet" href="phase55.css">
+  <link rel="stylesheet" href="phase55-1.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -186,6 +187,68 @@
   <div class="home-snow-status" id="homeSnowStatus" role="status" aria-live="polite">Loading regional snowfall forecast…</div>
   <div class="home-snow-grid" id="homeSnowGrid"><article class="home-snow-placeholder"><span class="home-snow-placeholder-icon">❄</span><b>Regional forecast loading</b><small>Snowfall estimates will appear when forecast data is available.</small></article></div>
   <div class="home-snow-footnote">Source: Open-Meteo forecast model · resort-coordinate estimates · updated when this page loads. Check official resort reports before travelling.</div>
+</section>
+
+<section class="home-mountain-weather section" id="home-mountain-weather" aria-labelledby="h551Title">
+  <div class="h551-shell">
+    <header class="h551-head">
+      <div class="h551-heading">
+        <div class="h551-eyebrow">WEATHER &amp; SNOW OUTLOOK</div>
+        <h2 id="h551Title">Check the mountain <em>forecast.</em></h2>
+        <p>Current mountain weather and hourly snowfall outlook for your selected resort. Forecast values are model estimates at mapped resort coordinates, not official resort measurements.</p>
+      </div>
+      <div class="h551-controls">
+        <label for="h551Resort">CHOOSE A RESORT</label>
+        <select id="h551Resort" aria-label="Choose a resort for the homepage weather forecast">
+          <option value="">Loading resorts…</option>
+        </select>
+        <button class="h551-refresh" id="h551Refresh" type="button">REFRESH FORECAST ↻</button>
+      </div>
+    </header>
+
+    <p class="h551-status" id="h551Status" role="status" aria-live="polite">Loading shared regional weather forecast…</p>
+
+    <div class="h551-current" aria-label="Current model weather conditions">
+      <div class="h551-current-main">
+        <div class="h551-weather-symbol" id="h551WeatherIcon" aria-hidden="true">◌</div>
+        <div class="h551-current-copy">
+          <span class="h551-label">CURRENT MODEL CONDITIONS</span>
+          <strong class="h551-current-temp" id="h551Temperature">—</strong>
+          <span class="h551-current-condition" id="h551WeatherLabel">Waiting for forecast</span>
+        </div>
+      </div>
+      <div class="h551-metric"><span class="h551-label">FEELS LIKE</span><strong id="h551Feels">—</strong></div>
+      <div class="h551-metric"><span class="h551-label">WIND · DIRECTION</span><strong id="h551Wind">—</strong></div>
+      <div class="h551-metric"><span class="h551-label">WIND GUSTS</span><strong id="h551Gust">—</strong></div>
+      <div class="h551-metric"><span class="h551-label">HUMIDITY</span><strong id="h551Humidity">—</strong></div>
+      <div class="h551-metric h551-lower"><span class="h551-label">MODEL SNOW DEPTH</span><strong id="h551Depth">—</strong></div>
+      <div class="h551-metric h551-lower"><span class="h551-label">PRECIPITATION NOW</span><strong id="h551Precip">—</strong></div>
+    </div>
+
+    <div class="h551-current-foot">
+      <span id="h551Selected">Loading selected resort…</span>
+      <span id="h551Elevation">Forecast point elevation unavailable</span>
+      <a href="?page=snow-report">VIEW FULL 7-DAY FORECAST ↗</a>
+    </div>
+
+    <div class="h551-snowfall" aria-label="Forecast snowfall totals">
+      <article class="h551-snow-card"><span>NEXT 24 HOURS</span><b id="h551Snow24">—</b><em>Modelled snowfall</em></article>
+      <article class="h551-snow-card"><span>NEXT 48 HOURS</span><b id="h551Snow48">—</b><em>Modelled snowfall</em></article>
+      <article class="h551-snow-card"><span>NEXT 72 HOURS</span><b id="h551Snow72">—</b><em>Modelled snowfall</em></article>
+    </div>
+
+    <section class="h551-hourly" aria-labelledby="h551HourlyTitle">
+      <div class="h551-hourly-head">
+        <div><span class="h551-label">NEXT 24 HOURS</span><h3 id="h551HourlyTitle">Hourly mountain outlook</h3></div>
+        <span id="h551HourlyStatus">Snowfall · temperature · wind · every two hours</span>
+      </div>
+      <div class="h551-hourly-grid" id="h551Hourly" aria-live="polite">
+        <div class="h551-empty">Hourly model data will appear when the shared forecast is ready.</div>
+      </div>
+    </section>
+
+    <p class="h551-footnote">Source: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · current weather, snowfall and snow depth are model output at mapped coordinates. Snow depth is not measured on-slope accumulation. Check the operator's official report and current warnings before travelling.</p>
+  </div>
 </section>
 
 <section class="home-tools section" id="home-tools" aria-labelledby="homeToolsTitle">
@@ -1113,7 +1176,7 @@
   <script>
 (() => {
   const pages = {
-    home: { ids: ['hero','search-band','home-destinations','home-snow-summary','home-tools','home-terrain-showcase','home-experiences','home-closing','home-journey','regions','unazuki-winter-escape','about'], title: 'Explore Japan’s Snow Country' },
+    home: { ids: ['hero','search-band','home-destinations','home-snow-summary','home-mountain-weather','home-tools','home-terrain-showcase','home-experiences','home-closing','home-journey','regions','unazuki-winter-escape','about'], title: 'Explore Japan’s Snow Country' },
     activities: { ids: ['activities'], title: 'Winter Activities' },
     resorts: { ids: ['search-band','resorts'], title: 'Find Ski Resorts' },
     resort: { ids: ['resort-profile'], title: 'Resort Guide' },
@@ -1165,7 +1228,7 @@
   });
 
   const pageDescriptions = {
-    home: "Explore 37 ski and snowboard destinations across Toyama and Central Japan, with resort guides, snow forecasts, webcams, road information and trip planning.",
+    home: "Explore 37 ski and snowboard destinations across Toyama and Central Japan, with resort guides, a selected-resort mountain weather and hourly snow forecast snapshot, regional snowfall outlook, webcams, road information and trip planning.",
     activities: "Discover ski, snowboard and other winter activities across Toyama and Central Japan, and find resorts listing each activity.",
     resorts: "Search the full directory of 37 ski resorts across nine Central Japan prefectures, with destination filters, resort profiles and official links.",
     resort: "Explore one ski resort's location, mountain statistics, official links, seasonal information, photography and coordinate-based weather outlook.",
@@ -1259,5 +1322,6 @@
   <script src="phase53.js" defer></script>
   <script src="phase54.js" defer></script>
   <script src="phase55.js" defer></script>
+  <script src="phase55-1.js" defer></script>
 </body>
 </html>
