@@ -260,3 +260,23 @@ Develop on `phase-69-resort-directory-expansion`, based on the Phase 68 developm
 - New records include numeric coordinates, official destination URLs, coordinate provenance and review dates.
 - Daily operating status remains time-sensitive. The directory does not imply that every destination is open today.
 - Browser, responsive, map/profile and connected-feature regression tests remain pending; no preview, pull request, merge or deployment was performed.
+
+
+## Phase 69.5 implementation log — five Nagano Central Highlands resorts — 18 December 2026
+
+### Five verified candidates promoted
+
+- Added **Family Field Kirigamine Ski Area**, **Kurumayama Kogen SKYPARK Ski Resort**, **Shirakabako Royal Hill Ski Resort**, **Shirakaba 2in1 Ski Resort**, and **Shirakaba Kogen Kokusai Ski Resort**.
+- Each record includes English/Japanese names, Nagano locality, official operator or destination URL, mapped coordinates with coordinate provenance, review date, profile sources and cautious operating-status text.
+- Identity and cluster review: Family Field Kirigamine is the municipal ski facility now operated under the FAMILY FIELD Kirigamine brand. Kurumayama and Royal Hill are separate mapped ski areas. Shirakaba 2in1 and Shirakaba Kogen Kokusai remain separate resort records: they are approximately 7 km apart and share a lift ticket and shuttle, but the operator identifies and reports them separately. Their course/lift totals are not merged.
+- Current status caveats: Family Field Kirigamine lists a planned 2026-12-24 opening; Kurumayama postponed its planned 2026-12-19 opening because of warm weather and rain; Royal Hill postponed its planned 2026-12-12 opening due to insufficient snow; 2in1 had opened on 2026-11-27 but its 2026-12-17 notice warned of poor slope conditions and limited group-related operation on 2026-12-18; Shirakaba Kogen Kokusai postponed its planned 2026-12-12 opening because warm weather prevented snowmaking. Daily public availability must be checked with the operator.
+- No unverified direct webcam feeds were inserted. No unsupported course/lift totals were added.
+
+### Phase 69.5 counts and validation
+
+- Canonical directory: **87 records** (previously 82; +5).
+- Nagano candidates promoted: **26 of 40**.
+- All five new records have numeric coordinates, official destination URLs, coordinate provenance and review dates.
+- No duplicate IDs or exact resort names; all coordinates are within valid geographic ranges.
+- Service-worker cache key: `yukiterra-japan-phase69-5-nagano-highlands-directory-r1`.
+- Browser, responsive, map/profile and connected-feature regression tests remain pending. No preview, pull request, merge or deployment was performed.
