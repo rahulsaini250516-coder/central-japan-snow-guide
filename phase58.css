@@ -26,7 +26,7 @@
 .p58-panel-heading h3,.p58-watch-heading h3{font:800 21px/1.15 var(--display);letter-spacing:-.5px;color:#102b3b;margin:7px 0 4px}
 .p58-panel-heading p,.p58-watch-heading p{font-size:10px;color:#74838b;margin:0;line-height:1.5}
 .p58-select-wrap{display:flex;flex-direction:column;gap:6px;min-width:min(245px,44%);font-size:8px;font-weight:800;letter-spacing:1px;color:#71838c}
-.p58-select-wrap select{width:100%;height:39px;border:1px solid #d4e0e5;background:#f8fafb;color:#183849;padding:0 11px;font:600 11px var(--body);border-radius:2px}
+.p58-select-wrap select{width:100%;height:39px;border:1px solid #d4e0e5;background:#f8fafb;color:#183849;padding:0 11px;font:inherit;font-size:11px;font-weight:600;border-radius:2px}
 .p58-current-strip{display:grid;grid-template-columns:1.6fr repeat(3,minmax(0,1fr));gap:10px;align-items:stretch;background:#102b3b;color:#fff;padding:17px}
 .p58-current-main{display:flex;align-items:center;gap:13px;min-width:0}
 .p58-weather-symbol{width:45px;height:45px;flex:0 0 45px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);border-radius:50%;font-size:23px;color:#d8edf3}
@@ -47,7 +47,7 @@
 .p58-focus-footer a,.p58-watch-link{font-size:10px;font-weight:800;color:#28627b;text-decoration:none}
 .p58-watch-panel{display:flex;flex-direction:column}
 .p58-watch-heading{margin-bottom:10px}
-.p58-watch-list{display:flex;flex-direction:column}
+.p58-watchlist{display:flex;flex-direction:column}
 .p58-watch-item{padding:13px 0;border-top:1px solid #e5ecef;display:grid;grid-template-columns:1fr auto;gap:4px 10px}
 .p58-watch-item>span{font-size:8px;font-weight:800;letter-spacing:1px;color:#78909b;grid-column:1/-1}
 .p58-watch-item>b{font:800 19px var(--display);color:#173d50}
