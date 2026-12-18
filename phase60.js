@@ -2,7 +2,7 @@
 (()=>{"use strict";
 const $=id=>document.getElementById(id),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const state={resorts:[],forecasts:{},map:null,markers:new Map(),selected:null,window:"next24",fitted:false,loadedAt:null};
-const fmt=(v,d=0)=>Number.isFinite(Number(v))?Number(v).toFixed(d):"—";
+const fmt=(v,d=0)=>v!==null&&v!==undefined&&v!==""&&Number.isFinite(Number(v))?Number(v).toFixed(d):"—";
 const cams=r=>(r.webcams||[]).filter(c=>c&&c.url),snow=r=>{const v=state.forecasts[r.id]?.[state.window];return Number.isFinite(Number(v))?Number(v):null};
 function rows(){const q=($("p60Search").value||"").trim().toLowerCase(),p=$("p60Prefecture").value,m=$("p60ViewFilter").value;return state.resorts.filter(r=>Number.isFinite(Number(r.lat))&&Number.isFinite(Number(r.lng))&&(!p||r.prefecture===p)&&(!q||String(r.name+" "+(r.area||"")+" "+r.prefecture).toLowerCase().includes(q))&&(m!=="forecast"||!!state.forecasts[r.id])&&(m!=="cameras"||cams(r).length));}
 function icon(r){const v=snow(r),c=cams(r).length;return L.divIcon({className:"p60-marker-host",html:'<span class="p60-marker '+(state.forecasts[r.id]?"":"no-forecast")+(c?" has-camera":"")+'">'+esc(v===null?"—":fmt(v,0)+"cm")+'</span>',iconSize:[54,38],iconAnchor:[27,19]});}
