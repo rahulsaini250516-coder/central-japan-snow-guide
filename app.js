@@ -133,8 +133,10 @@ function photoLibraryEditorialMarkup(r, imageClass) {
     : /yuzawa|naeba|maiko|kandatsu|iwappara/.test(normalizedId)
       ? representative.find(photo => photo.id === "yuzawa-snowmobile")
       : null;
-  const index = [...normalizedId].reduce((sum, char) => sum + char.charCodeAt(0), 0);
-  const editorial = exactEditorial || representative[index % Math.max(1, representative.length)] || library[0];
+  // Do not randomly assign Yamagata, Hokkaido or Hakuba photographs to unrelated
+  // destinations. General-Japan imagery is the only universal editorial fallback.
+  const japanWide = representative.filter(photo => photo.location === "Japan");
+  const editorial = exactEditorial || japanWide[0] || library.find(photo => photo.location === "Japan");
   if (!editorial) return "";
   const sourceDescription = editorial.location && editorial.location !== "Japan"
     ? editorial.location
