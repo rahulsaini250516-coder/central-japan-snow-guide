@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "phase": "70",
+  "project": "YUKITERRA JAPAN",
+  "reviewedAt": "2026-12-18",
+  "baselineCommit": "763082200baa8798b939b1726305fa3e3c14bf67",
+  "scope": "Static repository and dataset integrity audit. This is not a live HTTP, visual-browser, accessibility, or device certification.",
+  "summary": {
+    "resortCount": 101,
+    "uniqueIds": 101,
+    "uniqueNames": 101,
+    "validMapCoordinates": 101,
+    "officialHttpsUrls": 101,
+    "resortsWithProfileSources": 101,
+    "resortsWithPhotoQueries": 101,
+    "resortsWithMountainStats": 83,
+    "resortsWithAtLeastOneWebcam": 24,
+    "webcamEntries": 58,
+    "curatedPhotoFallbacks": 8,
+    "resortsWithOfficialTrailMapRecords": 14
+  },
+  "relatedDatasetCoverage": {
+    "season": {
+      "records": 37,
+      "of": 101,
+      "percent": 36.6,
+      "missing": 64,
+      "policy": "Missing means no schedule record captured; do not infer an opening date or open status."
+    },
+    "operations": {
+      "records": 37,
+      "of": 101,
+      "percent": 36.6,
+      "missing": 64,
+      "policy": "Missing means no dated operations snapshot. Resort operator links remain the authoritative check."
+    },
+    "pricing": {
+      "records": 37,
+      "of": 101,
+      "percent": 36.6,
+      "missing": 64,
+      "policy": "Missing means no captured comparable price. Do not estimate or reuse another resort's price."
+    },
+    "trailMaps": {
+      "records": 14,
+      "of": 101,
+      "percent": 13.9,
+      "missing": 87,
+      "policy": "Only operator trail-map records are listed. Missing does not mean no trails; do not fabricate a map."
+    }
+  },
+  "structuralChecks": {
+    "duplicateIds": 0,
+    "duplicateNames": 0,
+    "duplicateCoordinates": 0,
+    "missingCoordinates": 0,
+    "invalidCoordinateRanges": 0,
+    "missingOfficialUrls": 0,
+    "nonHttpsOfficialUrls": 0,
+    "missingProfileSources": 0,
+    "invalidProfileSourceUrls": 0,
+    "missingPhotoQueries": 0,
+    "missingReviewDates": 0,
+    "invalidWebcamUrls": 0,
+    "orphanSeasonRecords": 0,
+    "orphanOperationsRecords": 0,
+    "orphanPricingRecords": 0,
+    "orphanTrailMapRecords": 0,
+    "htmlLocalAssetRefsMissing": 0,
+    "serviceWorkerPrecacheRefsMissing": 0,
+    "note": "The HTML reference scanner ignores the document-root './' navigation reference. All other local references resolved against the repository tree."
+  },
+  "observations": [
+    "The Phase 52.4 resort-profile provenance panel handles absent operations, season and pricing records with explicit not-reported / no-captured-observation wording and operator-source links.",
+    "The operations dataset contains 33 operator-link-only rows and 4 rows with a dated or partial operation state; it is not a 101-resort live feed.",
+    "The season dataset contains planned-date and status snapshots for 37 resorts; planned opening dates are not proof of operation.",
+    "No direct camera endpoint is assumed from an operator homepage. Camera availability still requires a live endpoint check.",
+    "The 101 resorts have photo search queries, but only 8 have curated local image fallbacks; dynamic image-search success and visual suitability were not verified.",
+    "The repository has no root package.json or established automated test suite. Browser, responsive, keyboard/accessibility and real-device testing remain pending."
+  ],
+  "releaseStatus": "Development branch only. No preview deployment, pull request, merge or production deployment."
+}
