@@ -226,6 +226,7 @@
       const spreadClass=e?.label==="Narrow spread"?"spread-narrow":e?.label==="Moderate spread"?"spread-medium":e?.label==="Wide spread"?"spread-wide":"spread-none";
       return '<article class="snow-intel-card"><div class="snow-rank">'+(index+1)+'</div><div class="snow-resort-meta"><b>'+esc(r.name)+'</b><span>'+esc(r.prefecture)+' · '+esc(r.area||"")+'</span><small>Peak gust next 24h: '+esc(gust)+'</small></div><div class="snow-metrics"><span>Next 24h <b>'+f.next24.toFixed(1)+' cm</b></span><span>Next 48h <b>'+f.next48.toFixed(1)+' cm</b></span><span>Next 72h <b>'+f.next72.toFixed(1)+' cm</b></span><span>Next 7d <b>'+f.next7.toFixed(1)+' cm</b></span><span>Previous 24h <b>'+f.past24.toFixed(1)+' cm</b></span><span>Model snow depth <b>'+esc(depth)+'</b></span><span>Min temp next 24h <b>'+esc(temp)+'</b></span><span>Lowest freezing level <b>'+esc(freeze)+'</b></span><span>Max precip probability <b>'+esc(precipitation)+'</b></span></div><div class="snow-ranking-bar"><i style="width:'+bar+'%"></i></div><div class="snow-ensemble-note '+spreadClass+'"><span>ENSEMBLE SPREAD</span><b>'+esc(spreadLabel)+'</b><small>'+(e?.spreadHourly!==null&&e?.spreadHourly!==undefined?'Average hourly snowfall spread '+e.spreadHourly.toFixed(2)+' cm':"Variation across ensemble members; not a probability or guarantee.")+(e?.depthSpreadCm!==null&&e?.depthSpreadCm!==undefined?' · snow-depth spread '+e.depthSpreadCm.toFixed(0)+' cm':"")+'</small></div><small class="snow-card-note">Forecast timestamp '+esc(f.updated||"unavailable")+' JST · grid elevation '+esc(f.elevation??"not reported")+' m · model output at mapped coordinates</small><a href="./?page=resort&id='+encodeURIComponent(r.id)+'" class="text-button">Open full resort profile ↗</a></article>';
     }).join("")||'<div class="phase19-empty">No resorts match this filter.</div>';
+    publishSnowOutlookSnapshot();
   }
     function initSnowIntelligence() {
     const select=$("#snowIntelPrefecture");if(!select)return;
@@ -235,6 +236,34 @@
     $("#snowIntelRefresh")?.addEventListener("click",()=>loadSnowForecast(true));
     loadSnowForecast(false);
   }
+
+  function snowOutlookSnapshot() {
+    const forecasts = {};
+    app.forecasts.forEach((value,id) => { forecasts[id] = Object.assign({},value); });
+    const ensemble = {};
+    app.ensemble.forEach((value,id) => { ensemble[id] = Object.assign({},value); });
+    return {
+      resorts: app.resorts.map(r => ({
+        id:r.id,name:r.name,prefecture:r.prefecture,area:r.area||"",region:r.region||"",
+        lat:Number(r.lat),lng:Number(r.lng),official:r.official||r.conditionPageUrl||""
+      })),
+      forecasts,
+      ensemble,
+      loadedAt: app.forecastLoadedAt ? app.forecastLoadedAt.toISOString() : null,
+      ensembleState: app.ensembleState
+    };
+  }
+  function publishSnowOutlookSnapshot() {
+    try {
+      window.dispatchEvent(new CustomEvent("yukiterra:snow-outlook-data",{detail:snowOutlookSnapshot()}));
+    } catch (error) {
+      console.warn("Phase 55 forecast snapshot could not be published:",error);
+    }
+  }
+  window.YukiterraSnowForecast = Object.freeze({
+    snapshot: snowOutlookSnapshot,
+    refresh: () => loadSnowForecast(true)
+  });
 
   // Phase 18.3 — discovery links around a resort; actual places are returned by map providers.
   const nearbyTypes=[
