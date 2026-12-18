@@ -79,6 +79,24 @@ Implementation completed in this stage:
 - Replace representative/editorial fallback images only when the exact resort match has been verified.
 - Keep unverified resort names and images distinct; never create a false match.
 
+
+### Phase 72.2B — Destination-specific resort photography
+
+Implementation details and the release gate are recorded in [PHASE72-2B-DESTINATION-RESORT-PHOTOGRAPHY.md](../PHASE72-2B-DESTINATION-RESORT-PHOTOGRAPHY.md).
+
+Source changes on `phase-72-2b-destination-resort-photography`:
+- Destination-first card rendering: exact licensed resort image → curated licensed destination image → labelled Pexels editorial reference.
+- Increased destination-result confidence and retained minimum landscape-resolution and reusable-licence checks.
+- Confirmed Japanese/English photo-query coverage for all 101 entries in the active `data/resorts.json` dataset.
+- Added a profile-photo bridge using the same v15 photo cache as directory cards, with late related-card handling.
+- Disabled the previous Phase 52.1 profile photo discovery fallback while the new bridge is active.
+- Bumped the service-worker cache revision and precached the bridge.
+- Added an Unazuki Snow Park fallback from its recorded public-domain Commons source.
+
+**Source implementation:** committed.  
+**Cloudflare preview and live image QA:** pending.  
+**Production:** unchanged.
+
 ### Phase 72.3 — Site-wide image QA
 - Verify CDN image requests, broken-image fallback, credits, mobile crops and responsive loading in the Cloudflare preview.
 - Review every homepage/editorial card, all resort directory cards and full resort profile photo frames.
