@@ -733,13 +733,13 @@
       "courses": 14,
       "lifts": 5,
       "longestRunM": 7000,
-      "source": "https://app.lottehotel.com/arai-resort/ja/snow/slopes-map",
-      "sourceName": "Lotte Arai Resort official slope map",
-      "sourceSeason": "2026–27"
+      "source": "https://discover-niigata.com/things-to-do/15500/",
+      "sourceName": "Discover Niigata official tourism listing",
+      "sourceSeason": "2026 tourism guide; verify against operator's current trail map"
     },
-    "statsStatus": "not yet verified",
+    "statsStatus": "tourism-source figures recorded; cross-check against current operator trail map",
     "courseDifficulty": null,
-    "dataReviewed": "2026-12-16",
+    "dataReviewed": "2026-12-18",
     "dataQuality": "partial",
     "profileSources": [
       {
@@ -749,6 +749,10 @@
       {
         "label": "Lotte Arai Resort official slope map",
         "url": "https://app.lottehotel.com/arai-resort/ja/snow/slopes-map"
+      },
+      {
+        "label": "Discover Niigata official tourism listing",
+        "url": "https://discover-niigata.com/things-to-do/15500/"
       }
     ],
     "knownHighlights": [],
@@ -816,22 +820,23 @@
     "activityDataSource": "https://www.japan.travel/en/sports/snow/hokuriku-shinetsu/ski-resorts/",
     "mountainStats": {
       "summitElevationM": 1789,
-      "verticalDropM": 889,
+      "verticalDropM": 900,
       "courses": 24,
       "lifts": 12,
       "longestRunM": 4000,
       "maxGradientDeg": 39,
-      "source": "https://japan-ski.com/ja/regions/niigata",
-      "sourceName": "Japan-Ski.com · Niigata directory",
-      "sourceSeason": "2025–26"
+      "source": "https://discover-niigata.com/travel-guide/12376/",
+      "sourceName": "Discover Niigata official tourism guide",
+      "sourceSeason": "2026 tourism guide; verify against operator's current trail map",
+      "gondolas": 3
     },
-    "statsStatus": "not yet verified",
+    "statsStatus": "tourism-source figures recorded; cross-check against current operator trail map",
     "courseDifficulty": {
       "beginner": 42,
       "intermediate": 25,
       "advanced": 33
     },
-    "dataReviewed": "2026-12-16",
+    "dataReviewed": "2026-12-18",
     "dataQuality": "partial",
     "profileSources": [
       {
@@ -841,6 +846,10 @@
       {
         "label": "Japan-Ski.com · Niigata directory",
         "url": "https://japan-ski.com/ja/regions/niigata"
+      },
+      {
+        "label": "Discover Niigata official tourism guide",
+        "url": "https://discover-niigata.com/travel-guide/12376/"
       }
     ],
     "knownHighlights": [
@@ -1448,13 +1457,13 @@
       "lifts": 10,
       "longestRunM": 6000,
       "maxGradientDeg": 32,
-      "source": "https://japan-ski.com/ja/regions/niigata",
-      "sourceName": "Japan-Ski.com · Niigata directory",
-      "sourceSeason": "2025–26"
+      "source": "https://discover-niigata.com/things-to-do/10694/",
+      "sourceName": "Discover Niigata official tourism listing",
+      "sourceSeason": "2026 tourism guide; verify against operator's current trail map"
     },
-    "statsStatus": "not yet verified",
+    "statsStatus": "tourism-source figures recorded; cross-check against current operator trail map",
     "courseDifficulty": null,
-    "dataReviewed": "2026-12-16",
+    "dataReviewed": "2026-12-18",
     "dataQuality": "partial",
     "profileSources": [
       {
@@ -1464,6 +1473,10 @@
       {
         "label": "Japan-Ski.com · Niigata directory",
         "url": "https://japan-ski.com/ja/regions/niigata"
+      },
+      {
+        "label": "Discover Niigata official tourism listing",
+        "url": "https://discover-niigata.com/things-to-do/10694/"
       }
     ],
     "knownHighlights": [
@@ -3876,11 +3889,13 @@
       "Snowboarding"
     ],
     "mountainStats": {
-      "source": "https://www.pref.niigata.lg.jp/uploaded/attachment/287000.pdf",
-      "sourceName": "Niigata Prefecture Joetsu-Myoko ski resort guide",
-      "sourceSeason": "not yet verified"
+      "source": "https://discover-niigata.com/things-to-do/10711/",
+      "sourceName": "Discover Niigata official tourism listing",
+      "sourceSeason": "2026 tourism guide; verify against operator's current trail map",
+      "courses": 12,
+      "longestRunM": 4000
     },
-    "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
+    "statsStatus": "tourism-source figures recorded; cross-check against current operator trail map",
     "courseDifficulty": null,
     "dataReviewed": "2026-12-18",
     "dataQuality": "partial",
@@ -3892,6 +3907,10 @@
       {
         "label": "Niigata Prefecture Joetsu-Myoko ski resort guide",
         "url": "https://www.pref.niigata.lg.jp/uploaded/attachment/287000.pdf"
+      },
+      {
+        "label": "Discover Niigata official tourism listing",
+        "url": "https://discover-niigata.com/things-to-do/10711/"
       }
     ],
     "knownHighlights": [],
