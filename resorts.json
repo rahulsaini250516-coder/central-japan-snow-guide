@@ -742,7 +742,12 @@
     "trailMapSource": "Official resort website",
     "trailMapReviewDate": "2026-12-16",
     "conditionPageUrl": "https://app.lottehotel.com/arai-resort/en/snow/slopes-guide",
-    "conditionPageNote": "Operator live mountain guide, lift/course status and camera information"
+    "conditionPageNote": "Operator live mountain guide, lift/course status and camera information",
+    "photoQueries": [
+      "ロッテアライリゾート スキー場",
+      "ロッテアライ スキー場 新潟",
+      "妙高 アライリゾート ゲレンデ"
+    ]
   },
   {
     "id": "naeba",
@@ -858,7 +863,12 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "photoQueries": [
+      "苗場スキー場",
+      "苗場プリンスホテル スキー場",
+      "苗場 ゲレンデ 新潟"
+    ]
   },
   {
     "id": "gala-yuzawa",
@@ -957,7 +967,12 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "photoQueries": [
+      "ガーラ湯沢スキー場",
+      "GALA湯沢 スキー場 新潟",
+      "ガーラ湯沢 ゲレンデ"
+    ]
   },
   {
     "id": "kagura",
@@ -1045,7 +1060,12 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "photoQueries": [
+      "かぐらスキー場",
+      "かぐら みつまた スキー場",
+      "かぐら 田代 スキー場"
+    ]
   },
   {
     "id": "ishuchi-maruyama",
@@ -1170,7 +1190,12 @@
     "trailMapUrl": "https://ishiuchi.or.jp/en/winter/ski/lift-course/",
     "trailMapLabel": "Official Ishiuchi Maruyama trail map and course guide",
     "trailMapSource": "Official resort website",
-    "trailMapReviewDate": "2026-12-16"
+    "trailMapReviewDate": "2026-12-16",
+    "photoQueries": [
+      "石打丸山スキー場",
+      "石打丸山 ゲレンデ",
+      "石打丸山 スキー 新潟"
+    ]
   },
   {
     "id": "myoko-akakura",
@@ -1231,7 +1256,12 @@
     "knownHighlights": [],
     "webcams": [],
     "webcamDirectorySource": null,
-    "webcamLinkStatus": "no-matched-listing-found"
+    "webcamLinkStatus": "no-matched-listing-found",
+    "photoQueries": [
+      "赤倉温泉スキー場",
+      "赤倉観光リゾートスキー場",
+      "妙高 赤倉 ゲレンデ"
+    ]
   },
   {
     "id": "myoko-suginohara",
@@ -1313,7 +1343,12 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "photoQueries": [
+      "妙高杉ノ原スキー場",
+      "杉ノ原スキー場 妙高",
+      "妙高杉ノ原 ゲレンデ"
+    ]
   },
   {
     "id": "maiko",
@@ -1380,7 +1415,12 @@
     ],
     "webcams": [],
     "webcamDirectorySource": null,
-    "webcamLinkStatus": "no-matched-listing-found"
+    "webcamLinkStatus": "no-matched-listing-found",
+    "photoQueries": [
+      "舞子スノーリゾート",
+      "舞子高原スキー場",
+      "舞子スノーリゾート ゲレンデ"
+    ]
   },
   {
     "id": "hakuba-happo",
@@ -1487,7 +1527,12 @@
     "trailMapUrl": "https://www.happo-one.jp/en/info/pamphlet/",
     "trailMapLabel": "Official Hakuba Happo-One 2026–27 trail-map brochure",
     "trailMapSource": "Official resort website",
-    "trailMapReviewDate": "2026-12-16"
+    "trailMapReviewDate": "2026-12-16",
+    "photoQueries": [
+      "白馬八方尾根スキー場",
+      "八方尾根 スキー場 白馬",
+      "白馬八方 ゲレンデ"
+    ]
   },
   {
     "id": "hakuba-goryu",
@@ -1595,7 +1640,12 @@
     "webcamLinkStatus": "listed-in-directory",
     "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
     "conditionPageUrl": "https://www.hakubagoryu.jp/en/ski-en/",
-    "conditionPageNote": "Operator mountain information"
+    "conditionPageNote": "Operator mountain information",
+    "photoQueries": [
+      "白馬五竜スキー場",
+      "エイブル白馬五竜",
+      "白馬五竜 ゲレンデ"
+    ]
   },
   {
     "id": "hakuba-47",
@@ -1676,7 +1726,12 @@
     "webcamLinkStatus": "listed-in-directory",
     "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
     "conditionPageUrl": "https://hakuba47.co.jp/en/",
-    "conditionPageNote": "Operator mountain information"
+    "conditionPageNote": "Operator mountain information",
+    "photoQueries": [
+      "白馬47ウィンタースポーツパーク",
+      "白馬47 スキー場",
+      "Hakuba47 ゲレンデ"
+    ]
   },
   {
     "id": "tsugaike",
@@ -1770,7 +1825,12 @@
     "trailMapUrl": "https://www.tsugaike.gr.jp/snow/gelande",
     "trailMapLabel": "Official Tsugaike gelande map and course guide",
     "trailMapSource": "Official resort website",
-    "trailMapReviewDate": "2026-12-16"
+    "trailMapReviewDate": "2026-12-16",
+    "photoQueries": [
+      "つがいけマウンテンリゾート",
+      "栂池高原スキー場",
+      "栂池 スキー場 白馬"
+    ]
   },
   {
     "id": "iwatake",
@@ -1846,7 +1906,12 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "photoQueries": [
+      "白馬岩岳マウンテンリゾート",
+      "白馬岩岳スキー場",
+      "岩岳 スキー場 白馬"
+    ]
   },
   {
     "id": "nozawa",
@@ -1935,7 +2000,12 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "photoQueries": [
+      "野沢温泉スキー場",
+      "野沢温泉 スキー ゲレンデ",
+      "野沢温泉スキー"
+    ]
   },
   {
     "id": "shiga-kogen",
@@ -2027,7 +2097,12 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "photoQueries": [
+      "志賀高原スキー場",
+      "志賀高原 中央エリア ゲレンデ",
+      "志賀高原 焼額山 スキー場"
+    ]
   },
   {
     "id": "madarao",
@@ -2105,7 +2180,12 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "photoQueries": [
+      "斑尾高原スキー場",
+      "斑尾マウンテンリゾート",
+      "斑尾高原 ゲレンデ"
+    ]
   },
   {
     "id": "ryuo",
@@ -2190,7 +2270,12 @@
     "trailMapUrl": "https://www.ryuoo.com/winter/gelande/",
     "trailMapLabel": "Official Ryuoo gelande and course information",
     "trailMapSource": "Official resort website",
-    "trailMapReviewDate": "2026-12-16"
+    "trailMapReviewDate": "2026-12-16",
+    "photoQueries": [
+      "竜王スキーパーク",
+      "竜王スキー場 山頂",
+      "竜王スキーパーク ゲレンデ"
+    ]
   },
   {
     "id": "takasu",
@@ -2267,7 +2352,12 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "photoQueries": [
+      "高鷲スノーパーク",
+      "高鷲スノーパーク ゲレンデ",
+      "高鷲 スキー場 岐阜"
+    ]
   },
   {
     "id": "dynaland",
@@ -2360,7 +2450,12 @@
     "trailMapSource": "Official resort website",
     "trailMapReviewDate": "2026-12-16",
     "conditionPageUrl": "https://www.dynaland.co.jp/condition/",
-    "conditionPageNote": "Operator page includes lift, course, park and road updates"
+    "conditionPageNote": "Operator page includes lift, course, park and road updates",
+    "photoQueries": [
+      "ダイナランド スキー場",
+      "ダイナランド ゲレンデ",
+      "ダイナランド 岐阜 スキー"
+    ]
   },
   {
     "id": "winghills",
@@ -2428,7 +2523,12 @@
     "trailMapSource": "Official resort website",
     "trailMapReviewDate": "2026-12-16",
     "conditionPageUrl": "https://winghills.net/snow/coursemap/",
-    "conditionPageNote": "Operator page includes lift operation and snow information"
+    "conditionPageNote": "Operator page includes lift operation and snow information",
+    "photoQueries": [
+      "ウイングヒルズ白鳥リゾート",
+      "ウイングヒルズ スキー場",
+      "ウイングヒルズ白鳥 ゲレンデ"
+    ]
   },
   {
     "id": "hirugano",
@@ -2436,7 +2536,7 @@
     "prefecture": "Gifu",
     "area": "Gujo",
     "region": "Chubu",
-    "lat": 36.0,
+    "lat": 36,
     "lng": 136.9,
     "levels": [
       "Beginner",
@@ -2504,7 +2604,12 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "photoQueries": [
+      "ひるがの高原スキー場",
+      "ひるがの高原 ゲレンデ",
+      "ひるがの スキー場 岐阜"
+    ]
   },
   {
     "id": "marunuma",
@@ -2604,7 +2709,12 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "photoQueries": [
+      "丸沼高原スキー場",
+      "丸沼高原 ゲレンデ",
+      "丸沼 スキー場 群馬"
+    ]
   },
   {
     "id": "kawaba",
@@ -2678,7 +2788,12 @@
     "trailMapSource": "Official resort website",
     "trailMapReviewDate": "2026-12-16",
     "conditionPageUrl": "https://www.kawaba.co.jp/gelande/",
-    "conditionPageNote": "Operator page includes lift and course operating indicators"
+    "conditionPageNote": "Operator page includes lift and course operating indicators",
+    "photoQueries": [
+      "川場スキー場",
+      "川場スキー場 ゲレンデ",
+      "川場 スキー 群馬"
+    ]
   },
   {
     "id": "tanigawadake",
@@ -2730,7 +2845,12 @@
     "knownHighlights": [],
     "webcams": [],
     "webcamDirectorySource": null,
-    "webcamLinkStatus": "no-matched-listing-found"
+    "webcamLinkStatus": "no-matched-listing-found",
+    "photoQueries": [
+      "谷川岳天神平スキー場",
+      "谷川岳ヨッホ スキー場",
+      "天神平 ゲレンデ"
+    ]
   },
   {
     "id": "fujiten",
@@ -2786,7 +2906,12 @@
     ],
     "webcams": [],
     "webcamDirectorySource": null,
-    "webcamLinkStatus": "no-matched-listing-found"
+    "webcamLinkStatus": "no-matched-listing-found",
+    "photoQueries": [
+      "ふじてんスノーリゾート",
+      "ふじてん スキー場 富士山",
+      "ふじてん ゲレンデ"
+    ]
   },
   {
     "id": "kamui-misaka",
@@ -2841,7 +2966,12 @@
     ],
     "webcams": [],
     "webcamDirectorySource": null,
-    "webcamLinkStatus": "no-matched-listing-found"
+    "webcamLinkStatus": "no-matched-listing-found",
+    "photoQueries": [
+      "カムイみさかスキー場",
+      "カムイ御坂 スキー場",
+      "御坂スキー場 ゲレンデ"
+    ]
   },
   {
     "id": "hunter-mountain",
@@ -2928,7 +3058,12 @@
     ],
     "webcamDirectorySource": null,
     "webcamLinkStatus": "no-matched-listing-found",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "photoQueries": [
+      "ハンターマウンテン塩原",
+      "ハンターマウンテン スキー場",
+      "ハンタマ ゲレンデ"
+    ]
   },
   {
     "id": "mt-jeans",
@@ -2982,6 +3117,11 @@
     ],
     "webcams": [],
     "webcamDirectorySource": null,
-    "webcamLinkStatus": "no-matched-listing-found"
+    "webcamLinkStatus": "no-matched-listing-found",
+    "photoQueries": [
+      "マウントジーンズ那須",
+      "Mtジーンズ那須 スキー場",
+      "マウントジーンズ ゲレンデ"
+    ]
   }
 ]
