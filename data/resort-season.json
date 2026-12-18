@@ -631,11 +631,11 @@
       "plannedClosingDate": "2027-05-05",
       "openingDateKind": "actual",
       "operatorState": "suspended-reported",
-      "statusAsOf": "2026-12-11",
-      "statusSummary": "Hakuba Land's 11 December snapshot reports skiing suspended from 12 December because of insufficient snow; reopening date not stated. Sightseeing gondola access is not equivalent to ski operation.",
-      "statusSourceUrl": "https://www.hakubaland.com/en/guides/hakuba-ski-season-dates/",
-      "statusSourceLabel": "Hakuba Land — resort-notice status snapshot",
-      "statusSourceType": "secondary-snapshot",
+      "statusAsOf": "2026-12-17",
+      "statusSummary": "Official Hakuba Happo-One notice dated 17 Dec 2026 says ski operations are scheduled to reopen on Sat 19 Dec. Initial terrain is limited to Usagidaira and the Kurobishi slope on the No. 2 lift side, plus the Usagidaira Bunny Area for beginners/novices. The lower area remains closed; use the gondola both up and down. Snow cover is still thin. Recheck the operator on the day.",
+      "statusSourceUrl": "https://www.happo-one.jp/en/news/40159/",
+      "statusSourceLabel": "Hakuba Happo-One official reopening notice",
+      "statusSourceType": "official-operator-notice",
       "scheduleSourceUrl": "https://letsoto.com/en/guide/opening-dates",
       "scheduleSourceLabel": "Let's Soto — official-announcement opening-date index",
       "scheduleSourceType": "secondary-index",
@@ -653,7 +653,9 @@
         "sourceUrl": "https://japan-ski.com/lift-ticket-prices",
         "sourceType": "secondary-comparison-cross-checked-against-operator-sites",
         "status": "current-season-reference"
-      }
+      },
+      "scheduledReopeningDate": "2026-12-19",
+      "reopeningNoticeDate": "2026-12-17"
     },
     "hakuba-goryu": {
       "id": "hakuba-goryu",

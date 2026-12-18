@@ -7,7 +7,7 @@
   const mount = document.getElementById("profileMount");
   if (!mount) return;
   const requestedId = params.get("id") || params.get("resort") || "";
-  const PHOTO_KEY = "cjsnow-resort-photos-v10";
+  const PHOTO_KEYS = ["yukiterra-resort-photos-v12", "yukiterra-resort-photos-v11", "cjsnow-resort-photos-v10"];
   const $ = selector => document.querySelector(selector);
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
@@ -47,14 +47,18 @@
     return "☀";
   }
   function cachedPhotos(id) {
-    try {
-      const entries = JSON.parse(localStorage.getItem(PHOTO_KEY) || "[]");
-      if (!Array.isArray(entries)) return [];
-      const row = entries.find(item => Array.isArray(item) && item[0] === id);
-      return Array.isArray(row && row[1])
-        ? row[1].filter(photo => https(photo.thumb) && https(photo.source))
-        : [];
-    } catch (_) { return []; }
+    for (const key of PHOTO_KEYS) {
+      try {
+        const entries = JSON.parse(localStorage.getItem(key) || "[]");
+        if (!Array.isArray(entries)) continue;
+        const row = entries.find(item => Array.isArray(item) && item[0] === id);
+        const photos = Array.isArray(row && row[1])
+          ? row[1].filter(photo => https(photo.thumb) && https(photo.source))
+          : [];
+        if (photos.length) return photos;
+      } catch (_) {}
+    }
+    return [];
   }
   function heroPhoto(resort) {
     const photos = cachedPhotos(resort.id);
@@ -119,7 +123,10 @@
       ["Steepest gradient",stats.maxGradientDeg,"degrees"]
     ].filter(item => item[1] !== undefined && item[1] !== null && item[1] !== "");
     const statsMarkup = statsList.length
-      ? statsList.map(item => statCard(item[0],item[1],item[2])).join("")
+      ? statsList.map(item => {
+          const key = item[0].toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+          return statCard(item[0],item[1],item[2]).replace('<article class="profile-stat-card"', '<article class="profile-stat-card" data-stat-key="' + key + '"');
+        }).join("")
       : '<div class="profile-camera-empty">Mountain statistics have not yet been verified for this destination. Review the source links below for any operator-published details.</div>';
     const glanceMarkup = [
       ["SUMMIT ELEVATION",stats.summitElevationM,"m"],
@@ -136,14 +143,18 @@
       const scope = item.prefecture === resort.prefecture ? "SAME PREFECTURE" :
         item.region === resort.region ? "SAME REGION" : "MORE IN CENTRAL JAPAN";
       const itemStats = item.mountainStats || {};
+      const relatedPhoto = cachedPhotos(item.id)[0];
+      const relatedImage = relatedPhoto ? https(relatedPhoto.thumb) : "assets/resort-mini/" + encodeURIComponent(item.id) + ".webp";
+      const relatedAlt = relatedPhoto
+        ? (relatedPhoto.title || item.name + " ski-area photograph")
+        : "Illustrative directory visual for " + item.name + "; verify destination photography with the official operator";
       const meta = [
         item.area || item.prefecture || "Japan",
         itemStats.verticalDropM ? number(itemStats.verticalDropM) + " m vertical" : ""
       ].filter(Boolean).join(" · ");
       return '<a class="profile-related-card" href="./?page=resort&id=' + encodeURIComponent(item.id) +
-        '"><div class="profile-related-media"><img src="assets/resort-mini/' + esc(encodeURIComponent(item.id)) +
-        '.webp" alt="Illustrative directory visual for ' + esc(item.name) +
-        '; verify destination photography with the official operator" loading="lazy" decoding="async"><span>' +
+        '"><div class="profile-related-media"><img src="' + esc(relatedImage) +
+        '" alt="' + esc(relatedAlt) + '" loading="lazy" decoding="async"><span>' +
         esc(scope) + '</span><i>' + String(index+1).padStart(2,"0") +
         '</i></div><div class="profile-related-body"><small>' + esc(item.prefecture || "Japan") +
         ' · ' + esc(item.area || "") + '</small><b>' + esc(item.name) +
@@ -186,26 +197,35 @@
         '" target="_blank" rel="noopener">Open source ↗</a></div>').join("")
       : '<div class="profile-source-row"><span>No detailed profile source has been recorded yet.</span></div>';
 
-    const webcams = Array.isArray(resort.webcams) ? resort.webcams : [];
+    const webcams = (Array.isArray(resort.webcams) ? resort.webcams : [])
+      .filter(camera => camera && https(camera.url));
     const cameraMarkup = webcams.map((camera,index) => {
       const url = https(camera.url);
-      if (!url) return "";
+      let videoId = "";
+      try {
+        const cameraUrl = new URL(url);
+        if (cameraUrl.hostname.includes("youtube.com")) videoId = cameraUrl.searchParams.get("v") || cameraUrl.pathname.split("/").filter(Boolean).pop() || "";
+        else if (cameraUrl.hostname === "youtu.be") videoId = cameraUrl.pathname.split("/").filter(Boolean).pop() || "";
+      } catch (_) {}
       const preview = https(camera.previewUrl);
-      const video = url.match(/[?&]v=([A-Za-z0-9_-]{6,})/);
-      const previewUrl = preview || (video ? "https://img.youtube.com/vi/" + video[1] + "/hqdefault.jpg" : "");
-      const image = previewUrl
-        ? '<img class="profile-camera-preview" src="' + esc(previewUrl) +
-          '" alt="' + esc(resort.name + " camera preview " + (index+1)) +
-          '" loading="lazy" onerror="this.style.display=\'none\'">'
-        : '<div class="profile-camera-preview" aria-hidden="true"></div>';
-      return '<article class="profile-camera-card">' + image +
-        '<div class="profile-camera-card-body"><span>' + esc(camera.type || "Camera link") +
-        '</span><b>' + esc(camera.label || ("Camera " + (index+1))) +
-        '</b><a href="' + esc(url) +
-        '" target="_blank" rel="noopener noreferrer">Open original camera ↗</a></div></article>';
+      const previewUrl = preview || (videoId ? "https://i.ytimg.com/vi/" + videoId + "/hqdefault_live.jpg" : "");
+      const refresh = Math.max(30,Number(camera.previewRefreshSeconds) || (videoId ? 120 : 60));
+      const bucket = Math.floor(Date.now() / (refresh * 1000));
+      const previewMarkup = previewUrl
+        ? '<div class="webcam-preview profile-webcam-preview" data-profile-webcam-preview><img class="webcam-preview-image" src="' + esc(previewUrl + (previewUrl.includes("?") ? "&" : "?") + "yukiterra=" + bucket) + '" data-profile-preview-src="' + esc(previewUrl) + '" data-profile-preview-refresh="' + refresh + '" alt="' + esc(camera.label || (resort.name + " live camera")) + ' preview" loading="lazy" decoding="async"><span class="webcam-preview-tag">' + (videoId ? "YOUTUBE CAMERA FRAME" : "LIVE CAMERA PREVIEW") + '</span><span class="webcam-preview-unavailable" hidden>Preview is unavailable right now</span>' + (videoId ? '<button class="webcam-play-btn" type="button" data-profile-webcam-play="' + esc(videoId) + '">▶ Play live feed</button>' : '') + '</div>'
+        : '<div class="webcam-preview webcam-preview-empty profile-webcam-preview-empty"><div class="webcam-preview-empty-icon">◉</div><div><strong>Preview hosted by camera provider</strong><span>This source does not expose a reusable still image. Open the original or alternative viewer.</span></div><span class="webcam-preview-tag">EXTERNAL VIEWER</span></div>';
+      const viewer = https(camera.viewerUrl)
+        ? '<a class="webcam-alternative-link" href="' + esc(https(camera.viewerUrl)) + '" target="_blank" rel="noopener noreferrer">' + esc(camera.viewerLabel || "Alternative camera viewer") + ' ↗</a>'
+        : "";
+      const sourceNote = camera.previewSourceLabel || (videoId ? "YouTube live camera thumbnail" : preview ? "Original camera still" : "Original camera provider");
+      return '<article class="profile-camera-card profile-webcam-card">' + previewMarkup +
+        '<div class="profile-camera-card-body"><span>' + esc(camera.type || "Camera link") + '</span><b>' + esc(camera.label || ("Camera " + (index+1))) +
+        '</b><small>' + esc(sourceNote) + ' · Preview availability depends on the camera provider.</small><div class="webcam-card-actions"><a class="webcam-open-link" href="' + esc(url) +
+        '" target="_blank" rel="noopener noreferrer">Open original camera ↗</a>' + viewer + '</div></div></article>';
     }).join("");
     const cameraContent = cameraMarkup ||
       '<div class="profile-camera-empty">No matched camera link is recorded for this resort yet. This does not mean the resort has no webcam. Check the official website for current camera availability.</div>';
+
 
     const photoThumbs = photo.photos.length > 1
       ? '<div class="profile-photo-thumbs">' + photo.photos.slice(0,5).map((item,index) =>
@@ -215,7 +235,7 @@
       ).join("") + '</div>'
       : "";
 
-    document.title = resort.name + " Ski Resort Guide | Toyama Central Snow Guide";
+    document.title = resort.name + " Ski Resort Guide | YUKITERRA JAPAN";
     const metaDescription = ((resort.description || "Ski resort guide") +
       " Explore " + (resort.area || resort.prefecture || "Japan") + " mountain information, source-linked seasonal details, model weather, maps and trip planning.").slice(0,300);
     const descriptionMeta = document.querySelector('meta[name="description"]');
@@ -272,6 +292,7 @@
     mount.innerHTML = page.join("");
 
     bindProfile(resort,photo.photos);
+    initProfileWebcams();
     loadWeather(resort);
   }
 
@@ -393,7 +414,7 @@
       const resort = resorts.find(item => item.id === requestedId);
       if (!resort) {
         mount.innerHTML = '<div class="profile-not-found"><h1>Resort profile not found</h1><p>The resort ID in this link is missing or does not match the current directory.</p><a class="button button-dark" href="./?page=resorts">Browse all resorts ↗</a></div>';
-        document.title = "Resort not found | Central Japan Snow Guide";
+        document.title = "Resort not found | YUKITERRA JAPAN";
         return;
       }
       renderProfile(resort,resorts);
@@ -402,6 +423,50 @@
     }
   }
 
+
+  function initProfileWebcams() {
+    const root = document.getElementById("profile-cameras");
+    if (!root) return;
+    const refresh = () => {
+      if (document.hidden) return;
+      root.querySelectorAll("img[data-profile-preview-src]").forEach(img => {
+        const seconds = Math.max(30,Number(img.dataset.profilePreviewRefresh) || 60);
+        const bucket = Math.floor(Date.now() / (seconds * 1000));
+        const source = img.dataset.profilePreviewSrc;
+        img.src = source + (source.includes("?") ? "&" : "?") + "yukiterra=" + bucket;
+      });
+    };
+    root.querySelectorAll("img[data-profile-preview-src]").forEach(img => {
+      img.addEventListener("error",() => {
+        img.hidden = true;
+        const wrap = img.closest(".profile-webcam-preview");
+        if (wrap) {
+          wrap.classList.add("webcam-preview-failed");
+          const note = wrap.querySelector(".webcam-preview-unavailable");
+          if (note) note.hidden = false;
+        }
+      },{once:true});
+    });
+    root.querySelectorAll("[data-profile-webcam-play]").forEach(button => {
+      button.addEventListener("click",() => {
+        const id = button.dataset.profileWebcamPlay;
+        const wrap = button.closest(".profile-webcam-preview");
+        if (!id || !wrap) return;
+        const frame = document.createElement("iframe");
+        frame.className = "webcam-video-frame";
+        frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&mute=1&controls=1&rel=0";
+        frame.title = "Live " + document.getElementById("profilePageTitle")?.textContent + " resort camera";
+        frame.loading = "lazy";
+        frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = "strict-origin-when-cross-origin";
+        wrap.replaceChildren(frame);
+      });
+    });
+    if (!window.__yukiterraProfileWebcamRefresh) {
+      window.__yukiterraProfileWebcamRefresh = window.setInterval(refresh,30000);
+    }
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded",init,{once:true});
   else init();
 })();

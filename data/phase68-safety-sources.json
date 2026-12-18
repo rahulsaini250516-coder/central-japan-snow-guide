@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "policy": "Links are curated references, not a live scraped hazard feed. Missing or unlisted data is Unknown, never Low or Open.",
+  "sources": [
+    {
+      "id": "jma-warnings",
+      "name": "Japan Meteorological Agency · Active warnings",
+      "type": "official-agency",
+      "url": "https://www.jma.go.jp/bosai/warning/"
+    },
+    {
+      "id": "jma-snow",
+      "name": "JMA · Heavy snow information portal",
+      "type": "official-agency",
+      "url": "https://www.jma.go.jp/bosaiinfo/snow_portal.html"
+    },
+    {
+      "id": "jma-observations",
+      "name": "JMA · Observed snow conditions",
+      "type": "official-observations",
+      "url": "https://www.data.jma.go.jp/stats/data/mdrr/snc_rct/index.html"
+    },
+    {
+      "id": "jan-bulletins",
+      "name": "Japan Avalanche Network · Bulletins",
+      "type": "specialist-avalanche",
+      "url": "https://data.nadare.jp/avalanche_informations/?locale=en"
+    },
+    {
+      "id": "jan-home",
+      "name": "Japan Avalanche Network",
+      "type": "specialist-avalanche",
+      "url": "https://nadare.jp/?locale=en"
+    },
+    {
+      "id": "niseko-avalanche",
+      "name": "Niseko Avalanche Information",
+      "type": "local-specialist-avalanche",
+      "url": "https://niseko.nadare.info/"
+    },
+    {
+      "id": "hakuba-operations",
+      "name": "Hakuba Valley · Weather & lift status",
+      "type": "operator-association",
+      "url": "https://www.hakubavalley.com/en/weather_en/"
+    },
+    {
+      "id": "shiga-operations",
+      "name": "Shiga Kogen · Live lift status",
+      "type": "operator-association",
+      "url": "https://www.shigakogen-ski.or.jp/lift/index-en.php"
+    },
+    {
+      "id": "snolio",
+      "name": "SNOLIO · Conditions directory",
+      "type": "secondary-directory",
+      "url": "https://snolio.ski/en/conditions/"
+    }
+  ],
+  "confidencePolicy": {
+    "officialObservation": "Agency-published observation with station and observation time; does not guarantee summit conditions.",
+    "modelEstimate": "Numerical weather model output at resort coordinates; not a physical resort sensor.",
+    "operatorSnapshot": "Dated operator report; may be stale and can change during the day.",
+    "specialistBulletin": "Bulletin from a named specialist organisation for its stated region and issue time.",
+    "linkOnly": "Source link exists but no current status has been imported.",
+    "unknown": "No reliable current value. Never interpret as zero, safe, low risk or open."
+  },
+  "avalancheCoverage": [
+    {
+      "area": "Hakuba",
+      "url": "https://data.nadare.jp/avalanche_informations/?locale=en"
+    },
+    {
+      "area": "Myoko",
+      "url": "https://data.nadare.jp/avalanche_informations/?locale=en"
+    },
+    {
+      "area": "Kagura · Tanigawa · Hotaka",
+      "url": "https://data.nadare.jp/avalanche_informations/?locale=en"
+    },
+    {
+      "area": "Tateyama",
+      "url": "https://data.nadare.jp/avalanche_informations/?locale=en"
+    },
+    {
+      "area": "Niseko · Yotei · Yoichi · Shiribetsu",
+      "url": "https://data.nadare.jp/avalanche_informations/?locale=en"
+    }
+  ]
+}

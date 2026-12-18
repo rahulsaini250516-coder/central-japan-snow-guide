@@ -1,0 +1,232 @@
+/* YUKITERRA JAPAN — Phase 52.5 final resort profile visual polish */
+.profile-shell.p525-final-polish{
+  --p525-ink:#15394d;
+  --p525-muted:#6e838d;
+  --p525-line:#dce6ea;
+  --p525-radius:10px;
+}
+.p525-final-polish .profile-hero{
+  isolation:isolate;
+  overflow:hidden;
+  background:#17384a;
+  min-height:clamp(380px,42vw,590px);
+}
+.p525-final-polish .profile-hero-media{
+  z-index:0!important;
+  display:block;
+  overflow:hidden;
+  background:linear-gradient(135deg,#183d52,#6d94a5 58%,#d9e6e9);
+}
+.p525-final-polish .profile-hero-media img{
+  position:absolute;
+  inset:0;
+  display:block!important;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 48%;
+  opacity:1!important;
+  visibility:visible!important;
+  filter:saturate(1.04) contrast(1.03);
+}
+.p525-final-polish .profile-hero:after{
+  z-index:1!important;
+  background:linear-gradient(90deg,rgba(3,17,28,.78),rgba(3,17,28,.34) 56%,rgba(3,17,28,.05)),
+    linear-gradient(0deg,rgba(3,17,28,.72),transparent 70%);
+  pointer-events:none;
+}
+.p525-final-polish .profile-hero-content{
+  position:relative;
+  z-index:2;
+}
+.p525-final-polish .profile-photo-credit{z-index:3}
+.p525-final-polish .profile-photo-thumbs{z-index:4}
+.p525-final-polish .profile-hero h1{
+  max-width:980px;
+  text-wrap:balance;
+}
+.p525-final-polish .p52-dashboard-grid,
+.p525-final-polish .p525-balanced-grid{
+  grid-auto-rows:min-content;
+  align-items:start;
+  align-content:start;
+}
+.p525-final-polish .p52-dashboard-module{
+  align-self:start;
+  height:auto!important;
+  min-height:0!important;
+  overflow:visible;
+}
+.p525-final-polish .profile-intro-grid,
+.p525-final-polish .profile-detail-grid,
+.p525-final-polish .profile-stat-grid,
+.p525-final-polish .profile-side-facts,
+.p525-final-polish .profile-weather-current,
+.p525-final-polish .profile-forecast-row,
+.p525-final-polish .profile-camera-grid,
+.p525-final-polish .profile-related-grid,
+.p525-final-polish .profile-location-grid,
+.p525-final-polish .profile-link-grid{
+  align-items:start;
+  align-content:start;
+  grid-auto-rows:min-content;
+}
+.p525-final-polish .profile-intro-grid>*,
+.p525-final-polish .profile-detail-grid>*,
+.p525-final-polish .profile-location-grid>*{
+  align-self:start;
+  min-width:0;
+}
+.p525-final-polish .profile-panel,
+.p525-final-polish .profile-stat-card,
+.p525-final-polish .profile-webcam-card,
+.p525-final-polish .profile-location-card,
+.p525-final-polish .profile-related-card{
+  height:auto!important;
+  min-height:0;
+  align-self:start;
+}
+.p525-final-polish .profile-section-heading{
+  align-items:flex-end;
+  gap:14px;
+}
+.p525-final-polish .profile-section-heading p{
+  max-width:480px;
+}
+.p525-final-polish .profile-related-media{
+  position:relative;
+  min-height:190px;
+  height:clamp(170px,17vw,230px);
+  overflow:hidden;
+  background:linear-gradient(145deg,#dce9ed,#91b2bf 58%,#345f73);
+}
+.p525-final-polish .profile-related-media img{
+  display:block!important;
+  width:100%;
+  height:100%;
+  min-height:0;
+  object-fit:cover;
+  opacity:1!important;
+  visibility:visible!important;
+  transition:transform .45s ease;
+}
+.p525-final-polish .profile-related-card:hover .profile-related-media img{
+  transform:scale(1.035);
+}
+.p525-final-polish .profile-related-media.p525-image-unavailable:after{
+  content:"RESORT IMAGE UNAVAILABLE";
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  color:#24495b;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.p525-final-polish .p524-provenance,
+.p525-final-polish .p525-provenance-wide{
+  grid-column:1/-1!important;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:clamp(18px,2vw,28px);
+}
+.p525-final-polish .p524-source-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  align-items:stretch;
+  gap:10px;
+}
+.p525-final-polish .p524-source-row{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  height:100%;
+}
+.p525-final-polish .p524-source-row-top{
+  flex-direction:column;
+  align-items:flex-start;
+  gap:8px;
+}
+.p525-final-polish .p524-source-value{
+  max-width:100%;
+  text-align:left;
+}
+.p525-final-polish .p524-source-meta{
+  flex:1;
+}
+.p525-final-polish .p524-heading h3{
+  letter-spacing:-.6px;
+}
+@media(max-width:1100px){
+  .p525-final-polish .p524-source-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .profile-shell.p525-final-polish{
+    width:calc(100% - 24px)!important;
+    max-width:none!important;
+  }
+  .p525-final-polish .profile-hero{
+    min-height:410px;
+    border-radius:9px;
+  }
+  .p525-final-polish .profile-hero-content{
+    padding:26px 22px;
+  }
+  .p525-final-polish .profile-hero h1{
+    font-size:clamp(38px,10vw,58px);
+    letter-spacing:-1.8px;
+  }
+  .p525-final-polish .p52-dashboard-grid{
+    display:grid;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:11px;
+  }
+  .p525-final-polish .p52-dashboard-module,
+  .p525-final-polish .p52-dashboard-module#profile-overview,
+  .p525-final-polish .p52-dashboard-module#profile-seasonal,
+  .p525-final-polish .p52-dashboard-module#profile-mountain,
+  .p525-final-polish .p52-dashboard-module#profile-weather,
+  .p525-final-polish .p52-dashboard-module#profile-trails,
+  .p525-final-polish .p52-dashboard-module#profile-cameras,
+  .p525-final-polish .p52-dashboard-module#profile-access,
+  .p525-final-polish .p52-dashboard-module#profile-sources,
+  .p525-final-polish .p52-dashboard-module#profile-related,
+  .p525-final-polish .p525-provenance-wide{
+    grid-column:1/-1!important;
+    width:100%;
+  }
+  .p525-final-polish .profile-intro-grid,
+  .p525-final-polish .profile-detail-grid,
+  .p525-final-polish .profile-location-grid{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  .p525-final-polish .profile-stat-grid,
+  .p525-final-polish .profile-weather-current,
+  .p525-final-polish .profile-camera-grid,
+  .p525-final-polish .profile-related-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  .p525-final-polish .p524-source-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .p525-final-polish .p524-source-row{height:auto}
+  .p525-final-polish .profile-section-heading{
+    align-items:flex-start;
+    flex-direction:column;
+    gap:8px;
+  }
+}
+@media(max-width:480px){
+  .p525-final-polish .profile-stat-grid,
+  .p525-final-polish .profile-weather-current,
+  .p525-final-polish .profile-camera-grid,
+  .p525-final-polish .profile-related-grid,
+  .p525-final-polish .p524-source-grid{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  .p525-final-polish .profile-weather-primary{grid-column:1/-1}
+  .p525-final-polish .profile-photo-credit{max-width:70%;font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){
+  .p525-final-polish .profile-related-media img{transition:none}
+}

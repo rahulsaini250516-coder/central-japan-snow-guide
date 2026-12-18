@@ -4,7 +4,7 @@
   const $ = (s) => document.querySelector(s);
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
   const yen = (n) => `¥${Math.round(Number(n)||0).toLocaleString("ja-JP")}`;
-  const cacheKey = "cjsnow-phase23-forecast-v2";
+  const cacheKey = "cjsnow-phase23-forecast-v3";
   const ensembleCacheKey = "cjsnow-phase23-ensemble-v1";
   const app = { resorts: [], pricing: {}, forecasts: new Map(), forecastLoadedAt: null, forecastPromise: null, ensemble: new Map(), ensembleLoadedAt: null, ensemblePromise: null, ensembleState: "pending" };
 
@@ -32,7 +32,7 @@
     const qs=new URLSearchParams({
       latitude:rows.map(r=>r.lat).join(","),longitude:rows.map(r=>r.lng).join(","),
       timezone:"Asia/Tokyo",past_days:"2",forecast_days:"7",
-      current:"temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m",
+      current:"temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m",
       hourly:"snowfall,snow_depth,temperature_2m,wind_speed_10m,wind_gusts_10m,precipitation_probability,freezing_level_height",
       daily:"snowfall_sum,temperature_2m_min,temperature_2m_max,wind_gusts_10m_max,precipitation_probability_max"
     });
@@ -69,6 +69,10 @@
       currentSnowDepthCm:Number.isFinite(depth)?depth*100:null,
       tempNow:Number.isFinite(current.temperature_2m)?current.temperature_2m:null,
       apparentNow:Number.isFinite(current.apparent_temperature)?current.apparent_temperature:null,
+      humidityNow:Number.isFinite(current.relative_humidity_2m)?current.relative_humidity_2m:null,
+      precipNow:Number.isFinite(current.precipitation)?current.precipitation:null,
+      weatherCode:Number.isFinite(current.weather_code)?current.weather_code:null,
+      windDirectionNow:Number.isFinite(current.wind_direction_10m)?current.wind_direction_10m:null,
       windNow:Number.isFinite(current.wind_speed_10m)?current.wind_speed_10m:null,
       gustNow:Number.isFinite(current.wind_gusts_10m)?current.wind_gusts_10m:null,
       tempMin24:temps.length?Math.min(...temps):null,
@@ -181,6 +185,7 @@
       }catch(error){
         if(status)status.textContent="Regional forecast could not be fully loaded: "+error.message+". Try refreshing, or open an individual resort forecast.";
         if(grid)grid.innerHTML='<div class="phase19-empty">No regional forecast data is available right now. Your resort directory and individual forecast pages remain available.</div>';
+        publishSnowOutlookSnapshot();
       }finally{app.forecastPromise=null;}
     })();
     return app.forecastPromise;
@@ -226,6 +231,7 @@
       const spreadClass=e?.label==="Narrow spread"?"spread-narrow":e?.label==="Moderate spread"?"spread-medium":e?.label==="Wide spread"?"spread-wide":"spread-none";
       return '<article class="snow-intel-card"><div class="snow-rank">'+(index+1)+'</div><div class="snow-resort-meta"><b>'+esc(r.name)+'</b><span>'+esc(r.prefecture)+' · '+esc(r.area||"")+'</span><small>Peak gust next 24h: '+esc(gust)+'</small></div><div class="snow-metrics"><span>Next 24h <b>'+f.next24.toFixed(1)+' cm</b></span><span>Next 48h <b>'+f.next48.toFixed(1)+' cm</b></span><span>Next 72h <b>'+f.next72.toFixed(1)+' cm</b></span><span>Next 7d <b>'+f.next7.toFixed(1)+' cm</b></span><span>Previous 24h <b>'+f.past24.toFixed(1)+' cm</b></span><span>Model snow depth <b>'+esc(depth)+'</b></span><span>Min temp next 24h <b>'+esc(temp)+'</b></span><span>Lowest freezing level <b>'+esc(freeze)+'</b></span><span>Max precip probability <b>'+esc(precipitation)+'</b></span></div><div class="snow-ranking-bar"><i style="width:'+bar+'%"></i></div><div class="snow-ensemble-note '+spreadClass+'"><span>ENSEMBLE SPREAD</span><b>'+esc(spreadLabel)+'</b><small>'+(e?.spreadHourly!==null&&e?.spreadHourly!==undefined?'Average hourly snowfall spread '+e.spreadHourly.toFixed(2)+' cm':"Variation across ensemble members; not a probability or guarantee.")+(e?.depthSpreadCm!==null&&e?.depthSpreadCm!==undefined?' · snow-depth spread '+e.depthSpreadCm.toFixed(0)+' cm':"")+'</small></div><small class="snow-card-note">Forecast timestamp '+esc(f.updated||"unavailable")+' JST · grid elevation '+esc(f.elevation??"not reported")+' m · model output at mapped coordinates</small><a href="./?page=resort&id='+encodeURIComponent(r.id)+'" class="text-button">Open full resort profile ↗</a></article>';
     }).join("")||'<div class="phase19-empty">No resorts match this filter.</div>';
+    publishSnowOutlookSnapshot();
   }
     function initSnowIntelligence() {
     const select=$("#snowIntelPrefecture");if(!select)return;
@@ -235,6 +241,34 @@
     $("#snowIntelRefresh")?.addEventListener("click",()=>loadSnowForecast(true));
     loadSnowForecast(false);
   }
+
+  function snowOutlookSnapshot() {
+    const forecasts = {};
+    app.forecasts.forEach((value,id) => { forecasts[id] = Object.assign({},value); });
+    const ensemble = {};
+    app.ensemble.forEach((value,id) => { ensemble[id] = Object.assign({},value); });
+    return {
+      resorts: app.resorts.map(r => ({
+        id:r.id,name:r.name,prefecture:r.prefecture,area:r.area||"",region:r.region||"",
+        lat:Number(r.lat),lng:Number(r.lng),official:r.official||r.conditionPageUrl||""
+      })),
+      forecasts,
+      ensemble,
+      loadedAt: app.forecastLoadedAt ? app.forecastLoadedAt.toISOString() : null,
+      ensembleState: app.ensembleState
+    };
+  }
+  function publishSnowOutlookSnapshot() {
+    try {
+      window.dispatchEvent(new CustomEvent("yukiterra:snow-outlook-data",{detail:snowOutlookSnapshot()}));
+    } catch (error) {
+      console.warn("Phase 55 forecast snapshot could not be published:",error);
+    }
+  }
+  window.YukiterraSnowForecast = Object.freeze({
+    snapshot: snowOutlookSnapshot,
+    refresh: () => loadSnowForecast(true)
+  });
 
   // Phase 18.3 — discovery links around a resort; actual places are returned by map providers.
   const nearbyTypes=[
@@ -316,7 +350,7 @@
 
   function initialise(){
     Promise.all([CJSnowData.resorts(),CJSnowData.pricing().catch(()=>({}))]).then(([resorts,pricing])=>{
-      app.resorts=resorts;app.pricing=pricing;initSnowIntelligence();initNearbyGuide();initMultiTrip();
+      app.resorts=resorts;app.pricing=pricing;initSnowIntelligence();initNearbyGuide();
     }).catch(err=>{console.warn("Phase 18.2–19.0 enhancements unavailable:",err);["#snowIntelStatus"].forEach(s=>{if($(s))$(s).textContent="The additional data could not be loaded. Please refresh when online."})});
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initialise,{once:true});else initialise();

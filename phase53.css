@@ -1,0 +1,503 @@
+/* YUKITERRA JAPAN — Phase 53 premium resort experience
+   Refines the existing Phase 52.9 system; no global/homepage selectors. */
+
+#profileMount .profile-shell.p52-resort-dashboard{
+  width:min(1440px,calc(100% - 80px))!important;
+  max-width:1440px!important;
+  padding-bottom:48px!important;
+}
+#profileMount .profile-breadcrumbs{
+  padding:22px 3px 16px!important;
+  font-size:11px!important;
+}
+#profileMount .profile-hero{
+  min-height:clamp(450px,43vw,620px)!important;
+  border-radius:14px!important;
+  box-shadow:0 25px 70px rgba(5,26,39,.2)!important;
+}
+#profileMount .profile-hero-media img{
+  object-position:center 44%!important;
+  transform:scale(1.005);
+  transition:transform 1.2s cubic-bezier(.2,.65,.25,1),filter .5s;
+}
+#profileMount .profile-hero:hover .profile-hero-media img{transform:scale(1.025)}
+#profileMount .profile-hero:after{
+  background:
+    linear-gradient(90deg,rgba(3,17,27,.86) 0%,rgba(3,17,27,.55) 42%,rgba(3,17,27,.08) 100%),
+    linear-gradient(0deg,rgba(3,17,27,.82) 0%,rgba(3,17,27,.10) 60%,rgba(3,17,27,.08) 100%)!important;
+}
+#profileMount .profile-hero-content{
+  max-width:960px!important;
+  padding:clamp(38px,5.4vw,78px)!important;
+}
+#profileMount .profile-kicker{
+  display:inline-flex;align-items:center;gap:9px;
+  color:#d6e7ec!important;font-size:10px!important;
+  letter-spacing:2.2px!important;
+}
+#profileMount .profile-kicker:before{
+  content:"";width:24px;height:1px;background:#a6ccd4;
+}
+#profileMount .profile-hero h1{
+  margin:20px 0 14px!important;
+  font-size:clamp(52px,6.7vw,92px)!important;
+  line-height:.94!important;letter-spacing:-3.8px!important;
+  text-shadow:0 3px 22px rgba(0,0,0,.18);
+}
+#profileMount .profile-hero-subtitle{
+  color:rgba(245,250,251,.91)!important;
+  font-size:16px!important;line-height:1.65!important;
+}
+#profileMount .profile-hero-tags{gap:8px!important;margin-top:22px!important}
+#profileMount .profile-hero-tags span{
+  padding:9px 12px!important;border-radius:3px!important;
+  border-color:rgba(255,255,255,.36)!important;
+  background:rgba(7,29,42,.42)!important;
+  font-size:9px!important;letter-spacing:.85px!important;
+}
+#profileMount .profile-hero-actions{gap:10px!important;margin-top:27px!important}
+#profileMount .profile-hero-actions .button{
+  min-height:46px!important;padding:13px 18px!important;
+  border-radius:3px!important;font-size:10px!important;
+  font-weight:800;letter-spacing:.35px;
+}
+#profileMount .profile-photo-credit{
+  max-width:52%;font-size:9px!important;
+  background:rgba(4,20,31,.72)!important;
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:3px;
+}
+#profileMount .profile-photo-thumbs{display:flex;gap:7px}
+#profileMount .profile-photo-thumb{
+  width:70px!important;height:50px!important;
+  border:1px solid rgba(255,255,255,.55)!important;
+  border-radius:3px!important;overflow:hidden;
+}
+
+/* Key facts: one clean, confident strip */
+#profileMount .p52-briefing{gap:13px!important;margin:15px 0 22px!important}
+#profileMount .profile-glance{
+  border:1px solid #dbe6e9!important;
+  border-radius:6px!important;
+  box-shadow:0 7px 22px rgba(12,43,57,.045)!important;
+}
+#profileMount .profile-glance-item{
+  min-height:92px!important;padding:18px 23px!important;
+  transition:background .2s;
+}
+#profileMount .profile-glance-item:hover{background:#f8fbfb!important}
+#profileMount .profile-glance-item span{
+  font-size:9px!important;letter-spacing:1.15px!important;
+}
+#profileMount .profile-glance-item b{
+  font-size:clamp(23px,2.4vw,30px)!important;
+  letter-spacing:-.5px;
+}
+
+/* Conditions dashboard: readable status hierarchy, not tiny dashboard chrome */
+#profileMount .p51-intelligence{
+  padding:clamp(25px,3vw,38px)!important;
+  border-radius:8px!important;
+  background:
+    radial-gradient(ellipse at 88% 0%,rgba(81,139,151,.25),transparent 42%),
+    linear-gradient(125deg,#102b3a 0%,#174656 64%,#1c5260 100%)!important;
+}
+#profileMount .p51-intel-heading{margin-bottom:22px!important}
+#profileMount .p51-intel-heading h2{
+  font-size:clamp(26px,2.8vw,35px)!important;
+  letter-spacing:-1px!important;
+}
+#profileMount .p51-intel-heading p{
+  max-width:750px!important;font-size:12px!important;line-height:1.75!important;
+}
+#profileMount .p51-intel-updated{
+  padding:8px 10px;border:1px solid rgba(230,244,247,.18);
+  border-radius:3px;background:rgba(255,255,255,.05);
+  white-space:nowrap;
+}
+#profileMount .p51-intel-grid{gap:9px!important}
+#profileMount .p51-intel-card{
+  min-height:122px!important;padding:16px!important;
+  border:1px solid rgba(224,241,245,.16)!important;
+  border-radius:4px!important;
+  background:rgba(255,255,255,.075)!important;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+#profileMount .p51-intel-card:hover{
+  background:rgba(255,255,255,.105)!important;
+  border-color:rgba(224,241,245,.28)!important;
+  transform:translateY(-2px);
+}
+#profileMount .p51-intel-card-top{
+  font-size:9px!important;letter-spacing:.9px!important;
+}
+#profileMount .p51-intel-card>b{
+  font-size:clamp(20px,2.1vw,27px)!important;
+  letter-spacing:-.5px;
+}
+#profileMount .p51-intel-card>small{
+  font-size:10px!important;line-height:1.65!important;
+}
+#profileMount .p51-intel-foot{
+  gap:9px 20px;margin-top:17px!important;padding-top:14px!important;
+  font-size:10px!important;
+}
+#profileMount .p51-intel-disclaimer{
+  font-size:10px!important;line-height:1.7!important;
+}
+
+/* Section navigation: active location, useful touch area and restrained glass surface */
+#profileMount .profile-anchor-nav{
+  top:70px!important;margin:0 0 24px!important;padding:7px!important;
+  border:1px solid #dbe5e8!important;border-radius:5px!important;
+  box-shadow:0 7px 20px rgba(12,43,57,.055)!important;
+}
+#profileMount .profile-anchor-nav a{
+  position:relative;padding:11px 14px!important;
+  color:#667d87!important;font-size:10px!important;
+  transition:color .18s,background .18s;
+}
+#profileMount .profile-anchor-nav a[aria-current="location"]{
+  color:#153e50!important;background:#eaf2f4!important;
+}
+#profileMount .profile-anchor-nav a[aria-current="location"]:after{
+  content:"";position:absolute;left:13px;right:13px;bottom:4px;height:2px;
+  background:#2f7180;
+}
+#profileMount .profile-anchor-nav a:hover{color:#163e50!important;background:#f2f7f8}
+
+/* Unified section rhythm and editorial headings */
+#profileMount .p52-dashboard-grid{gap:20px!important}
+#profileMount .p52-dashboard-module{
+  padding:clamp(24px,2.7vw,36px)!important;
+  border-radius:8px!important;
+  box-shadow:0 5px 22px rgba(15,47,62,.035)!important;
+}
+#profileMount .profile-section-heading{
+  align-items:flex-end!important;gap:24px!important;
+  margin-bottom:23px!important;padding-bottom:17px!important;
+}
+#profileMount .profile-section-heading h2{
+  font-size:clamp(25px,2.7vw,34px)!important;
+  line-height:1.08!important;letter-spacing:-1.05px!important;
+}
+#profileMount .profile-section-heading p{
+  max-width:430px!important;color:#6e818a!important;
+  font-size:12px!important;line-height:1.75!important;
+}
+#profileMount .profile-section-kicker{
+  font-size:9px!important;letter-spacing:1.65px!important;
+}
+#profileMount .profile-description,
+#profileMount .profile-data-note,
+#profileMount .profile-source-note{
+  font-size:13px!important;line-height:1.85!important;
+}
+#profileMount .profile-content-section{scroll-margin-top:138px!important}
+
+/* Mountain: make the illustration the focal visual, and keep figures only once */
+#profileMount .p511-terrain-visual.phase53-terrain-feature{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.12fr) minmax(300px,.88fr)!important;
+  min-height:260px!important;margin:0 0 18px!important;
+  border:1px solid #dce7e9!important;border-radius:7px!important;
+  background:#eef4f5!important;box-shadow:none!important;
+}
+#profileMount .p511-terrain-art.phase53-relief-art{
+  position:relative;display:block!important;
+  min-height:260px!important;overflow:hidden;
+  background:#c9dde0!important;
+}
+#profileMount .p511-terrain-art.phase53-relief-art svg{
+  position:absolute;inset:0;width:100%;height:100%;
+  display:block;filter:saturate(.94);
+}
+#profileMount .phase53-art-label{
+  position:absolute;left:16px;bottom:15px;
+  padding:8px 11px;border:1px solid rgba(255,255,255,.25);
+  border-radius:3px;background:rgba(9,36,50,.78);
+  color:#fff;font-size:8px;font-weight:800;letter-spacing:1.2px;
+}
+#profileMount .p511-terrain-summary{
+  display:flex!important;flex-direction:column;align-items:flex-start;
+  justify-content:center;gap:10px!important;padding:clamp(23px,3vw,37px)!important;
+  background:linear-gradient(145deg,#f8fbfb,#e9f1f3)!important;
+}
+#profileMount .p511-terrain-summary h3{
+  margin:0;color:#173f52;font-size:clamp(23px,2.6vw,32px);
+  line-height:1.08;letter-spacing:-.9px;font-weight:800;
+}
+#profileMount .p511-terrain-summary p{
+  margin:2px 0 0;color:#647b85;font-size:12px;line-height:1.8;
+}
+#profileMount .phase53-terrain-cta{
+  display:inline-flex;align-items:center;gap:10px;
+  margin-top:5px;padding:12px 15px;
+  background:#153c50;color:#fff;border:1px solid #153c50;
+  border-radius:3px;text-decoration:none;
+  font-size:10px;font-weight:800;letter-spacing:.35px;
+  transition:background .2s,transform .2s;
+}
+#profileMount .phase53-terrain-cta:after{content:"↗";font-size:13px}
+#profileMount .phase53-terrain-cta:hover{background:#215d6c;transform:translateY(-1px)}
+#profileMount .phase53-art-note{
+  color:#83939a;font-size:9px;line-height:1.55;
+}
+#profileMount #profile-mountain .profile-stat-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important;
+}
+#profileMount #profile-mountain .profile-stat-card{
+  min-height:104px!important;padding:17px!important;
+  border-radius:4px!important;background:#f8fbfb!important;
+}
+#profileMount #profile-mountain .profile-stat-card b{
+  font-size:clamp(22px,2.2vw,28px)!important;
+}
+
+/* Interactive terrain map promotion — the artwork is a preview, not fake piste geometry */
+#profileMount #profile-trails .p52-map-explorer-link.phase53-map-feature{
+  min-height:220px!important;
+  grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr)!important;
+  margin-top:15px!important;border-radius:7px!important;
+  box-shadow:0 8px 24px rgba(13,47,62,.055)!important;
+}
+#profileMount .p52-map-art.phase53-map-relief{
+  min-height:220px!important;overflow:hidden;background:#b8d0d5!important;
+}
+#profileMount .p52-map-art.phase53-map-relief svg{
+  position:absolute;inset:0;width:100%;height:100%;
+  opacity:1!important;
+}
+#profileMount .p52-map-art.phase53-map-relief>span{
+  z-index:2;margin:14px!important;padding:8px 10px!important;
+  font-size:8px!important;letter-spacing:1.1px!important;
+}
+#profileMount .p52-map-link-copy{
+  padding:clamp(22px,3vw,35px)!important;gap:12px!important;
+}
+#profileMount .p52-map-link-copy b{
+  font-size:clamp(22px,2.5vw,30px)!important;
+  line-height:1.08!important;letter-spacing:-.8px;
+}
+#profileMount .p52-map-link-copy small{font-size:12px!important;line-height:1.75!important}
+#profileMount .p52-map-link-copy strong{
+  display:inline-flex;align-items:center;gap:7px;
+  margin-top:3px;color:#235c70!important;font-size:10px!important;
+}
+
+/* Weather — prominent current conditions, restrained support metrics */
+#profileMount #profile-weather .profile-weather-panel{
+  padding:clamp(22px,2.8vw,34px)!important;border-radius:7px!important;
+  background:
+    radial-gradient(ellipse at 90% 0%,rgba(100,155,166,.20),transparent 42%),
+    linear-gradient(140deg,#0f2d3e,#174a5c)!important;
+}
+#profileMount #profile-weather .profile-weather-head{
+  align-items:flex-start;gap:20px;
+}
+#profileMount #profile-weather .profile-weather-head h2{
+  font-size:clamp(24px,2.6vw,32px)!important;
+  letter-spacing:-.8px!important;
+}
+#profileMount #profile-weather #profileWeatherRefresh{
+  min-height:38px;padding:9px 12px;border:1px solid rgba(225,242,247,.24);
+  border-radius:3px;background:rgba(255,255,255,.06);
+  color:#edf7f9;font-size:10px;font-weight:750;
+}
+#profileMount #profile-weather .profile-weather-primary{
+  min-height:154px;padding:20px!important;
+  background:rgba(255,255,255,.115)!important;
+}
+#profileMount #profile-weather .profile-weather-primary b{
+  font-size:clamp(42px,4.3vw,58px)!important;letter-spacing:-2px;
+}
+#profileMount #profile-weather .profile-weather-metric{
+  min-height:154px;display:flex;flex-direction:column;justify-content:space-between;
+  padding:18px!important;background:rgba(255,255,255,.075)!important;
+}
+#profileMount #profile-weather .profile-weather-metric b{
+  font-size:clamp(19px,2vw,25px)!important;
+}
+#profileMount #profile-weather .profile-forecast-row{gap:8px}
+#profileMount #profile-weather .profile-forecast-day{
+  padding:14px!important;background:#f5f9fa!important;
+}
+
+/* Camera availability: designed empty state, never a faux live preview */
+#profileMount #profile-cameras .profile-camera-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:13px!important;
+}
+#profileMount #profile-cameras .profile-camera-empty.phase53-camera-empty{
+  display:grid!important;
+  grid-template-columns:64px minmax(0,1fr) auto;
+  align-items:center;gap:18px;
+  min-height:150px!important;padding:24px!important;
+  border:1px solid #dce7ea!important;border-radius:6px!important;
+  background:linear-gradient(105deg,#f7fafb,#edf4f5)!important;
+}
+#profileMount .phase53-camera-mark{
+  display:grid;place-items:center;width:58px;height:58px;
+  border:1px solid #d2e1e5;border-radius:50%;
+  color:#37687a;font-size:29px;background:#fff;
+}
+#profileMount .phase53-camera-copy small{
+  color:#84959c;font-size:8px;font-weight:800;letter-spacing:1.25px;
+}
+#profileMount .phase53-camera-copy h3{
+  margin:6px 0;color:#1c4558;font-size:18px;letter-spacing:-.35px;
+}
+#profileMount .phase53-camera-copy p{
+  max-width:600px;margin:0;color:#6a7e87;font-size:11px;line-height:1.7;
+}
+#profileMount .phase53-camera-link{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:40px;padding:10px 13px;background:#173e51;
+  color:#fff;text-decoration:none;border-radius:3px;
+  font-size:9px;font-weight:800;white-space:nowrap;
+}
+#profileMount .phase53-camera-link:hover{background:#245f70}
+
+/* Discovery cards: consistent photo crops, stronger names and restrained metadata */
+#profileMount #profile-related .profile-related-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important;
+}
+#profileMount #profile-related .profile-related-card{
+  border:1px solid #dfe8eb!important;border-radius:6px!important;
+  box-shadow:0 5px 18px rgba(14,43,58,.035)!important;
+}
+#profileMount #profile-related .profile-related-media{
+  height:clamp(170px,19vw,245px)!important;
+  background:linear-gradient(135deg,#dce9ec,#a9c3ca 58%,#4d7380)!important;
+}
+#profileMount #profile-related .profile-related-media img{
+  transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .35s!important;
+}
+#profileMount #profile-related .profile-related-card:hover .profile-related-media img{
+  transform:scale(1.055)!important;filter:saturate(1.08) contrast(1.04)!important;
+}
+#profileMount #profile-related .profile-related-body{
+  gap:8px!important;padding:18px!important;
+}
+#profileMount #profile-related .profile-related-body small{
+  font-size:9px!important;letter-spacing:.8px!important;
+}
+#profileMount #profile-related .profile-related-body b{
+  font-size:18px!important;letter-spacing:-.3px;
+}
+#profileMount #profile-related .profile-related-body em{font-size:10px!important}
+#profileMount #profile-related .profile-related-body strong{
+  margin-top:5px;font-size:10px!important;
+}
+
+/* Sources and access: legible but visually quieter than destination content */
+#profileMount #profile-sources .profile-source-row{
+  padding:16px!important;background:#fbfcfc!important;
+}
+#profileMount #profile-sources .p524-provenance{
+  padding:23px!important;background:#f1f6f7!important;
+}
+#profileMount #profile-access .profile-location-card{
+  padding:22px!important;background:#f8fbfb!important;
+}
+#profileMount #profile-access .profile-location-card b{font-size:17px!important}
+#profileMount .p52-dashboard-footer{padding-top:22px!important}
+
+/* Tablet */
+@media(max-width:1050px){
+  #profileMount .profile-shell.p52-resort-dashboard{width:calc(100% - 48px)!important}
+  #profileMount .p51-intel-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #profileMount .p511-terrain-visual.phase53-terrain-feature{
+    grid-template-columns:minmax(0,1fr) minmax(260px,.85fr)!important;
+  }
+  #profileMount #profile-related .profile-related-media{height:190px!important}
+}
+
+/* Mobile */
+@media(max-width:760px){
+  #profileMount .profile-shell.p52-resort-dashboard{width:calc(100% - 30px)!important}
+  #profileMount .profile-breadcrumbs{padding:15px 1px 12px!important;font-size:10px!important}
+  #profileMount .profile-hero{
+    min-height:clamp(390px,96vw,470px)!important;border-radius:9px!important;
+  }
+  #profileMount .profile-hero-content{padding:27px 22px 58px!important}
+  #profileMount .profile-hero h1{
+    margin:16px 0 10px!important;font-size:clamp(40px,10vw,60px)!important;
+    letter-spacing:-2px!important;
+  }
+  #profileMount .profile-hero-subtitle{font-size:13px!important}
+  #profileMount .profile-hero-tags span{font-size:8px!important;padding:7px 9px!important}
+  #profileMount .profile-hero-actions{gap:7px!important;margin-top:19px!important}
+  #profileMount .profile-hero-actions .button{min-height:42px!important;padding:10px 12px!important;font-size:9px!important}
+  #profileMount .profile-photo-thumbs{display:none!important}
+  #profileMount .profile-photo-credit{max-width:70%;font-size:8px!important}
+  #profileMount .profile-glance-item{min-height:78px!important;padding:12px 13px!important}
+  #profileMount .profile-glance-item b{font-size:21px!important}
+  #profileMount .p51-intelligence{padding:19px 16px!important}
+  #profileMount .p51-intel-heading{gap:9px!important}
+  #profileMount .p51-intel-heading h2{font-size:25px!important}
+  #profileMount .p51-intel-heading p{font-size:11px!important}
+  #profileMount .p51-intel-updated{white-space:normal}
+  #profileMount .p51-intel-card{min-height:108px!important;padding:12px!important}
+  #profileMount .p51-intel-card>b{font-size:18px!important}
+  #profileMount .profile-anchor-nav{top:58px!important;margin-bottom:16px!important}
+  #profileMount .p52-dashboard-grid{gap:14px!important}
+  #profileMount .p52-dashboard-module{padding:19px 17px!important}
+  #profileMount .profile-section-heading{margin-bottom:17px!important;padding-bottom:13px!important}
+  #profileMount .profile-section-heading h2{font-size:25px!important}
+  #profileMount .profile-section-heading p{font-size:11px!important}
+  #profileMount .p511-terrain-visual.phase53-terrain-feature{
+    grid-template-columns:minmax(0,1fr)!important;
+    min-height:0!important;
+  }
+  #profileMount .p511-terrain-art.phase53-relief-art{min-height:190px!important}
+  #profileMount .p511-terrain-summary{padding:21px!important}
+  #profileMount .p511-terrain-summary h3{font-size:25px}
+  #profileMount #profile-mountain .profile-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #profileMount #profile-trails .p52-map-explorer-link.phase53-map-feature{
+    grid-template-columns:minmax(0,1fr)!important;min-height:0!important;
+  }
+  #profileMount .p52-map-art.phase53-map-relief{min-height:180px!important}
+  #profileMount .p52-map-link-copy{padding:21px!important}
+  #profileMount #profile-weather .profile-weather-primary,
+  #profileMount #profile-weather .profile-weather-metric{min-height:118px}
+  #profileMount #profile-cameras .profile-camera-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #profileMount #profile-cameras .profile-camera-empty.phase53-camera-empty{
+    grid-template-columns:48px minmax(0,1fr);gap:13px;padding:18px!important;
+  }
+  #profileMount .phase53-camera-mark{width:44px;height:44px;font-size:23px}
+  #profileMount .phase53-camera-link{grid-column:2;justify-self:start;white-space:normal}
+  #profileMount #profile-related .profile-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  #profileMount #profile-related .profile-related-media{height:160px!important}
+  #profileMount #profile-related .profile-related-body{padding:13px!important}
+  #profileMount #profile-related .profile-related-body b{font-size:15px!important}
+}
+@media(max-width:460px){
+  #profileMount .profile-shell.p52-resort-dashboard{width:calc(100% - 24px)!important}
+  #profileMount .profile-hero{min-height:390px!important}
+  #profileMount .profile-hero h1{font-size:clamp(38px,10.5vw,49px)!important;letter-spacing:-1.7px!important}
+  #profileMount .profile-hero-actions .button{min-height:40px!important;padding:9px 10px!important;font-size:8px!important}
+  #profileMount .profile-glance-item{padding:11px 9px!important}
+  #profileMount .profile-glance-item span{font-size:8px!important;letter-spacing:.55px!important}
+  #profileMount .profile-glance-item b{font-size:19px!important}
+  #profileMount .p51-intel-card-top{font-size:7px!important}
+  #profileMount .p51-intel-card>b{font-size:17px!important}
+  #profileMount .p51-intel-card>small{font-size:9px!important}
+  #profileMount .p52-dashboard-module{padding:17px 14px!important}
+  #profileMount .profile-section-heading h2{font-size:23px!important}
+  #profileMount .p511-terrain-art.phase53-relief-art{min-height:165px!important}
+  #profileMount #profile-mountain .profile-stat-card{min-height:90px!important;padding:13px!important}
+  #profileMount #profile-mountain .profile-stat-card b{font-size:22px!important}
+  #profileMount #profile-trails .profile-link-grid{grid-template-columns:minmax(0,1fr)!important}
+  #profileMount #profile-cameras .profile-camera-grid{grid-template-columns:minmax(0,1fr)!important}
+  #profileMount #profile-related .profile-related-grid{grid-template-columns:minmax(0,1fr)!important}
+  #profileMount #profile-related .profile-related-media{height:190px!important}
+  #profileMount #profile-sources .p524-source-grid{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #profileMount .profile-hero-media img,
+  #profileMount .p51-intel-card,
+  #profileMount .phase53-terrain-cta,
+  #profileMount #profile-related .profile-related-media img{transition:none!important}
+  #profileMount .p51-intel-card:hover,
+  #profileMount .phase53-terrain-cta:hover{transform:none!important}
+}

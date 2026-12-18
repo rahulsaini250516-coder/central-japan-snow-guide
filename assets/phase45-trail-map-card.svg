@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="t d">
+<title id="t">YUKITERRA topographic terrain illustration</title>
+<desc id="d">An abstract alpine contour illustration for the trail-map feature; it does not depict verified piste geometry.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0d2b3a"/><stop offset=".55" stop-color="#174355"/><stop offset="1" stop-color="#081c2a"/></linearGradient>
+ <radialGradient id="peak"><stop stop-color="#b7d3d6" stop-opacity=".48"/><stop offset="1" stop-color="#84b6c2" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="760" fill="url(#bg)"/>
+<ellipse cx="635" cy="367" rx="530" ry="390" fill="url(#peak)"/>
+<g fill="none" stroke="#c5e0df" stroke-opacity=".56" stroke-width="2">
+ <path d="M-80 450C50 300 145 270 240 330s150 115 230 28 180-195 275-140 165 184 290 85 170-115 250-50"/>
+ <path d="M-90 480C50 330 155 300 245 360s145 112 230 27 180-196 275-140 160 177 290 82 170-116 250-51"/>
+ <path d="M-100 510C45 362 164 330 252 390s135 111 223 27 180-195 275-139 155 171 290 80 170-118 260-51"/>
+ <path d="M-110 540C40 392 170 360 260 420s126 108 216 27 180-195 275-138 150 164 292 77 170-120 270-51"/>
+ <path d="M-120 570C36 424 178 391 268 450s117 108 209 27 180-194 275-137 145 158 295 74 170-122 280-51"/>
+ <path d="M-100 220C40 90 160 85 260 150s170 135 275 58 160-115 260-55 160 160 260 100 150-95 250-35"/>
+ <path d="M-90 250C48 120 165 115 265 180s165 130 270 55 160-115 260-55 155 154 260 95 150-95 250-35"/>
+ <path d="M-80 280C55 150 170 145 270 210s160 125 265 52 160-115 260-55 150 148 260 90 150-95 250-35"/>
+ <path d="M200 740c40-110 115-173 190-190s105 40 165 25 100-110 165-105 110 85 170 70 95-92 155-88"/>
+ <path d="M255 760c45-115 112-155 178-173s110 36 165 20 105-108 165-100 105 80 160 65 100-86 160-83"/>
+</g>
+<g fill="none" stroke="#e3f0eb" stroke-opacity=".23" stroke-width="1">
+ <path d="M0 80H1200M0 160H1200M0 640H1200M0 720H1200"/>
+ <path d="M120 0V760M240 0V760M360 0V760M480 0V760M600 0V760M720 0V760M840 0V760M960 0V760M1080 0V760"/>
+</g>
+<path d="M588 575C560 492 610 456 628 395s12-102 62-143 82-79 90-138" fill="none" stroke="#e7f3e9" stroke-width="5" stroke-linecap="round" stroke-dasharray="9 13" opacity=".92"/>
+<circle cx="588" cy="575" r="10" fill="#e7f3e9"/><circle cx="780" cy="114" r="10" fill="#e7f3e9"/>
+<g fill="#eff6f5" font-family="Arial,sans-serif" letter-spacing="5"><text x="56" y="80" font-size="20">ELEVATION STUDY</text><text x="56" y="706" font-size="16" opacity=".72">TOPOGRAPHIC ARTWORK · NOT A LIVE ROUTE</text></g>
+</svg>

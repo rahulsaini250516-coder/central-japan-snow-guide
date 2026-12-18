@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "reviewedDate": "2026-12-18",
+  "method": "Only operator-published trail and lift references are included. A guide-page link is not necessarily a downloadable map or live lift status.",
+  "resorts": [
+    {
+      "id": "naeba",
+      "prefecture": "Niigata",
+      "mapUrl": "https://www.princehotels.com/en/ski/naeba/",
+      "mapLabel": "Official Naeba mountain map & trail guide · 2026–27",
+      "mapKind": "operator-trail-guide",
+      "sourceName": "Seibu Prince Hotels & Resorts · operator trail guide",
+      "sourceSeason": "2026–27",
+      "trailDetail": "Operator trail directory includes named runs, difficulty, slope angles and lengths.",
+      "liftNetwork": {
+        "documented": "Lift and gondola identifiers appear on the operator's mountain map; this dataset does not claim a complete current operating inventory.",
+        "connection": "Dragondola connects Naeba with Kagura; operator describes the combined Mt. Naeba area.",
+        "source": "https://www.princehotels.com/en/ski/naeba/"
+      }
+    },
+    {
+      "id": "kagura",
+      "prefecture": "Niigata",
+      "mapUrl": "https://www.princehotels.com/en/ski/kagura/",
+      "mapLabel": "Official Kagura mountain map & trail guide · 2026–27",
+      "mapKind": "operator-trail-guide",
+      "sourceName": "Seibu Prince Hotels & Resorts · operator trail guide",
+      "sourceSeason": "2026–27",
+      "trailDetail": "Three named mountain areas: Kagura, Tashiro and Mitsumata. Operator guide publishes trail lengths and difficulty.",
+      "liftNetwork": {
+        "documented": "Named lift and ropeway connections are shown in the operator guide; live operation is not represented here.",
+        "connection": "Connected with Naeba via Dragondola and resort shuttle buses.",
+        "source": "https://www.princehotels.com/en/ski/kagura/"
+      }
+    },
+    {
+      "id": "ishuchi-maruyama",
+      "prefecture": "Niigata",
+      "mapUrl": "https://ishiuchi.or.jp/en/winter/ski/lift-course/",
+      "mapLabel": "Official Ishiuchi Maruyama lift, course & trail guide",
+      "mapKind": "operator-lift-course-guide",
+      "sourceName": "Ishiuchi Maruyama official website",
+      "sourceSeason": "2026–27",
+      "trailDetail": "Official guide enumerates 27 numbered course labels and describes named runs, lengths and gradients.",
+      "liftNetwork": {
+        "liftEntries": 13,
+        "liftNames": [
+          "Sunrise Express",
+          "Chuo Family Lift",
+          "Tyrol Triple Lift",
+          "Central High-Speed Triple Lift",
+          "High-speed mountaintop lift",
+          "Tourism Express No. 1",
+          "Tourism Express No. 2",
+          "Kitamaruyama Family Pair Lift",
+          "Tourism Express No. 3",
+          "Green Lift",
+          "Hatsukaishi No. 1 Triple Lift",
+          "Hatsukaishi Family Triple Lift",
+          "Hatsukaishi Family Pair Lift",
+          "Hatsukaishi Super Lift"
+        ],
+        "note": "13 published lift-list entries; C-2/C-3 is one combined row naming two separate lifts, so 14 named lift units are represented. Not a live operating count.",
+        "source": "https://ishiuchi.or.jp/en/winter/ski/lift-course/"
+      }
+    },
+    {
+      "id": "lotte-arai",
+      "prefecture": "Niigata",
+      "mapUrl": "https://app.lottehotel.com/arai-resort/en/snow/slopes-map",
+      "mapLabel": "Official Lotte Arai slope map · 2026–27",
+      "mapKind": "operator-slope-map",
+      "sourceName": "Lotte Arai Resort official website",
+      "sourceSeason": "2026–27",
+      "trailDetail": "Official operator slope-map page.",
+      "liftNetwork": {
+        "documented": "Map reference recorded; lift inventory not transcribed in this phase.",
+        "source": "https://app.lottehotel.com/arai-resort/en/snow/slopes-map"
+      }
+    },
+    {
+      "id": "hakuba-happo",
+      "prefecture": "Nagano",
+      "mapUrl": "https://www.happo-one.jp/en/info/pamphlet/",
+      "mapLabel": "Official Hakuba Happo-One trail-map brochure",
+      "mapKind": "operator-map-brochure",
+      "sourceName": "Hakuba Happo-One official website",
+      "sourceSeason": "2026–27",
+      "trailDetail": "Existing official brochure reference retained; detailed lift inventory not transcribed.",
+      "liftNetwork": {
+        "documented": "See official map brochure.",
+        "source": "https://www.happo-one.jp/en/info/pamphlet/"
+      }
+    },
+    {
+      "id": "hakuba-goryu",
+      "prefecture": "Nagano",
+      "mapUrl": "https://www.hakubagoryu.jp/wp/wp-content/uploads/2026/10/2de59d0c48dc7993a922021766874672.pdf",
+      "mapLabel": "Official Hakuba Goryu & Hakuba47 map · 2026",
+      "mapKind": "operator-map-pdf",
+      "sourceName": "Hakuba Goryu official website",
+      "sourceSeason": "2026",
+      "trailDetail": "Shared operator map reference for Hakuba Goryu and Hakuba47.",
+      "liftNetwork": {
+        "documented": "See official joint map.",
+        "source": "https://www.hakubagoryu.jp/wp/wp-content/uploads/2026/10/2de59d0c48dc7993a922021766874672.pdf"
+      }
+    },
+    {
+      "id": "hakuba-47",
+      "prefecture": "Nagano",
+      "mapUrl": "https://www.hakubagoryu.jp/wp/wp-content/uploads/2026/10/2de59d0c48dc7993a922021766874672.pdf",
+      "mapLabel": "Official Hakuba Goryu & Hakuba47 map · 2026",
+      "mapKind": "operator-map-pdf",
+      "sourceName": "Hakuba Goryu official website",
+      "sourceSeason": "2026",
+      "trailDetail": "Shared operator map reference for Hakuba Goryu and Hakuba47.",
+      "liftNetwork": {
+        "documented": "See official joint map.",
+        "source": "https://www.hakubagoryu.jp/wp/wp-content/uploads/2026/10/2de59d0c48dc7993a922021766874672.pdf"
+      }
+    },
+    {
+      "id": "tsugaike",
+      "prefecture": "Nagano",
+      "mapUrl": "https://www.tsugaike.gr.jp/snow/gelande",
+      "mapLabel": "Official Tsugaike gelande map & course guide",
+      "mapKind": "operator-trail-guide",
+      "sourceName": "Tsugaike Mountain Resort official website",
+      "sourceSeason": "current operator page",
+      "trailDetail": "Official slope and course guide.",
+      "liftNetwork": {
+        "documented": "See operator's current mountain guide.",
+        "source": "https://www.tsugaike.gr.jp/snow/gelande"
+      }
+    },
+    {
+      "id": "shiga-kogen",
+      "prefecture": "Nagano",
+      "mapUrl": "https://www.shigakogen.gr.jp/english/topics/shigakogen-ski-infomation.html",
+      "mapLabel": "Official Shiga Kogen mountain information",
+      "mapKind": "operator-area-guide",
+      "sourceName": "Shiga Kogen official website",
+      "sourceSeason": "current operator page",
+      "trailDetail": "Official mountain-area guide.",
+      "liftNetwork": {
+        "documented": "See operator's current mountain information.",
+        "source": "https://www.shigakogen.gr.jp/english/topics/shigakogen-ski-infomation.html"
+      }
+    },
+    {
+      "id": "ryuo",
+      "prefecture": "Nagano",
+      "mapUrl": "https://www.ryuoo.com/winter/gelande/",
+      "mapLabel": "Official Ryuoo gelande & course guide",
+      "mapKind": "operator-trail-guide",
+      "sourceName": "Ryuoo Ski Park official website",
+      "sourceSeason": "current operator page",
+      "trailDetail": "Official gelande and course information.",
+      "liftNetwork": {
+        "documented": "See operator's current course guide.",
+        "source": "https://www.ryuoo.com/winter/gelande/"
+      }
+    },
+    {
+      "id": "dynaland",
+      "prefecture": "Gifu",
+      "mapUrl": "https://www.dynaland.co.jp/condition/",
+      "mapLabel": "Official Dynaland daily slope information",
+      "mapKind": "operator-condition-guide",
+      "sourceName": "Dynaland official website",
+      "sourceSeason": "current operator page",
+      "trailDetail": "Operator conditions page; not treated as a static trail map.",
+      "liftNetwork": {
+        "documented": "Daily operation reference only; this dataset does not infer lift count.",
+        "source": "https://www.dynaland.co.jp/condition/"
+      }
+    },
+    {
+      "id": "winghills",
+      "prefecture": "Gifu",
+      "mapUrl": "https://winghills.net/snow/coursemap/",
+      "mapLabel": "Official Winghills course map",
+      "mapKind": "operator-trail-map",
+      "sourceName": "Winghills Shirotori official website",
+      "sourceSeason": "current operator page",
+      "trailDetail": "Official course-map page.",
+      "liftNetwork": {
+        "documented": "See official course map.",
+        "source": "https://winghills.net/snow/coursemap/"
+      }
+    },
+    {
+      "id": "marunuma",
+      "prefecture": "Gunma",
+      "mapUrl": "https://www.marunuma.jp/winter/map/map.php",
+      "mapLabel": "Official Marunuma Kogen course map",
+      "mapKind": "operator-trail-map",
+      "sourceName": "Marunuma Kogen official website",
+      "sourceSeason": "current operator page",
+      "trailDetail": "Official resort course map.",
+      "liftNetwork": {
+        "documented": "See official resort map.",
+        "source": "https://www.marunuma.jp/winter/map/map.php"
+      }
+    },
+    {
+      "id": "kawaba",
+      "prefecture": "Gunma",
+      "mapUrl": "https://www.kawaba.co.jp/gelande/course/",
+      "mapLabel": "Official Kawaba course guide",
+      "mapKind": "operator-trail-guide",
+      "sourceName": "Kawaba Ski Resort official website",
+      "sourceSeason": "current operator page",
+      "trailDetail": "Official gelande and course guide.",
+      "liftNetwork": {
+        "documented": "See operator course guide.",
+        "source": "https://www.kawaba.co.jp/gelande/course/"
+      }
+    }
+  ]
+}

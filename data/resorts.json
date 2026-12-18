@@ -66,7 +66,10 @@
     ],
     "webcams": [],
     "webcamDirectorySource": null,
-    "webcamLinkStatus": "no-matched-listing-found"
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "provisional-scale-classification",
+    "destinationFeatures": []
   },
   {
     "id": "tateyama-sanroku",
@@ -110,13 +113,13 @@
       "lifts": 7,
       "longestRunM": 3000,
       "maxGradientDeg": 32,
-      "source": "https://japan-ski.com/ja/regions/toyama",
-      "sourceName": "Japan-Ski.com · Toyama directory",
+      "source": "https://www.pref.toyama.jp/shared/site_sportslink/documents/ski.pdf",
+      "sourceName": "Toyama Prefecture official ski-area guide (January 2026)",
       "sourceSeason": "2026-01"
     },
-    "statsStatus": "partially verified",
+    "statsStatus": "official prefectural figures recorded; remaining fields may be unverified",
     "courseDifficulty": null,
-    "dataReviewed": "2026-12-16",
+    "dataReviewed": "2026-12-18",
     "dataQuality": "partial",
     "profileSources": [
       {
@@ -162,7 +165,12 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "provisional-scale-classification",
+    "destinationFeatures": [
+      "family-snow-park"
+    ]
   },
   {
     "id": "ushidake-onsen",
@@ -206,13 +214,13 @@
       "lifts": 3,
       "longestRunM": 2000,
       "maxGradientDeg": 20,
-      "source": "https://japan-ski.com/ja/regions/toyama",
-      "sourceName": "Japan-Ski.com · Toyama directory",
+      "source": "https://www.pref.toyama.jp/shared/site_sportslink/documents/ski.pdf",
+      "sourceName": "Toyama Prefecture official ski-area guide (January 2026)",
       "sourceSeason": "2026-01"
     },
-    "statsStatus": "partially verified",
+    "statsStatus": "official prefectural figures recorded; remaining fields may be unverified",
     "courseDifficulty": null,
-    "dataReviewed": "2026-12-16",
+    "dataReviewed": "2026-12-18",
     "dataQuality": "partial",
     "profileSources": [
       {
@@ -250,7 +258,10 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "provisional-scale-classification",
+    "destinationFeatures": []
   },
   {
     "id": "taira-ski",
@@ -316,7 +327,10 @@
     ],
     "webcams": [],
     "webcamDirectorySource": null,
-    "webcamLinkStatus": "no-matched-listing-found"
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "provisional-scale-classification",
+    "destinationFeatures": []
   },
   {
     "id": "gokayama-io",
@@ -375,7 +389,10 @@
     ],
     "webcams": [],
     "webcamDirectorySource": null,
-    "webcamLinkStatus": "no-matched-listing-found"
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "provisional-review-needed",
+    "destinationFeatures": []
   },
   {
     "id": "ichirino",
@@ -440,7 +457,10 @@
     ],
     "webcams": [],
     "webcamDirectorySource": null,
-    "webcamLinkStatus": "no-matched-listing-found"
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "provisional-scale-classification",
+    "destinationFeatures": []
   },
   {
     "id": "senjagaoka",
@@ -504,7 +524,10 @@
     ],
     "webcams": [],
     "webcamDirectorySource": null,
-    "webcamLinkStatus": "no-matched-listing-found"
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "provisional-scale-classification",
+    "destinationFeatures": []
   },
   {
     "id": "ski-jam-katsuyama",
@@ -601,7 +624,10 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "provisional-scale-classification",
+    "destinationFeatures": []
   },
   {
     "id": "fukui-washigatake",
@@ -662,7 +688,10 @@
     "knownHighlights": [],
     "webcams": [],
     "webcamDirectorySource": null,
-    "webcamLinkStatus": "no-matched-listing-found"
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "provisional-scale-classification",
+    "destinationFeatures": []
   },
   {
     "id": "lotte-arai",
@@ -704,13 +733,13 @@
       "courses": 14,
       "lifts": 5,
       "longestRunM": 7000,
-      "source": "https://app.lottehotel.com/arai-resort/ja/snow/slopes-map",
-      "sourceName": "Lotte Arai Resort official slope map",
-      "sourceSeason": "2026–27"
+      "source": "https://discover-niigata.com/things-to-do/15500/",
+      "sourceName": "Discover Niigata official tourism listing",
+      "sourceSeason": "2026 tourism guide; verify against operator's current trail map"
     },
-    "statsStatus": "not yet verified",
+    "statsStatus": "tourism-source figures recorded; cross-check against current operator trail map",
     "courseDifficulty": null,
-    "dataReviewed": "2026-12-16",
+    "dataReviewed": "2026-12-18",
     "dataQuality": "partial",
     "profileSources": [
       {
@@ -720,6 +749,10 @@
       {
         "label": "Lotte Arai Resort official slope map",
         "url": "https://app.lottehotel.com/arai-resort/ja/snow/slopes-map"
+      },
+      {
+        "label": "Discover Niigata official tourism listing",
+        "url": "https://discover-niigata.com/things-to-do/15500/"
       }
     ],
     "knownHighlights": [],
@@ -742,7 +775,15 @@
     "trailMapSource": "Official resort website",
     "trailMapReviewDate": "2026-12-16",
     "conditionPageUrl": "https://app.lottehotel.com/arai-resort/en/snow/slopes-guide",
-    "conditionPageNote": "Operator live mountain guide, lift/course status and camera information"
+    "conditionPageNote": "Operator live mountain guide, lift/course status and camera information",
+    "photoQueries": [
+      "ロッテアライリゾート",
+      "新潟 ロッテアライ スキー場",
+      "妙高 ロッテアライ ゲレンデ"
+    ],
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "provisional-scale-classification",
+    "destinationFeatures": []
   },
   {
     "id": "naeba",
@@ -779,22 +820,23 @@
     "activityDataSource": "https://www.japan.travel/en/sports/snow/hokuriku-shinetsu/ski-resorts/",
     "mountainStats": {
       "summitElevationM": 1789,
-      "verticalDropM": 889,
+      "verticalDropM": 900,
       "courses": 24,
       "lifts": 12,
       "longestRunM": 4000,
       "maxGradientDeg": 39,
-      "source": "https://japan-ski.com/ja/regions/niigata",
-      "sourceName": "Japan-Ski.com · Niigata directory",
-      "sourceSeason": "2025–26"
+      "source": "https://discover-niigata.com/travel-guide/12376/",
+      "sourceName": "Discover Niigata official tourism guide",
+      "sourceSeason": "2026 tourism guide; verify against operator's current trail map",
+      "gondolas": 3
     },
-    "statsStatus": "not yet verified",
+    "statsStatus": "tourism-source figures recorded; cross-check against current operator trail map",
     "courseDifficulty": {
       "beginner": 42,
       "intermediate": 25,
       "advanced": 33
     },
-    "dataReviewed": "2026-12-16",
+    "dataReviewed": "2026-12-18",
     "dataQuality": "partial",
     "profileSources": [
       {
@@ -804,6 +846,14 @@
       {
         "label": "Japan-Ski.com · Niigata directory",
         "url": "https://japan-ski.com/ja/regions/niigata"
+      },
+      {
+        "label": "Discover Niigata official tourism guide",
+        "url": "https://discover-niigata.com/travel-guide/12376/"
+      },
+      {
+        "label": "Seibu Prince Hotels & Resorts · operator trail guide",
+        "url": "https://www.princehotels.com/en/ski/naeba/"
       }
     ],
     "knownHighlights": [
@@ -858,7 +908,23 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "photoQueries": [
+      "苗場スキー場",
+      "新潟 苗場スキー場 ゲレンデ",
+      "苗場プリンス スキー場"
+    ],
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "provisional-scale-classification",
+    "destinationFeatures": [
+      "family-snow-park"
+    ],
+    "trailMapUrl": "https://www.princehotels.com/en/ski/naeba/",
+    "trailMapLabel": "Official Naeba mountain map & trail guide · 2026–27",
+    "trailMapSource": "Seibu Prince Hotels & Resorts · operator trail guide",
+    "trailMapType": "operator-trail-guide",
+    "trailMapReviewDate": "2026-12-18",
+    "trailNetworkNote": "Operator page publishes individual trail names, difficulty, lengths and mountain elevation. The page links Naeba and Kagura as the Mt. Naeba area via Dragondola."
   },
   {
     "id": "gala-yuzawa",
@@ -957,7 +1023,17 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "photoQueries": [
+      "GALA湯沢スキー場",
+      "ガーラ湯沢 ゲレンデ",
+      "新潟 ガーラ湯沢 スキー"
+    ],
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "provisional-scale-classification",
+    "destinationFeatures": [
+      "family-snow-park"
+    ]
   },
   {
     "id": "kagura",
@@ -1011,6 +1087,10 @@
       {
         "label": "Japan-Ski.com · Niigata directory",
         "url": "https://japan-ski.com/ja/regions/niigata"
+      },
+      {
+        "label": "Seibu Prince Hotels & Resorts · operator trail guide",
+        "url": "https://www.princehotels.com/en/ski/kagura/"
       }
     ],
     "knownHighlights": [],
@@ -1045,7 +1125,21 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "photoQueries": [
+      "かぐらスキー場",
+      "新潟 かぐらスキー場 ゲレンデ",
+      "かぐら みつまた 田代 スキー場"
+    ],
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "provisional-scale-classification",
+    "destinationFeatures": [],
+    "trailMapUrl": "https://www.princehotels.com/en/ski/kagura/",
+    "trailMapLabel": "Official Kagura mountain map & trail guide · 2026–27",
+    "trailMapSource": "Seibu Prince Hotels & Resorts · operator trail guide",
+    "trailMapType": "operator-trail-guide",
+    "trailMapReviewDate": "2026-12-18",
+    "trailNetworkNote": "Operator page publishes named trails, difficulty, lengths and elevation across Kagura, Tashiro and Mitsumata."
   },
   {
     "id": "ishuchi-maruyama",
@@ -1170,7 +1264,15 @@
     "trailMapUrl": "https://ishiuchi.or.jp/en/winter/ski/lift-course/",
     "trailMapLabel": "Official Ishiuchi Maruyama trail map and course guide",
     "trailMapSource": "Official resort website",
-    "trailMapReviewDate": "2026-12-16"
+    "trailMapReviewDate": "2026-12-16",
+    "photoQueries": [
+      "石打丸山スキー場",
+      "新潟 石打丸山 ゲレンデ",
+      "南魚沼 石打丸山 スキー"
+    ],
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "provisional-review-needed",
+    "destinationFeatures": []
   },
   {
     "id": "myoko-akakura",
@@ -1231,7 +1333,17 @@
     "knownHighlights": [],
     "webcams": [],
     "webcamDirectorySource": null,
-    "webcamLinkStatus": "no-matched-listing-found"
+    "webcamLinkStatus": "no-matched-listing-found",
+    "photoQueries": [
+      "赤倉温泉スキー場",
+      "妙高 赤倉温泉 スキー場",
+      "新潟 赤倉温泉 ゲレンデ"
+    ],
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "provisional-scale-classification",
+    "destinationFeatures": [
+      "family-snow-park"
+    ]
   },
   {
     "id": "myoko-suginohara",
@@ -1313,7 +1425,15 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "photoQueries": [
+      "妙高杉ノ原スキー場",
+      "妙高 杉ノ原 ゲレンデ",
+      "新潟 妙高杉ノ原 スキー"
+    ],
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "provisional-scale-classification",
+    "destinationFeatures": []
   },
   {
     "id": "maiko",
@@ -1357,13 +1477,13 @@
       "lifts": 10,
       "longestRunM": 6000,
       "maxGradientDeg": 32,
-      "source": "https://japan-ski.com/ja/regions/niigata",
-      "sourceName": "Japan-Ski.com · Niigata directory",
-      "sourceSeason": "2025–26"
+      "source": "https://discover-niigata.com/things-to-do/10694/",
+      "sourceName": "Discover Niigata official tourism listing",
+      "sourceSeason": "2026 tourism guide; verify against operator's current trail map"
     },
-    "statsStatus": "not yet verified",
+    "statsStatus": "tourism-source figures recorded; cross-check against current operator trail map",
     "courseDifficulty": null,
-    "dataReviewed": "2026-12-16",
+    "dataReviewed": "2026-12-18",
     "dataQuality": "partial",
     "profileSources": [
       {
@@ -1373,6 +1493,10 @@
       {
         "label": "Japan-Ski.com · Niigata directory",
         "url": "https://japan-ski.com/ja/regions/niigata"
+      },
+      {
+        "label": "Discover Niigata official tourism listing",
+        "url": "https://discover-niigata.com/things-to-do/10694/"
       }
     ],
     "knownHighlights": [
@@ -1380,7 +1504,17 @@
     ],
     "webcams": [],
     "webcamDirectorySource": null,
-    "webcamLinkStatus": "no-matched-listing-found"
+    "webcamLinkStatus": "no-matched-listing-found",
+    "photoQueries": [
+      "舞子スノーリゾート",
+      "新潟 舞子スキー場 ゲレンデ",
+      "南魚沼 舞子 スノーリゾート"
+    ],
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "provisional-scale-classification",
+    "destinationFeatures": [
+      "family-snow-park"
+    ]
   },
   {
     "id": "hakuba-happo",
@@ -1487,7 +1621,15 @@
     "trailMapUrl": "https://www.happo-one.jp/en/info/pamphlet/",
     "trailMapLabel": "Official Hakuba Happo-One 2026–27 trail-map brochure",
     "trailMapSource": "Official resort website",
-    "trailMapReviewDate": "2026-12-16"
+    "trailMapReviewDate": "2026-12-16",
+    "photoQueries": [
+      "白馬八方尾根スキー場",
+      "白馬 八方尾根 ゲレンデ",
+      "長野 白馬八方 スキー場"
+    ],
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "provisional-scale-classification",
+    "destinationFeatures": []
   },
   {
     "id": "hakuba-goryu",
@@ -1595,7 +1737,15 @@
     "webcamLinkStatus": "listed-in-directory",
     "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
     "conditionPageUrl": "https://www.hakubagoryu.jp/en/ski-en/",
-    "conditionPageNote": "Operator mountain information"
+    "conditionPageNote": "Operator mountain information",
+    "photoQueries": [
+      "エイブル白馬五竜",
+      "白馬五竜スキー場 ゲレンデ",
+      "長野 白馬五竜 スキー"
+    ],
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "provisional-scale-classification",
+    "destinationFeatures": []
   },
   {
     "id": "hakuba-47",
@@ -1676,7 +1826,15 @@
     "webcamLinkStatus": "listed-in-directory",
     "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
     "conditionPageUrl": "https://hakuba47.co.jp/en/",
-    "conditionPageNote": "Operator mountain information"
+    "conditionPageNote": "Operator mountain information",
+    "photoQueries": [
+      "白馬47ウィンタースポーツパーク",
+      "白馬47 スキー場 ゲレンデ",
+      "長野 白馬47 スキー"
+    ],
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "provisional-scale-classification",
+    "destinationFeatures": []
   },
   {
     "id": "tsugaike",
@@ -1770,7 +1928,15 @@
     "trailMapUrl": "https://www.tsugaike.gr.jp/snow/gelande",
     "trailMapLabel": "Official Tsugaike gelande map and course guide",
     "trailMapSource": "Official resort website",
-    "trailMapReviewDate": "2026-12-16"
+    "trailMapReviewDate": "2026-12-16",
+    "photoQueries": [
+      "つがいけマウンテンリゾート",
+      "栂池高原スキー場 ゲレンデ",
+      "長野 栂池 スキー場"
+    ],
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "provisional-scale-classification",
+    "destinationFeatures": []
   },
   {
     "id": "iwatake",
@@ -1846,7 +2012,15 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "photoQueries": [
+      "白馬岩岳マウンテンリゾート",
+      "白馬岩岳 スキー場 ゲレンデ",
+      "長野 岩岳 スノーフィールド"
+    ],
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "provisional-scale-classification",
+    "destinationFeatures": []
   },
   {
     "id": "nozawa",
@@ -1935,7 +2109,15 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "photoQueries": [
+      "野沢温泉スキー場",
+      "長野 野沢温泉 ゲレンデ",
+      "野沢温泉 スキーリゾート"
+    ],
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "provisional-scale-classification",
+    "destinationFeatures": []
   },
   {
     "id": "shiga-kogen",
@@ -2027,7 +2209,15 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "photoQueries": [
+      "志賀高原スキー場",
+      "長野 志賀高原 ゲレンデ",
+      "志賀高原 横手山 スキー"
+    ],
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "provisional-scale-classification",
+    "destinationFeatures": []
   },
   {
     "id": "madarao",
@@ -2105,7 +2295,17 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "photoQueries": [
+      "斑尾高原スキー場",
+      "長野 斑尾高原 ゲレンデ",
+      "斑尾 マウンテンリゾート"
+    ],
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "provisional-scale-classification",
+    "destinationFeatures": [
+      "family-snow-park"
+    ]
   },
   {
     "id": "ryuo",
@@ -2190,7 +2390,15 @@
     "trailMapUrl": "https://www.ryuoo.com/winter/gelande/",
     "trailMapLabel": "Official Ryuoo gelande and course information",
     "trailMapSource": "Official resort website",
-    "trailMapReviewDate": "2026-12-16"
+    "trailMapReviewDate": "2026-12-16",
+    "photoQueries": [
+      "竜王スキーパーク",
+      "長野 竜王スキーパーク ゲレンデ",
+      "北志賀 竜王 スキー"
+    ],
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "provisional-scale-classification",
+    "destinationFeatures": []
   },
   {
     "id": "takasu",
@@ -2267,7 +2475,15 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "photoQueries": [
+      "高鷲スノーパーク",
+      "岐阜 高鷲スノーパーク ゲレンデ",
+      "郡上 高鷲 スキー場"
+    ],
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "provisional-scale-classification",
+    "destinationFeatures": []
   },
   {
     "id": "dynaland",
@@ -2360,7 +2576,15 @@
     "trailMapSource": "Official resort website",
     "trailMapReviewDate": "2026-12-16",
     "conditionPageUrl": "https://www.dynaland.co.jp/condition/",
-    "conditionPageNote": "Operator page includes lift, course, park and road updates"
+    "conditionPageNote": "Operator page includes lift, course, park and road updates",
+    "photoQueries": [
+      "ダイナランドスキー場",
+      "岐阜 ダイナランド ゲレンデ",
+      "郡上 ダイナランド スキー"
+    ],
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "provisional-scale-classification",
+    "destinationFeatures": []
   },
   {
     "id": "winghills",
@@ -2428,7 +2652,15 @@
     "trailMapSource": "Official resort website",
     "trailMapReviewDate": "2026-12-16",
     "conditionPageUrl": "https://winghills.net/snow/coursemap/",
-    "conditionPageNote": "Operator page includes lift operation and snow information"
+    "conditionPageNote": "Operator page includes lift operation and snow information",
+    "photoQueries": [
+      "ウイングヒルズ白鳥リゾート",
+      "岐阜 ウイングヒルズ ゲレンデ",
+      "郡上 ウイングヒルズ スキー場"
+    ],
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "provisional-scale-classification",
+    "destinationFeatures": []
   },
   {
     "id": "hirugano",
@@ -2436,7 +2668,7 @@
     "prefecture": "Gifu",
     "area": "Gujo",
     "region": "Chubu",
-    "lat": 36.0,
+    "lat": 36,
     "lng": 136.9,
     "levels": [
       "Beginner",
@@ -2504,7 +2736,15 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "photoQueries": [
+      "ひるがの高原スキー場",
+      "岐阜 ひるがの高原 ゲレンデ",
+      "郡上 ひるがの スキー"
+    ],
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "provisional-scale-classification",
+    "destinationFeatures": []
   },
   {
     "id": "marunuma",
@@ -2604,7 +2844,15 @@
     ],
     "webcamDirectorySource": "https://www.snowjapan.com/webcams",
     "webcamLinkStatus": "listed-in-directory",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "photoQueries": [
+      "丸沼高原スキー場",
+      "群馬 丸沼高原 ゲレンデ",
+      "片品 丸沼 スキー場"
+    ],
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "provisional-scale-classification",
+    "destinationFeatures": []
   },
   {
     "id": "kawaba",
@@ -2678,7 +2926,15 @@
     "trailMapSource": "Official resort website",
     "trailMapReviewDate": "2026-12-16",
     "conditionPageUrl": "https://www.kawaba.co.jp/gelande/",
-    "conditionPageNote": "Operator page includes lift and course operating indicators"
+    "conditionPageNote": "Operator page includes lift and course operating indicators",
+    "photoQueries": [
+      "川場スキー場",
+      "群馬 川場スキー場 ゲレンデ",
+      "川場村 スキー場"
+    ],
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "provisional-scale-classification",
+    "destinationFeatures": []
   },
   {
     "id": "tanigawadake",
@@ -2730,7 +2986,15 @@
     "knownHighlights": [],
     "webcams": [],
     "webcamDirectorySource": null,
-    "webcamLinkStatus": "no-matched-listing-found"
+    "webcamLinkStatus": "no-matched-listing-found",
+    "photoQueries": [
+      "谷川岳天神平スキー場",
+      "群馬 天神平 ゲレンデ",
+      "谷川岳 天神平 スキー"
+    ],
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "provisional-review-needed",
+    "destinationFeatures": []
   },
   {
     "id": "fujiten",
@@ -2786,7 +3050,15 @@
     ],
     "webcams": [],
     "webcamDirectorySource": null,
-    "webcamLinkStatus": "no-matched-listing-found"
+    "webcamLinkStatus": "no-matched-listing-found",
+    "photoQueries": [
+      "ふじてんスノーリゾート",
+      "山梨 ふじてん ゲレンデ",
+      "富士山 ふじてん スキー場"
+    ],
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "provisional-review-needed",
+    "destinationFeatures": []
   },
   {
     "id": "kamui-misaka",
@@ -2841,7 +3113,15 @@
     ],
     "webcams": [],
     "webcamDirectorySource": null,
-    "webcamLinkStatus": "no-matched-listing-found"
+    "webcamLinkStatus": "no-matched-listing-found",
+    "photoQueries": [
+      "カムイみさかスキー場",
+      "山梨 カムイみさか ゲレンデ",
+      "笛吹 カムイみさか スキー"
+    ],
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "provisional-review-needed",
+    "destinationFeatures": []
   },
   {
     "id": "hunter-mountain",
@@ -2928,7 +3208,15 @@
     ],
     "webcamDirectorySource": null,
     "webcamLinkStatus": "no-matched-listing-found",
-    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)"
+    "webcamSource": "SnowJapan webcam directory (links checked 12 December 2026)",
+    "photoQueries": [
+      "ハンターマウンテン塩原",
+      "栃木 ハンターマウンテン ゲレンデ",
+      "那須塩原 ハンタマ スキー場"
+    ],
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "provisional-scale-classification",
+    "destinationFeatures": []
   },
   {
     "id": "mt-jeans",
@@ -2982,6 +3270,1523 @@
     ],
     "webcams": [],
     "webcamDirectorySource": null,
-    "webcamLinkStatus": "no-matched-listing-found"
+    "webcamLinkStatus": "no-matched-listing-found",
+    "photoQueries": [
+      "マウントジーンズ那須",
+      "栃木 マウントジーンズ スキー場",
+      "那須 マウントジーンズ ゲレンデ"
+    ],
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "provisional-review-needed",
+    "destinationFeatures": []
+  },
+  {
+    "id": "awasuno",
+    "name": "Awasuno Ski Resort",
+    "japaneseName": "あわすのスキー場",
+    "prefecture": "Toyama",
+    "area": "Toyama City · Tateyama",
+    "region": "Hokuriku",
+    "lat": 36.57351,
+    "lng": 137.44297,
+    "levels": [
+      "Beginner",
+      "Intermediate"
+    ],
+    "tags": [
+      "Family",
+      "Snow play",
+      "Cross-country"
+    ],
+    "description": "A compact natural-snow ski area near Tateyama, with a beginner-friendly layout, cross-country options and a dedicated children's snow-play zone.",
+    "official": "https://awasuno.com/winter",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "Awasuno Ski Resort",
+    "photoMatch": "awasuno",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "あわすのスキー場",
+      "富山 あわすの ゲレンデ"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "source": "https://www.pref.toyama.jp/shared/site_sportslink/documents/ski.pdf",
+      "sourceName": "Toyama Prefecture official ski-area guide (January 2026)",
+      "sourceSeason": "2026-01",
+      "verticalDropM": 225,
+      "courses": 5,
+      "lifts": 2,
+      "longestRunM": 1000
+    },
+    "statsStatus": "official prefectural figures recorded; remaining fields may be unverified",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official destination website",
+        "url": "https://awasuno.com/winter"
+      },
+      {
+        "label": "Toyama City Official Tourism Website",
+        "url": "https://www.toyamashi-kankoukyoukai.jp/en/spot/awasunoski/"
+      },
+      {
+        "label": "Toyama Prefecture official ski-area guide (January 2026)",
+        "url": "https://www.pref.toyama.jp/shared/site_sportslink/documents/ski.pdf"
+      }
+    ],
+    "knownHighlights": [
+      "Dedicated family snow-play facilities; confirm seasonal details with operator"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "source-backed-category",
+    "destinationFeatures": [
+      "family-snow-park"
+    ],
+    "coordinateSource": "https://www.sknowed.com/jp/ski-resort/awasuno-ski-area",
+    "coordinateSourceName": "SkiNowed location listing",
+    "operatingStatus": "seasonal-operation; check operator before travel"
+  },
+  {
+    "id": "tonami-yumenotaira",
+    "name": "Tonami Yumenotaira Ski Area",
+    "japaneseName": "となみ夢の平スキー場",
+    "prefecture": "Toyama",
+    "area": "Tonami",
+    "region": "Hokuriku",
+    "lat": 36.5841,
+    "lng": 137.0189,
+    "levels": [
+      "Beginner",
+      "Intermediate"
+    ],
+    "tags": [
+      "Local ski area",
+      "Family"
+    ],
+    "description": "A small municipal ski area above Tonami, offering a compact local mountain outing when seasonal conditions permit.",
+    "official": "https://ski.yumeno-taira.com/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "Tonami Yumenotaira Ski Area",
+    "photoMatch": "tonami|yumenotaira",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "となみ夢の平スキー場",
+      "砺波 夢の平 ゲレンデ"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "source": "https://www.pref.toyama.jp/shared/site_sportslink/documents/ski.pdf",
+      "sourceName": "Toyama Prefecture official ski-area guide (January 2026)",
+      "sourceSeason": "2026-01",
+      "courses": 3,
+      "lifts": 1,
+      "maxGradientDeg": 30
+    },
+    "statsStatus": "official prefectural figures recorded; remaining fields may be unverified",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official destination website",
+        "url": "https://ski.yumeno-taira.com/"
+      },
+      {
+        "label": "Toyama Prefecture ski-area guide",
+        "url": "https://www.pref.toyama.jp/shared/site_sportslink/documents/ski.pdf"
+      }
+    ],
+    "knownHighlights": [],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "source-backed-category",
+    "destinationFeatures": [],
+    "coordinateSource": "https://www.snowjapan.com/ski-areas-in-japan/toyama-prefecture/tonami-city/tonami-yumenotaira/location",
+    "coordinateSourceName": "SnowJapan resort location",
+    "operatingStatus": "seasonal-operation; check operator before travel"
+  },
+  {
+    "id": "iwappara",
+    "name": "Iwappara Ski Resort",
+    "japaneseName": "岩原スキー場",
+    "prefecture": "Niigata",
+    "area": "Yuzawa",
+    "region": "Shinetsu",
+    "lat": 36.94385,
+    "lng": 138.84216,
+    "levels": [
+      "Beginner",
+      "Intermediate"
+    ],
+    "tags": [
+      "Family",
+      "Wide slopes"
+    ],
+    "description": "A broad, fan-shaped Yuzawa ski area known for wide slopes and beginner-friendly terrain, with dedicated family snow-play attractions.",
+    "official": "https://www.iwa-ppara.com/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "Iwappara Ski Resort",
+    "photoMatch": "iwappara",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "岩原スキー場",
+      "Iwappara ski resort Niigata"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "source": "https://www.e-yuzawa.gr.jp/language_eng/ski/",
+      "sourceName": "Echigo-Yuzawa Tourism Association",
+      "sourceSeason": "not yet verified"
+    },
+    "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official destination website",
+        "url": "https://www.iwa-ppara.com/"
+      },
+      {
+        "label": "Echigo-Yuzawa Tourism Association",
+        "url": "https://www.e-yuzawa.gr.jp/language_eng/ski/"
+      }
+    ],
+    "knownHighlights": [
+      "Dedicated family snow-play facilities; confirm seasonal details with operator"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "source-backed-category",
+    "destinationFeatures": [
+      "family-snow-park"
+    ],
+    "coordinateSource": "https://mapcarta.com/W680045685",
+    "coordinateSourceName": "OpenStreetMap location via Mapcarta",
+    "operatingStatus": "seasonal-operation; check operator before travel"
+  },
+  {
+    "id": "kandatsu",
+    "name": "Kandatsu Snow Resort",
+    "japaneseName": "神立スノーリゾート",
+    "prefecture": "Niigata",
+    "area": "Yuzawa",
+    "region": "Shinetsu",
+    "lat": 36.90325,
+    "lng": 138.80977,
+    "levels": [
+      "Beginner",
+      "Intermediate"
+    ],
+    "tags": [
+      "Snowboard",
+      "Night skiing"
+    ],
+    "description": "A Yuzawa mountain destination with varied terrain and convenient access from Echigo-Yuzawa Station.",
+    "official": "https://www.kandatsu.com/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "Kandatsu Snow Resort",
+    "photoMatch": "kandatsu",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "神立スノーリゾート",
+      "Kandatsu Snow Resort"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "source": "https://www.e-yuzawa.gr.jp/language_eng/ski/",
+      "sourceName": "Echigo-Yuzawa Tourism Association",
+      "sourceSeason": "not yet verified"
+    },
+    "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official destination website",
+        "url": "https://www.kandatsu.com/"
+      },
+      {
+        "label": "Echigo-Yuzawa Tourism Association",
+        "url": "https://www.e-yuzawa.gr.jp/language_eng/ski/"
+      }
+    ],
+    "knownHighlights": [],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "source-backed-category",
+    "destinationFeatures": [],
+    "coordinateSource": "https://mapcarta.com/W948360186",
+    "coordinateSourceName": "OpenStreetMap location via Mapcarta",
+    "operatingStatus": "seasonal-operation; check operator before travel"
+  },
+  {
+    "id": "naspa-ski-garden",
+    "name": "NASPA Ski Garden",
+    "japaneseName": "NASPAスキーガーデン",
+    "prefecture": "Niigata",
+    "area": "Yuzawa",
+    "region": "Shinetsu",
+    "lat": 36.92451,
+    "lng": 138.80501,
+    "levels": [
+      "Beginner",
+      "Intermediate"
+    ],
+    "tags": [
+      "Family",
+      "Skiing"
+    ],
+    "description": "A hotel-connected Yuzawa ski garden with a ski-focused slope environment and convenient access to the town and station.",
+    "official": "https://naspa.co.jp/ski/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "NASPA Ski Garden",
+    "photoMatch": "naspa|ski|garden",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "NASPAスキーガーデン",
+      "NASPA Ski Garden"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing"
+    ],
+    "mountainStats": {
+      "source": "https://www.e-yuzawa.gr.jp/language_eng/ski/",
+      "sourceName": "Echigo-Yuzawa Tourism Association",
+      "sourceSeason": "not yet verified"
+    },
+    "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official destination website",
+        "url": "https://naspa.co.jp/ski/"
+      },
+      {
+        "label": "Echigo-Yuzawa Tourism Association",
+        "url": "https://www.e-yuzawa.gr.jp/language_eng/ski/"
+      }
+    ],
+    "knownHighlights": [],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "source-backed-category",
+    "destinationFeatures": [],
+    "coordinateSource": "https://mapcarta.com/W948360185",
+    "coordinateSourceName": "OpenStreetMap location via Mapcarta",
+    "operatingStatus": "seasonal-operation; check operator before travel"
+  },
+  {
+    "id": "yuzawa-nakazato",
+    "name": "Yuzawa Nakazato Snow Resort",
+    "japaneseName": "湯沢中里スノーリゾート",
+    "prefecture": "Niigata",
+    "area": "Yuzawa",
+    "region": "Shinetsu",
+    "lat": 36.91174,
+    "lng": 138.85467,
+    "levels": [
+      "Beginner",
+      "Intermediate"
+    ],
+    "tags": [
+      "Family",
+      "Snow play"
+    ],
+    "description": "A family-friendly Yuzawa snow resort with a range of slopes and a dedicated kids' snow-play area.",
+    "official": "https://www.yuzawa-nakazato.com/winter/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "Yuzawa Nakazato Snow Resort",
+    "photoMatch": "yuzawa|nakazato",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "湯沢中里スノーリゾート",
+      "Yuzawa Nakazato Snow Resort"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "source": "https://www.snowjapan.com/ski-areas-in-japan/niigata-prefecture/yuzawa-town/yuzawa-nakazato-snow-resort/location",
+      "sourceName": "SnowJapan resort location and access",
+      "sourceSeason": "not yet verified"
+    },
+    "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official destination website",
+        "url": "https://www.yuzawa-nakazato.com/winter/"
+      },
+      {
+        "label": "SnowJapan resort location and access",
+        "url": "https://www.snowjapan.com/ski-areas-in-japan/niigata-prefecture/yuzawa-town/yuzawa-nakazato-snow-resort/location"
+      }
+    ],
+    "knownHighlights": [
+      "Dedicated family snow-play facilities; confirm seasonal details with operator"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "source-backed-category",
+    "destinationFeatures": [
+      "family-snow-park"
+    ],
+    "coordinateSource": "https://mapcarta.com/W680041845",
+    "coordinateSourceName": "OpenStreetMap location via Mapcarta",
+    "operatingStatus": "seasonal-operation; check operator before travel"
+  },
+  {
+    "id": "yuzawa-kogen",
+    "name": "Yuzawa Kogen Ski Resort",
+    "japaneseName": "湯沢高原スキー場",
+    "prefecture": "Niigata",
+    "area": "Yuzawa",
+    "region": "Shinetsu",
+    "lat": 36.9331,
+    "lng": 138.7938,
+    "levels": [
+      "Beginner",
+      "Intermediate"
+    ],
+    "tags": [
+      "Family",
+      "Gondola",
+      "Snow play"
+    ],
+    "description": "A ropeway-accessed mountain resort overlooking Yuzawa, combining ski terrain with a panoramic highland setting and family snow-play activities.",
+    "official": "https://www.yuzawakogen.com/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "Yuzawa Kogen Ski Resort",
+    "photoMatch": "yuzawa|kogen",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "湯沢高原スキー場",
+      "Yuzawa Kogen ropeway winter"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "source": "https://www.yuzawakogen.com/wordpress/wp-content/uploads/2026/11/■2627_yuzawa_winter.pdf",
+      "sourceName": "Yuzawa Kogen official 2026–27 winter guide",
+      "sourceSeason": "not yet verified"
+    },
+    "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official destination website",
+        "url": "https://www.yuzawakogen.com/"
+      },
+      {
+        "label": "Yuzawa Kogen official 2026–27 winter guide",
+        "url": "https://www.yuzawakogen.com/wordpress/wp-content/uploads/2026/11/■2627_yuzawa_winter.pdf"
+      }
+    ],
+    "knownHighlights": [
+      "Dedicated family snow-play facilities; confirm seasonal details with operator"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "source-backed-category",
+    "destinationFeatures": [
+      "family-snow-park"
+    ],
+    "coordinateSource": "https://japansnowline.com/en/resorts/yuzawa-kogen-ski-resort/",
+    "coordinateSourceName": "JapanSnowline mapped resort coordinates",
+    "operatingStatus": "seasonal-operation; check operator before travel"
+  },
+  {
+    "id": "ikenotaira-alpenblick",
+    "name": "Ikenotaira Onsen Alpenblick Ski Resort",
+    "japaneseName": "池の平温泉アルペンブリックスキー場",
+    "prefecture": "Niigata",
+    "area": "Myoko",
+    "region": "Shinetsu",
+    "lat": 36.87355,
+    "lng": 138.15553,
+    "levels": [
+      "Beginner",
+      "Intermediate"
+    ],
+    "tags": [
+      "Onsen",
+      "Family"
+    ],
+    "description": "A Myoko ski area near the Ikenotaira hot-spring district, with a broad mountain setting and accessible terrain.",
+    "official": "https://ikenotaira.info/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "Ikenotaira Onsen Alpenblick Ski Resort",
+    "photoMatch": "ikenotaira|alpenblick",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "池の平温泉アルペンブリックスキー場",
+      "Ikenotaira Onsen ski"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "source": "https://mapcarta.com/W937086873",
+      "sourceName": "OpenStreetMap ski-area location and resort identity",
+      "sourceSeason": "not yet verified"
+    },
+    "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official destination website",
+        "url": "https://ikenotaira.info/"
+      },
+      {
+        "label": "OpenStreetMap ski-area location and resort identity",
+        "url": "https://mapcarta.com/W937086873"
+      }
+    ],
+    "knownHighlights": [],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "source-backed-category",
+    "destinationFeatures": [],
+    "coordinateSource": "https://mapcarta.com/W937086873",
+    "coordinateSourceName": "OpenStreetMap location via Mapcarta",
+    "operatingStatus": "seasonal-operation; check operator before travel"
+  },
+  {
+    "id": "akakura-kanko",
+    "name": "Akakura Kanko Resort Ski Area",
+    "japaneseName": "赤倉観光リゾートスキー場",
+    "prefecture": "Niigata",
+    "area": "Myoko",
+    "region": "Shinetsu",
+    "lat": 36.8902,
+    "lng": 138.1596,
+    "levels": [
+      "Beginner",
+      "Intermediate"
+    ],
+    "tags": [
+      "Powder",
+      "Onsen"
+    ],
+    "description": "A separate Myoko ski destination beside Akakura Onsen, with its own resort area and lift network.",
+    "official": "https://akr-ski.com/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "Akakura Kanko Resort Ski Area",
+    "photoMatch": "akakura|kanko",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "赤倉観光リゾートスキー場",
+      "Akakura Kanko ski resort"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "source": "https://skimyoko.co/en/resorts/akakura-kanko/",
+      "sourceName": "Ski Myoko resort directory",
+      "sourceSeason": "not yet verified"
+    },
+    "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official destination website",
+        "url": "https://akr-ski.com/"
+      },
+      {
+        "label": "Ski Myoko resort directory",
+        "url": "https://skimyoko.co/en/resorts/akakura-kanko/"
+      }
+    ],
+    "knownHighlights": [],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "source-backed-category",
+    "destinationFeatures": [],
+    "coordinateSource": "https://ski.yamato-kenkou.com/resort/akakura-kanko/",
+    "coordinateSourceName": "OpenStreetMap location cross-reference",
+    "operatingStatus": "seasonal-operation; check operator before travel"
+  },
+  {
+    "id": "cupid-valley",
+    "name": "Cupid Valley Ski Area",
+    "japaneseName": "キューピットバレイ",
+    "prefecture": "Niigata",
+    "area": "Joetsu",
+    "region": "Shinetsu",
+    "lat": 37.04487,
+    "lng": 138.49157,
+    "levels": [
+      "Beginner",
+      "Intermediate"
+    ],
+    "tags": [
+      "Family",
+      "Local ski area"
+    ],
+    "description": "A regional Joetsu ski destination in the Yukidaruma Kogen area, suited to a quieter local mountain trip.",
+    "official": "https://www.yukidaruma-kogen.com/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "Cupid Valley Ski Area",
+    "photoMatch": "cupid|valley",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "キューピットバレイ",
+      "Cupid Valley ski area"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "source": "https://discover-niigata.com/things-to-do/10711/",
+      "sourceName": "Discover Niigata official tourism listing",
+      "sourceSeason": "2026 tourism guide; verify against operator's current trail map",
+      "courses": 12,
+      "longestRunM": 4000
+    },
+    "statsStatus": "tourism-source figures recorded; cross-check against current operator trail map",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official destination website",
+        "url": "https://www.yukidaruma-kogen.com/"
+      },
+      {
+        "label": "Niigata Prefecture Joetsu-Myoko ski resort guide",
+        "url": "https://www.pref.niigata.lg.jp/uploaded/attachment/287000.pdf"
+      },
+      {
+        "label": "Discover Niigata official tourism listing",
+        "url": "https://discover-niigata.com/things-to-do/10711/"
+      }
+    ],
+    "knownHighlights": [],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "source-backed-category",
+    "destinationFeatures": [],
+    "coordinateSource": "https://mapcarta.com/W1458695224",
+    "coordinateSourceName": "OpenStreetMap location via Mapcarta",
+    "operatingStatus": "seasonal-operation; check operator before travel"
+  },
+  {
+    "id": "charmant-hiuchi",
+    "name": "Charmant Hiuchi Snow Resort",
+    "japaneseName": "シャルマン火打スキー場",
+    "prefecture": "Niigata",
+    "area": "Itoigawa",
+    "region": "Shinetsu",
+    "lat": 36.99825,
+    "lng": 138.06939,
+    "levels": [
+      "Beginner",
+      "Intermediate"
+    ],
+    "tags": [
+      "Powder",
+      "Freeride"
+    ],
+    "description": "A high-snowfall Itoigawa mountain resort known for natural snow and freeride-oriented terrain. Check operator guidance and mountain safety notices.",
+    "official": "https://charmant-hiuchi.jp/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "Charmant Hiuchi Snow Resort",
+    "photoMatch": "charmant|hiuchi",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "シャルマン火打スキー場",
+      "Charmant Hiuchi winter"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "source": "https://mapcarta.com/W349679854",
+      "sourceName": "OpenStreetMap resort location and official resort site",
+      "sourceSeason": "not yet verified"
+    },
+    "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official destination website",
+        "url": "https://charmant-hiuchi.jp/"
+      },
+      {
+        "label": "OpenStreetMap resort location and official resort site",
+        "url": "https://mapcarta.com/W349679854"
+      }
+    ],
+    "knownHighlights": [],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "source-backed-category",
+    "destinationFeatures": [],
+    "coordinateSource": "https://mapcarta.com/W349679854",
+    "coordinateSourceName": "OpenStreetMap location via Mapcarta",
+    "operatingStatus": "seasonal-operation; check operator before travel"
+  },
+  {
+    "id": "kuzuryu-ski-area",
+    "name": "Kuzuryu Ski Area",
+    "japaneseName": "九頭竜スキー場",
+    "prefecture": "Fukui",
+    "area": "Ono",
+    "region": "Hokuriku",
+    "lat": 35.89675,
+    "lng": 136.65659,
+    "levels": [
+      "Beginner",
+      "Intermediate"
+    ],
+    "tags": [
+      "Local ski area",
+      "Family"
+    ],
+    "description": "A compact local ski area in the Kuzuryu valley near Kuzuryuko Station, offering a small-scale regional snow destination.",
+    "official": "https://kuzuryu-skiland.com/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "Kuzuryu Ski Area",
+    "photoMatch": "kuzuryu|ski|area",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "九頭竜スキー場",
+      "Kuzuryu ski area Fukui"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "source": "https://www.fuku-e.com/spot/detail_1297.html",
+      "sourceName": "Fukui Prefecture Official Tourism Guide",
+      "sourceSeason": "not yet verified"
+    },
+    "statsStatus": "Course, lift and mountain figures need structured verification from the operator.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official Kuzuryu Ski Area website",
+        "url": "https://kuzuryu-skiland.com/"
+      },
+      {
+        "label": "Fukui Prefecture Official Tourism Guide",
+        "url": "https://www.fuku-e.com/spot/detail_1297.html"
+      }
+    ],
+    "knownHighlights": [],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "source-backed-category",
+    "destinationFeatures": [],
+    "coordinateSource": "https://www.xionia.com/snow-atlas/resorts/kuzuryu-ski-resort/",
+    "coordinateSourceName": "OpenStreetMap ski-area centroid via XIONIA",
+    "operatingStatus": "seasonal-operation; check operator before travel"
+  },
+  {
+    "id": "meiho",
+    "name": "Meiho Ski Resort",
+    "japaneseName": "めいほうスキー場",
+    "prefecture": "Gifu",
+    "area": "Gujo",
+    "region": "Chubu",
+    "lat": 35.95117,
+    "lng": 137.02967,
+    "levels": [
+      "Beginner",
+      "Intermediate"
+    ],
+    "tags": [
+      "Family",
+      "Snowboard"
+    ],
+    "description": "A large Gujo-area mountain resort with long groomed runs and broad access to the Takasu and Hida snow country.",
+    "official": "https://www.meihoski.co.jp/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "Meiho Ski Resort",
+    "photoMatch": "meiho",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "めいほうスキー場",
+      "Meiho Ski Resort Gifu"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "source": "https://mapcarta.com/ja/W1221234009",
+      "sourceName": "Meiho Ski Resort mapped location",
+      "sourceSeason": "not yet verified"
+    },
+    "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official destination website",
+        "url": "https://www.meihoski.co.jp/"
+      },
+      {
+        "label": "Meiho Ski Resort mapped location",
+        "url": "https://mapcarta.com/ja/W1221234009"
+      }
+    ],
+    "knownHighlights": [],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "source-backed-category",
+    "destinationFeatures": [],
+    "coordinateSource": "https://mapcarta.com/ja/W1221234009",
+    "coordinateSourceName": "OpenStreetMap location via Mapcarta",
+    "operatingStatus": "seasonal-operation; check operator before travel"
+  },
+  {
+    "id": "sun-meadows-kiyosato",
+    "name": "Sun Meadows Kiyosato Ski Area",
+    "japaneseName": "サンメドウズ清里スキー場",
+    "prefecture": "Yamanashi",
+    "area": "Hokuto · Kiyosato",
+    "region": "Chubu",
+    "lat": 35.94763,
+    "lng": 138.41453,
+    "levels": [
+      "Beginner",
+      "Intermediate"
+    ],
+    "tags": [
+      "Family",
+      "Scenic"
+    ],
+    "description": "A highland ski area in Kiyosato, with views across the Yatsugatake region and a compact destination layout.",
+    "official": "https://www.sunmeadows.co.jp/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "Sun Meadows Kiyosato Ski Area",
+    "photoMatch": "sun|meadows|kiyosato",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "サンメドウズ清里スキー場",
+      "Sun Meadows Kiyosato winter"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "source": "https://www.snowjapan.com/ski-areas-in-japan/yamanashi-prefecture/hokuto-city/sun-meadows-kiyosato/location",
+      "sourceName": "SnowJapan location and access listing",
+      "sourceSeason": "not yet verified"
+    },
+    "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official destination website",
+        "url": "https://www.sunmeadows.co.jp/"
+      },
+      {
+        "label": "SnowJapan location and access listing",
+        "url": "https://www.snowjapan.com/ski-areas-in-japan/yamanashi-prefecture/hokuto-city/sun-meadows-kiyosato/location"
+      }
+    ],
+    "knownHighlights": [],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "source-backed-category",
+    "destinationFeatures": [],
+    "coordinateSource": "https://mapcarta.com/N638937328",
+    "coordinateSourceName": "OpenStreetMap location via Mapcarta",
+    "operatingStatus": "seasonal-operation; check operator before travel"
+  },
+  {
+    "id": "fujiyama-yeti",
+    "name": "Fujiyama Snow Resort Yeti",
+    "japaneseName": "スノーパーク イエティ",
+    "prefecture": "Shizuoka",
+    "area": "Susono",
+    "region": "Chubu",
+    "lat": 35.30112,
+    "lng": 138.77218,
+    "levels": [
+      "Beginner",
+      "Intermediate"
+    ],
+    "tags": [
+      "Family",
+      "Snow play",
+      "Mount Fuji"
+    ],
+    "description": "A compact snow resort on the slopes of Mount Fuji, known for an early-season opening and a family-friendly snow experience.",
+    "official": "https://www.yeti-resort.com/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "Fujiyama Snow Resort Yeti",
+    "photoMatch": "fujiyama|yeti",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "スノーパーク イエティ",
+      "Fujiyama Snow Resort Yeti"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "source": "https://mapcarta.com/W1178491952",
+      "sourceName": "OpenStreetMap mapped resort identity",
+      "sourceSeason": "not yet verified"
+    },
+    "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official destination website",
+        "url": "https://www.yeti-resort.com/"
+      },
+      {
+        "label": "OpenStreetMap mapped resort identity",
+        "url": "https://mapcarta.com/W1178491952"
+      }
+    ],
+    "knownHighlights": [
+      "Dedicated family snow-play facilities; confirm seasonal details with operator"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "source-backed-category",
+    "destinationFeatures": [
+      "family-snow-park"
+    ],
+    "coordinateSource": "https://mapcarta.com/W1178491952",
+    "coordinateSourceName": "OpenStreetMap location via Mapcarta",
+    "operatingStatus": "seasonal-operation; check operator before travel"
+  },
+  {
+    "id": "togakushi",
+    "name": "Togakushi Ski Area",
+    "japaneseName": "戸隠スキー場",
+    "prefecture": "Nagano",
+    "area": "Nagano City · Togakushi",
+    "region": "Shinetsu",
+    "lat": 36.74808,
+    "lng": 138.10536,
+    "levels": [
+      "Beginner",
+      "Intermediate"
+    ],
+    "tags": [
+      "Family",
+      "Scenic"
+    ],
+    "description": "A mountain ski area in the Togakushi highlands, with a distinct forest-and-alpine setting north of Nagano City.",
+    "official": "https://www.togakusi.com/ski/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "Togakushi Ski Area",
+    "photoMatch": "togakushi",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "戸隠スキー場",
+      "Togakushi Ski Area Nagano"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "source": "https://www.xionia.com/snow-atlas/resorts/togakushi-ski-area/",
+      "sourceName": "Togakushi Ski Area mapped location",
+      "sourceSeason": "not yet verified"
+    },
+    "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official destination website",
+        "url": "https://www.togakusi.com/ski/"
+      },
+      {
+        "label": "Togakushi Ski Area mapped location",
+        "url": "https://www.xionia.com/snow-atlas/resorts/togakushi-ski-area/"
+      }
+    ],
+    "knownHighlights": [],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "source-backed-category",
+    "destinationFeatures": [],
+    "coordinateSource": "https://www.xionia.com/snow-atlas/resorts/togakushi-ski-area/",
+    "coordinateSourceName": "OpenStreetMap ski-area reference point via XIONIA",
+    "operatingStatus": "seasonal-operation; check operator before travel"
+  },
+  {
+    "id": "hakuba-norikura",
+    "name": "Hakuba Norikura Onsen Ski Area",
+    "japaneseName": "白馬乗鞍温泉スキー場",
+    "prefecture": "Nagano",
+    "area": "Otari",
+    "region": "Shinetsu",
+    "lat": 36.76953,
+    "lng": 137.8704,
+    "levels": [
+      "Beginner",
+      "Intermediate"
+    ],
+    "tags": [
+      "Onsen",
+      "Family"
+    ],
+    "description": "An Otari mountain ski area near Hakuba Cortina, with its own slopes and access to the wider Hakuba-Otari snow region.",
+    "official": "https://www.hakunori.com/en/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "Hakuba Norikura Onsen Ski Area",
+    "photoMatch": "hakuba|norikura",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "白馬乗鞍温泉スキー場",
+      "Hakuba Norikura Onsen"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "source": "https://www.snowjapan.com/ski-areas-in-japan/nagano-prefecture/otari-village/hakuba-norikura-onsen/location",
+      "sourceName": "SnowJapan location and access listing",
+      "sourceSeason": "not yet verified"
+    },
+    "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official destination website",
+        "url": "https://www.hakunori.com/en/"
+      },
+      {
+        "label": "SnowJapan location and access listing",
+        "url": "https://www.snowjapan.com/ski-areas-in-japan/nagano-prefecture/otari-village/hakuba-norikura-onsen/location"
+      }
+    ],
+    "knownHighlights": [],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "source-backed-category",
+    "destinationFeatures": [],
+    "coordinateSource": "https://mapcarta.com/W546849385",
+    "coordinateSourceName": "OpenStreetMap location via Mapcarta",
+    "operatingStatus": "seasonal-operation; check operator before travel"
+  },
+  {
+    "id": "hakuba-sanosaka",
+    "name": "Hakuba Sanosaka Snow Resort",
+    "japaneseName": "白馬さのさかスキー場",
+    "prefecture": "Nagano",
+    "area": "Hakuba",
+    "region": "Shinetsu",
+    "lat": 36.628937,
+    "lng": 137.841839,
+    "levels": [
+      "Beginner",
+      "Intermediate"
+    ],
+    "tags": [
+      "Local ski area",
+      "Family"
+    ],
+    "description": "A smaller Hakuba Valley ski area with a lakeside setting and a quieter alternative to the valley's larger mountains.",
+    "official": "https://sanosaka.jp/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "Hakuba Sanosaka Snow Resort",
+    "photoMatch": "hakuba|sanosaka",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "白馬さのさかスキー場",
+      "Hakuba Sanosaka winter"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "source": "https://skihakuba.co/en/resorts/hakuba-sanosaka/",
+      "sourceName": "Ski Hakuba resort directory",
+      "sourceSeason": "not yet verified"
+    },
+    "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official destination website",
+        "url": "https://sanosaka.jp/"
+      },
+      {
+        "label": "Ski Hakuba resort directory",
+        "url": "https://skihakuba.co/en/resorts/hakuba-sanosaka/"
+      }
+    ],
+    "knownHighlights": [],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "source-backed-category",
+    "destinationFeatures": [],
+    "coordinateSource": "https://skihakuba.co/en/resorts/hakuba-sanosaka/",
+    "coordinateSourceName": "Ski Hakuba resort map",
+    "operatingStatus": "seasonal-operation; check operator before travel"
+  },
+  {
+    "id": "kashimayari",
+    "name": "Hakuba Valley Kashimayari Ski Resort Family Park",
+    "japaneseName": "鹿島槍スキー場 ファミリーパーク",
+    "prefecture": "Nagano",
+    "area": "Omachi",
+    "region": "Shinetsu",
+    "lat": 36.5986,
+    "lng": 137.8244,
+    "levels": [
+      "Beginner",
+      "Intermediate"
+    ],
+    "tags": [
+      "Family",
+      "Snow play",
+      "Tubing"
+    ],
+    "description": "A family-focused Omachi ski resort with dedicated snow-play and tubing experiences alongside conventional ski terrain.",
+    "official": "https://www.kashimayari.net/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "Hakuba Valley Kashimayari Ski Resort Family Park",
+    "photoMatch": "kashimayari",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "鹿島槍スキー場 ファミリーパーク",
+      "Kashimayari ski resort"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "source": "https://www.japan47go.travel/en/detail/82a651a7-5922-4e20-9f6d-6faba6a96a54",
+      "sourceName": "Japan47Go official tourism listing",
+      "sourceSeason": "not yet verified"
+    },
+    "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official destination website",
+        "url": "https://www.kashimayari.net/"
+      },
+      {
+        "label": "Japan47Go official tourism listing",
+        "url": "https://www.japan47go.travel/en/detail/82a651a7-5922-4e20-9f6d-6faba6a96a54"
+      }
+    ],
+    "knownHighlights": [
+      "Dedicated family snow-play facilities; confirm seasonal details with operator"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "major-resort",
+    "destinationTypeStatus": "source-backed-category",
+    "destinationFeatures": [
+      "family-snow-park"
+    ],
+    "coordinateSource": "https://snowge.com/map",
+    "coordinateSourceName": "OpenStreetMap cross-referenced resort location",
+    "operatingStatus": "seasonal-operation; check operator before travel"
+  },
+  {
+    "id": "kijima-snow-park",
+    "name": "The Kijima Snow Park",
+    "japaneseName": "The きじまスノーパーク",
+    "prefecture": "Nagano",
+    "area": "Kijimadaira",
+    "region": "Shinetsu",
+    "lat": 36.81451,
+    "lng": 138.39752,
+    "levels": [
+      "Beginner",
+      "Intermediate"
+    ],
+    "tags": [
+      "Local ski area",
+      "Family"
+    ],
+    "description": "A local Kijimadaira ski area with a compact lift-served mountain, suitable for a quieter regional ski day.",
+    "official": "https://www.iiyama-makinoiri.snowpark.jp/snow/access/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "The Kijima Snow Park",
+    "photoMatch": "kijima|snow|park",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "The きじまスノーパーク",
+      "木島平 牧の入高原スノーパーク"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Downhill skiing",
+      "Snowboarding"
+    ],
+    "mountainStats": {
+      "source": "https://www.iiyama-makinoiri.snowpark.jp/snow/access/",
+      "sourceName": "Official Kijima Snow Park access information",
+      "sourceSeason": "not yet verified"
+    },
+    "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official destination website",
+        "url": "https://www.iiyama-makinoiri.snowpark.jp/snow/access/"
+      },
+      {
+        "label": "Official Kijima Snow Park access information",
+        "url": "https://www.iiyama-makinoiri.snowpark.jp/snow/access/"
+      }
+    ],
+    "knownHighlights": [],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "local-ski-area",
+    "destinationTypeStatus": "source-backed-category",
+    "destinationFeatures": [],
+    "coordinateSource": "https://www.sknowed.com/jp/ski-resort/makinoiri-kogen-snow-park",
+    "coordinateSourceName": "SkiNowed mapped resort coordinates",
+    "operatingStatus": "seasonal-operation; check operator before travel"
+  },
+  {
+    "id": "ipponsugi-snow-park",
+    "name": "Ipponsugi Snow Park",
+    "japaneseName": "一本杉スノーパーク",
+    "prefecture": "Niigata",
+    "area": "Yuzawa",
+    "region": "Shinetsu",
+    "lat": 36.93543,
+    "lng": 138.80555,
+    "levels": [
+      "Beginner"
+    ],
+    "tags": [
+      "Family",
+      "Snow play",
+      "Sledding",
+      "Beginner"
+    ],
+    "description": "A small, station-side snow-play destination with a magic carpet, a gentle beginner slope, sledding and a dedicated children's area. Snowboard use is not offered.",
+    "official": "https://www.ipponsugi.net/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "Ipponsugi Snow Park",
+    "photoMatch": "ipponsugi|snow|park",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "一本杉スノーパーク",
+      "Ipponsugi Snow Park Yuzawa"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Snow play",
+      "Sledding",
+      "Beginner skiing"
+    ],
+    "mountainStats": {
+      "source": "https://niigata-kankou.or.jp/spot/detail_10689.html",
+      "sourceName": "Niigata Prefecture Official Tourism Guide",
+      "sourceSeason": "not yet verified"
+    },
+    "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official destination website",
+        "url": "https://www.ipponsugi.net/"
+      },
+      {
+        "label": "Niigata Prefecture Official Tourism Guide",
+        "url": "https://niigata-kankou.or.jp/spot/detail_10689.html"
+      }
+    ],
+    "knownHighlights": [
+      "Dedicated family snow-play facilities; confirm seasonal details with operator"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "family-snow-park",
+    "destinationTypeStatus": "source-backed-category",
+    "destinationFeatures": [
+      "family-snow-park"
+    ],
+    "coordinateSource": "https://mapcarta.com/W948359373",
+    "coordinateSourceName": "OpenStreetMap location via Mapcarta",
+    "operatingStatus": "seasonal-operation; check operator before travel"
+  },
+  {
+    "id": "echigo-hillside-snow-world",
+    "name": "Echigo Hillside Park Snow World",
+    "japaneseName": "国営越後丘陵公園 えちごスノーワールド",
+    "prefecture": "Niigata",
+    "area": "Nagaoka",
+    "region": "Shinetsu",
+    "lat": 37.41823,
+    "lng": 138.75054,
+    "levels": [
+      "Beginner"
+    ],
+    "tags": [
+      "Family",
+      "Snow play",
+      "Sledding",
+      "Cross-country"
+    ],
+    "description": "A seasonal family snow-play destination inside Echigo Hillside National Government Park, with a sledding slope, snow playground and cross-country options when snow conditions allow.",
+    "official": "https://echigo-park.jp/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "Echigo Hillside Park Snow World",
+    "photoMatch": "echigo|hillside|snow|world",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "国営越後丘陵公園 えちごスノーワールド",
+      "Echigo Hillside Park snow world"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Snow play",
+      "Sledding",
+      "Cross-country skiing"
+    ],
+    "mountainStats": {
+      "source": "https://discover-niigata.com/things-to-do/5957/",
+      "sourceName": "Discover Niigata official tourism listing",
+      "sourceSeason": "not yet verified"
+    },
+    "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "partial",
+    "profileSources": [
+      {
+        "label": "Official destination website",
+        "url": "https://echigo-park.jp/"
+      },
+      {
+        "label": "Discover Niigata official tourism listing",
+        "url": "https://discover-niigata.com/things-to-do/5957/"
+      }
+    ],
+    "knownHighlights": [
+      "Dedicated family snow-play facilities; confirm seasonal details with operator"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "family-snow-park",
+    "destinationTypeStatus": "source-backed-category",
+    "destinationFeatures": [
+      "family-snow-park"
+    ],
+    "coordinateSource": "https://mapcarta.com/W471883737",
+    "coordinateSourceName": "OpenStreetMap park location via Mapcarta",
+    "operatingStatus": "seasonal-operation; check operator before travel"
+  },
+  {
+    "id": "bokka-no-sato-snow-play",
+    "name": "Bokka no Sato Winter Snow Play",
+    "japaneseName": "牧歌の里 冬季スノー体験",
+    "prefecture": "Gifu",
+    "area": "Gujo · Takasu",
+    "region": "Chubu",
+    "lat": 35.9844364,
+    "lng": 136.9220606,
+    "levels": [
+      "Beginner"
+    ],
+    "tags": [
+      "Family",
+      "Snow play",
+      "Winter experience"
+    ],
+    "description": "A seasonal family winter destination in the Takasu Highlands, combining its farm-and-animal park setting with winter snow activities. Confirm the available snow-play programme before travelling.",
+    "official": "https://www.bokka.co.jp/",
+    "webcamUrl": null,
+    "webcamNote": "No independently matched camera link has been added. Check the official destination website for current mountain information.",
+    "photoQuery": "Bokka no Sato Winter Snow Play",
+    "photoMatch": "bokka|no|sato|snow|play",
+    "photoProvider": "Wikimedia Commons",
+    "photoQueries": [
+      "牧歌の里 冬 雪遊び",
+      "Bokka no Sato winter snow"
+    ],
+    "photoSearchLanguage": "ja+en",
+    "activities": [
+      "Snow play",
+      "Winter activities"
+    ],
+    "mountainStats": {
+      "source": "https://www.centrair.jp/en/special/campaign/snowtravel-japan/gifu/",
+      "sourceName": "Chubu Centrair winter snow travel guide",
+      "sourceSeason": "not yet verified"
+    },
+    "statsStatus": "Mountain statistics have not yet been independently verified for this directory entry.",
+    "courseDifficulty": null,
+    "dataReviewed": "2026-12-18",
+    "dataQuality": "basic",
+    "profileSources": [
+      {
+        "label": "Official Bokka no Sato website",
+        "url": "https://www.bokka.co.jp/"
+      },
+      {
+        "label": "Chubu Centrair winter snow travel guide",
+        "url": "https://www.centrair.jp/en/special/campaign/snowtravel-japan/gifu/"
+      }
+    ],
+    "knownHighlights": [
+      "Dedicated family snow-play facilities; confirm seasonal details with operator"
+    ],
+    "webcams": [],
+    "webcamDirectorySource": null,
+    "webcamLinkStatus": "no-matched-listing-found",
+    "destinationType": "family-snow-park",
+    "destinationTypeStatus": "source-backed-category",
+    "destinationFeatures": [
+      "family-snow-park"
+    ],
+    "coordinateSource": "https://en.japantravel.com/gifu/bokka-no-sato/71374",
+    "coordinateSourceName": "Japan Travel mapped location",
+    "operatingStatus": "seasonal-operation; check operator before travel"
   }
 ]

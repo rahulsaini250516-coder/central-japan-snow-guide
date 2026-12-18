@@ -1,9 +1,9 @@
-const state={resorts:[],filtered:[],visible:9,quick:"all",sort:"recommended",map:null,markers:new Map(),compareIds:[],weatherResortId:null,weatherCache:new Map(),favourites:new Set(),tripResortId:null,tripOrigin:"",activityFilter:"all",activityMap:null,activityMarkers:new Map()};
+const state={resorts:[],filtered:[],visible:9,quick:"all",category:"all",sort:"recommended",map:null,markers:new Map(),compareIds:[],weatherResortId:null,weatherCache:new Map(),favourites:new Set(),tripResortId:null,tripOrigin:"",activityFilter:"all",activityMap:null,activityMarkers:new Map()};
 const $=s=>document.querySelector(s);
 const escapeHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 // Resort-specific photo carousels. Images are discovered from Wikimedia Commons only.
-const PHOTO_CACHE_KEY = "cjsnow-resort-photos-v10";
+const PHOTO_CACHE_KEY = "yukiterra-resort-photos-v11";
 const photoCache = new Map();
 const photoJobs = new Map();
 const photoAttempted = new Set();
@@ -18,12 +18,6 @@ const RESORT_PHOTO_FALLBACKS = {
   "naeba": {thumb:"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Naeba_Ski_Resort_01.JPG/960px-Naeba_Ski_Resort_01.JPG",source:"https://commons.wikimedia.org/wiki/File:Naeba_Ski_Resort_01.JPG",author:"Abasaa (あばさー)",license:"Public domain",licenseUrl:"https://commons.wikimedia.org/wiki/File:Naeba_Ski_Resort_01.JPG"},
   "kawaba": {thumb:"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Kawabaski.JPG/960px-Kawabaski.JPG",source:"https://commons.wikimedia.org/wiki/File:Kawabaski.JPG",author:"Takkitakitaki",license:"Public domain",licenseUrl:"https://commons.wikimedia.org/wiki/File:Kawabaski.JPG"},
   "tanigawadake": {thumb:"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Tenjin03.jpg/960px-Tenjin03.jpg",source:"https://commons.wikimedia.org/wiki/File:Tenjin03.jpg",author:"Haruyuki Mase",license:"CC BY-SA 3.0",licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0/"},
-  "ushidake-onsen": {thumb:"https://ak-d.tripcdn.com/images/0104g12000gmts188A6E9.jpg",source:"https://www.trip.com/travel-guide/attraction/toyama/ushidake-onsen-ski-resort-55845138/",author:"Trip.com",license:"Source page",licenseUrl:"https://www.trip.com/travel-guide/attraction/toyama/ushidake-onsen-ski-resort-55845138/"},
-  "taira-ski": {thumb:"https://www.info-toyama.com/storage/tourism_attractions/41016/mn1Xg1ThJJBh8tuFz6vVMrc2igavdKinf6i4ZejH.jpeg",source:"https://www.tabi-nanto.jp/archives/4634",author:"Tabi Tabi Nanto",license:"Source page",licenseUrl:"https://www.tabi-nanto.jp/archives/4634"},
-  "gokayama-io": {thumb:"https://gokayama-info.jp/en/wp-content/uploads/2017/12/66acdd78002bb1e821d313e05b25b184.jpg",source:"https://gokayama-info.jp/en/archives/382",author:"Gokayama Official Travel Guide",license:"Source page",licenseUrl:"https://gokayama-info.jp/en/archives/382"},
-  "ichirino": {thumb:"https://www.kanazawa-kankoukyoukai.or.jp/lsc/upfile/plan/0000/1914/1914_6_l.jpg",source:"https://www.kanazawa-kankoukyoukai.or.jp/plan/detail_1914.html",author:"Kanazawa City Tourism Association",license:"Source page",licenseUrl:"https://www.kanazawa-kankoukyoukai.or.jp/plan/detail_1914.html"},
-  "senjagaoka": {thumb:"https://ikw-media-prod.s3.ap-northeast-1.amazonaws.com/media/34AzpzIkiJAnWHieihB5VP__en-US__img_spot_175_01.jpg",source:"https://www.ishikawatravel.jp/spots/hakusan-seymour-ski-resort",author:"Ishikawa Travel",license:"Source page",licenseUrl:"https://www.ishikawatravel.jp/spots/hakusan-seymour-ski-resort"},
-  "fukui-washigatake": {thumb:"https://res.klook.com/images/fl_lossy.progressive%2Cq_65/c_fill%2Cw_1295%2Ch_862/w_80%2Cx_15%2Cy_15%2Cg_south_west%2Cl_Klook_water_br_trans_yhcmh3/activities/ysga9vbpsekpmrqm1yf8/FukuiIzumiSkiResortOne-DayTrip.jpg",source:"https://www.klook.com/en-PH/activity/187007-fukui-izumi-ski-resort-one-day-trip/",author:"Klook",license:"Source page",licenseUrl:"https://www.klook.com/en-PH/activity/187007-fukui-izumi-ski-resort-one-day-trip/"}
 };
 
 function plainMetadata(value) {
@@ -47,12 +41,12 @@ function photoMarkup(r, mode="card") {
   const photos = photoList(r.id);
   const imageClass = mode === "webcam" ? "resort-photo webcam-photo" : "resort-photo";
   if (photos.length) {
-    const slides = photos.map((photo, index) => `<div class="photo-slide${index===0?" active":""}" data-photo-slide="${index}" ${index===0?"":"hidden"}><img class="${imageClass}" ${index===0 && mode==="modal"?'loading="eager"':'loading="lazy"'} decoding="async" src="${escapeHTML(photo.thumb)}" alt="${escapeHTML(r.name)} ski area photograph ${index+1}" onerror="this.closest('.photo-slide')?.classList.add('photo-failed')"><span class="photo-credit">Photo: <a href="${escapeHTML(photo.source)}" target="_blank" rel="noopener">${escapeHTML(photo.author)}</a> · <a href="${escapeHTML(photo.licenseUrl || photo.source)}" target="_blank" rel="noopener">${escapeHTML(photo.license || "Source")}</a></span></div>`).join("");
+    const slides = photos.map((photo, index) => `<div class="photo-slide${index===0?" active":""}" data-photo-slide="${index}" ${index===0?"":"hidden"}><img class="${imageClass}" ${index===0 && mode==="modal"?'loading="eager"':'loading="lazy"'} decoding="async" src="${escapeHTML(photo.thumb)}" alt="${escapeHTML(photo.title || `${r.name} ski area photograph`)}" onerror="this.closest('.photo-slide')?.classList.add('photo-failed')"><span class="photo-credit">Photo: <a href="${escapeHTML(photo.source)}" target="_blank" rel="noopener">${escapeHTML(photo.author)}</a> · <a href="${escapeHTML(photo.licenseUrl || photo.source)}" target="_blank" rel="noopener">${escapeHTML(photo.license || "Source")}</a></span></div>`).join("");
     const controls = photos.length > 1 ? `<button class="photo-arrow photo-prev" type="button" data-photo-prev aria-label="Previous photo">‹</button><span class="photo-counter" aria-live="polite">1 / ${photos.length}</span><button class="photo-arrow photo-next" type="button" data-photo-next aria-label="Next photo">›</button><div class="photo-dots">${photos.map((_,i)=>`<span class="photo-dot${i===0?" active":""}"></span>`).join("")}</div>` : "";
     return `<div class="photo-carousel" data-photo-index="0">${slides}${controls}</div>`;
   }
   const fallback = RESORT_PHOTO_FALLBACKS[r.id];
-  if (fallback) return `<div class="photo-carousel photo-fallback"><img class="${imageClass}" src="${escapeHTML(fallback.thumb)}" alt="${escapeHTML(r.name)} ski area photograph" loading="lazy" decoding="async" onerror="this.closest('.photo-carousel')?.classList.add('image-unavailable')"><span class="photo-credit">Photo: <a href="${escapeHTML(fallback.source)}" target="_blank" rel="noopener">${escapeHTML(fallback.author)}</a> · <a href="${escapeHTML(fallback.licenseUrl)}" target="_blank" rel="noopener">Source</a></span></div>`;
+  if (fallback) return `<div class="photo-carousel photo-fallback"><img class="${imageClass}" src="${escapeHTML(fallback.thumb)}" alt="${escapeHTML(r.name)} ski area photograph" loading="lazy" decoding="async" onerror="this.closest('.photo-carousel')?.classList.add('image-unavailable')"><span class="photo-credit">Photo: <a href="${escapeHTML(fallback.source)}" target="_blank" rel="noopener">${escapeHTML(fallback.author)}</a> · <a href="${escapeHTML(fallback.licenseUrl || fallback.source)}" target="_blank" rel="noopener">${escapeHTML(fallback.license || "License details")}</a></span></div>`;
   // Use a known local resort image only when the requested file exists in the
   // checked-in image set. The alt text clearly identifies this as an illustration,
   // not documentary photography of the resort or current snow conditions.
@@ -61,13 +55,13 @@ function photoMarkup(r, mode="card") {
   return `<div class="photo-carousel photo-illustration-fallback" data-photo-placeholder="${escapeHTML(r.id)}"><img class="${imageClass}" src="${localVisual}" alt="Illustrative winter mountain visual for ${escapeHTML(r.name)}; not a verified photograph of this resort or live conditions" loading="lazy" decoding="async" onerror="this.closest('.photo-carousel')?.classList.add('image-unavailable')"><span class="photo-credit">Illustrative visual · <a href="${escapeHTML(r.official)}" target="_blank" rel="noopener">Official resort information ↗</a></span><span class="photo-fallback-note">${attempted ? "Destination photograph unavailable" : "Destination photograph loading"}</span></div>`;
 }
 function photoLicenseAllowed(value) {
-  const license = String(value || '').toLowerCase().replace(/_/g, '-');
-  if (license.includes('cc0') || license.includes('public domain')) return true;
-  // Accept attribution and attribution-sharealike licences, but exclude
-  // non-commercial and no-derivatives variants.
-  const attribution = /(^|[^a-z])by(-sa)?([0-9.]|$)/.test(license) ||
-    license.includes('cc by') || license.includes('cc-by');
-  return attribution && !license.includes('nc') && !license.includes('nd');
+  const license = String(value || "").toLowerCase().replace(/_/g, "-").trim();
+  if (/^(cc0|cc0 1\.0|public domain|pd|pdm)(\b|$)/.test(license)) return true;
+  // Commercial reuse is allowed only for CC BY / CC BY-SA or public-domain media.
+  // Reject NC, ND, unknown, and source-page-only permissions.
+  const attribution = /\bcc\s*by(?:-sa)?(?:\s|$|-)/.test(license) ||
+    /\bcc-by(?:-sa)?(?:-|\s|$)/.test(license);
+  return attribution && !/\b(nc|nd)\b/.test(license);
 }
 async function fetchPhotoJSON(url, timeoutMs = 10000) {
   const controller = new AbortController();
@@ -84,6 +78,36 @@ async function fetchPhotoJSON(url, timeoutMs = 10000) {
   }
 }
 
+function photoSearchText(value) {
+  return String(value || "").toLowerCase().normalize("NFKC")
+    .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+function photoRelevanceScore(r, corpus) {
+  const normalized = photoSearchText(corpus);
+  const compactCorpus = normalized.replace(/\s+/g, "");
+  const stop = new Set(["ski","skis","skiing","resort","snow","winter","mountain","japan","area","park","the","and","of","at","on","by","no","in"]);
+  const candidates = [...new Set([r.name, r.photoQuery, ...(Array.isArray(r.photoQueries) ? r.photoQueries : [])].filter(Boolean))];
+  let best = 0;
+  for (const candidate of candidates) {
+    const target = photoSearchText(candidate);
+    if (!target) continue;
+    const compactTarget = target.replace(/\s+/g, "").replace(/スキー場|スキー|ゲレンデ|日本|雪山|スノーリゾート/g, "");
+    if (compactTarget.length >= 2 && compactCorpus.includes(compactTarget)) {
+      best = Math.max(best, 125);
+      continue;
+    }
+    const tokens = target.split(/\s+/).filter(token => token.length >= 3 && !stop.has(token) && !/^\d+$/.test(token));
+    if (!tokens.length) continue;
+    const hits = tokens.filter(token => normalized.includes(token));
+    const needed = tokens.length === 1 ? 1 : Math.min(2, tokens.length);
+    if (hits.length >= needed) best = Math.max(best, 55 + hits.length * 16 + (hits.length === tokens.length ? 12 : 0));
+  }
+  const prefecture = photoSearchText(r.prefecture), area = photoSearchText(r.area);
+  if (prefecture && normalized.includes(prefecture)) best += 8;
+  if (area && area.length >= 2 && normalized.includes(area)) best += 10;
+  return best;
+}
+
 async function searchCommonsPhrase(r, phrase) {
   const params = new URLSearchParams({
     action: "query", generator: "search", gsrsearch: phrase,
@@ -98,17 +122,21 @@ async function searchCommonsPhrase(r, phrase) {
     const title = page.title || "";
     const description = plainMetadata(meta.ImageDescription?.value || "");
     const objectName = plainMetadata(meta.ObjectName?.value || "");
-    const corpus = `${title} ${description} ${objectName}`.toLowerCase();
+    const corpus = `${title} ${description} ${objectName}`;
     const license = plainMetadata(meta.LicenseShortName?.value || "");
     const author = plainMetadata(meta.Artist?.value || meta.Credit?.value || "Wikimedia Commons contributor");
-    const relevant = /ski|snow|mountain|resort|winter|滑|スキー|雪山|ゲレンデ/i.test(corpus);
-    const pixels = (info.width || 0) * (info.height || 0);
-    if (info.thumburl?.startsWith("https://upload.wikimedia.org/") && photoLicenseAllowed(license) && relevant) {
+    const width = Number(info.width || 0), height = Number(info.height || 0);
+    const pixels = width * height, ratio = height ? width / height : 0;
+    const relevance = photoRelevanceScore(r, corpus);
+    const hasLandscapeResolution = width >= 900 && height >= 550 && ratio >= 1.12 && ratio <= 2.45;
+    if (info.thumburl?.startsWith("https://upload.wikimedia.org/") &&
+        photoLicenseAllowed(license) && relevance >= 55 && hasLandscapeResolution) {
       found.push({
         title, thumb: info.thumburl,
         source: page.fullurl || `https://commons.wikimedia.org/wiki/${encodeURIComponent(title.replace(/ /g, "_"))}`,
         license, licenseUrl: plainMetadata(meta.LicenseUrl?.value || ""), author,
-        score: 100 + Math.min(30, Math.round(Math.sqrt(pixels) / 100)), pixels
+        score: relevance + Math.min(24, Math.round(Math.sqrt(pixels) / 120)),
+        pixels, width, height, relevance
       });
     }
   }
@@ -139,11 +167,9 @@ async function searchOpenversePhrase(r, phrase) {
 }
 
 async function searchCommonsPhotos(r) {
-  // Query both providers concurrently. Each request has a hard timeout so a
-  // slow image index cannot leave a resort card in its loading state forever.
-  // Japanese resort names are essential for Hokuriku: many local resorts are
-  // indexed under their Japanese names, not their English transliterations.
-  // Search the resort's explicit Japanese aliases first, then English fallbacks.
+  // Search Japanese and English destination aliases. A result must match the
+  // named resort or area, meet landscape-resolution requirements, and carry
+  // an explicit reusable licence before it can be displayed.
   const queries = [...new Set([
     ...(Array.isArray(r.photoQueries) ? r.photoQueries : []),
     r.photoQuery || `${r.name} ${r.prefecture} Japan ski`,
@@ -159,12 +185,12 @@ async function searchCommonsPhotos(r) {
   for (const result of results) {
     if (result.status !== "fulfilled") continue;
     for (const photo of result.value) {
-      const key = photo.source || photo.thumb;
+      const key = photo.thumb || photo.source;
       if (!collected.has(key)) collected.set(key, photo);
     }
   }
   return [...collected.values()]
-    .sort((a, b) => b.score - a.score || b.pixels - a.pixels)
+    .sort((a, b) => b.score - a.score || b.relevance - a.relevance || b.pixels - a.pixels)
     .slice(0, 5);
 }
 function refreshPhotoElements(r) {
@@ -243,16 +269,21 @@ function populatePrefectures(){
   const select=$("#prefectureFilter");
   [...new Set(state.resorts.map(r=>r.prefecture))].sort().forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;select.append(o)});
   $("#heroCount").textContent=state.resorts.length+"+";
+  const familyCount=state.resorts.filter(r=>r.destinationType==="family-snow-park"||(r.destinationFeatures||[]).includes("family-snow-park")).length;
+  const counts={"all":state.resorts.length,"major-resort":state.resorts.filter(r=>r.destinationType==="major-resort").length,"local-ski-area":state.resorts.filter(r=>r.destinationType==="local-ski-area").length,"family-snow-park":familyCount};
+  Object.entries(counts).forEach(([key,value])=>{const node=$("#typeCount-"+key);if(node)node.textContent=value;});
+  const summary=$("#directorySummary");if(summary)summary.textContent=state.resorts.length+" destinations · "+new Set(state.resorts.map(r=>r.prefecture)).size+" prefectures · source-linked information";
 }
 function applyFilters(){
   const term=$("#searchInput").value.trim().toLowerCase(),pref=$("#prefectureFilter").value,level=$("#levelFilter").value;
   const rows=state.resorts.filter(r=>{
-    const matchesText=!term||[r.name,r.prefecture,r.area,r.region,...(r.tags||[]),...(r.activities||[])].join(" ").toLowerCase().includes(term);
+    const matchesText=!term||[r.name,r.prefecture,r.area,r.region,...(r.tags||[]),...(r.activities||[]),...(r.photoQueries||[])].join(" ").toLowerCase().includes(term);
     const matchesPref=!pref||r.prefecture===pref;
     const matchesLevel=!level||(r.levels||[]).includes(level);
     const matchesActivity=state.activityFilter==="all"||(r.activities||[]).includes(state.activityFilter);
     const matchesQuick=state.quick==="all"||(state.quick==="saved"?state.favourites.has(r.id):r.region===state.quick);
-    return matchesText&&matchesPref&&matchesLevel&&matchesActivity&&matchesQuick;
+    const matchesType=state.category==="all"||(state.category==="family-snow-park"?(r.destinationType==="family-snow-park"||(r.destinationFeatures||[]).includes("family-snow-park")):r.destinationType===state.category);
+    return matchesText&&matchesPref&&matchesLevel&&matchesActivity&&matchesQuick&&matchesType;
   });
   const sort=$("#resortSort")?.value||state.sort||"recommended";
   state.sort=sort;
@@ -265,6 +296,11 @@ function applyFilters(){
     return a.name.localeCompare(b.name);
   };
   if(sort==="name") rows.sort((a,b)=>a.name.localeCompare(b.name));
+  else if(sort==="completeness") rows.sort((a,b)=>{
+    const fields=["summitElevationM","baseElevationM","verticalDropM","longestRunM","courses","lifts","maxGradientDeg"];
+    const score=r=>fields.filter(k=>Number.isFinite(Number(r.mountainStats?.[k]))&&Number(r.mountainStats[k])>0).length+(r.official?1:0)+(r.trailMapUrl?1:0)+(r.profileSources?.length?1:0);
+    return score(b)-score(a)||a.name.localeCompare(b.name);
+  });
   else if(sort==="prefecture") rows.sort((a,b)=>a.prefecture.localeCompare(b.prefecture)||a.name.localeCompare(b.name));
   else if(sort==="summit") rows.sort(numericSort("summitElevationM"));
   else if(sort==="vertical") rows.sort(numericSort("verticalDropM"));
@@ -278,15 +314,21 @@ function renderCards(){
   const items=state.filtered.slice(0,state.visible);
   items.forEach((r,index)=>{
     const stats=r.mountainStats||{};
-    const facts=[["SUMMIT",stats.summitElevationM,"m"],["VERTICAL",stats.verticalDropM,"m"],["COURSES",stats.courses,""]]
-      .filter(([,value])=>value!==undefined&&value!==null&&value!=="").slice(0,3);
+    const facts=[["SUMMIT",stats.summitElevationM,"m"],["VERTICAL DROP",stats.verticalDropM,"m"],["COURSES",stats.courses,""]]
+      .filter(([,value])=>value!==undefined&&value!==null&&value!==""&&Number.isFinite(Number(value))).slice(0,3);
     const factMarkup=facts.length?facts.map(([label,value,unit])=>`<div class="discovery-card-fact"><span>${label}</span><b>${Number(value).toLocaleString("en-US")}${unit?" "+unit:""}</b></div>`).join(""):'<div class="discovery-card-fact discovery-card-fact-empty"><span>MOUNTAIN DATA</span><b>Not recorded</b></div>';
-    const levelMarkup=(r.levels||[]).map(l=>`<span class="level-tag">${escapeHTML(l)}</span>`).join("");
+    const levelMarkup=(r.levels||[]).slice(0,3).map(l=>`<span class="level-tag">${escapeHTML(l)}</span>`).join("");
     const tagMarkup=(r.tags||[]).slice(0,2).map(tag=>`<span class="discovery-tag">${escapeHTML(tag)}</span>`).join("");
-    const card=document.createElement("article");card.className="resort-card";card.dataset.resortId=r.id;card.tabIndex=0;card.setAttribute("role","group");card.setAttribute("aria-label",`Resort card: ${r.name}. Press Enter or Space to open the quick view.`);
-    card.innerHTML=`<div class="card-image photo-frame" data-photo-mode="card">${photoMarkup(r)}<span class="card-region">${escapeHTML((r.region||"JAPAN").toUpperCase())}</span><span class="card-open" aria-hidden="true">↗</span></div><div class="card-body"><div class="discovery-card-overline"><span>${escapeHTML(r.area||"Area not listed")} · ${escapeHTML(r.prefecture||"Japan")}</span><span>${String(index+1).padStart(2,"0")}</span></div><h3>${escapeHTML(r.name)}</h3><p class="discovery-card-description">${escapeHTML(r.description||"Explore this mountain destination in the official resort guide.")}</p><div class="discovery-card-tags">${levelMarkup}${tagMarkup}</div><div class="discovery-card-facts">${factMarkup}</div><div class="card-actions discovery-card-actions"><a class="card-link card-profile-link discovery-primary-link" href="./?page=resort&amp;id=${encodeURIComponent(r.id)}" aria-label="Explore full resort profile for ${escapeHTML(r.name)}">Explore resort <span aria-hidden="true">↗</span></a><button class="compare-add" data-compare="${escapeHTML(r.id)}" type="button">${state.compareIds.includes(r.id)?"✓ Added":"＋ Compare"}</button><button class="favourite-toggle ${state.favourites.has(r.id)?"saved":""}" data-favourite="${escapeHTML(r.id)}" type="button" aria-label="${state.favourites.has(r.id)?"Remove":"Save"} ${escapeHTML(r.name)}" aria-pressed="${state.favourites.has(r.id)}">${state.favourites.has(r.id)?"★":"☆"}</button></div></div></div>`;
-    card.addEventListener("click",e=>{if(e.target.closest("[data-compare],[data-favourite],a"))return;openModal(r)});
-    card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){if(e.target.closest("[data-compare],[data-favourite],a"))return;e.preventDefault();openModal(r)}});
+    const qualityLabel=r.dataQuality==="verified"?"SOURCE VERIFIED":r.dataQuality==="partial"?"PARTIAL DATA":"DATA NOT VERIFIED";
+    const qualityClass=r.dataQuality==="verified"?"is-verified":r.dataQuality==="partial"?"is-partial":"is-unverified";
+    const qualityMarkup=`<span class="discovery-data-quality ${qualityClass}" title="${escapeHTML(r.statsStatus||"Mountain statistics may be incomplete")}">${qualityLabel}</span>`;
+    const typeLabels={"major-resort":"MAJOR RESORT","local-ski-area":"LOCAL SKI AREA","family-snow-park":"FAMILY SNOW PARK"};
+    const typeLabel=typeLabels[r.destinationType]||"DESTINATION";
+    const typeMarkup=`<span class="destination-type-tag type-${escapeHTML(r.destinationType||"unknown")}" title="${escapeHTML(r.destinationTypeStatus||"Directory category")}">${typeLabel}</span>`;
+    const card=document.createElement("article");card.className="resort-card";card.dataset.resortId=r.id;card.tabIndex=0;card.setAttribute("role","group");card.setAttribute("aria-label",`Resort card: ${r.name}. Select this card to open the full resort profile.`);
+    card.innerHTML=`<div class="card-image photo-frame" data-photo-mode="card">${photoMarkup(r)}<span class="card-region">${escapeHTML((r.region||"JAPAN").toUpperCase())}</span><span class="card-open" aria-hidden="true">↗</span></div><div class="card-body"><div class="discovery-card-overline"><span>${escapeHTML(r.area||"Area not listed")} · ${escapeHTML(r.prefecture||"Japan")}</span><span>${String(index+1).padStart(2,"0")}</span></div><h3>${escapeHTML(r.name)}</h3><p class="discovery-card-description">${escapeHTML(r.description||"Explore this mountain destination in the official resort guide.")}</p><div class="discovery-card-tags">${typeMarkup}${levelMarkup}${tagMarkup}</div><div class="discovery-card-quality-row">${qualityMarkup}<span class="discovery-card-location">${escapeHTML(r.prefecture||"Japan")}</span></div><div class="discovery-card-facts">${factMarkup}</div><div class="card-actions discovery-card-actions"><a class="card-link card-profile-link discovery-primary-link" href="./?page=resort&amp;id=${encodeURIComponent(r.id)}" aria-label="Explore full resort profile for ${escapeHTML(r.name)}">Explore resort <span aria-hidden="true">↗</span></a><button class="compare-add" data-compare="${escapeHTML(r.id)}" type="button">${state.compareIds.includes(r.id)?"✓ Added":"＋ Compare"}</button><button class="favourite-toggle ${state.favourites.has(r.id)?"saved":""}" data-favourite="${escapeHTML(r.id)}" type="button" aria-label="${state.favourites.has(r.id)?"Remove":"Save"} ${escapeHTML(r.name)}" aria-pressed="${state.favourites.has(r.id)}">${state.favourites.has(r.id)?"★":"☆"}</button></div></div></div>`;
+    card.addEventListener("click",e=>{if(e.target.closest("[data-compare],[data-favourite],a"))return;openResortProfile(r)});
+    card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){if(e.target.closest("[data-compare],[data-favourite],a"))return;e.preventDefault();openResortProfile(r)}});
     card.querySelector("[data-compare]")?.addEventListener("click",e=>{e.stopPropagation();toggleCompare(r.id)});
     card.querySelector("[data-favourite]")?.addEventListener("click",e=>{e.stopPropagation();toggleFavourite(r.id)});
     grid.append(card);
@@ -296,6 +338,8 @@ function renderCards(){
   $("#showMore").hidden=state.visible>=state.filtered.length||state.filtered.length===0;
   $("#showMore").textContent=`Show ${Math.min(9,state.filtered.length-state.visible)} more resorts ↓`;
 }
+
+function openResortProfile(r){if(!r?.id)return;window.location.assign(`./?page=resort&id=${encodeURIComponent(r.id)}`)}
 
 function renderMountainStats(r){
   const s=r.mountainStats||{};
@@ -417,7 +461,7 @@ function renderLiftStatus(){
     const known=Object.entries(r.mountainStats||{}).filter(([k,v])=>["summitElevationM","baseElevationM","verticalDropM","longestRunM","courses","lifts","maxGradientDeg"].includes(k)&&typeof v==="number"&&v>0).length;
     return `<article class="lift-status-card"><div class="lift-status-card-top"><span>${escapeHTML(r.prefecture)} · ${escapeHTML(r.area)}</span><span class="${direct?'status-source-operator':'status-unverified'}">${direct?'OPERATOR UPDATE PAGE':'SOURCE LINK ONLY'}</span></div><h3>${escapeHTML(r.name)}</h3><div class="lift-status-lines"><div><span>Lift operation</span><b>Check operator's current report</b></div><div><span>Trail / course status</span><b>Check operator's current report</b></div><div><span>This guide's feed state</span><b>${direct?'Operator page linked · not polled':'No direct status feed integrated'}</b></div></div><div class="condition-card-meta"><span>${known}/7 key mountain fields recorded</span><span>Statistics: ${escapeHTML(stat)}</span></div><div class="lift-status-actions"><a href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">${direct?'Open operator status page ↗':'Open official resort site ↗'}</a><button type="button" data-status-guide="${escapeHTML(r.id)}">Resort details</button></div></article>`;
   }).join("")||'<p class="lift-status-empty">No resorts match this search. Try another name or prefecture.</p>';
-  grid.querySelectorAll("[data-status-guide]").forEach(button=>button.addEventListener("click",()=>{const resort=state.resorts.find(r=>r.id===button.dataset.statusGuide);if(resort)openModal(resort)}));
+  grid.querySelectorAll("[data-status-guide]").forEach(button=>button.addEventListener("click",()=>{const resort=state.resorts.find(r=>r.id===button.dataset.statusGuide);if(resort)openResortProfile(resort)}));
 }
 function openModal(r){
   $("#modalName").textContent=r.name;$("#modalLocation").textContent=`${r.area} · ${r.prefecture}`;$("#modalRegion").textContent=r.region.toUpperCase();
@@ -443,8 +487,7 @@ function initMap(){
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(state.map);
   state.resorts.forEach(r=>{
     const marker=L.circleMarker([r.lat,r.lng],{radius:7,color:"#fff",weight:2,fillColor:"#3f8098",fillOpacity:1}).addTo(state.map);
-    marker.bindPopup(`<div class="map-popup"><b>${escapeHTML(r.name)}</b><span>${escapeHTML(r.area)}, ${escapeHTML(r.prefecture)}</span><br><a href="#" data-resort="${escapeHTML(r.id)}">Open resort guide ↗</a></div>`);
-    marker.on("popupopen",e=>{const a=e.popup.getElement().querySelector("[data-resort]");a?.addEventListener("click",ev=>{ev.preventDefault();openModal(r)})});
+    marker.bindPopup(`<div class="map-popup"><b>${escapeHTML(r.name)}</b><span>${escapeHTML(r.area)}, ${escapeHTML(r.prefecture)}</span><br><a href="./?page=resort&amp;id=${encodeURIComponent(r.id)}">Open full resort profile ↗</a></div>`);
     state.markers.set(r.id,marker);
   });
 }
@@ -453,28 +496,77 @@ function initActivityMap(){
   if(!select)return;
   const activities=[...new Set(state.resorts.flatMap(r=>r.activities||[]))].sort();
   activities.forEach(a=>{const o=document.createElement("option");o.value=a;o.textContent=a;select.append(o)});
-  if(!window.L){$("#activityMap").innerHTML='<div class="activity-map-fallback">The interactive map could not load. Please check your internet connection.</div>';return}
-  state.activityMap=L.map("activityMap",{scrollWheelZoom:false}).setView([36.55,138.05],7);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(state.activityMap);
-  state.resorts.forEach(r=>{
-    const marker=L.circleMarker([r.lat,r.lng],{radius:7,color:"#fff",weight:2,fillColor:"#e66d3e",fillOpacity:1});
-    marker.bindPopup(`<div class="map-popup"><b>${escapeHTML(r.name)}</b><span>${escapeHTML(r.area)}, ${escapeHTML(r.prefecture)}</span><br><a href="#" data-activity-resort="${escapeHTML(r.id)}">Open resort guide ↗</a></div>`);
-    marker.on("popupopen",e=>{const a=e.popup.getElement().querySelector("[data-activity-resort]");a?.addEventListener("click",ev=>{ev.preventDefault();openModal(r)})});
-    state.activityMarkers.set(r.id,marker);
+  if(window.L){
+    state.activityMap=L.map("activityMap",{scrollWheelZoom:false}).setView([36.55,138.05],7);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(state.activityMap);
+    state.resorts.forEach(r=>{
+      const marker=L.circleMarker([r.lat,r.lng],{radius:7,color:"#fff",weight:2,fillColor:"#e66d3e",fillOpacity:1});
+      marker.bindPopup(`<div class="map-popup"><b>${escapeHTML(r.name)}</b><span>${escapeHTML(r.area)}, ${escapeHTML(r.prefecture)}</span><br><a href="./?page=resort&amp;id=${encodeURIComponent(r.id)}">Open full resort guide ↗</a></div>`);
+      marker.on("click",()=>setActiveActivityCard(r.id,false));
+      state.activityMarkers.set(r.id,marker);
+    });
+  }else{
+    $("#activityMap").innerHTML='<div class="activity-map-fallback">The interactive map could not load. Matching resort cards are still available below.</div>';
+  }
+  select.addEventListener("change",()=>{state.activityFilter=select.value;renderActivityMap(select.value)});
+  $("#activityDestinationSearch")?.addEventListener("input",()=>renderActivityMap(state.activityFilter));
+  $("#activityDestinationSort")?.addEventListener("change",()=>renderActivityMap(state.activityFilter));
+  renderActivityMap(state.activityFilter||"all");
+}
+function activityDestinationMatches(activity){
+  const query=($("#activityDestinationSearch")?.value||"").trim().toLocaleLowerCase();
+  let matches=state.resorts.filter(r=>(activity==="all"||(r.activities||[]).includes(activity))&&(!query||[r.name,r.area,r.prefecture,r.region].some(v=>String(v||"").toLocaleLowerCase().includes(query))));
+  const sort=$("#activityDestinationSort")?.value||"recommended";
+  if(sort==="name")matches.sort((a,b)=>a.name.localeCompare(b.name));
+  if(sort==="prefecture")matches.sort((a,b)=>a.prefecture.localeCompare(b.prefecture)||a.name.localeCompare(b.name));
+  return matches;
+}
+function renderActivityCards(matches){
+  const grid=$("#activityResortCards");if(!grid)return;
+  $("#activityCardCount").textContent=`${matches.length} matching ${matches.length===1?"resort":"resorts"}`;
+  $("#activityMatchingCount").textContent=`${matches.length} ${matches.length===1?"destination":"destinations"}`;
+  grid.innerHTML=matches.map((r,index)=>{
+    const activities=(r.activities||[]).slice(0,4).map(a=>`<span class="activity-resort-tag">${escapeHTML(a)}</span>`).join("");
+    const stats=r.mountainStats||{};
+    const facts=[[stats.summitElevationM,"m summit"],[stats.courses,"courses"],[stats.lifts,"lifts"]].filter(([v])=>v!==undefined&&v!==null&&v!=="").slice(0,3);
+    const factMarkup=facts.map(([v,label])=>`<span><b>${Number(v).toLocaleString("en-US")}</b> ${label}</span>`).join("");
+    return `<article class="activity-resort-card" data-activity-card="${escapeHTML(r.id)}">
+      <div class="activity-resort-image">${photoMarkup(r)}<span class="activity-resort-region">${escapeHTML((r.region||"JAPAN").toUpperCase())}</span></div>
+      <div class="activity-resort-content"><div class="activity-resort-location">${escapeHTML(r.area||"Area not listed")} · ${escapeHTML(r.prefecture||"Japan")}</div>
+      <h4>${escapeHTML(r.name)}</h4><p>${escapeHTML(r.description||"Explore this mountain destination in the official resort guide.")}</p>
+      <div class="activity-resort-tags">${activities}</div><div class="activity-resort-facts">${factMarkup||"<span>Mountain statistics not verified</span>"}</div>
+      <div class="activity-resort-actions"><button type="button" class="activity-locate-button" data-activity-locate="${escapeHTML(r.id)}">Locate on map <span>⌖</span></button><a class="activity-profile-button" href="./?page=resort&amp;id=${encodeURIComponent(r.id)}">Explore resort ↗</a></div></div></article>`;
+  }).join("")||'<div class="activity-cards-empty"><b>No matching destinations found.</b><span>Try a different resort name, city or prefecture, or choose another activity.</span></div>';
+  grid.querySelectorAll("[data-activity-locate]").forEach(button=>button.addEventListener("click",()=>setActiveActivityCard(button.dataset.activityLocate,true)));
+  grid.querySelectorAll("[data-activity-card]").forEach(card=>card.addEventListener("click",event=>{if(event.target.closest("a,button"))return;setActiveActivityCard(card.dataset.activityCard,false)}));
+  matches.forEach(r=>loadResortPhoto(r));
+}
+function setActiveActivityCard(id,scrollToCard=false){
+  document.querySelectorAll("[data-activity-card]").forEach(card=>{
+    const active=card.dataset.activityCard===id;
+    card.classList.toggle("is-map-selected",active);
+    if(active){card.setAttribute("aria-current","true");if(scrollToCard)card.scrollIntoView({behavior:"smooth",block:"center"})}
+    else{card.removeAttribute("aria-current")}
   });
-  select.addEventListener("change",()=>renderActivityMap(select.value));
-  renderActivityMap("all");
+  const marker=state.activityMarkers.get(id);
+  if(marker&&state.activityMap){
+    state.activityMap.setView(marker.getLatLng(),10,{animate:true});
+    marker.openPopup();
+  }
 }
 function renderActivityMap(activity="all"){
-  const matches=state.resorts.filter(r=>activity==="all"||(r.activities||[]).includes(activity));
+  const matches=activityDestinationMatches(activity);
   state.activityMarkers.forEach((marker,id)=>{
-    const r=state.resorts.find(x=>x.id===id),show=activity==="all"||(r.activities||[]).includes(activity);
-    if(show){if(!state.activityMap.hasLayer(marker))marker.addTo(state.activityMap)}else if(state.activityMap.hasLayer(marker))state.activityMap.removeLayer(marker);
+    const r=state.resorts.find(x=>x.id===id);
+    const show=matches.some(match=>match.id===id);
+    if(show){if(!state.activityMap.hasLayer(marker))marker.addTo(state.activityMap)}
+    else if(state.activityMap.hasLayer(marker))state.activityMap.removeLayer(marker);
   });
-  $("#activityMapCount").textContent=`${matches.length} ${matches.length===1?"destination":"destinations"} ${activity==="all"?"listed":`with ${activity.toLowerCase()} listed`}`;
-  $("#activityMapList").innerHTML=matches.map(r=>`<button type="button" class="activity-map-result" data-activity-open="${escapeHTML(r.id)}"><b>${escapeHTML(r.name)}</b><span>${escapeHTML(r.area)} · ${escapeHTML(r.prefecture)}</span></button>`).join("")||'<p class="activity-map-empty">No destinations currently list this activity in the guide.</p>';
-  $("#activityMapList").querySelectorAll("[data-activity-open]").forEach(b=>b.addEventListener("click",()=>{const r=state.resorts.find(x=>x.id===b.dataset.activityOpen);if(!r)return;state.activityMap.setView([r.lat,r.lng],10,{animate:true});state.activityMarkers.get(r.id)?.openPopup()}));
-  if(matches.length){const bounds=L.latLngBounds(matches.map(r=>[r.lat,r.lng]));state.activityMap.fitBounds(bounds.pad(.12),{maxZoom:8})}
+  $("#activityMapCount").textContent=`${matches.length} ${matches.length===1?"destination":"destinations"} ${activity==="all"?"matching your search":`matching ${activity.toLowerCase()}`}`;
+  $("#activityMapList").innerHTML=matches.map(r=>`<button type="button" class="activity-map-result" data-activity-open="${escapeHTML(r.id)}"><b>${escapeHTML(r.name)}</b><span>${escapeHTML(r.area)} · ${escapeHTML(r.prefecture)}</span></button>`).join("")||'<p class="activity-map-empty">No destinations match this search. Try another name or prefecture.</p>';
+  $("#activityMapList").querySelectorAll("[data-activity-open]").forEach(b=>b.addEventListener("click",()=>setActiveActivityCard(b.dataset.activityOpen,true)));
+  renderActivityCards(matches);
+  if(state.activityMap&&matches.length){const bounds=L.latLngBounds(matches.map(r=>[r.lat,r.lng]));state.activityMap.fitBounds(bounds.pad(.12),{maxZoom:8})}
 }
 function focusMarker(id){const m=state.markers.get(id);if(m){state.map.setView(m.getLatLng(),10,{animate:true});m.openPopup()}}
 
@@ -598,78 +690,132 @@ function renderRecommendations(){
   root.querySelectorAll("[data-rec-open]").forEach(b=>b.addEventListener("click",()=>{const r=state.resorts.find(x=>x.id===b.dataset.recOpen);if(r)openModal(r)}));
 }
 
-function webcamCacheUrl(url, bucket){
-  if(!url)return '';
-  const join=url.includes('?')?'&':'?';
-  return `${url}${join}cjsnow=${bucket}`;
+const webcamAvailability = new Map();
+function webcamKey(resort,camera){return String(resort.id)+"|"+String(camera.url||"");}
+function webcamCacheUrl(url,bucket){
+  if(!url)return "";
+  const join=url.includes("?")?"&":"?";
+  return url+join+"cjsnow="+bucket;
 }
 function webcamVideoId(url){
-  try{const u=new URL(url);if(u.hostname.includes('youtube.com'))return u.searchParams.get('v');if(u.hostname==='youtu.be')return u.pathname.slice(1)}catch(e){}
+  try{const u=new URL(url);if(u.hostname.includes("youtube.com"))return u.searchParams.get("v");if(u.hostname==="youtu.be")return u.pathname.slice(1)}catch(e){}
   return null;
 }
-function webcamPreviewMarkup(c,idx){
-  const videoId=webcamVideoId(c.url);
-  const refresh=Math.max(30,Number(c.previewRefreshSeconds)||(videoId?120:60));
-  let previewUrl=c.previewUrl|| (videoId?`https://i.ytimg.com/vi/${videoId}/hqdefault_live.jpg`:null);
+function webcamSourceKind(camera){
+  if(webcamVideoId(camera.url))return "youtube";
+  if(camera.previewUrl)return "still";
+  return "external";
+}
+function webcamStatus(camera,resort){
+  const kind=webcamSourceKind(camera),state=webcamAvailability.get(webcamKey(resort,camera));
+  if(kind==="external")return {key:"external",label:"EXTERNAL VIEWER",detail:"Provider page · not independently checked"};
+  if(state==="unavailable")return {key:"unavailable",label:"PREVIEW UNAVAILABLE",detail:"Preview image did not load in this browser"};
+  if(state==="responding")return {key:"responding",label:kind==="youtube"?"THUMBNAIL RESPONDING":"PREVIEW RESPONDING",detail:kind==="youtube"?"Thumbnail loaded · stream status not verified":"Camera image endpoint responded"};
+  return {key:"checking",label:"CHECKING PREVIEW",detail:"Waiting for preview image response"};
+}
+function updateWebcamSummary(){
+  const node=$("#webcamSummary");if(!node)return;
+  const cameras=state.resorts.flatMap(r=>(r.webcams||[]).filter(c=>c&&c.url).map(c=>({r,c})));
+  const previews=cameras.filter(({c})=>webcamSourceKind(c)!=="external");
+  const external=cameras.length-previews.length;
+  const responding=previews.filter(({r,c})=>webcamAvailability.get(webcamKey(r,c))==="responding").length;
+  const unavailable=previews.filter(({r,c})=>webcamAvailability.get(webcamKey(r,c))==="unavailable").length;
+  node.innerHTML=[
+    ["CAMERA LINKS",cameras.length,"Across "+new Set(cameras.map(x=>x.r.id)).size+" resort locations"],
+    ["IMAGE PREVIEWS",previews.length,"Still images and YouTube thumbnails"],
+    ["EXTERNAL VIEWERS",external,"Operator-hosted camera pages"],
+    ["PREVIEWS RESPONDING",responding,unavailable+" preview(s) unavailable in this session"]
+  ].map((x,i)=>'<article class="'+(i===3?"p59-stat-emphasis":"")+'"><span>'+x[0]+'</span><b>'+x[1]+'</b><small>'+escapeHTML(x[2])+'</small></article>').join("");
+}
+function updateWebcamCount(visible,all){
+  const node=$("#webcamCount");if(!node)return;
+  const responding=all.filter(({r,c})=>webcamAvailability.get(webcamKey(r,c))==="responding").length;
+  const unavailable=all.filter(({r,c})=>webcamAvailability.get(webcamKey(r,c))==="unavailable").length;
+  node.textContent=visible+" of "+all.length+" camera links shown · "+responding+" previews responding · "+unavailable+" unavailable";
+}
+function webcamPreviewMarkup(camera,resort,idx){
+  const videoId=webcamVideoId(camera.url);
+  const refresh=Math.max(30,Number(camera.previewRefreshSeconds)||(videoId?120:60));
+  const previewUrl=camera.previewUrl||(videoId?"https://i.ytimg.com/vi/"+videoId+"/hqdefault_live.jpg":null);
+  const status=webcamStatus(camera,resort);
   if(!previewUrl){
-    return `<div class="webcam-preview webcam-preview-empty"><div class="webcam-preview-empty-icon">◉</div><div><strong>Preview hosted by camera provider</strong><span>This source does not expose a reusable still image. Use the original or alternative viewer.</span></div><span class="webcam-preview-tag">EXTERNAL VIEWER</span></div>`;
+    return '<div class="webcam-preview webcam-preview-empty p59-camera-empty"><div class="webcam-preview-empty-icon">◉</div><div><strong>Camera hosted by provider</strong><span>Open the operator’s camera page to view the current image or stream.</span></div><span class="webcam-preview-tag">EXTERNAL VIEWER</span></div>';
   }
   const bucket=Math.floor(Date.now()/(refresh*1000));
-  const kind=videoId?'youtube':'still';
-  const kicker=videoId?'YOUTUBE CAMERA FRAME':'LIVE CAMERA STILL';
-  const play=videoId?`<button type="button" class="webcam-play-btn" data-webcam-play="${idx}" data-video-id="${escapeHTML(videoId)}">▶ Play live feed</button>`:'';
-  return `<div class="webcam-preview webcam-preview-${kind}" data-preview-kind="${kind}"><img class="webcam-preview-image" src="${escapeHTML(webcamCacheUrl(previewUrl,bucket))}" data-preview-src="${escapeHTML(previewUrl)}" data-preview-refresh="${refresh}" loading="lazy" decoding="async" alt="${escapeHTML(c.label)} live camera preview"/><span class="webcam-preview-tag">${kicker}</span><span class="webcam-preview-unavailable" hidden>Preview is unavailable right now</span>${play}</div>`;
+  const kind=videoId?"youtube":"still";
+  const play=videoId?'<button type="button" class="webcam-play-btn" data-webcam-play="'+idx+'" data-video-id="'+escapeHTML(videoId)+'">▶ Open live player</button>':"";
+  return '<div class="webcam-preview webcam-preview-'+kind+' p59-camera-preview" data-preview-kind="'+kind+'"><img class="webcam-preview-image" src="'+escapeHTML(webcamCacheUrl(previewUrl,bucket))+'" data-preview-src="'+escapeHTML(previewUrl)+'" data-preview-refresh="'+refresh+'" data-camera-key="'+escapeHTML(webcamKey(resort,camera))+'" loading="lazy" decoding="async" alt="'+escapeHTML(resort.name+" — "+camera.label+" camera preview")+'"><span class="webcam-preview-tag">'+(videoId?"YOUTUBE THUMBNAIL":"OPERATOR IMAGE")+'</span><span class="p59-camera-status p59-status-'+status.key+'" data-camera-status-tag>'+status.label+'</span><span class="webcam-preview-unavailable" hidden>Preview image unavailable</span>'+play+'</div>';
 }
 function startWebcamPreviewRefresh(){
   if(window.__cjsnowWebcamRefresh)return;
-  window.__cjsnowWebcamRefresh=setInterval(()=>{
+  window.__cjsnowWebcamRefresh=window.setInterval(()=>{
     if(document.hidden)return;
-    document.querySelectorAll('#webcamGrid img[data-preview-src]').forEach(img=>{
+    document.querySelectorAll("#webcamGrid img[data-preview-src]").forEach(img=>{
       const seconds=Math.max(30,Number(img.dataset.previewRefresh)||60);
+      if(img.dataset.previewState==="unavailable")return;
       const bucket=Math.floor(Date.now()/(seconds*1000));
       img.src=webcamCacheUrl(img.dataset.previewSrc,bucket);
     });
   },30000);
 }
 function renderWebcams(){
-  const grid=$("#webcamGrid"),search=$("#webcamSearch"),pref=$("#webcamPrefecture");if(!grid)return;
+  const grid=$("#webcamGrid"),search=$("#webcamSearch"),pref=$("#webcamPrefecture"),type=$("#webcamType"),availability=$("#webcamAvailability");
+  if(!grid)return;
   if(pref){const existing=new Set([...pref.options].map(o=>o.value));[...new Set(state.resorts.map(r=>r.prefecture))].sort().forEach(name=>{if(!existing.has(name)){const o=document.createElement("option");o.value=name;o.textContent=name;pref.append(o)}})}
-  const q=(search?.value||"").trim().toLowerCase(),p=pref?.value||"";
-  const resorts=state.resorts.filter(r=>(!p||r.prefecture===p)&&(!q||`${r.name} ${r.area} ${r.prefecture}`.toLowerCase().includes(q))).sort((a,b)=>a.prefecture.localeCompare(b.prefecture)||a.name.localeCompare(b.name));
-  const rows=resorts.flatMap(r=>(r.webcams||[]).map(c=>({r,c}))).filter(x=>x.c&&x.c.url);
-  const resortCount=new Set(rows.map(x=>x.r.id)).size;
-  const previewCount=rows.filter(({c})=>c.previewUrl||webcamVideoId(c.url)).length;
-  const count=$("#webcamCount");if(count)count.textContent=`${rows.length} camera links · ${resortCount} resorts · ${previewCount} preview images`;
+  const q=(search?.value||"").trim().toLowerCase(),p=pref?.value||"",t=type?.value||"",av=availability?.value||"";
+  const resortRows=state.resorts.filter(r=>(!p||r.prefecture===p)&&(!q||(""+r.name+" "+r.area+" "+r.prefecture).toLowerCase().includes(q)));
+  const all=resortRows.flatMap(r=>(r.webcams||[]).filter(c=>c&&c.url).map(c=>({r,c})));
+  const noCamera=resortRows.filter(r=>!(r.webcams||[]).some(c=>c&&c.url));
+  const rows=all.filter(({r,c})=>{
+    const kind=webcamSourceKind(c),status=webcamStatus(c,r).key;
+    if(av==="unlisted")return false;
+    if(q&&!(String(r.name+" "+r.area+" "+r.prefecture+" "+(c.label||"")).toLowerCase().includes(q)))return false;
+    if(t&&kind!==t)return false;
+    if(av==="responding"&&status!=="responding")return false;
+    if(av==="unavailable"&&status!=="unavailable")return false;
+    if(av==="external"&&kind!=="external")return false;
+    return true;
+  });
   const cards=rows.map(({r,c},idx)=>{
-    const preview=webcamPreviewMarkup(c,idx);
-    const viewer=c.viewerUrl?`<a class="webcam-alternative-link" href="${escapeHTML(c.viewerUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(c.viewerLabel||'Alternative camera viewer')} ↗</a>`:'';
-    const description=(c.previewUrl||webcamVideoId(c.url))
-      ? `${escapeHTML(c.previewSourceLabel||(webcamVideoId(c.url)?'YouTube live camera thumbnail':'Original camera still'))} · Preview refreshes automatically; feed availability may change.`
-      : `The operator hosts this camera on its own viewer. This guide links to the original source rather than copying a restricted feed.`;
-    return `<article class="webcam-card webcam-live-card">${preview}<div class="webcam-card-body"><span>${escapeHTML(r.prefecture.toUpperCase())} · ${escapeHTML(r.area)}</span><h3>${escapeHTML(r.name)}</h3><p class="webcam-camera-label">${escapeHTML(c.label)}</p><p>${description}</p><div class="webcam-card-actions"><a class="webcam-open-link" href="${escapeHTML(c.url)}" target="_blank" rel="noopener noreferrer">Open original camera ↗</a>${viewer}</div></div></article>`;
+    const key=webcamKey(r,c),kind=webcamSourceKind(c),status=webcamStatus(c,r);
+    const preview=webcamPreviewMarkup(c,r,idx);
+    const viewer=c.viewerUrl?'<a class="webcam-alternative-link" href="'+escapeHTML(c.viewerUrl)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(c.viewerLabel||"Alternative camera viewer")+' ↗</a>':"";
+    const detail=kind==="youtube"?"YouTube thumbnail preview · the live stream is not verified until opened.":kind==="still"?"Operator-hosted image · refreshes on the provider’s published image URL.":"The camera is hosted by its operator; YUKITERRA links to the original viewer.";
+    const profile='<a class="p59-profile-link" href="./?page=resort&id='+encodeURIComponent(r.id)+'">Resort details ↗</a>';
+    return '<article class="webcam-card webcam-live-card p59-webcam-card" data-camera-key="'+escapeHTML(key)+'" data-camera-kind="'+kind+'" data-camera-status="'+status.key+'">'+preview+'<div class="webcam-card-body"><div class="p59-card-meta"><span>'+escapeHTML(r.prefecture.toUpperCase())+' · '+escapeHTML(r.area)+'</span><span class="p59-source-kind">'+(kind==="youtube"?"YOUTUBE":kind==="still"?"IMAGE FEED":"EXTERNAL")+'</span></div><h3>'+escapeHTML(r.name)+'</h3><p class="webcam-camera-label">'+escapeHTML(c.label)+'</p><p class="p59-camera-description">'+detail+'</p><div class="p59-card-links"><a class="webcam-open-link" href="'+escapeHTML(c.url)+'" target="_blank" rel="noopener noreferrer">'+(kind==="youtube"?"Open YouTube feed ↗":kind==="still"?"Open original camera ↗":"Open provider camera ↗")+'</a>'+viewer+'</div>'+profile+'</div></article>';
   }).join("");
-  const unmatched=resorts.filter(r=>!(r.webcams||[]).some(c=>c&&c.url)).map(r=>`<article class="webcam-card webcam-unlisted-card"><div class="webcam-preview webcam-preview-empty"><div class="webcam-preview-empty-icon">⌖</div><div><strong>No camera link found</strong><span>No matching camera source has been confirmed for this resort yet.</span></div></div><div class="webcam-card-body"><span>${escapeHTML(r.prefecture.toUpperCase())} · ${escapeHTML(r.area)}</span><h3>${escapeHTML(r.name)}</h3><p>No confirmed camera link is currently listed for this resort.</p><a class="webcam-open-link" href="${escapeHTML(r.official||'#')}" target="_blank" rel="noopener noreferrer">Check official resort site ↗</a></div></article>`).join("");
-  grid.innerHTML=cards+unmatched||'<p class="lift-status-empty">No resorts match this search.</p>';
-  grid.querySelectorAll('.webcam-preview-image').forEach(img=>img.addEventListener('error',()=>{
-    img.hidden=true;
-    const wrap=img.closest('.webcam-preview');
-    if(wrap){wrap.classList.add('webcam-preview-failed');const note=wrap.querySelector('.webcam-preview-unavailable');if(note)note.hidden=false;}
-  },{once:true}));
-  grid.querySelectorAll('[data-webcam-play]').forEach(button=>button.addEventListener('click',()=>{
-    const id=button.dataset.videoId,wrap=button.closest('.webcam-preview');if(!id||!wrap)return;
-    const frame=document.createElement('iframe');
-    frame.className='webcam-video-frame';
-    frame.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&controls=1&rel=0`;
-    frame.title='Live ski resort camera';
-    frame.loading='lazy';
-    frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  const showUnlisted=!t&&(!av||av==="unlisted");
+  const unmatched=showUnlisted?noCamera.map(r=>'<article class="webcam-card webcam-unlisted-card p59-webcam-card p59-no-camera"><div class="webcam-preview webcam-preview-empty"><div class="webcam-preview-empty-icon">⌖</div><div><strong>No camera link confirmed</strong><span>No verified camera source is listed for this resort yet.</span></div><span class="p59-camera-status p59-status-unlisted">NO CAMERA LISTED</span></div><div class="webcam-card-body"><div class="p59-card-meta"><span>'+escapeHTML(r.prefecture.toUpperCase())+' · '+escapeHTML(r.area)+'</span><span class="p59-source-kind">NOT LISTED</span></div><h3>'+escapeHTML(r.name)+'</h3><p class="p59-camera-description">No confirmed camera link is currently available in the directory.</p><a class="webcam-open-link" href="'+escapeHTML(r.official||"#")+'" target="_blank" rel="noopener noreferrer">Check official resort site ↗</a><a class="p59-profile-link" href="./?page=resort&id='+encodeURIComponent(r.id)+'">Resort details ↗</a></div></article>').join(""):"";
+  grid.innerHTML=cards+unmatched||'<p class="lift-status-empty">No cameras match these filters. Try another prefecture or camera type.</p>';
+  grid.querySelectorAll(".webcam-preview-image").forEach(img=>{
+    const setStatus=(status)=>{
+      const key=img.dataset.cameraKey;if(key)webcamAvailability.set(key,status);
+      img.dataset.previewState=status==="unavailable"?"unavailable":"responding";
+      const card=img.closest(".p59-webcam-card"),badge=card?.querySelector("[data-camera-status-tag]");
+      if(card){card.dataset.cameraStatus=status;if(badge){badge.textContent=status==="responding"?(img.closest(".webcam-preview")?.dataset.previewKind==="youtube"?"THUMBNAIL RESPONDING":"PREVIEW RESPONDING"):"PREVIEW UNAVAILABLE";badge.className="p59-camera-status p59-status-"+status;}}
+      if(status==="unavailable"){img.hidden=true;const wrap=img.closest(".webcam-preview");if(wrap){wrap.classList.add("webcam-preview-failed");const note=wrap.querySelector(".webcam-preview-unavailable");if(note)note.hidden=false;}}
+      updateWebcamSummary();updateWebcamCount(rows.length,all);
+    };
+    img.addEventListener("load",()=>setStatus("responding"),{once:true});
+    img.addEventListener("error",()=>setStatus("unavailable"),{once:true});
+    if(img.complete&&img.naturalWidth>0)setStatus("responding");
+    else if(img.complete&&img.naturalWidth===0&&img.currentSrc)setStatus("unavailable");
+  });
+  grid.querySelectorAll("[data-webcam-play]").forEach(button=>button.addEventListener("click",()=>{
+    const id=button.dataset.videoId,wrap=button.closest(".webcam-preview");if(!id||!wrap)return;
+    const frame=document.createElement("iframe");
+    frame.className="webcam-video-frame";
+    frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?autoplay=1&mute=1&controls=1&rel=0";
+    frame.title="YouTube ski resort camera player";
+    frame.loading="lazy";
+    frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
     frame.allowFullscreen=true;
-    frame.referrerPolicy='strict-origin-when-cross-origin';
+    frame.referrerPolicy="strict-origin-when-cross-origin";
     wrap.replaceChildren(frame);
   }));
+  updateWebcamSummary();updateWebcamCount(grid.querySelectorAll(".p59-webcam-card").length,all);
   startWebcamPreviewRefresh();
 }
-
 function yen(value){return value===null||value===undefined?"Not published":`¥${Number(value).toLocaleString("ja-JP")}`}
 function renderRoadCameras(){
   const grid=$("#roadCameraGrid"),search=$("#roadCameraSearch"),pref=$("#roadCameraPrefecture");if(!grid||!Array.isArray(state.roadCameras))return;
@@ -768,7 +914,7 @@ function renderFavourites(){
   const saved=state.resorts.filter(r=>state.favourites.has(r.id));
   if(!saved.length){grid.innerHTML='<div class="favourites-empty">No saved resorts yet. Select the ☆ on any resort card to build your shortlist.</div>';return}
   grid.innerHTML=saved.map(r=>`<article class="saved-card"><div><span>${escapeHTML(r.prefecture.toUpperCase())} · ${escapeHTML(r.area)}</span><b>${escapeHTML(r.name)}</b></div><button data-open-saved="${escapeHTML(r.id)}">View ↗</button><button data-remove-saved="${escapeHTML(r.id)}" aria-label="Remove ${escapeHTML(r.name)}">×</button></article>`).join("");
-  grid.querySelectorAll("[data-open-saved]").forEach(b=>b.addEventListener("click",()=>openModal(state.resorts.find(r=>r.id===b.dataset.openSaved))));
+  grid.querySelectorAll("[data-open-saved]").forEach(b=>b.addEventListener("click",()=>openResortProfile(state.resorts.find(r=>r.id===b.dataset.openSaved))));
   grid.querySelectorAll("[data-remove-saved]").forEach(b=>b.addEventListener("click",()=>toggleFavourite(b.dataset.removeSaved)));
 }
 function initTripPlanner(){
@@ -864,7 +1010,7 @@ async function copyTripPlan(){
   const mode=$("#tripTravelMode")?.selectedOptions[0]?.textContent||"Driving · car";
   const destination=`${r.name}, ${r.area}, ${r.prefecture}, Japan`;
   const route=origin==="Starting point not set"?"Add a starting point to create directions.":`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&travelmode=${encodeURIComponent($("#tripTravelMode").value)}`;
-  const details=`CENTRAL JAPAN SNOW GUIDE — TRIP PLAN
+  const details=`YUKITERRA JAPAN — TRIP PLAN
 Destination: ${destination}
 From: ${origin}
 Travel mode: ${mode}
@@ -900,13 +1046,16 @@ function wireEvents(){
   $("#costSearch")?.addEventListener("input",renderCostComparison);$("#costPrefecture")?.addEventListener("change",renderCostComparison);
   ["costDays","costDayType","costAdults","costChildren","costSeniors","costIncludeRental"].forEach(id=>$("#"+id)?.addEventListener("change",renderCostComparison));
   $("#webcamSearch")?.addEventListener("input",renderWebcams);$("#webcamPrefecture")?.addEventListener("change",renderWebcams);
+  $("#webcamType")?.addEventListener("change",renderWebcams);$("#webcamAvailability")?.addEventListener("change",renderWebcams);
+  $("#webcamReset")?.addEventListener("click",()=>{["webcamSearch","webcamPrefecture","webcamType","webcamAvailability"].forEach(id=>{const node=$("#"+id);if(node)node.value="";});renderWebcams();});
   $("#smartTripMatch")?.addEventListener("click",renderSmartTripMatches);
   $("#trailSearch")?.addEventListener("input",renderTrailLibrary);$("#trailPrefecture")?.addEventListener("change",renderTrailLibrary);
   $("#searchInput").addEventListener("input",applyFilters);$("#prefectureFilter").addEventListener("change",applyFilters);$("#levelFilter").addEventListener("change",applyFilters);$("#resortSort")?.addEventListener("change",applyFilters);$("#searchButton").addEventListener("click",()=>{applyFilters();$("#resorts").scrollIntoView({behavior:"smooth"})});
   $("#quickFilters").addEventListener("click",e=>{const b=e.target.closest("[data-quick]");if(!b)return;state.quick=b.dataset.quick;document.querySelectorAll("[data-quick]").forEach(x=>{const active=x===b;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});applyFilters()});
-  $("#activityFilters").addEventListener("click",e=>{const b=e.target.closest("[data-activity]");if(!b)return;state.activityFilter=b.dataset.activity;$("#activityMapFilter").value=state.activityFilter;renderActivityMap(state.activityFilter);document.querySelectorAll("[data-activity]").forEach(x=>x.classList.toggle("active",x===b));state.quick="all";document.querySelectorAll("[data-quick]").forEach(x=>{const active=x.dataset.quick==="all";x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});applyFilters();$("#resorts").scrollIntoView({behavior:"smooth"});});
+  $("#destinationTypeFilters")?.addEventListener("click",e=>{const b=e.target.closest("[data-destination-type]");if(!b)return;state.category=b.dataset.destinationType;document.querySelectorAll("[data-destination-type]").forEach(x=>{const active=x===b;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});applyFilters()});
+  $("#activityFilters").addEventListener("click",e=>{const b=e.target.closest("[data-activity]");if(!b)return;state.activityFilter=b.dataset.activity;$("#activityMapFilter").value=state.activityFilter;$("#activityDestinationSearch").value="";renderActivityMap(state.activityFilter);document.querySelectorAll("[data-activity]").forEach(x=>x.classList.toggle("active",x===b));state.quick="all";document.querySelectorAll("[data-quick]").forEach(x=>{const active=x.dataset.quick==="all";x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});$(".activity-map-panel")?.scrollIntoView({behavior:"smooth",block:"start"});});
   $("#showMore").addEventListener("click",()=>{state.visible+=9;renderCards()});
-  $("#clearFilters").addEventListener("click",()=>{$("#searchInput").value="";$("#prefectureFilter").value="";$("#levelFilter").value="";if($("#resortSort"))$("#resortSort").value="recommended";state.sort="recommended";state.quick="all";state.activityFilter="all";$("#activityMapFilter").value="all";renderActivityMap("all");document.querySelectorAll("[data-activity]").forEach(x=>x.classList.toggle("active",x.dataset.activity==="all"));document.querySelectorAll("[data-quick]").forEach(x=>{const active=x.dataset.quick==="all";x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});applyFilters()});
+  $("#clearFilters").addEventListener("click",()=>{$("#searchInput").value="";$("#prefectureFilter").value="";$("#levelFilter").value="";if($("#resortSort"))$("#resortSort").value="recommended";state.sort="recommended";state.quick="all";state.category="all";document.querySelectorAll("[data-destination-type]").forEach(x=>{const active=x.dataset.destinationType==="all";x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});state.activityFilter="all";$("#activityMapFilter").value="all";if($("#activityDestinationSearch"))$("#activityDestinationSearch").value="";state.activityFilter="all";renderActivityMap("all");document.querySelectorAll("[data-activity]").forEach(x=>x.classList.toggle("active",x.dataset.activity==="all"));document.querySelectorAll("[data-quick]").forEach(x=>{const active=x.dataset.quick==="all";x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});applyFilters()});
   $("#modalClose").addEventListener("click",closeModal);$("#resortModal").addEventListener("click",e=>{if(e.target===$("#resortModal"))closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
   document.querySelectorAll("[data-region]").forEach(b=>b.addEventListener("click",()=>{state.quick=b.dataset.region;document.querySelectorAll("[data-quick]").forEach(x=>{const active=x.dataset.quick===state.quick;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});applyFilters();$("#resorts").scrollIntoView({behavior:"smooth"})}));
   $("#menuToggle").addEventListener("click",()=>{const open=$("#mainNav").classList.toggle("open");$("#menuToggle").setAttribute("aria-expanded",String(open))});
@@ -1053,7 +1202,7 @@ async function init(){
   state.roadCameras=optionalLoads[0].status==="fulfilled"?optionalLoads[0].value:[];
   state.pricing=optionalLoads[1].status==="fulfilled"?optionalLoads[1].value:{};
   $("#resortMapClose")?.addEventListener("click",closeResortMapModal);$("#resortMapModal")?.addEventListener("click",e=>{if(e.target.id==="resortMapModal")closeResortMapModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeResortMapModal()});
-  populatePrefectures();loadFavourites();restorePhotoCache();state.filtered=[...state.resorts];renderCards();renderDataAudit();renderLiftStatus();renderTrailLibrary();setupLazyMapInitialisation();wireEvents();if($("#snow-report")?.style.display!=="none")initWeatherPicker();renderCompare();if($("#webcams")?.style.display!=="none")renderWebcams();renderRoadCameras();renderCostComparison();initTripPlanner();renderFavourites();setupTripChecklist();setupShortlistTransfer();setupLazyPhotoLoading();
+  populatePrefectures();loadFavourites();restorePhotoCache();state.filtered=[...state.resorts];renderCards();renderDataAudit();renderLiftStatus();renderTrailLibrary();setupLazyMapInitialisation();wireEvents();if($("#snow-report")?.style.display!=="none")initWeatherPicker();renderCompare();if($("#webcams")?.style.display!=="none")renderWebcams();renderRoadCameras();renderFavourites();setupShortlistTransfer();setupLazyPhotoLoading();
 }
 document.addEventListener("DOMContentLoaded",init);
 
@@ -1082,7 +1231,7 @@ document.addEventListener("DOMContentLoaded",init);
     "Find a resort":"スキー場を検索","Loading resort reports…":"運行情報を読み込んでいます…","Hakuba Valley — weather, snow depth & lift status ↗":"Hakuba Valley — 天気・積雪・リフト運行状況 ↗","SNOLIO — Japan resort operating reports ↗":"SNOLIO — 国内スキー場の営業情報 ↗","SnowJapan — daily regional reports ↗":"SnowJapan — 地域別の日次レポート ↗",
     "MOUNTAIN NAVIGATION":"山岳ガイド","Find published piste maps and compare mountain scale, vertical drop and run length where the directory has sourced figures.":"公開されているゲレンデマップを探し、データが確認できる場合は山の規模・標高差・最長滑走距離を比較できます。",
     "Map policy:":"マップ掲載方針:","Direct map links are provided only where a published resort or resort-network map was identified. Other resorts link to their operator website and a targeted map search. Trail geometry and individual run details are never fabricated.":"スキー場またはスキー場ネットワークが公開するマップを確認できた場合のみ、マップへ直接リンクしています。それ以外は公式サイトやマップ検索へ案内します。コース形状や個別コース情報を創作することはありません。",
-    "Search mountain":"スキー場名で検索","37 resort profiles":"37か所のスキー場プロフィール","Difficulty colours are a general reading aid; each operator's own map legend takes precedence.":"難易度の色分けは一般的な目安です。各スキー場が掲載するマップの凡例を優先してください。",
+    "Search mountain":"スキー場名で検索","60 destination profiles":"60か所のスキー目的地プロフィール","Difficulty colours are a general reading aid; each operator's own map legend takes precedence.":"難易度の色分けは一般的な目安です。各スキー場が掲載するマップの凡例を優先してください。",
     "WEATHER & SNOW OUTLOOK":"天気・積雪予報","Seven-day snowfall and weather outlook for the selected resort. Forecast values are model estimates, not official resort measurements.":"選択したスキー場の7日間の降雪・天気予報です。予報値はモデルによる推定であり、スキー場の公式観測値ではありません。",
     "Choose a resort":"スキー場を選択","Loading forecast…":"予報を読み込んでいます…","Hourly snow outlook":"時間ごとの降雪予報","Snowfall · temperature · wind":"降雪・気温・風","Coming days":"今後の日別予報","Daily model forecast":"日ごとのモデル予報","Forecast provider:":"予報提供元:","Open-Meteo":"Open-Meteo",". Weather is modelled for the resort's mapped coordinates and may differ from conditions at the summit or on individual slopes. Always check the resort's official operating and safety updates before travelling.":"。スキー場の地図上の座標を基にした予報のため、山頂や各コースの実際の状況とは異なる場合があります。出発前に公式の営業・安全情報をご確認ください。",
     "MORE THAN SKIING":"スキーだけではない冬の楽しみ","Explore activities offered at destinations across Central Japan. Select an activity to find resorts that list it. Availability can vary by season.":"中部日本のスキー場で楽しめるアクティビティを紹介します。項目を選ぶと、掲載情報のあるスキー場を探せます。実施状況は季節によって異なります。",
@@ -1098,7 +1247,7 @@ document.addEventListener("DOMContentLoaded",init);
     "FROM YOUR DOOR TO THE SLOPES":"自宅からゲレンデまで","Plan a drive or public-transport journey, then find useful stops and places around your selected resort.":"車や公共交通機関での移動を計画し、選択したスキー場周辺の便利な施設を探せます。","DESTINATION RESORT":"目的地のスキー場","STARTING POINT":"出発地","TRAVEL MODE":"移動手段","Driving · car":"車","Public transport · train & bus":"公共交通機関・電車とバス","Plan route ↗":"ルートを検索 ↗","Find hotels & stays ↗":"ホテル・宿を探す ↗","◎ Use my current location":"◎ 現在地を使用","Enter a town or station, choose your travel mode, or use your device location. Routes open in Google Maps.":"市町村・駅を入力して移動手段を選択するか、端末の現在地を使用してください。ルートはGoogleマップで開きます。","FIND PLACES NEAR THE RESORT":"スキー場周辺の施設を探す","Copy trip details":"旅行情報をコピー","Make the journey part of the adventure.":"移動時間も旅の楽しみに。","Route times, fares, service schedules and local facilities can change. Google Maps provides route guidance; confirm winter access, shuttle reservations, parking and opening hours with the relevant operator.":"所要時間・運賃・運行時刻・周辺施設の情報は変更される場合があります。Googleマップでルートを確認し、冬季の道路状況・シャトル予約・駐車場・営業時間は各運営者にご確認ください。",
     "BEFORE YOU LEAVE":"出発前の確認","Winter trip checklist":"冬の旅行チェックリスト","Tick off your preparations. Your progress is saved in this browser.":"準備ができた項目にチェックしてください。進捗はこのブラウザーに保存されます。","Reset checklist":"チェックをリセット","Confirm winter tyres are fitted and in good condition":"冬用タイヤを装着し、状態を確認する","Carry compatible snow chains and know how to fit them":"適合するタイヤチェーンを携行し、装着方法を確認する","Check JARTIC road closures and traffic information":"JARTICで通行止め・交通情報を確認する","Check JMA weather warnings and heavy-snow forecasts":"気象庁の警報・大雪予報を確認する","Confirm resort opening, lift status and operating hours":"スキー場の営業・リフト運行・営業時間を確認する","Confirm parking, access road and payment arrangements":"駐車場・アクセス道路・支払い方法を確認する","Pack warm layers, gloves, helmet and essential equipment":"防寒着・手袋・ヘルメット・必要な装備を準備する","Charge your phone and share your travel plan":"携帯電話を充電し、旅行計画を共有する","0 of 8 completed":"8項目中0項目完了","Mountain weather and road conditions can change quickly. This checklist is a planning aid, not a substitute for official warnings or resort instructions.":"山の天候や道路状況は急変することがあります。このチェックリストは準備の補助であり、公式警報やスキー場の案内に代わるものではありません。",
     "YOUR PERSONAL SHORTLIST":"あなたのお気に入りリスト","Save resorts you want to visit. Your shortlist is stored in this browser on this device.":"行きたいスキー場を保存できます。お気に入りリストはこの端末のブラウザーに保存されます。","Export shortlist ↓":"お気に入りをエクスポート ↓","Import shortlist ↑":"お気に入りをインポート ↑",
-    "BUILT FOR THE LOVE OF SNOW":"雪を愛する人のために","Your next":"次の","snow day starts":"雪山の一日は","here.":"ここから。","Central Japan Snow Guide is an independent discovery guide for skiers and snowboarders. Find destinations, compare the basics and plan a winter adventure across the region.":"Central Japan Snow Guideは、スキーヤーとスノーボーダーのための独立した情報ガイドです。目的地を探し、基本情報を比較して、この地域の冬の旅を計画しましょう。","INDEPENDENT · REGIONAL · RIDER-FOCUSED":"独立運営 · 地域密着 · 滑る人のために","Back to top ↑":"ページ上部へ ↑","Snow outlook · Resort comparison · Official mountain links":"積雪予報 · スキー場比較 · 公式山岳情報リンク",
+    "BUILT FOR THE LOVE OF SNOW":"雪を愛する人のために","Your next":"次の","snow day starts":"雪山の一日は","here.":"ここから。","YUKITERRA JAPAN is an independent discovery guide for skiers and snowboarders. Find destinations, compare the basics and plan a winter adventure across Japan’s snow country.":"YUKITERRA JAPANは、スキーヤーとスノーボーダーのための独立した情報ガイドです。目的地を探し、基本情報を比較して、日本の雪国の冬の旅を計画しましょう。","INDEPENDENT · REGIONAL · RIDER-FOCUSED":"独立運営 · 地域密着 · 滑る人のために","Back to top ↑":"ページ上部へ ↑","Snow outlook · Resort comparison · Official mountain links":"積雪予報 · スキー場比較 · 公式山岳情報リンク",
     "RESORT FIELD GUIDE":"スキー場ガイド","RESORT PHOTOGRAPH":"スキー場の写真","Loading resort photo…":"スキー場の写真を読み込んでいます…","PREFECTURE":"都道府県","RIDING LEVELS":"滑走レベル","HIGHLIGHTS":"おすすめポイント","Mountain statistics":"山岳データ","Winter activities":"冬のアクティビティ","Trail map & course details":"ゲレンデマップ・コース詳細","Search for official trail map ↗":"公式ゲレンデマップを検索 ↗","Resort official site ↗":"スキー場公式サイト ↗","Trail layouts change by season. This guide links to resort-published map/search results; it does not draw unverified piste routes.":"コースレイアウトはシーズンごとに変わります。このガイドはスキー場が公開するマップや検索結果へリンクしており、未確認のコース経路を描画することはありません。","Lift & slope operating status":"リフト・コースの運行状況","Live lift and trail operation has not been independently verified for this resort. Check the operator's latest daily report for open lifts, open courses, closures, operating hours and weather-related changes.":"このスキー場のリフト・コースのリアルタイム運行状況は独自に確認していません。営業中のリフト・コース、休止情報、営業時間、天候による変更は運営者の最新日報をご確認ください。","Check official operating information ↗":"公式の運行情報を確認 ↗","Course difficulty mix":"コース難易度の割合","Facilities and resort highlights":"施設・スキー場の特徴","Only facilities specifically identified in this guide are shown. Other facilities are not yet verified; check the official resort website.":"このガイドで確認できた施設のみを表示しています。その他の施設は未確認のため、公式サイトをご確認ください。","Data sources and last review":"情報源・最終確認日","Official resort website ↗":"スキー場公式サイト ↗","Show on map":"地図で表示","☆ Save resort":"☆ お気に入りに保存","Directions ↗":"ルート案内 ↗","Nearby stays ↗":"周辺の宿泊施設 ↗","Resort details are a starting point for trip planning. Confirm lift operations, snow conditions, access, prices and seasonal schedules with the resort before travelling.":"スキー場情報は旅行計画の参考情報です。出発前にリフト運行・積雪・アクセス・料金・シーズン日程を各スキー場にご確認ください。"
   });
   Object.assign(DICT,{
@@ -1116,14 +1265,14 @@ document.addEventListener("DOMContentLoaded",init);
   Object.assign(DICT,{
     "ALPINE EDITORIAL · JAPAN WINTER COLLECTION":"アルパイン・エディトリアル · 日本の冬",
     "Chase the":"雪を","snow.":"追いかける","Discover Japan.":"日本を発見しよう。",
-    "From Toyama’s alpine peaks to the powder fields of Niigata and the slopes beneath Mount Fuji, discover 37 mountain destinations across Central Japan. Find the snow, read the conditions and plan your next winter escape.":"富山のアルプスから新潟のパウダースノー、富士山を望むゲレンデまで。中部日本の37の山岳リゾートを紹介します。積雪予報や現地情報を確認して、次の冬旅を計画しましょう。",
+    "From Toyama’s alpine peaks to the powder fields of Niigata and the slopes beneath Mount Fuji, discover 60 ski resorts, local ski areas and family snow parks across Central Japan. Find the snow, read the conditions and plan your next winter escape.":"富山のアルプスから新潟のパウダースノー、富士山を望むゲレンデまで。中部日本の60のスキーリゾート、ローカルスキー場、ファミリー向けスノーパークを紹介します。積雪予報や現地情報を確認して、次の冬旅を計画しましょう。",
     "Check snow conditions":"積雪状況を確認",
     "FOUR WAYS INTO WINTER":"4つのエリアから冬を楽しむ",
     "Find the mountain":"自分に合う山を","that moves you.":"見つけよう。",
     "Every range has its own rhythm. Start close to Toyama, follow the powder north, or head for the high alpine country. Your next winter story starts here.":"山ごとに異なる冬の魅力。富山から気軽に出かけるか、北へパウダーを追うか、高い山岳エリアを目指すか。次の冬の物語はここから始まります。",
     "START CLOSE TO HOME":"地元の山から","Hokuriku":"北陸","FOLLOW THE POWDER":"パウダーを追いかけて","Niigata":"新潟","GO HIGHER":"高い山へ","Nagano":"長野","WEEKEND ESCAPES":"週末の雪山","Gunma":"群馬","WINTER WITH A VIEW":"絶景と冬を","Yamanashi":"山梨",
     "Explore local mountains ↗":"近くの山を探す ↗","Discover powder country ↗":"パウダーエリアを探す ↗","Explore alpine terrain ↗":"アルプスの山を探す ↗","Explore Kanto slopes ↗":"関東のゲレンデを探す ↗","Find your Fuji view ↗":"富士山の絶景を探す ↗",
-    "37 DESTINATIONS":"37のスキー場","09 PREFECTURES":"9つの県","ONE CENTRAL JAPAN WINTER GUIDE":"中部日本の冬をひとつのガイドに","View all resorts ↗":"すべてのスキー場を見る ↗",
+    "60 DESTINATIONS":"60のスキー目的地","10 PREFECTURES":"10の県","ONE CENTRAL JAPAN WINTER GUIDE":"中部日本の冬をひとつのガイドに","View all resorts ↗":"すべてのスキー場を見る ↗",
     "YOUR MOUNTAIN TOOLKIT":"山を楽しむためのツール","Know before you go.":"出発前に知っておこう。","Make every run count.":"一滑りをもっと充実させよう。",
     "From the first snowfall forecast to the road home, the essential information for a better day in the mountains — brought together in one place.":"降雪予報から帰り道の道路情報まで。山で過ごす一日をより良くするための情報をひとつにまとめました。",
     "THE DAY IS YOURS":"最高の一日は自分でつくる","A little planning.":"少しの準備で。","A lot more mountain.":"山をもっと楽しもう。",
@@ -1194,10 +1343,10 @@ document.addEventListener("DOMContentLoaded",init);
   "RESORT GUIDES": "スキー場ガイド",
   "PREFECTURES": "都道府県",
   "Toyama · Niigata · Nagano · Yamanashi · Gunma and neighbouring regions": "富山・新潟・長野・山梨・群馬と周辺地域",
-  "TOYAMA CENTRAL SNOW GUIDE": "TOYAMA CENTRAL SNOW GUIDE",
+  "YUKITERRA JAPAN": "YUKITERRA JAPAN",
   "WINTER / JAPAN": "冬 / 日本",
   "Find ways to enjoy the snow beyond the ski run, then discover the resorts that list each experience.": "スキー以外の雪の楽しみ方を見つけ、体験情報を掲載しているスキー場を探しましょう。",
-  "Explore 37 resort guides across Central Japan. Filter the directory, compare mountain facts and follow each destination to its full profile.": "中部日本の37のスキー場ガイドを掲載。ディレクトリを絞り込み、山の情報を比較して、各スキー場の詳細プロフィールを確認できます。",
+  "Explore 60 resort and snow-park guides across Central Japan. Filter the directory, compare mountain facts and follow each destination to its full profile.": "中部日本の60のスキー場・雪遊び施設ガイドを掲載。ディレクトリを絞り込み、山の情報を比較して、各スキー場の詳細プロフィールを確認できます。",
   "Read the selected mountain’s modelled weather and snowfall outlook, with the forecast kept separate from operator-reported conditions.": "選択した山の天気・降雪予報を確認できます。モデル予報と運営者が発表する現地情報は分けて表示します。",
   "Compare recent and forecast snowfall, wind and model snow-depth estimates across the resort network.": "スキー場ネットワーク全体の過去・予測降雪量、風、モデルによる積雪深を比較できます。",
   "Compare refreshed weather-model readings at resort coordinates and use official resort reports for on-mountain decisions.": "スキー場の座標に基づく最新の気象モデル値を比較できます。現地での判断には公式レポートをご利用ください。",

@@ -1,0 +1,6 @@
+/* YUKITERRA JAPAN — Phase 49 direct resort profile navigation */
+.resort-card{cursor:pointer}
+.resort-card:focus-visible{outline:3px solid #d66d43;outline-offset:4px}
+.resort-card .discovery-primary-link{position:relative;z-index:1}
+.resort-card [data-compare],.resort-card [data-favourite]{position:relative;z-index:2}
+@media(prefers-reduced-motion:reduce){.resort-card{scroll-behavior:auto}}
