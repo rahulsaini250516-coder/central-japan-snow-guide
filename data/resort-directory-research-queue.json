@@ -4,7 +4,7 @@
   "purpose": "Discovery candidates from the Go! NAGANO 2026–27 shared lift-season-pass list. These are not counted as directory resorts until each candidate's distinct identity, operating status, official source, prefecture, locality and map coordinate have been independently checked.",
   "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
   "sourceLabel": "Go! NAGANO 2026–27 shared lift season-pass resort list",
-  "reviewStatus": "six candidates promoted after operator/source/location and distinct-identity review; daily operation remains time-sensitive",
+  "reviewStatus": "eleven candidates promoted after operator/source/location and distinct-identity review; daily operation remains time-sensitive",
   "candidates": [
     {
       "name": "Takeshi Banshogahara",
@@ -285,91 +285,126 @@
     {
       "name": "Yunomaru",
       "nameJa": "湯の丸スキー場",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation and snow conditions before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://yunomaru.co.jp/",
+        "prefecture": "Nagano",
+        "locality": "Tomi · Yunomaru Kogen",
+        "lat": 36.4258,
+        "lng": 138.4232,
+        "coordinateSource": "https://www.xionia.com/snow-atlas/resorts/yunomaru-ski-area/",
+        "identityAndClusterReview": "distinct operator ski area; adjacent Takamine Mountain Park is separately operated and separately mapped",
+        "statusReview": "official operator posted 2026-27 opening announcement; later reported weather-related delay and revised target of 2026-12-19",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
       "name": "Takamine Mountain Park",
       "nameJa": "高峰マウンテンパーク",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation and snow conditions before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://asama2000.com/",
+        "prefecture": "Nagano",
+        "locality": "Komoro · Takamine Kogen",
+        "lat": 36.4084,
+        "lng": 138.4633,
+        "coordinateSource": "https://powder-dayz.com/resorts/japan/takamine-mountain-park-ski-area/",
+        "identityAndClusterReview": "distinct official resort identity; separate from nearby Yunomaru",
+        "statusReview": "official operator site publishes current lift/course operation notices; seasonal operation",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
       "name": "YAMABOKU Wild Snow Park",
       "nameJa": "YAMABOKUワイルドスノーパーク",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation and snow conditions before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://yamaboku.co.jp/",
+        "prefecture": "Nagano",
+        "locality": "Takayama · Yamada Farm",
+        "lat": 36.6675074,
+        "lng": 138.460074,
+        "coordinateSource": "https://mapfan.com/spots/SCCCH%2CJ%2CGY",
+        "identityAndClusterReview": "distinct operator and ski-area identity; Tacochi route connects toward Yamada Onsen but this is not a second resort record",
+        "statusReview": "operator lists 2026-27 opening target 2026-12-19; check snow and lift status",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
       "name": "Kitashiga Komaruyama",
       "nameJa": "北志賀小丸山スキー場",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation and snow conditions before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://www.komaruyama.jp/",
+        "prefecture": "Nagano",
+        "locality": "Yamanouchi · Yomase",
+        "lat": 36.7933,
+        "lng": 138.4559,
+        "coordinateSource": "https://ski.yamato-kenkou.com/resort/kitashiga-komaruyama/",
+        "identityAndClusterReview": "distinct operator ski area; nearby Ryuoo and X-JAM are separate mapped resort identities",
+        "statusReview": "seasonal-operation; check operator",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
       "name": "X-JAM Takaifuji",
       "nameJa": "X-JAM高井富士",
-      "status": "official-2026-27-season-list-confirmed; operator-and-location-verification-pending",
+      "status": "verified-for-canonical-directory; current-daily-operation-not-guaranteed",
       "requiredChecks": [
-        "confirm distinct resort identity and avoid existing resort-cluster duplicates",
-        "confirm current operating/seasonal status from operator or official tourism source",
-        "confirm prefecture and locality",
-        "confirm map coordinate from an authoritative or traceable map source",
-        "record official URL and review date"
+        "recheck daily lift operation and snow conditions before travel"
       ],
       "seasonListEvidence": {
         "source": "https://www.go-nagano.net/hubfs/2026-27Skiresortseasonliftticket.pdf",
         "sourceLabel": "Go! NAGANO / Nagano Prefecture 2026–27 shared lift season-pass eligible ski-area list",
         "checkedDate": "2026-12-18",
         "evidenceScope": "Candidate name appears in the official 2026–27 shared lift season-pass list. This supports identity as a listed ski area for the season, but does not independently prove today's lift operation, exact coordinates, current operator URL, or separate resort identity where area clusters overlap."
+      },
+      "verifiedSourceFacts": {
+        "officialUrl": "https://x-jam.jp/",
+        "prefecture": "Nagano",
+        "locality": "Yamanouchi · Kita-Shiga",
+        "lat": 36.79826,
+        "lng": 138.41856,
+        "coordinateSource": "https://mapcarta.com/ja/W954664891",
+        "identityAndClusterReview": "distinct X-JAM ski area; same Mt. Kosha operator group also operates Yomase Onsen, which remains a separate candidate resort",
+        "statusReview": "official operator site publishes 2026-27 season-pass information; seasonal operation",
+        "reviewedDate": "2026-12-18"
       }
     },
     {
