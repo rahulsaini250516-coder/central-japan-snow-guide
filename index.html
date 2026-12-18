@@ -73,6 +73,7 @@
   <link rel="stylesheet" href="phase55.css">
   <link rel="stylesheet" href="phase58.css">
   <link rel="stylesheet" href="phase59.css">
+  <link rel="stylesheet" href="phase60.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -90,7 +91,7 @@
       <a href="?page=webcams">Webcams</a>
 
       <details class="nav-more"><summary>Explore</summary><div class="nav-more-menu">
-        <div class="nav-menu-group"><span>DISCOVER</span><a href="?page=activities">Winter activities</a><a href="?page=trail-maps">Trail maps</a><a href="?page=map">Resort map</a><a href="?page=compare">Compare resorts</a><a href="?page=nearby-guide">Nearby places</a></div>
+        <div class="nav-menu-group"><span>DISCOVER</span><a href="?page=activities">Winter activities</a><a href="?page=trail-maps">Trail maps</a><a href="?page=map">Resort map</a><a href="?page=compare">Compare resorts</a><a href="?page=live-map">YUKITERRA Live Mountain Map</a><a href="?page=nearby-guide">Nearby places</a></div>
         <div class="nav-menu-group"><span>SNOW & CONDITIONS</span><a href="?page=seasonal-status">Opening dates & season watch</a><a href="?page=snow-report">Mountain forecast</a><a href="?page=live-conditions">Regional weather</a><a href="?page=lift-status">Operator links</a><a href="?page=live-resort-conditions">Resort condition monitor</a><a href="?page=snow-intelligence#phase30-snow-history">Historical snow</a><a href="?page=snow-alerts">Snow alerts</a><a href="?page=road-cameras">Road cameras</a></div>
 
         <div class="nav-menu-group"><span>MY GUIDE</span><a href="?page=favourites">Saved resorts</a><a href="?page=crowd-reports">Crowd & snow journal</a><a href="?page=mobile-quality-audit">Site quality check</a></div>
@@ -708,6 +709,15 @@
       <div class="compare-table-wrap" id="compareTableWrap"><div class="compare-empty">Choose resorts using the “Add to compare” controls on resort cards.</div></div>
     </section>
 
+    <section class="p60-live-map-section section" id="live-mountain-map" aria-labelledby="p60Title">
+      <div class="p60-heading"><div><div class="eyebrow dark"><span></span> YUKITERRA LIVE · REGIONAL INTELLIGENCE</div><h2 id="p60Title">One region. <em>Every mountain.</em></h2><p>Explore resort locations alongside shared snowfall forecasts, current weather and verified camera links.</p></div><div class="p60-updated"><span class="p60-live-dot"></span><span id="p60Updated">Waiting for forecast data</span></div></div>
+      <div class="p60-metrics" aria-live="polite"><article><span>RESORTS IN VIEW</span><b id="p60ResortCount">—</b><small>Matching your filters</small></article><article><span>FORECAST COVERAGE</span><b id="p60ForecastCount">—</b><small>Shared model data</small></article><article><span>CAMERA LINKS</span><b id="p60CameraCount">—</b><small>Provider links in resort data</small></article><article><span>TOP FORECAST SNOWFALL</span><b id="p60TopSnow">—</b><small>Largest total in selected forecast window</small></article></div>
+      <div class="p60-toolbar"><label class="p60-search">SEARCH RESORT<input id="p60Search" type="search" placeholder="Resort, area or prefecture"></label><label>PREFECTURE<select id="p60Prefecture"><option value="">All prefectures</option></select></label><label>SNOWFALL LAYER<select id="p60SnowWindow"><option value="next24">Next 24 hours</option><option value="next72">Next 72 hours</option></select></label><label>VIEW<select id="p60ViewFilter"><option value="all">All resorts</option><option value="forecast">Forecast available</option><option value="cameras">Camera links available</option></select></label><button type="button" id="p60Reset" class="p60-reset">Reset</button><button type="button" id="p60Refresh" class="p60-refresh">Refresh forecast ↻</button></div>
+      <div class="p60-map-layout"><div class="p60-map-frame"><div class="p60-map-key"><span><i class="p60-key-snow"></i> Snowfall total (cm)</span><span><i class="p60-key-weather"></i> Camera link listed</span><span><i class="p60-key-empty"></i> Awaiting forecast</span></div><div id="p60Map" role="application" aria-label="Interactive map of ski resorts across Central Japan"></div><div class="p60-map-footer"><span>MAP DATA © OPENSTREETMAP CONTRIBUTORS</span><span>Forecast source: shared YUKITERRA model pipeline</span></div></div><aside class="p60-detail-panel" aria-label="Selected resort details"><div class="p60-detail-kicker">MOUNTAIN BRIEFING</div><div id="p60Detail"><div class="p60-detail-empty"><span>⛰</span><h3>Select a mountain</h3><p>Choose a map marker to inspect its forecast, snowfall outlook and available camera links.</p></div></div></aside></div>
+      <div class="p60-results-line"><span id="p60ResultCount" aria-live="polite">Loading resort locations…</span><span>MODEL FORECASTS ARE GUIDANCE, NOT OPERATOR SNOW REPORTS</span></div><div class="p60-resort-strip" id="p60ResortStrip"></div>
+      <p class="p60-disclaimer">Snowfall and weather values are model-derived forecasts from the existing shared forecast service. They are not measured snow-depth readings or official lift-operation reports. Camera links open the original provider; a listed link does not guarantee a live broadcast.</p>
+    </section>
+
     <section class="map-section" id="map-section">
       <div class="map-copy">
         <div class="eyebrow"><span></span> GET YOUR BEARINGS</div>
@@ -949,6 +959,7 @@
   <script src="shared-data.js"></script>
   <script src="app.js"></script>
   <script src="phase19.js" defer></script>
+  <script src="phase60.js" defer></script>
   <script src="phase20.js" defer></script>
   <script src="phase21.js" defer></script>
   <script src="phase22.js" defer></script>
@@ -1000,6 +1011,7 @@
     'lift-status': { ids: ['lift-status'], title: 'Lift & Slope Status' },
     'trail-maps': { ids: ['trail-maps'], title: 'Trail Maps' },
     map: { ids: ['map-section'], title: 'Resort Map' },
+    'live-map': { ids: ['live-mountain-map'], title: 'YUKITERRA Live Mountain Map' },
     compare: { ids: ['compare'], title: 'Resort Comparison' },
     webcams: { ids: ['webcams'], title: 'Webcams' },
     'road-cameras': { ids: ['road-cameras'], title: 'Winter Road Cameras' },
@@ -1008,6 +1020,7 @@
     'mobile-quality-audit': { ids: ['mobile-quality-audit'], title: 'Mobile Optimisation & Quality Assurance' },
     'live-operations': { ids: ['phase29-operations'], title: 'Lift Operations & Official Snow Reports' },
     'snow-history': { ids: ['snow-intelligence','phase30-snow-history'], title: 'YUKITERRA SNOW OUTLOOK — Forecast Centre' },
+    'live-map': 'Explore the Central Japan resort network with shared snowfall forecasts, weather conditions and original resort camera links.',
     'crowd-reports': { ids: ['phase31-crowd-log'], title: 'Crowd & Snow Observations' },
     'resort-rankings': { ids: ['phase33-rankings'], title: 'Transparent Resort Fit Rankings' },
     favourites: { ids: ['favourites'], title: 'Saved Resorts' }
