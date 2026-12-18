@@ -1,0 +1,160 @@
+/* PHASE 71 — YUKITERRA JAPAN editorial homepage transformation
+   Homepage-only visual layer. Existing content, data bindings, routes and tools remain intact. */
+:root{
+  --p71-ink:#102b38;--p71-deep:#08202d;--p71-muted:#657982;
+  --p71-ice:#eef4f4;--p71-paper:#f8faf9;--p71-line:#dce6e5;
+  --p71-accent:#91b2b8;--p71-copper:#c18d68;
+}
+body{background:#fff;color:var(--p71-ink)}
+.site-header{backdrop-filter:saturate(140%) blur(12px);background:rgba(255,255,255,.96)}
+.main-nav{gap:clamp(12px,1.8vw,28px)}
+.main-nav a{white-space:nowrap}
+.hero.hero-carousel{height:min(790px,76vw);min-height:610px;max-height:790px;background:var(--p71-deep)}
+.hero-slides,.hero-slide,.hero-slide img{position:absolute;inset:0;width:100%;height:100%}
+.hero-slide img{object-fit:cover;object-position:center 48%;filter:saturate(.82)}
+.hero-shade{background:linear-gradient(90deg,rgba(4,20,29,.86) 0%,rgba(4,20,29,.58) 43%,rgba(4,20,29,.08) 100%),linear-gradient(0deg,rgba(4,20,29,.7),transparent 42%)}
+.hero-content{max-width:920px;padding:clamp(82px,10vw,136px) 8vw 132px}
+.hero h1{max-width:760px;font-size:clamp(54px,7.3vw,100px);line-height:.94;letter-spacing:-.065em}
+.hero h1 em,.home-editorial-heading h2 em,.home-snow-head h2 em,.p58-heading h2 em,.home-terrain-copy h2 em,.home-experiences-head h2 em,.home-closing h2 em{color:#9dbbc4}
+.hero-copy{max-width:510px;font-size:clamp(13px,1.1vw,15px);line-height:1.85}
+.hero-scene-label{margin:15px 0 0;color:#d5e1e4;font-size:9px;font-weight:800;letter-spacing:.17em}
+.hero-bottom{left:8vw;right:8vw;align-items:end;justify-content:space-between}
+.hero-stats{display:flex;gap:clamp(18px,4vw,56px)}
+.hero-stats>div{display:grid;gap:4px}
+.hero-stats strong{font:700 25px 'Manrope',sans-serif}
+.hero-stats span{font-size:8px;letter-spacing:.15em}
+.hero-carousel-controls{display:flex;align-items:center;gap:10px}
+.hero-image-disclaimer{font-size:9px;color:#e0e9eb}
+.search-band{padding:26px 8vw;background:#f0f4f3;border-bottom:1px solid var(--p71-line)}
+.search-intro h2{font:600 21px 'Manrope',sans-serif}
+.search-controls{max-width:820px}
+.search-box,.select-wrap,.search-controls .button{border-radius:3px}
+.section{padding:clamp(66px,8vw,112px) 8vw}
+.home-destinations,.home-tools,.home-experiences{background:#fff}
+.home-editorial-heading,.home-experiences-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(250px,.65fr);align-items:end;gap:clamp(28px,6vw,90px);margin-bottom:38px}
+.home-editorial-heading h2,.home-snow-head h2,.p58-heading h2,.home-terrain-copy h2,.home-experiences-head h2{font:700 clamp(38px,5.2vw,66px)/.99 'Manrope',sans-serif;letter-spacing:-.065em;margin:17px 0 0}
+.home-editorial-heading>p,.home-experiences-head>p{max-width:390px;margin:0 0 6px;color:var(--p71-muted);font-size:13px;line-height:1.9}
+.home-destination-grid{display:grid;grid-template-columns:1.42fr 1fr 1fr;grid-template-rows:repeat(2,minmax(180px,clamp(190px,19vw,250px)));gap:12px}
+.home-destination-card{min-height:0;border-radius:3px;box-shadow:0 8px 24px rgba(9,36,48,.08)}
+.home-destination-card:after{background:linear-gradient(0deg,rgba(3,20,29,.82),rgba(3,20,29,.04) 72%)}
+.home-destination-card img{transition:transform .8s cubic-bezier(.2,.7,.2,1);filter:saturate(.82)}
+.home-destination-card:hover img{transform:scale(1.045)}
+.home-destination-large{grid-row:span 2}
+.home-destination-copy strong{font:700 clamp(22px,2.5vw,34px)/1.02 'Manrope',sans-serif;letter-spacing:-.045em}
+.home-destination-index,.home-destination-copy small{letter-spacing:.15em}
+.home-destinations-foot{display:flex;align-items:center;gap:24px;padding-top:20px;color:#819198;font-size:9px;letter-spacing:.12em}
+.home-destinations-foot a{margin-left:auto;color:var(--p71-ink);font-weight:800}
+.home-snow-summary{background:var(--p71-ice);padding-top:clamp(55px,6.5vw,82px);padding-bottom:clamp(55px,6.5vw,82px)}
+.home-snow-head{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:25px}
+.home-snow-head h2{font-size:clamp(34px,4.5vw,54px)}
+.home-snow-head p{max-width:570px;color:var(--p71-muted);font-size:12px;line-height:1.7}
+.home-snow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.home-snow-placeholder,.home-snow-grid>article{border:1px solid #dce7e5;border-radius:4px;background:#fff;box-shadow:0 5px 18px rgba(20,55,64,.04)}
+.home-snow-status{font-size:11px;color:#61777e;margin-bottom:10px}
+.home-snow-footnote{margin-top:16px;color:#7d9095;font-size:10px;line-height:1.7}
+.p58-mountain-intelligence{background:#f8faf9}
+.p58-heading{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:25px}
+.p58-heading h2{font-size:clamp(38px,5vw,62px)}
+.p58-heading>div:first-child p{max-width:550px;color:var(--p71-muted);font-size:12px;line-height:1.8}
+.p58-heading-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:9px}
+.p58-content-grid{gap:14px}
+.p58-focus-panel,.p58-watch-panel{border:1px solid var(--p71-line);border-radius:4px;box-shadow:0 8px 24px rgba(10,39,50,.045)}
+.p58-focus-panel{background:#fff}
+.p58-watch-panel{background:#edf3f2}
+.p58-overview-card{border-radius:4px}
+.home-tools{padding-top:clamp(70px,8vw,108px)}
+.home-tools-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.home-tool-card{min-height:clamp(225px,24vw,315px);border-radius:3px;box-shadow:0 8px 24px rgba(9,36,48,.09);overflow:hidden}
+.home-tool-card:after{background:linear-gradient(0deg,rgba(3,19,28,.88),rgba(3,19,28,.08) 80%)}
+.home-tool-card img{filter:saturate(.82);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.home-tool-card:hover img{transform:scale(1.05)}
+.home-tool-featured{grid-column:span 2;grid-row:span 2;min-height:clamp(460px,48vw,643px)}
+.home-tool-card strong{font:700 clamp(18px,1.8vw,24px) 'Manrope',sans-serif;letter-spacing:-.04em}
+.home-terrain-showcase{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(28px,6vw,80px);background:#0a2734;color:#fff;padding-top:clamp(65px,7vw,95px);padding-bottom:clamp(65px,7vw,95px)}
+.home-terrain-copy .eyebrow{color:#b9cbd0}
+.home-terrain-copy h2{color:#fff}
+.home-terrain-copy p{max-width:440px;color:#c1d0d2;font-size:13px;line-height:1.85}
+.home-terrain-art{min-height:clamp(260px,32vw,430px);border:1px solid rgba(190,220,220,.2);border-radius:3px;background-color:#0d3340;background-image:linear-gradient(rgba(10,37,52,.15),rgba(10,37,52,.15)),url('assets/phase45-trail-map-card.svg');background-size:cover;background-position:center;overflow:hidden}
+.home-terrain-art .terrain-contour{border-color:rgba(179,215,215,.48)}
+.home-terrain-art .terrain-pin{color:#e0c39a}
+.home-terrain-art .terrain-art-caption{color:#c4d7d8}
+.home-experiences{padding-top:clamp(70px,8vw,108px);padding-bottom:clamp(70px,8vw,108px)}
+.home-experience-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.home-experience-card{min-height:clamp(250px,27vw,355px);border-radius:3px;overflow:hidden}
+.home-experience-card img{filter:saturate(.82);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.home-experience-card:hover img{transform:scale(1.05)}
+.home-experience-card:after{background:linear-gradient(0deg,rgba(4,20,29,.82),rgba(4,20,29,.02) 75%)}
+.home-experience-card strong{font:700 clamp(20px,2vw,27px)/1.08 'Manrope',sans-serif;letter-spacing:-.04em}
+.home-closing{min-height:390px;display:flex;align-items:center;justify-content:space-between;gap:25px;background:#102e3c url('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Hakuba_Happo-One_Snow_Resort_%2851846678465%29.jpg/1280px-Hakuba_Happo-One_Snow_Resort_%2851846678465%29.jpg') center 48%/cover no-repeat;color:#fff;position:relative}
+.home-closing:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,22,32,.86),rgba(4,22,32,.3)),linear-gradient(0deg,rgba(4,22,32,.45),transparent)}
+.home-closing>div,.home-closing-index{position:relative;z-index:1}
+.home-closing h2{font:700 clamp(42px,6vw,76px)/.98 'Manrope',sans-serif;letter-spacing:-.06em;margin:18px 0}
+.home-closing p{max-width:470px;color:#d6e1e3;font-size:13px;line-height:1.8}
+.home-closing-index{align-self:end;color:#d6e1e3;font-size:9px;letter-spacing:.15em}
+@media(max-width:1050px){
+ .home-tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-tool-featured{grid-row:span 1;min-height:350px}
+ .home-destination-grid{grid-template-rows:repeat(2,minmax(170px,22vw))}
+ .p58-heading{display:grid}
+ .p58-heading-actions{justify-content:flex-start}
+}
+@media(max-width:760px){
+ .hero.hero-carousel{height: min(760px, calc(100svh - 90px));min-height:610px}
+ .hero-content{padding:92px 7vw 145px}
+ .hero h1{font-size:clamp(48px,12vw,76px);letter-spacing:-.06em}
+ .hero-copy{max-width:440px;font-size:12px}
+ .hero-bottom{left:7vw;right:7vw;display:grid;gap:12px}
+ .hero-stats{gap:18px}
+ .hero-stats strong{font-size:19px}
+ .hero-stats span{font-size:7px}
+ .hero-carousel-controls{justify-content:flex-start}
+ .search-band{padding:22px 7vw;display:grid}
+ .search-controls{display:grid;grid-template-columns:1fr 1fr}
+ .search-box{grid-column:1/-1}
+ .search-controls .button{grid-column:1/-1}
+ .section{padding:62px 7vw}
+ .home-editorial-heading,.home-experiences-head{grid-template-columns:1fr;gap:14px}
+ .home-editorial-heading h2,.home-snow-head h2,.p58-heading h2,.home-terrain-copy h2,.home-experiences-head h2{font-size:clamp(36px,9vw,52px)}
+ .home-destination-grid{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,190px)}
+ .home-destination-large{grid-row:span 2}
+ .home-snow-head{display:grid;align-items:start}
+ .home-snow-grid{grid-template-columns:1fr 1fr}
+ .home-terrain-showcase{grid-template-columns:1fr}
+ .home-terrain-art{min-height:270px}
+ .home-experience-grid{grid-template-columns:1fr 1fr}
+ .home-experience-card{min-height:235px}
+ .home-closing{min-height:390px;display:grid;align-content:center}
+ .home-closing-index{align-self:auto}
+}
+@media(max-width:480px){
+ .hero.hero-carousel{min-height:650px}
+ .hero-content{padding-top:78px}
+ .hero-actions{align-items:stretch;flex-direction:column;gap:9px;max-width:260px}
+ .hero-note{margin-top:28px;font-size:7px}
+ .hero-stats{justify-content:space-between;gap:8px}
+ .hero-stats>div{gap:3px}
+ .hero-stats strong{font-size:17px}
+ .hero-stats span{font-size:6px;letter-spacing:.1em}
+ .hero-carousel-controls{gap:7px}
+ .hero-pause{display:none}
+ .search-controls{grid-template-columns:1fr}
+ .search-box,.search-controls .button{grid-column:auto}
+ .home-destination-grid{grid-template-rows:repeat(3,155px);gap:8px}
+ .home-destination-copy strong{font-size:20px}
+ .home-destination-copy b{font-size:8px}
+ .home-destinations-foot{gap:10px;flex-wrap:wrap;font-size:8px}
+ .home-destinations-foot a{width:100%;margin:5px 0 0}
+ .home-snow-grid{grid-template-columns:1fr}
+ .home-tools-grid{grid-template-columns:1fr 1fr;gap:8px}
+ .home-tool-card,.home-tool-featured{grid-column:auto;grid-row:auto;min-height:220px}
+ .home-tool-card strong{font-size:17px}
+ .home-tool-card>span:not(.home-tool-icon):not(.home-tool-kicker){font-size:9px}
+ .home-experience-grid{gap:8px}
+ .home-experience-card{min-height:190px}
+ .home-experience-card strong{font-size:20px}
+ .home-closing h2{font-size:43px}
+ .home-closing-index{font-size:7px;line-height:1.7}
+}
+@media(prefers-reduced-motion:reduce){
+ .home-destination-card img,.home-tool-card img,.home-experience-card img{transition:none}
+}
