@@ -1206,7 +1206,7 @@
     }
   },
   "phase53_1": {
-    "status": "source-validation-complete-browser-qa-pending",
+    "status": "source-and-data-validation-complete-browser-qa-pending",
     "branch": "phase-53-1-multi-resort-validation",
     "validationResort": "hakuba-happo",
     "fixes": [
@@ -1216,15 +1216,21 @@
     ],
     "validation": {
       "directoryRecords": "37 records / 37 unique IDs",
-      "hakubaHappoRecord": "pass",
-      "seasonalRecord": "pass",
-      "pricingRecord": "pass",
-      "datedOperationsSnapshot": "pass-with-freshness-caveat",
-      "sourceAndCameraUrls": "9 HTTPS URLs syntactically valid",
-      "terrainRoute": "source-wiring-pass",
+      "coordinates": "all valid coordinate ranges",
+      "seasonRecordCoverage": "37 matching IDs",
+      "pricingRecordCoverage": "37 matching IDs",
+      "hakubaHappoProfile": "pass",
+      "webcamLinks": "4 HTTPS source links listed; feed live status unverified",
+      "profileAndCameraUrls": "9 HTTPS URLs syntactically valid",
+      "seasonalNotice": "updated to official 2026-12-17 reopening notice for scheduled 2026-12-19 reopening",
+      "priceNotes": "clarified early-season and peak-season rates from official operator page",
+      "operationsSnapshot": "dated 2026-12-16 snapshot preserved; not represented as live status",
+      "resortAwareTerrainRoute": "source-wiring-pass",
       "javascriptSyntax": "pass",
       "cssBraceBalance": "pass",
-      "serviceWorkerAssets": "pass",
+      "indexWiring": "pass",
+      "releaseManifestJson": "pass",
+      "serviceWorkerCacheAssets": "pass",
       "liveBrowserDesktopMobile": "pending",
       "webcamPlayback": "pending",
       "photoDelivery": "pending",
@@ -1238,6 +1244,11 @@
       "terrain engine and fallback",
       "provenance and webcam links",
       "favourites and sharing"
-    ]
+    ],
+    "sources": {
+      "reopeningNotice": "https://www.happo-one.jp/en/news/40159/",
+      "ticketRates": "https://www.happo-one.jp/en/ticket/"
+    },
+    "report": "PHASE53-1-MULTI-RESORT-VALIDATION.md"
   }
 }
