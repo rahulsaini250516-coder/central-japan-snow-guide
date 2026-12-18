@@ -1,5 +1,5 @@
 /* YUKITERRA JAPAN — Phase 44 brand migration app shell */
-const CACHE_NAME = "yukiterra-japan-phase55-snow-outlook-r1";
+const CACHE_NAME = "yukiterra-japan-phase61-directory-expansion-r1";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -79,6 +79,9 @@ const APP_SHELL = [
   "./phase54.js",
   "./phase55.css",
   "./phase55.js",
+  "./phase60.js",
+  "./phase60.css",
+  "./phase61.css",
   "./PHASE55-YUKITERRA-SNOW-OUTLOOK.md",
   "./PHASE52-7-DATA-INTEGRITY-VISUAL-QA.md",
   "./PHASE52-6-RESORT-STRUCTURE-PHOTOGRAPHY.md",
